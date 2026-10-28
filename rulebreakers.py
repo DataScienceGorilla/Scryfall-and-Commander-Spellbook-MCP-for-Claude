@@ -31,6 +31,16 @@ def _words(card: dict) -> set:
     return set(_front_type(card).replace("—", " ").split())
 
 
+def is_rulebreaker(name: str) -> bool:
+    """Scryfall marks these not_legal in Commander, but they may lead a deck by agreement."""
+    return (name or "").lower() in {n.lower() for n in RULEBREAKERS}
+
+
+def _changeling(card: dict) -> bool:
+    """Changeling is every creature type in every zone, so it counts as an Angel / Phyrexian card."""
+    return bool(card.get("changeling")) or "Changeling" in (card.get("keywords") or [])
+
+
 def active(commanders: list) -> list:
     """The rulebreakers among these commander names (canonical names)."""
     lower = {n.lower() for n in commanders or []}
@@ -65,13 +75,13 @@ def exempt(card: dict, commanders: list, identity: set, deck_cards: list = None)
             return True
         if rb.startswith("Maular") and "Creature" in w and float(card.get("cmc") or 0) >= 7:
             return True
-        if rb.startswith("Seluma") and "Angel" in w:
+        if rb.startswith("Seluma") and ("Angel" in w or _changeling(card)):
             return True
         if rb == "The Everforger" and (("Artifact" in w and "Creature" in w) or "Equipment" in w):
             return True
         if rb == "The Unluckiest Planeswalker" and "Aura" in w:
             return True
-        if rb.startswith("Valko") and "Phyrexian" in w:
+        if rb.startswith("Valko") and ("Phyrexian" in w or _changeling(card)):
             return True
         if rb.startswith("Tolabow") and ("Instant" in w or "Sorcery" in w):
             extra = set(card.get("color_identity") or []) - identity

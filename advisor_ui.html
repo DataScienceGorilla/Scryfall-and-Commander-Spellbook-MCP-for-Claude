@@ -2359,10 +2359,10 @@ function rbExempt(c, ident) {
     if (rb.startsWith('Whtz')) continue;
     if (basic) return true;
     if (rb.startsWith('Maular') && w.has('Creature') && (c.cmc || 0) >= 7) return true;
-    if (rb.startsWith('Seluma') && w.has('Angel')) return true;
+    if (rb.startsWith('Seluma') && (w.has('Angel') || c.changeling)) return true;
     if (rb === 'The Everforger' && ((w.has('Artifact') && w.has('Creature')) || w.has('Equipment'))) return true;
     if (rb === 'The Unluckiest Planeswalker' && w.has('Aura')) return true;
-    if (rb.startsWith('Valko') && w.has('Phyrexian')) return true;
+    if (rb.startsWith('Valko') && (w.has('Phyrexian') || c.changeling)) return true;
     if (rb.startsWith('Tolabow') && (w.has('Instant') || w.has('Sorcery'))) {
       const extra = (c.color_identity || []).filter(x => !ident.has(x));
       const chosen = tolabowColor(ident);

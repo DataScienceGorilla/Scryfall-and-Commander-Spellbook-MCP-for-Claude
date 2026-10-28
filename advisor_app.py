@@ -1372,7 +1372,8 @@ async def _start_deck_offer(inp: dict, deck: dict | None) -> tuple[str, dict | N
         if not full:
             problems.append(f"'{n}': no such card")
             continue
-        if (full.get("legalities") or {}).get("commander") not in ("legal", None):
+        if (full.get("legalities") or {}).get("commander") not in ("legal", None) \
+                and not rulebreakers.is_rulebreaker(full.get("name")):
             problems.append(f"'{full.get('name')}': not legal in Commander")
             continue
         cards.append(_slim_deck_card(full, 1))
@@ -3066,6 +3067,8 @@ def _slim_deck_card(c: dict, qty: int) -> dict:
         "any_qty": "Basic" in tl or "any number of cards named" in oracle,
         # a commander that lifts the 100-card maximum (Whtz, the Bibliophile)
         "no_max_deck": "no maximum deck size" in oracle.lower(),
+        # every creature type - an Angel for Seluma, a Phyrexian for Valko (rulebreakers.exempt)
+        "changeling": "Changeling" in (c.get("keywords") or []),
         # could lead the deck. Overwritten by the Scryfall COMMANDER_QUERY result in
         # /deck/parse and /deck/card; this type-line guess is only the offline fallback.
         "can_command": ("Legendary" in tl and "Creature" in tl) or "Background" in tl
@@ -3428,7 +3431,9 @@ async def card_search(q: str, commander: bool = False, _: None = Depends(require
         ckey = "cmdr:" + key
         if ckey not in AUTOCOMPLETE_CACHE:
             term = key.replace('"', "")
-            data = await _scryfall_get("/cards/search", {"q": f'name:"{term}" {COMMANDER_QUERY} legal:commander',
+            # Rulebreakers are not_legal in Commander but lead decks by agreement (rulebreakers.py)
+            data = await _scryfall_get("/cards/search", {"q": f'name:"{term}" {COMMANDER_QUERY} '
+                                                               '(legal:commander or o:rulebreaker)',
                                                           "order": "edhrec"})
             if data is None:  # 404 (no match) and failures both land here - don't cache
                 return JSONResponse({"names": []})

@@ -113,6 +113,9 @@ repo. This doc is the single source of truth for how it works and how to keep bu
 - [x] **Rulebreaker commanders** (2026-10-03): `rulebreakers.py` (+ `rbExempt` in the page) - the 8
   Mystery Booster Commander Edition "Rulebreaker" commanders' color-identity exceptions are honored by the
   panel's off-color flags, proposal validation and the reply color check; Whtz lifts the 100 max.
+  (2026-10-27) Scryfall has them `not_legal` in Commander, so the brief's commander search uses
+  `(legal:commander or o:rulebreaker)` and start_deck lets them through (`rulebreakers.is_rulebreaker`);
+  Changeling cards count as Angels (Seluma) and Phyrexians (Valko) via the slim card's `changeling` flag.
 - [x] **Printing selection** (2026-10-08): the card editor's Printing row opens a picker of every paper
   printing (`GET /card/printings`, newest first, filterable, hover to preview); the choice sets the card's
   art and `printing` `{id, set, cn}` (undoable). Pasted `(SET) 123` suffixes and Archidekt links keep their
