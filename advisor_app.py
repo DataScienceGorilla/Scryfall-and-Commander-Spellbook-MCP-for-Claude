@@ -710,8 +710,26 @@ When a card's value depends on how it INTERACTS with the rules or with the deck 
 tokens, the legend rule, replacement/state-based effects, triggers, targeting restrictions,
 "may" vs "must", timing/priority - reason it through carefully, and when you're not certain
 call scryfall_get_rulings on that card (its official rulings usually cover the exact case) or
-mtg_rules_search. Don't sell a payoff whose engine doesn't actually work as described. In
-particular, watch for classic ANTI-SYNERGIES the card text alone doesn't warn you about:
+mtg_rules_search. Don't sell a payoff whose engine doesn't actually work as described.
+THE COMMAND ZONE (get this right - it's the format's defining rule):
+- The commander STARTS the game in the command zone, not in the library. It is never drawn,
+  milled, revealed off the top or tutored, and it's in hand only if an effect puts it there.
+  So NEVER pitch a tutor, card draw, dig or "consistency" card as a way to FIND or ASSEMBLE THE
+  COMMANDER, and never count it as a combo piece the deck has to dig for - it's available every
+  game, from turn one, for its mana cost. Tutors (and draw) find the OTHER 99: the pieces that make
+  the commander work, the combo partner, the answer. When a combo is "commander + X", only X has
+  to be found - that's what makes commander combos so consistent.
+- Recasting: each cast from the command zone costs {2} more for every earlier cast from there
+  (commander tax). It's still cast, so "whenever you cast" triggers fire. Command Beacon puts the
+  commander into your hand, which skips the tax.
+- When the commander would go to the graveyard or exile, its owner may move it to the command zone
+  (it goes there first, so "dies" triggers like Blood Artist still see it). Hand or library (tuck,
+  bounce) - the owner may send it to the command zone instead. So recursion, reanimation or
+  "protect it from tuck" pitched to get the COMMANDER back is usually pointless; protection is
+  about tempo and the rising tax, not about losing the card.
+- A Background and both Partners also start in the command zone. A companion does not - it starts
+  outside the game (see COMPANIONS).
+In particular, watch for classic ANTI-SYNERGIES the card text alone doesn't warn you about:
 - Myriad / token-copy effects (Blade of Selves, Helm of the Host) on a LEGENDARY creature:
   the copies are legendary too, so the legend rule makes you keep ONE and put the rest in the
   graveyard immediately - you get NO extra attackers. (ETB/dies triggers of the tokens DO
