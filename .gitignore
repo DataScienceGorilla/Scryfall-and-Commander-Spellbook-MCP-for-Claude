@@ -3,6 +3,7 @@
 __pycache__/
 *.pyc
 mtg_rules_data/
+mtg_rules_data.bak*/
 mtg_theory_data/cloudflared.exe
 advisor_activity.log
 .laya-venv/
@@ -40,3 +41,14 @@ user_chats/
 
 # per-account player profiles (cross-chat memory)
 user_profiles/
+
+# weekly regression test results (run_weekly_tests.ps1)
+weekly_tests.log
+weekly_tests.last.log
+
+# eval run outputs (evals/run_evals.py)
+evals/results/
+
+# card lab run logs (heartbeats, background-run output) and script output
+lab_reports/*.log
+mbc_cheapest.csv
