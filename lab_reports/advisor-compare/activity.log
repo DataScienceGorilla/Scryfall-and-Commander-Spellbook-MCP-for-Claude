@@ -1,0 +1,25 @@
+2026-11-13 01:24:47 | login ok user=evals
+2026-11-13 01:24:47 | QUERY  sid=f48e88b2 user=evals ip=testclient [sonnet-5-5] {deck 100c, prompt v2} | Suggest 3 swaps to tighten this deck. For each, tell me why.
+2026-11-13 01:24:52 | PREP   sid=f48e88b2 deck context 5s
+2026-11-13 01:25:05 | RECOMMANDER sid=f48e88b2 returned=40 top: Mycosynth Wellspring, Servo Schematic, Chromatic Sphere, Ravenous Robots, Nihil Spellbomb, Aetherflux Reservoir, Workshop Assistant, Kuldotha Forgemaster, Experimental Synthesizer, Oni-Cult Anvil, Trash for Treasure, Cloud Key
+2026-11-13 01:25:39 | PROPOSE sid=f48e88b2 shown=3 refused=0 recommander=2/3 (Academy Manufactor #25, Reassembling Skeleton #37)
+2026-11-13 01:25:41 | ANSWER sid=f48e88b2 [sonnet-5-5] in=10 cache_r=164450 cache_w=60459 out=5481 ~$0.2389 | 49s [model 11s/1422 -> 2 tools 2s | model 15s/1957 -> 1 tool 1s | model 15s/2032 -> ui 3s -> 1 tool 0s | model 2s/70] | tools: recommander_suggestx1, scryfall_search_cardsx1, scryfall_get_decklist_detailsx1, propose_changesx1
+2026-11-13 01:25:41 | QUERY  sid=5b090503 user=evals ip=testclient [sonnet-5-5] {deck 100c, prompt v2} | Suggest 3 swaps to tighten this deck. For each, tell me why.
+2026-11-13 01:26:06 | PROPOSE sid=5b090503 shown=3 refused=0
+2026-11-13 01:26:09 | ANSWER sid=5b090503 [sonnet-5-5] in=8 cache_r=162760 cache_w=31845 out=2993 ~$0.1421 | 28s [model 11s/1330 -> 1 tool 1s | model 12s/1638 -> ui 1s -> 1 tool 0s | model 2s/25] | tools: scryfall_get_decklist_detailsx1, propose_changesx1
+2026-11-13 01:26:09 | QUERY  sid=9d282bd9 user=evals ip=testclient [sonnet-5-5] {deck 100c, prompt v2} | Is Ashnod's Altar worth adding to this deck?
+2026-11-13 01:26:30 | ANSWER sid=9d282bd9 [sonnet-5-5] in=6 cache_r=101527 cache_w=451 out=2297 ~$0.0444 | 21s [model 3s/174 -> 1 tool 0s | model 17s/2123] | tools: scryfall_get_cardx1
+2026-11-13 01:26:30 | QUERY  sid=b356b653 user=evals ip=testclient [sonnet-5-5] {deck 100c, prompt v2} | Is Ashnod's Altar worth adding to this deck?
+2026-11-13 01:27:00 | ANSWER sid=b356b653 [sonnet-5-5] in=6 cache_r=125641 cache_w=463 out=3772 ~$0.0640 | 30s [model 2s/186 -> 1 tool 1s | model 28s/3586] | tools: scryfall_get_cardx1
+2026-11-13 01:27:00 | QUERY  sid=72b93c28 user=evals ip=testclient [sonnet-5-5] {deck 100c, prompt v2} | What's the weakest part of this deck right now, and what would you change?
+2026-11-13 01:27:18 | RECOMMANDER sid=72b93c28 returned=40 top: Mycosynth Wellspring, Servo Schematic, Chromatic Sphere, Ravenous Robots, Aetherflux Reservoir, Nihil Spellbomb, Kuldotha Forgemaster, Workshop Assistant, Experimental Synthesizer, Oni-Cult Anvil, Cloud Key, Marionette Master
+2026-11-13 01:27:44 | PROPOSE sid=72b93c28 shown=4 refused=0 recommander=3/4 (Disciple of the Vault #15, Academy Manufactor #24, Haunted Ridge #31)
+2026-11-13 01:27:46 | ANSWER sid=72b93c28 [sonnet-5-5] in=10 cache_r=214287 cache_w=9547 out=5380 ~$0.1205 | 45s [model 16s/1915 -> 2 tools 2s | model 3s/374 -> 1 tool 1s | model 22s/3002 -> ui 1s -> 1 tool 0s | model 1s/89] | tools: recommander_suggestx1, scryfall_search_cardsx1, scryfall_get_decklist_detailsx1, propose_changesx1
+2026-11-13 01:27:46 | QUERY  sid=e9682132 user=evals ip=testclient [sonnet-5-5] {deck 100c, prompt v2} | What's the weakest part of this deck right now, and what would you change?
+2026-11-13 01:27:59 | RECOMMANDER sid=e9682132 returned=25 top: Mycosynth Wellspring, Servo Schematic, Chromatic Sphere, Ravenous Robots, Aetherflux Reservoir, Nihil Spellbomb, Kuldotha Forgemaster, Workshop Assistant, Experimental Synthesizer, Oni-Cult Anvil, Cloud Key, Marionette Master
+2026-11-13 01:28:23 | PROPOSE sid=e9682132 shown=5 refused=0 recommander=1/5 (Disciple of the Vault #15)
+2026-11-13 01:28:24 | ANSWER sid=e9682132 [sonnet-5-5] in=8 cache_r=192808 cache_w=7817 out=4777 ~$0.1059 | 39s [model 11s/1545 -> 2 tools 2s | model 24s/3187 -> 1 tool 0s | model 1s/45] | tools: scryfall_get_decklist_detailsx1, recommander_suggestx1, propose_changesx1
+2026-11-13 01:28:24 | QUERY  sid=ba5f6641 user=evals ip=testclient [sonnet-5-5] {deck 100c, prompt v2} | Which 3 cards in the deck pull the least weight?
+2026-11-13 01:28:37 | ANSWER sid=ba5f6641 [sonnet-5-5] in=4 cache_r=50665 cache_w=195 out=1554 ~$0.0262 | 13s [model 13s/1554] | tools: none
+2026-11-13 01:28:37 | QUERY  sid=273519b0 user=evals ip=testclient [sonnet-5-5] {deck 100c, prompt v2} | Which 3 cards in the deck pull the least weight?
+2026-11-13 01:29:01 | ANSWER sid=273519b0 [sonnet-5-5] in=4 cache_r=62722 cache_w=195 out=2876 ~$0.0418 | 24s [model 23s/2876] | tools: none

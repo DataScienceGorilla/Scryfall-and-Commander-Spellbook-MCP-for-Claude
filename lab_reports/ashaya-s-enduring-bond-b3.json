@@ -1,0 +1,2912 @@
+{
+ "decomposition": {
+  "commander_role": {
+   "role": "support",
+   "evidence": "Ashaya's Enduring Bond is a legendary sorcery. It needs a legendary creature or planeswalker on board, and its only effect is a one-shot discover. Only three cards in the 99 reference it: Myth Unbound, Genesis Storm and Molten-Core Maestro. The other ~60 nonland cards form a self-contained big-power engine. That engine has three parts: power-4+ draw triggers (Garruk's Uprising, Elemental Bond, Garruk's Packleader, Bitter Work, Herd Heirloom), power-keyed mana (Fanatic of Rhonas, Selvala) and cost reduction (the Ghaltas, Goreclaw, Skullspore Nexus), closing with Craterhoof, Terror of the Peaks and Absorbing Man. The roughly 17 legendary creatures and planeswalkers (Selvala, Bugenhagen, Radha, Ruby, Samut, Goreclaw, Neyith, Domri, Radagast, The Earth King, Zilortha, Slash, Absorbing Man and Titania, Raph & Mikey and the three Ghaltas) are good stompy cards on their own, and they also happen to satisfy the Bond's casting restriction. Commander tax works in the Bond's favor: it raises the mana spent, so the discover grows from 3 to 5 to 7. Myth Unbound's discount actually shrinks the discover, so its real value here is the draw each time the Bond returns to the command zone.",
+   "deck_cards_using_it": [
+    "Myth Unbound",
+    "Genesis Storm",
+    "Molten-Core Maestro",
+    "Up the Beanstalk"
+   ],
+   "swap_test": "Three other commanders could run nearly the same 99. Absorbing Man and Titania keeps both colors and adds the damage doubling from the command zone; the deck loses only Myth Unbound and Genesis Storm. Zilortha, Strength Incarnate or Goreclaw-style RG legends would also lead it with roughly a 3-5 card change. Ghalta, Primal Hunger would drop red, so it would cost about 15 red cards and is the least clean swap. Under any of these the deck plays almost identically. The Bond is a repeatable card-advantage and tempo spell, not the engine.",
+   "what_it_covers": [
+    "Always-available card advantage that cannot be countered in the command zone, so it is never stuck in hand",
+    "A free spell that scales with commander tax: discover 3, then 5, then 7, finding mana dorks, draw engines or mid-size threats",
+    "Rebuilding after a board wipe, as long as one legend survives or is redeployed",
+    "Extra spell casts for Up the Beanstalk (discovered MV5+ spells), Molten-Core Maestro counters and Myth Unbound draws"
+   ]
+  },
+  "plan_source": "deck",
+  "primitive": {
+   "what_it_does": "A green-red big-power engine. It ramps into creatures with power 4-7+, turns each of them entering or attacking into cards and mana through power-threshold payoffs, uses fight and bite spells for removal, and finishes with a mass pump (Craterhoof), evasion (Siege Behemoth, trample granters) or damage multiplication (Absorbing Man and Titania with Terror of the Peaks or Chandra's Ignition).",
+   "supplies": [
+    "Large bodies with power 4+",
+    "Card draw keyed to power (Garruk's Uprising, Elemental Bond, Packleader, Bitter Work, Herd Heirloom, Bugenhagen, Return of the Wildspeaker, Greater Good)",
+    "Mana that scales with power (Selvala, Fanatic of Rhonas ferocious, Mosswort Bridge)",
+    "Creature-based removal through fight and bite spells",
+    "Haste and cheating effects (Samut, Rhythm of the Wild, Sneak Attack, Ghalta, Stampede Tyrant, Natural Order)"
+   ],
+   "demands": [
+    "A creature with power 4+ on board early to switch on Fanatic, Garruk's Uprising, Bitter Work and Ruby",
+    "Heavy ramp, because the curve tops out at 7-8 mana",
+    "Enough creature density that fight spells and Ghalta discounts are live",
+    "A legendary creature in play before the commander can be cast"
+   ],
+   "rewards": [
+    "Single huge creatures, since fights, bites, Selvala and Ghalta discounts all key off the greatest power",
+    "Wide boards for Craterhoof and Ghalta, Primal Hunger",
+    "Creature entries, which draw cards and, with Terror of the Peaks plus Absorbing Man and Titania, deal doubled damage",
+    "Sticking a draw enchantment before deploying threats"
+   ],
+   "does_not_affect": [
+    "Cost reducers like Myth Unbound lower the mana spent on the Bond, so they shrink its discover X rather than grow it",
+    "Free casts from discover or Genesis Storm spend 0 mana, so they never trigger Molten-Core Maestro's 5+ mana clause",
+    "Absorbing Man and Titania doubles only damage from creature sources; Kessig Wolf Run and Arena are lands, so only the creature damage they cause is doubled, not any land-sourced effect",
+    "Neyith's power doubling adds no damage beyond trample/unblocked without draw payoffs, and it forces a block",
+    "Elemental Bond, Garruk's Uprising and Packleader trigger on entering, not on attacking",
+    "Sneak Attack creatures are sacrificed at end of turn; only Skullspore Nexus converts that into a lasting body"
+   ]
+  },
+  "theses": [
+   {
+    "name": "Big-Power Stompy with Craterhoof Finish",
+    "win_condition": "Overwhelm the table with combat damage from trampling 7-12 power creatures, closed out by Craterhoof Behemoth, Ghalta the Unstoppable or Siege Behemoth.",
+    "how_the_commander_converts": "Cast after the first cheap legend (Radha, Ruby, Bugenhagen, Samut, Selvala). The discover-3 finds a dork or draw enchantment. Later recasts at 5 and 7 mana find Goreclaw, Absorbing Man and Titania, Slash or Titan of Industry as free threats. Each recast is also a refill after a board wipe.",
+    "game_plan": "Turns 1-3: ramp with Utopia Sprawl, Nature's Lore, Three Visits and dorks, and land a cheap legend. Turns 3-5: deploy a draw engine (Garruk's Uprising, Elemental Bond, Beast Whisperer) and a 4+ power creature to switch on Fanatic and Selvala. Turns 5-7: chain Goreclaw-discounted fatties, using fight spells to clear blockers and threats. Turns 7-8: Craterhoof, Ghalta the Unstoppable or Siege Behemoth for a lethal alpha strike, with Aggravated Assault as a backup double combat.",
+    "systems_emphasis": "Leans on ramp, power-keyed draw and haste. Can skimp on spot interaction beyond fight spells and needs no graveyard or combo infrastructure.",
+    "strengths": [
+     "Massive card flow once a power-4 creature and a draw enchantment are both down",
+     "Multiple redundant finishers, plus tutors (Natural Order, Worldly Tutor) to find Craterhoof",
+     "The commander gives guaranteed refuel after a board wipe"
+    ],
+    "weaknesses": [
+     "Weak to sweepers and to fliers, since the deck has little reach beyond Generous Ent and Titan of Industry",
+     "Little instant-speed interaction or protection",
+     "Slow hands with no early legend can't cast the commander"
+    ],
+    "pool_queries": [
+     "o:\"power 4 or greater\" o:\"draw\"",
+     "t:creature pow>=7 o:trample",
+     "o:\"creatures you control\" o:\"trample\" t:creature",
+     "o:\"greatest power among creatures you control\""
+    ],
+    "signature_cards": [
+     "Craterhoof Behemoth",
+     "Garruk's Uprising",
+     "Ghalta, Primal Hunger",
+     "Selvala, Heart of the Wilds",
+     "Goreclaw, Terror of Qal Sisma",
+     "Elemental Bond"
+    ],
+    "pool": [
+     {
+      "query": "o:\"power 4 or greater\" o:\"draw\"",
+      "matches": 18
+     },
+     {
+      "query": "t:creature pow>=7 o:trample",
+      "matches": 130
+     },
+     {
+      "query": "o:\"creatures you control\" o:\"trample\" t:creature",
+      "matches": 96
+     },
+     {
+      "query": "o:\"greatest power among creatures you control\"",
+      "matches": 30
+     }
+    ]
+   },
+   {
+    "name": "Doubled-Damage ETB Burn",
+    "win_condition": "Kill opponents outside combat. Terror of the Peaks, Slash and Chandra's Ignition deal damage when creatures enter or as a sweep, and Absorbing Man and Titania doubles all of it. Terror of the Peaks plus Polyraptor is a late, multi-mana loop that should be telegraphed at the table.",
+    "how_the_commander_converts": "Every discover hit that is a creature is an extra entry. A discover-5 or discover-7 that flips Terror of the Peaks, Absorbing Man and Titania or Slash assembles the burn engine for free, and any later discovered creature becomes a burn spell.",
+    "game_plan": "Ramp as in stompy, but prioritize landing Absorbing Man and Titania and Terror of the Peaks. Then dump creatures through Ghalta, Stampede Tyrant, Sneak Attack or Raph & Mikey attacks: each entry triggers Terror for twice its power at a face. Chandra's Ignition from a 7+ power creature, doubled, clears the board and deals 14+ to each opponent.",
+    "systems_emphasis": "Leans on unique effects (doublers, enter-the-battlefield damage), mass creature deployment and haste. Can skimp on trample and evasion granters.",
+    "strengths": [
+     "Goes around blockers, fog effects and chump walls",
+     "Chandra's Ignition doubles as a one-sided board wipe",
+     "Kills creatures and players with the same triggers"
+    ],
+    "weaknesses": [
+     "Terror of the Peaks and Absorbing Man and Titania are both removal magnets",
+     "The Polyraptor loop is a two-card win and needs table agreement at Bracket 3",
+     "Needs a critical mass of creatures in hand to dump"
+    ],
+    "pool_queries": [
+     "o:\"whenever another creature you control enters\" o:damage",
+     "o:\"deals damage equal to its power\"",
+     "o:\"would deal damage\" o:\"double\"",
+     "o:\"put any number of creature cards from your hand onto the battlefield\""
+    ],
+    "signature_cards": [
+     "Terror of the Peaks",
+     "Absorbing Man and Titania",
+     "Chandra's Ignition",
+     "Warstorm Surge",
+     "Fiery Emancipation",
+     "Slash, Reptile Rampager"
+    ],
+    "pool": [
+     {
+      "query": "o:\"whenever another creature you control enters\" o:damage",
+      "matches": 12
+     },
+     {
+      "query": "o:\"deals damage equal to its power\"",
+      "matches": 157
+     },
+     {
+      "query": "o:\"would deal damage\" o:\"double\"",
+      "matches": 18
+     },
+     {
+      "query": "o:\"put any number of creature cards from your hand onto the battlefield\"",
+      "matches": 3
+     }
+    ]
+   },
+   {
+    "name": "Command-Zone Recast Value",
+    "win_condition": "Bury opponents in card advantage by recasting the Bond every turn. Myth Unbound draws a card each time it returns, and a late Genesis Storm makes several free permanent drops. Then win with whatever big threats that card flow found.",
+    "how_the_commander_converts": "The commander is the main card-advantage engine here. Each cast is discover-X plus a Myth Unbound draw. Commander tax grows X toward 7-9 if Myth Unbound is skipped. Genesis Storm copies once per prior Bond cast, and Molten-Core Maestro grows with every cast and makes red mana when 5+ is spent.",
+    "game_plan": "Run more cheap legends (2-3 mana) so the Bond is castable from turn 3. Cast it every turn it is affordable, sending it back to the command zone. Mid-game, Genesis Storm puts three or four permanents into play. Finish with Ghalta or Craterhoof found along the way.",
+    "systems_emphasis": "Leans on cheap legends, mana to pay rising tax, and spell-cast payoffs. Can skimp on standalone draw engines, since the commander is the draw.",
+    "strengths": [
+     "Grinding value that cannot be countered in hand",
+     "Very resilient: the commander is always available"
+    ],
+    "weaknesses": [
+     "Depends on a legend surviving to enable each cast",
+     "Discover hits are random and capped by mana value",
+     "Slower than straight stompy at closing games"
+    ],
+    "pool_queries": [
+     "o:\"from the command zone\"",
+     "t:legendary t:creature mv<=3",
+     "o:\"whenever you cast an instant or sorcery\""
+    ],
+    "signature_cards": [
+     "Myth Unbound",
+     "Genesis Storm",
+     "Command Beacon",
+     "Molten-Core Maestro",
+     "Up the Beanstalk",
+     "Radha, Heir to Keld"
+    ],
+    "pool": [
+     {
+      "query": "o:\"from the command zone\"",
+      "matches": 12
+     },
+     {
+      "query": "t:legendary t:creature mv<=3",
+      "matches": 360
+     },
+     {
+      "query": "o:\"whenever you cast an instant or sorcery\"",
+      "matches": 53
+     }
+    ]
+   }
+  ],
+  "which_thesis": {
+   "index": 0,
+   "why": "The list is already built as a big-power stompy deck: power-4+ draw enchantments, power-keyed mana, three Ghaltas, Craterhoof and Siege Behemoth, with a fight package as removal. The Bond rides on top as a scaling free-spell refuel enabled by the many incidental legends. The burn and recast elements are secondary packages inside that shell."
+  }
+ },
+ "thesis_index": 0,
+ "peak": {
+  "peak_summary": "On a strong draw the deck plays Utopia Sprawl, a dork or Sol Ring on turn 1. A cheap legend (Ruby, Radha, Bugenhagen) lands on turn 2. On turn 3 it casts Ashaya's Enduring Bond to discover a ramp piece or draw enchantment, or simply casts Garruk's Uprising or Elemental Bond. Turn 4 brings Goreclaw, Selvala or Fanatic of Rhonas plus a 4-power body, so every creature after that is discounted, makes mana and draws a card. Turns 5-6 chain two or three fatties per turn and use fight spells and Beast Within to clear the one blocker or engine that matters. The Bond is recast at 5 and 7 for free threats. Turns 6-7 end with Craterhoof Behemoth (cast, Natural Ordered or Sneak Attacked), Siege Behemoth ignoring blockers, or a Rhythm of the Wild hasted swing doubled by Aggravated Assault. After a sweeper, one legend plus the Bond, Return of the Wildspeaker or Genesis Storm rebuilds within a turn or two.",
+  "engine_online_turn": 4,
+  "threaten_win_turn": 6,
+  "winning_lines": [
+   {
+    "line": "Craterhoof Behemoth alpha strike",
+    "pieces_needed": "Four or more creatures on board plus Craterhoof via hard cast (Goreclaw or the Ghaltas discount it), Natural Order, Worldly Tutor setup, or Sneak Attack. Rhythm of the Wild or Sneak Attack covers haste for the turn it lands.",
+    "how_often": "About 30-40% of won games; the tutors make it the most reliable single-card closer."
+   },
+   {
+    "line": "Unblockable or trampling fatty swing",
+    "pieces_needed": "Siege Behemoth (attackers assign damage as though unblocked), Ghalta the Unstoppable or Garruk's Uprising's trample on 3-4 big bodies. Kessig Wolf Run, Aggravated Assault or Neyith add damage and a second combat. Haste from Rhythm of the Wild, Samut or Training Compound.",
+    "how_often": "About 40-50% of wins; the default way the deck converts a wide board of 7-12 power creatures."
+   },
+   {
+    "line": "Terror of the Peaks burst",
+    "pieces_needed": "Terror of the Peaks in play, then fatties entering via Sneak Attack, Genesis Storm, the Bond's discover, Polyraptor copies or Titan of Industry. Each entry throws power-equal damage at faces or blockers before combat.",
+    "how_often": "About 15-20% of wins, usually as the finisher after a sweeper or to remove blockers before a lethal attack."
+   }
+  ],
+  "requirements": [
+   {
+    "system": "Mana/ramp",
+    "capability": "Make 3 mana on turn 2 and 5-6 mana on turn 4 so a legend plus the Bond or a draw enchantment land by turn 3",
+    "why": "Every engine piece and the commander's discover scale with mana spent; slow starts strand the 6-8 MV finishers.",
+    "covered_by_commander_or_engine": "Partly: Selvala, Fanatic of Rhonas and Goreclaw take over after turn 4, and Bond discovers often hit ramp. The early 1-2 MV slot is thin on dorks.",
+    "rough_count": "13-15 ramp pieces (dorks, land ramp, Sol Ring, Skullspore Nexus/Goreclaw as cost reducers), with at least 8 at MV 1-2"
+   },
+   {
+    "system": "Commander enablement",
+    "capability": "Control a legendary creature or planeswalker by turn 3 so the Bond is castable on curve and after a wipe",
+    "why": "The Bond is a legendary sorcery: with no legend it is dead, and it is the deck's guaranteed refill.",
+    "covered_by_commander_or_engine": "Covered by about 17 legends; the gap is how many cost 3 or less.",
+    "rough_count": "8-10 legends at MV 3 or less among the 17 total; prefer ones that also ramp or draw"
+   },
+   {
+    "system": "Card advantage",
+    "capability": "Draw 1+ card per big creature cast and refuel 3+ cards after a wipe",
+    "why": "Chaining fatties needs a steady supply; power-4 triggers turn every threat into a cantrip.",
+    "covered_by_commander_or_engine": "Well covered: Garruk's Uprising, Elemental Bond, Garruk's Packleader, Beast Whisperer, Bitter Work, Herd Heirloom, Harmonize, Greater Good, Return of the Wildspeaker, Myth Unbound and Bond recasts.",
+    "rough_count": "10-12 sources, 5-6 of them repeatable engines"
+   },
+   {
+    "system": "Threat density / power-4 bodies",
+    "capability": "Keep 4+ power creatures flowing to switch on draw, Fanatic, Selvala and Goreclaw",
+    "why": "Every engine keys off power 4; low-power creatures do nothing here.",
+    "covered_by_commander_or_engine": "Covered by the creature suite plus discover hits at X=5/7.",
+    "rough_count": "22-26 creatures, around 18 of them power 4+ or able to grow there"
+   },
+   {
+    "system": "Haste and evasion",
+    "capability": "Attack the turn a finisher lands and push damage past chump blockers",
+    "why": "Sorcery-speed fatties are exposed to sweepers if they wait a turn; trample and Siege Behemoth convert power into damage.",
+    "covered_by_commander_or_engine": "Rhythm of the Wild, Samut, Training Compound, Sneak Attack, Garruk's Uprising, Siege Behemoth, Ghalta the Unstoppable, Kessig Wolf Run, Craterhoof.",
+    "rough_count": "5-7 haste sources and 5-7 trample/evasion sources (overlap counts)"
+   },
+   {
+    "system": "Interaction",
+    "capability": "Remove an opposing engine, blocker or combo piece, including at least a few answers at instant speed and to noncreature permanents",
+    "why": "A turn-6 win needs the one problem permanent gone; fight spells cannot touch artifacts, enchantments or combo turns.",
+    "covered_by_commander_or_engine": "Partly: Beast Within, Chaos Warp, Untimely Malfunction, Konstrari Charm, It's Clobberin' Time!, The Last Agni Kai, Domri, Chandra's Ignition. Big bodies make fight effects reliable.",
+    "rough_count": "8-10 total, 4+ instant-speed, 3+ hitting artifacts/enchantments"
+   },
+   {
+    "system": "Flyer defense",
+    "capability": "Block or kill evasive threats and race fliers",
+    "why": "The deck is ground-bound and named fliers as a weakness.",
+    "covered_by_commander_or_engine": "Generous Ent, Titan of Industry's reach token, Chandra's Ignition, Terror of the Peaks pings.",
+    "rough_count": "4-6 cards that deal with fliers, ideally ones also filling another slot (reach fatties, damage-based removal)"
+   },
+   {
+    "system": "Resilience",
+    "capability": "Survive or rebuild from one board wipe",
+    "why": "Bracket 3 tables run sweepers; the deck commits creatures wide.",
+    "covered_by_commander_or_engine": "The Bond refill, Return of the Wildspeaker, Genesis Storm, Greater Good in response, and draw enchantments that survive creature wipes.",
+    "rough_count": "2-4 protection effects (team hexproof/indestructible) plus 3-4 rebuild cards"
+   },
+   {
+    "system": "Finisher access",
+    "capability": "Find a game-ending threat by turn 6-7 on most games",
+    "why": "Redundant finishers plus tutors keep the clock consistent.",
+    "covered_by_commander_or_engine": "Craterhoof, Siege Behemoth, the Ghaltas, Terror of the Peaks, Aggravated Assault, Natural Order, Worldly Tutor, Sneak Attack, Bond discover at 7.",
+    "rough_count": "5-6 finishers plus 3-4 ways to find or cheat them"
+   },
+   {
+    "system": "Mana base",
+    "capability": "Hit land drops to 6-7 and keep both colors early",
+    "why": "Gruul double pips and big mana sinks (Kessig Wolf Run, Raging Ravine).",
+    "covered_by_commander_or_engine": "Ramp spells and fetch/dual base.",
+    "rough_count": "35-36 lands counting MDFCs, a few utility lands"
+   }
+  ],
+  "curve_shape": "Front-load mana and enablers: about 12-15 spells at MV 1-2 (dorks, land ramp, Sol Ring, cheap legends, instant answers) so a legend plus the Bond or a draw enchantment land on turn 3. The MV 3 band (about 10-12) holds draw engines, Selvala, Domri and Myth Unbound, which matches discover 3 hits. MV 4-5 (about 12) holds Goreclaw, Fanatic-triggering bodies and mid threats; these are what discover 5 should find, so keep this band dense. MV 6+ (about 8-10) is reserved for finishers and payoffs that Goreclaw, the Ghaltas and Skullspore Nexus discount or that Sneak Attack and Natural Order cheat. More expensive cards are fine only if they end the game or rebuild the board.",
+  "bracket_guardrails": [
+   "At most 3 Game Changers: Natural Order and Worldly Tutor use two slots; spend the third only on something like Survival of the Fittest or Gaea's Cradle, never a fourth.",
+   "No mass land destruction (Armageddon, Ruination and similar).",
+   "No extra-turn cards or chained extra turns; Aggravated Assault-style extra combats are the ceiling.",
+   "No early two-card infinites such as Earthcraft plus Squirrel Nest. Polyraptor plus Terror of the Peaks is an 11-mana late-game interaction; do not add cheap third pieces like Impact Tremors that turn it into a deterministic kill, or tutor stacks dedicated to assembling it.",
+   "Avoid stacking free fast mana beyond Sol Ring; keep the deck winning around turns 6-8, not 4-5."
+  ],
+  "candidate_queries": [
+   {
+    "purpose": "Cheap mana dorks to fill the thin 1-2 MV ramp slot",
+    "query": "otag:mana-dork mv<=2 t:creature"
+   },
+   {
+    "purpose": "Cheap legends that also ramp, draw or hit hard, enabling the Bond while doing a real job",
+    "query": "t:legendary (t:creature or t:planeswalker) mv<=3 (otag:ramp or otag:draw or pow>=4)"
+   },
+   {
+    "purpose": "More power-4 keyed payoffs (draw, mana, cost reduction)",
+    "query": "o:\"power 4 or greater\" (o:draw or o:add or o:cost)"
+   },
+   {
+    "purpose": "Instant-speed answers that hit artifacts, enchantments or any permanent",
+    "query": "t:instant otag:removal (o:artifact or o:enchantment or o:permanent) mv<=4"
+   },
+   {
+    "purpose": "Creature-based removal: big bodies that fight or bite when they enter",
+    "query": "t:creature pow>=4 (o:fight or o:\"deals damage equal to its power\")"
+   },
+   {
+    "purpose": "Anti-flyer cards that are also threats or flexible removal",
+    "query": "(o:\"creature with flying\" or keyword:reach) (t:creature pow>=4 or otag:removal)"
+   },
+   {
+    "purpose": "Team haste and trample enablers for the alpha strike",
+    "query": "(o:\"creatures you control have haste\" or o:\"creatures you control have trample\" or o:\"creatures you control gain haste\")"
+   },
+   {
+    "purpose": "Board-wipe protection for the team",
+    "query": "otag:protects-creatures (o:hexproof or o:indestructible) o:\"creatures you control\" mv<=3"
+   },
+   {
+    "purpose": "Utility lands that pump, grant haste or draw off big creatures",
+    "query": "t:land -t:basic (o:power or o:haste or o:trample or o:\"draw a card\")"
+   },
+   {
+    "purpose": "Mid-MV fatties that are good discover-5 hits and draw or ramp on entry",
+    "query": "t:creature mv>=4 mv<=5 pow>=5 (o:\"enters\" or o:draw)"
+   }
+  ],
+  "cards_mentioned": [
+   "Ashaya's Enduring Bond",
+   "Utopia Sprawl",
+   "Sol Ring",
+   "Ruby, Daring Tracker",
+   "Radha, Heir to Keld",
+   "Bugenhagen, Wise Elder",
+   "Garruk's Uprising",
+   "Elemental Bond",
+   "Goreclaw, Terror of Qal Sisma",
+   "Selvala, Heart of the Wilds",
+   "Fanatic of Rhonas",
+   "Beast Within",
+   "Craterhoof Behemoth",
+   "Natural Order",
+   "Sneak Attack",
+   "Siege Behemoth",
+   "Rhythm of the Wild",
+   "Aggravated Assault",
+   "Return of the Wildspeaker",
+   "Genesis Storm",
+   "Worldly Tutor",
+   "Ghalta the Unstoppable",
+   "Kessig Wolf Run",
+   "Neyith of the Dire Hunt",
+   "Samut, Hazoret's Champion",
+   "Training Compound",
+   "Terror of the Peaks",
+   "Polyraptor",
+   "Titan of Industry",
+   "Skullspore Nexus",
+   "Garruk's Packleader",
+   "Beast Whisperer",
+   "Bitter Work",
+   "Herd Heirloom",
+   "Harmonize",
+   "Greater Good",
+   "Myth Unbound",
+   "Chaos Warp",
+   "Untimely Malfunction",
+   "Konstrari Charm",
+   "It's Clobberin' Time!",
+   "The Last Agni Kai",
+   "Domri, Anarch of Bolas",
+   "Chandra's Ignition",
+   "Generous Ent",
+   "Raging Ravine",
+   "Survival of the Fittest",
+   "Gaea's Cradle",
+   "Armageddon",
+   "Ruination",
+   "Earthcraft",
+   "Squirrel Nest",
+   "Impact Tremors"
+  ],
+  "issues": [
+   {
+    "where": "cards",
+    "claim": "Skullspore Nexus",
+    "problem": "no such card on Scryfall",
+    "fix": "drop it"
+   },
+   {
+    "where": "cards",
+    "claim": "Armageddon",
+    "fix": "drop it",
+    "problem": "outside the deck's color identity (W)"
+   },
+   {
+    "where": "winning_lines[0] (Craterhoof alpha strike) and curve_shape",
+    "claim": "Hard-cast Craterhoof is discounted by 'Goreclaw or the Ghaltas'; MV 6+ payoffs are ones that 'Goreclaw, the Ghaltas and Skullspore Nexus discount'.",
+    "problem": "Ghalta the Unstoppable reads 'This spell costs {X} less to cast'. Its reduction applies only to itself, so it never discounts Craterhoof or any other creature.",
+    "fix": "Credit only Goreclaw (and Skullspore Nexus, if it is in the list) with discounting other fatties. Describe Ghalta as a self-discounting 9-drop that gives the team trample."
+   },
+   {
+    "where": "winning_lines[1] pieces_needed and requirements 'Haste and evasion' covered_by",
+    "claim": "Training Compound is a haste source.",
+    "problem": "Training Compound's Oracle text is only mana abilities ({C}, or {R}/{G} with a basic land or the turn it entered). It grants no haste.",
+    "fix": "Remove Training Compound from the haste sources. Recount haste as Rhythm of the Wild, Samut, Sneak Attack and Craterhoof (self only), or add a real haste enabler."
+   },
+   {
+    "where": "requirements 'Flyer defense' covered_by",
+    "claim": "Titan of Industry's reach token defends against fliers.",
+    "problem": "The Rhino Warrior token Titan of Industry makes is a vanilla 4/4 with no reach. Titan of Industry itself is the creature with reach.",
+    "fix": "List Titan of Industry itself (a 7/7 reach) as the flyer blocker. Also count Bugenhagen (reach) and Konstrari Charm (6 damage to a flier), which the deck already has."
+   },
+   {
+    "where": "how_the_commander_converts, game_plan/peak_summary ('recast at 5 and 7') and requirements 'Finisher access' ('Bond discover at 7') vs. Myth Unbound in card advantage and the MV 3 band",
+    "claim": "Bond recasts spend 5 and 7 mana and discover Titan of Industry-class threats at X=7, while Myth Unbound is run as a card-advantage piece.",
+    "problem": "Myth Unbound reduces the Bond's cost by 1 per prior cast from the command zone, so recasts spend 4 and then 5 mana. Discover X equals mana spent, so it becomes 4 and 5, and the MV 7 hits (Titan of Industry, a discover-7 finisher) are no longer reachable. The two parts of the plan contradict each other.",
+    "fix": "Either cut Myth Unbound to keep the 5/7 discover values, or keep it and rewrite the recast plan as discover 4/5, dropping 'Bond discover at 7' from finisher access."
+   }
+  ]
+ },
+ "scores": [
+  {
+   "name": "Sol Ring",
+   "jobs": [
+    "Ramp",
+    "Turn-3 enablement"
+   ],
+   "solves_or_advances": "Solves the thin MV 1-2 ramp band, enabling a turn-2 legend plus a turn-3 Bond or engine, or an earlier Goreclaw.",
+   "cost_fit": "MV 1 for two colorless mana is the best rate in the format, and the deck's colorless-heavy costs absorb it easily.",
+   "intangibles": "It is a format staple, so it draws mild early hate.",
+   "best_case": "Turn 1 Sol Ring into a turn-2 three-drop and a turn-3 Goreclaw or Selvala.",
+   "most_common_case": "Two extra mana from the turn it lands, accelerating the deck about a full turn.",
+   "worst_case": "Drawn late, where it is still two mana for one.",
+   "expected_value": 9,
+   "attention": "Low after the first turns.",
+   "marginal_value": "The deck clearly loses speed, and no replacement matches it.",
+   "verdict": "core",
+   "reasoning": "The plan needs 3 mana on turn 2 and 5-6 on turn 4 with a thin dork count. Sol Ring alone accelerates the whole curve by a turn.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Garruk's Uprising",
+   "jobs": [
+    "Card draw engine (power 4+ ETB)",
+    "Team trample evasion",
+    "Immediate cantrip if a 4-power body is already out"
+   ],
+   "solves_or_advances": "Solves card advantage and advances the combat plan. Every fatty replaces itself, and the whole team gets trample, so chump blockers stop blunting 7-12 power attackers and Craterhoof swings.",
+   "cost_fit": "MV 3 fits the turn-3 slot right after a cheap legend. It is also a prime discover-3 hit off the Bond. It is cheap enough to deploy alongside a creature on turns 4-5.",
+   "intangibles": "Static trample makes every attack scarier, so opponents must answer the board rather than chump. As an enchantment it survives creature wipes and keeps drawing on the rebuild.",
+   "best_case": "Lands turn 3 with a 4-power body out and draws immediately. It then draws 5-8 cards over the game while giving trample to a Craterhoof or Rhythm swing that kills the table.",
+   "most_common_case": "Draws 3-5 cards across the midgame as fatties land, and turns combat damage lethal through blockers.",
+   "worst_case": "Drawn late with few creatures left in hand. It is then a 3-mana trample anthem that still matters for the final swing.",
+   "expected_value": 9,
+   "attention": "Moderate. Enchantment removal sometimes targets it, but most tables prioritize creatures, and losing it costs only 3 mana.",
+   "marginal_value": "High. It is the only card that combines draw and team trample. Replacing it with another draw enchantment loses the evasion that Siege Behemoth and the Ghaltas otherwise must provide alone.",
+   "verdict": "core",
+   "reasoning": "It covers the deck's two biggest needs, draw per 4-power creature and trample past chump blocks, in one uncounterable-feeling 3-drop that also survives sweepers.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Fanatic of Rhonas",
+   "jobs": [
+    "Early mana dork",
+    "Explosive ramp with power 4+",
+    "Early blocker (1/4)",
+    "Late recursion via eternalize as a 4/4"
+   ],
+   "solves_or_advances": "Solves the thin MV 1-2 ramp slot. With any 4-power creature out, it taps for four green, which jumps from turn-4 plays to multiple fatties a turn.",
+   "cost_fit": "MV 2 is exactly what the curve needs. Its 4 toughness keeps it alive against pingers.",
+   "intangibles": "The 1/4 body discourages early pokes. Eternalize gives a 4/4 that enables its own ferocious, so it rebuilds after a wipe.",
+   "best_case": "Turn 2 Fanatic, then turn 3 Earth King or another 4-power body, then turn 4 with 8+ mana deploying Ghalta or two fatties.",
+   "most_common_case": "Taps for one mana early, then for four once a 4-power body lands, effectively doubling the mana available on turns 4-6.",
+   "worst_case": "No 4-power creature out. It is then a mana dork with a solid blocker body, which is still fine.",
+   "expected_value": 9,
+   "attention": "Low until it is producing four mana. It then becomes a removal target but rarely draws a spell before it has paid off.",
+   "marginal_value": "Very high. No other 2-drop in the deck generates this much mana with a big-power board.",
+   "verdict": "core",
+   "reasoning": "Its ferocious ability is keyed to the exact condition this deck always meets, so it is a 2-mana source of four green that powers the turn-4/5 explosion the plan relies on.",
+   "mana_cost": "{1}{G}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Absorbing Man and Titania",
+   "jobs": [
+    "Finisher / damage doubler",
+    "Legend enabling the Bond",
+    "Power-4+ body for Fanatic, Selvala, Goreclaw and draw triggers",
+    "Fight-spell amplifier"
+   ],
+   "solves_or_advances": "Advances the kill: doubles combat damage from every creature, so a board of 7-12 power fatties becomes lethal against two or three opponents in a single swing. It also doubles fight damage from It's Clobberin' Time! and similar spells, plus Terror of the Peaks pings.",
+   "cost_fit": "MV 5 sits in the dense 4-5 band. Goreclaw and Selvala mana make it castable on turn 4-5, and it is a prime Bond discover-5 hit.",
+   "intangibles": "As a 4/5 legend it keeps the Bond castable after it lands. Opponents must respect every attack once it is on board, which discourages blocks and deters trades.",
+   "best_case": "Lands turn 5 next to two fatties. The next swing deals double damage across the table, and every fight spell becomes one-sided removal.",
+   "most_common_case": "Comes down mid-game as a sturdy legend body that draws off Garruk's Uprising or Elemental Bond. Its doubling turns one big attack into the removal of a player.",
+   "worst_case": "It is removed on sight before combat and only replaced itself as a 4/5 body.",
+   "expected_value": 8,
+   "attention": "High. It is an obvious removal magnet, and its 5 toughness only survives damage-based answers.",
+   "marginal_value": "Losing it removes one of the few effects that multiply the whole board's damage. A generic fatty would take its slot and would be clearly weaker.",
+   "verdict": "core",
+   "reasoning": "Doubling damage from every source multiplies the entire big-power plan and the fight-based removal. It is also a legend at the exact MV the Bond's discover-5 recast finds.",
+   "mana_cost": "{3}{R}{G}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Selvala, Heart of the Wilds",
+   "jobs": [
+    "Ramp scaling with power",
+    "Card draw on big creature entries",
+    "Cheap legend enabling the Bond on turn 3-4"
+   ],
+   "solves_or_advances": "Solves the mana problem. With a 7-12 power creature out, a single {G} produces 7-12 mana, which chains fatties and pays for Bond recasts. Its draw trigger rewards dropping the biggest creature on the table.",
+   "cost_fit": "MV 3 fits the turn-3 legend slot and turns on the Bond immediately.",
+   "intangibles": "The draw trigger is symmetric, which opens table politics. In practice the deck's creatures usually out-size everyone else's, so the trigger mostly favors it.",
+   "best_case": "Turn 3 Selvala, turn 4 a fatty, and from there it makes 7+ mana each turn to dump the hand while drawing off each new biggest creature.",
+   "most_common_case": "Taps for 4-6 mana from turn 4-5 on and draws 1-2 cards over the game.",
+   "worst_case": "Dies to a cheap removal spell before it untaps, or the board has no big creature so it taps for only 2.",
+   "expected_value": 8,
+   "attention": "Moderate to high. Experienced players kill it on sight, and its 2/3 body dies to anything.",
+   "marginal_value": "It is the strongest payoff for the power-keyed mana engine. Replacing it with a plain dork loses a great deal of mana.",
+   "verdict": "core",
+   "reasoning": "Tapping for X equal to the greatest power converts the deck's big bodies directly into explosive mana. It is also a cheap legend for the Bond.",
+   "mana_cost": "{1}{G}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Natural Order",
+   "jobs": [
+    "Tutor",
+    "Finisher access",
+    "Cheat costs"
+   ],
+   "solves_or_advances": "Solves finisher access: sacrificing any green creature, such as a dork, puts Craterhoof, Terror-tier threats or an engine creature directly onto the battlefield.",
+   "cost_fit": "Four mana for an eight-mana Craterhoof is a massive cheat, and it fits the MV 4 band.",
+   "intangibles": "It flexes between an engine piece (Goreclaw, Beast Whisperer) early and a game-ending Hoof late.",
+   "best_case": "Turn 5-6 with a board, it sacrifices a dork for Craterhoof and wins immediately.",
+   "most_common_case": "Fetches Craterhoof for a lethal or near-lethal swing, or an engine piece to break open a stalled game.",
+   "worst_case": "No green creature to sacrifice after a wipe, so it sits in hand.",
+   "expected_value": 8,
+   "attention": "High when it resolves into Hoof, but it is a sorcery that finishes before anyone responds to the result.",
+   "marginal_value": "The deck loses its most reliable Hoof enabler. It is worth one of the three Game Changer slots.",
+   "verdict": "core",
+   "reasoning": "It turns any dork into Craterhoof at four mana, directly delivering the thesis finisher on turns 5-7, so it earns a Game Changer slot.",
+   "mana_cost": "{2}{G}{G}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": true
+  },
+  {
+   "name": "Craterhoof Behemoth",
+   "jobs": [
+    "Finisher",
+    "Haste",
+    "Trample"
+   ],
+   "solves_or_advances": "It is the thesis finisher: haste plus +X/+X and trample across the team ends the game from a modest board.",
+   "cost_fit": "Eight mana is high but reachable via Selvala, Fanatic of Rhonas and Goreclaw's discount; Natural Order and Worldly Tutor cheat or find it.",
+   "intangibles": "Just its presence in the deck makes opponents fear any wide board.",
+   "best_case": "Turn 6-7 with four or more creatures, it kills the whole table in one swing.",
+   "most_common_case": "Ends the game from a 4-6 creature board once the mana or Natural Order lines up.",
+   "worst_case": "Stuck in hand with a thin board or not enough mana, as a dead eight-drop.",
+   "expected_value": 8,
+   "attention": "Maximum, but it wins on the turn it lands.",
+   "marginal_value": "The deck loses its primary kill shot, and nothing else ends games as cleanly.",
+   "verdict": "core",
+   "reasoning": "Every tutor and the Goreclaw discount converge on it, and its +X/+X trample swing is how this stompy deck actually closes a four-player game.",
+   "mana_cost": "{5}{G}{G}{G}",
+   "mv": 8.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Elemental Bond",
+   "jobs": [
+    "Card draw engine (power 3+ ETB)"
+   ],
+   "solves_or_advances": "Solves card advantage. Nearly every creature in the deck, plus tokens like the Earth King's Bear and Titan's Rhino, draws a card, which fuels the fatty chain.",
+   "cost_fit": "MV 3 is ideal for the turn-3 slot and a frequent discover-3 hit.",
+   "intangibles": "It survives creature wipes and draws again on the rebuild. It also triggers on sacrificed Sneak Attack creatures and on tokens.",
+   "best_case": "Turn 3, then draws 6+ cards over the game, often 2-3 a turn with Sneak Attack loops or token makers.",
+   "most_common_case": "Draws 3-5 cards across the midgame, redundant with Garruk's Uprising.",
+   "worst_case": "Drawn late with an empty hand. It is still a cheap source of incremental cards.",
+   "expected_value": 8,
+   "attention": "Low to moderate. It is often ignored in favor of creature threats.",
+   "marginal_value": "High as redundancy. The draw engine is the deck's backbone, and the power 3+ threshold catches more than Uprising does.",
+   "verdict": "core",
+   "reasoning": "A 3-mana draw engine whose power 3+ condition covers nearly every creature and token in the deck is what keeps the stompy chain from running out of gas.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Rhythm of the Wild",
+   "jobs": [
+    "Haste",
+    "Counter protection",
+    "Stat boost"
+   ],
+   "solves_or_advances": "Advances the plan. Every nontoken creature, Craterhoof included, attacks the turn it lands, and creature spells can't be countered.",
+   "cost_fit": "Good at MV 3. It works best cast on turn 3-4 ahead of the fatty chain, but it is still live late.",
+   "intangibles": "Riot's counter option lets defensive creatures grow instead, and it blanks blue players' counterspells against your threats.",
+   "best_case": "Every fatty from turn 4 on swings immediately, and Craterhoof arrives hasted for lethal through a counterspell-holding table.",
+   "most_common_case": "It gives 3-5 creatures haste over the game, adding a full turn of damage and denying sorcery-speed answers a window.",
+   "worst_case": "It is drawn with no creatures in hand, or destroyed by enchantment removal before the swing.",
+   "expected_value": 8,
+   "attention": "Moderate. Experienced players recognize it as an aggression enabler and may target it.",
+   "marginal_value": "High. Training Compound does not grant haste, so the deck's real haste sources are few, and Rhythm is the only permanent, repeatable one for the whole team.",
+   "verdict": "core",
+   "reasoning": "Every creature it touches goes from 'summoning sick, eats a wipe' to 'dealt damage already', which is exactly the turn the stompy plan needs to win on turn 6-8.",
+   "mana_cost": "{1}{R}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Domri, Anarch of Bolas",
+   "jobs": [
+    "Legend enabler for the Bond",
+    "Ramp",
+    "Creature removal (fight)",
+    "Anthem",
+    "Counter protection"
+   ],
+   "solves_or_advances": "Solves several problems. It is an MV 3 planeswalker that enables the Bond on curve, ramps, protects creatures from counterspells and removes a creature via fight.",
+   "cost_fit": "Ideal. Cast on turn 3 it ramps into turn 4 Goreclaw or Fanatic and makes the Bond castable.",
+   "intangibles": "It absorbs attacks that would otherwise hit you, and its static +1/+0 helps push creatures to power 4 for draw and mana triggers.",
+   "best_case": "It ramps twice, then fights away a key blocker or engine, and the anthem adds team damage on lethal turns.",
+   "most_common_case": "It enables a turn-3 or turn-4 Bond, ramps once or twice, and later fights a problem creature with a fatty.",
+   "worst_case": "It is attacked down immediately after one +1, which still nets a mana and a legend window.",
+   "expected_value": 8,
+   "attention": "Moderate. Planeswalkers draw attacks, but that protects your life total.",
+   "marginal_value": "High. It is one of the few cheap legends that also ramps and interacts, which is exactly the kind of legend the requirements ask for.",
+   "verdict": "core",
+   "reasoning": "It meets three requirements at once: a legend at MV 3 or less, early ramp, and removal. Its anthem nudges 3-power creatures into the deck's power-4 triggers.",
+   "mana_cost": "{1}{R}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Goreclaw, Terror of Qal Sisma",
+   "jobs": [
+    "Cost reduction for power-4+ creatures",
+    "Team trample and pump on attack",
+    "Legend enabling the Bond",
+    "Power-4 body for Fanatic and the draw enchantments"
+   ],
+   "solves_or_advances": "Advances the core engine. It discounts nearly every fatty by 2, including Craterhoof, Titan of Industry and Raph & Mikey, and grants trample to push damage through chump blockers.",
+   "cost_fit": "Ideal at MV 4 on the turn 4 target. Bond discover at 4-5 can also hit it.",
+   "intangibles": "Every creature after it becomes a must-answer threat, and it is a legend that keeps the Bond castable.",
+   "best_case": "Turn 4 Goreclaw, then two fatties on turn 5 drawing off Uprising, and a trampling alpha strike with +1/+1 on every attacker.",
+   "most_common_case": "Saves 4-6 mana over the game and gives the turn 6-7 swing trample.",
+   "worst_case": "Eats removal immediately and leaves a 4/3 bear's worth of value.",
+   "expected_value": 8,
+   "attention": "High as an obvious engine, so it is often targeted. It shares that pressure with Selvala and the draw enchantments.",
+   "marginal_value": "The deck has few real cost reducers, since Skullspore Nexus does not exist and Ghalta only discounts itself. Without it the 6-7 MV payoffs come down a turn later.",
+   "verdict": "core",
+   "reasoning": "It is one of the only real creature cost reducers in the deck, discounting Craterhoof, Titan and Raph & Mikey to 4-5. It also gives the alpha strike trample and counts as a Bond legend.",
+   "mana_cost": "{3}{G}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Terror of the Peaks",
+   "jobs": [
+    "Finisher",
+    "Removal through damage on each creature entering",
+    "Flyer defense"
+   ],
+   "solves_or_advances": "Advances the plan as the best payoff: each creature that enters deals damage equal to its power, which means 5-12 damage per creature.",
+   "cost_fit": "Good at MV 5, and it is a discover-5 hit.",
+   "intangibles": "It taxes opponents 3 life to target it and threatens to kill a player per fatty.",
+   "best_case": "Each subsequent fatty deals 8+ damage to an opponent or kills a threat, ending the game within a turn or two.",
+   "most_common_case": "Snipes 2-3 blockers or engines and deals significant face damage.",
+   "worst_case": "Removed at the extra life cost before any trigger.",
+   "expected_value": 8,
+   "attention": "Very high, but the life tax deters cheap removal.",
+   "marginal_value": "It is irreplaceable; no other card in the deck turns creature casts into this much damage.",
+   "verdict": "core",
+   "reasoning": "Each 7-12 power creature entering becomes a 7-12 damage burn or removal spell, which is the most direct payoff for this deck's power level.",
+   "mana_cost": "{3}{R}{R}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Bugenhagen, Wise Elder",
+   "jobs": [
+    "Mana dork that taps for any color",
+    "Legend at MV 2 that enables a turn-3 Bond",
+    "Repeatable draw engine with a 7+ power creature",
+    "Reach for blocking flyers"
+   ],
+   "solves_or_advances": "Solves early ramp and commander enablement, and adds a draw engine.",
+   "cost_fit": "Ideal at MV 2, filling the thin early-dork slot.",
+   "intangibles": "A reach blocker against early flyers.",
+   "best_case": "Turn-2 legend makes the Bond castable on turn 3, then draws every upkeep once a 7-power creature lands.",
+   "most_common_case": "Ramp plus Bond enabler, with some extra draws later.",
+   "worst_case": "An early-removal target, though it is still a mana dork.",
+   "expected_value": 8,
+   "attention": "Low to moderate.",
+   "marginal_value": "Losing it cuts one of the few cheap legends and a dork. Its role is hard to replace.",
+   "verdict": "core",
+   "reasoning": "It is one of very few MV 2 legends that make the Bond castable on turn 3, and it also ramps and draws off the deck's 7-power creatures.",
+   "mana_cost": "{1}{G}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ruby, Daring Tracker",
+   "jobs": [
+    "Mana dork with haste",
+    "Cheap legend enabling the Bond",
+    "Incidental attacker"
+   ],
+   "solves_or_advances": "Solves early ramp and Bond enablement. Haste means it taps for mana the turn it lands.",
+   "cost_fit": "Excellent at MV 2. Because of haste it acts like a land-plus-one on the turn it is cast, so turn 2 Ruby makes 3 mana immediately and enables the curve to the Bond.",
+   "intangibles": "Fixes either color, which helps the RG mana with GGGG cards like Hexhaven Invigorator.",
+   "best_case": "Turn 2 Ruby taps immediately for a 1-drop or holds up the turn 3 Bond. Later it attacks as a 3/4 next to a 4-power creature.",
+   "most_common_case": "An immediate-use R/G dork that is also a legend for the Bond.",
+   "worst_case": "A 1/2 legend late in the game that still enables a Bond recast after a wipe.",
+   "expected_value": 8,
+   "attention": "Minimal.",
+   "marginal_value": "It is the best fit of the cheap legends because of haste mana plus fixing. The deck is clearly weaker on turns 2-3 without it.",
+   "verdict": "core",
+   "reasoning": "Haste lets it tap for either color the turn it lands while also satisfying the Bond's legend requirement, which hits the turn-2 three-mana target directly.",
+   "mana_cost": "{R}{G}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Samut, Hazoret's Champion",
+   "jobs": [
+    "Team haste",
+    "Cheap legend enabling the Bond",
+    "Finisher enabler"
+   ],
+   "solves_or_advances": "Advances the kill: every fatty, Craterhoof or Ghalta swings the turn it lands. It is also a 2-mana legend for the Bond.",
+   "cost_fit": "MV 2 for a static team-haste effect is extremely efficient. It is castable early for the Bond and cheap to slot into a big turn late.",
+   "intangibles": "A visible haste enabler makes opponents hold back blockers and removal for her, which pulls attention off the engines.",
+   "best_case": "In play when Craterhoof or a pair of discounted fatties land, it ends the game on the spot. Every Bond discover also attacks immediately.",
+   "most_common_case": "An early legend that enables the Bond, then turns each fatty into an immediate attack and dodges sorcery-speed answers.",
+   "worst_case": "A fragile 2/2 that gets bolted. It still enabled a Bond cast first.",
+   "expected_value": 8,
+   "attention": "Moderate. Savvy players kill haste enablers, but she is cheap to redeploy and the Bond can rediscover her.",
+   "marginal_value": "She is one of the few repeatable haste sources now that Training Compound has been corrected out of the haste count. The haste requirement would fall short without her.",
+   "verdict": "core",
+   "reasoning": "With Training Compound corrected as non-haste, Samut is a key static team-haste source. She makes Craterhoof and the Ghaltas lethal on arrival while doubling as a 2-mana Bond enabler.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Bitter Work",
+   "jobs": [
+    "Repeatable card draw",
+    "Haste threat (earthbend land)",
+    "Power-4 enabler"
+   ],
+   "solves_or_advances": "Advances the core engine. Every attack with a power-4+ creature draws, which this deck does every turn. Exhaust also makes a hasty 4/4 land creature that returns if it dies.",
+   "cost_fit": "MV 3 is ideal: it lands turn 3 alongside or in place of the Bond and is a prime discover-3 hit.",
+   "intangibles": "It rewards attacking, which pushes damage, and the earthbended land is wipe-resilient.",
+   "best_case": "Turn 3 into a stream of fatties, drawing a card per player attacked each turn, with the exhaust adding a recurring 4/4 haste attacker.",
+   "most_common_case": "Draws one or two cards a turn cycle from turn 4 onward, plus a one-time 4/4 haste land.",
+   "worst_case": "Lands when the board is stalled or wiped and draws nothing until fatties return.",
+   "expected_value": 7,
+   "attention": "Moderate; draw enchantments get targeted, but it is cheap to redeploy via discover.",
+   "marginal_value": "The deck loses a cheap, repeatable power-keyed draw engine. Replacements would be clunkier.",
+   "verdict": "core",
+   "reasoning": "At three mana it converts the deck's natural power-4 attacks into a card each combat, and it is an excellent discover-3 hit. It is exactly the draw engine the thesis is built around.",
+   "mana_cost": "{1}{R}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Command Tower",
+   "jobs": [
+    "Untapped dual-color mana"
+   ],
+   "solves_or_advances": "Solves the mana base: an untapped source of either color with no drawback.",
+   "cost_fit": "Free land that enters untapped.",
+   "intangibles": "None.",
+   "best_case": "Turn-1 untapped red or green that enables a dork.",
+   "most_common_case": "A perfect dual land.",
+   "worst_case": "A land when you needed a spell.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "Strictly the best dual available. A basic would replace it.",
+   "verdict": "core",
+   "reasoning": "It is an untapped, painless source of both colors, which is exactly what keeping both colors on turns 1-3 needs.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Stomping Ground",
+   "jobs": [
+    "Untapped dual",
+    "Fetchable Mountain Forest"
+   ],
+   "solves_or_advances": "Solves color consistency and can be fetched as a basic-typed dual.",
+   "cost_fit": "Enters untapped for 2 life, so it supports a turn-1 dork.",
+   "intangibles": "Its Forest type enables Utopia Sprawl, and its Mountain type turns on Rootbound Crag.",
+   "best_case": "Turn-1 untapped Forest that enables Utopia Sprawl with red access.",
+   "most_common_case": "An untapped dual for 2 life.",
+   "worst_case": "A land drop late in the game.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "The best dual in Gruul. A basic Forest would replace it.",
+   "verdict": "core",
+   "reasoning": "Its land types support Utopia Sprawl, the check-lands and fetches while it enters untapped, which strengthens the early curve.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Birds of Paradise",
+   "jobs": [
+    "Turn-1 ramp",
+    "Color fixing",
+    "Emergency flying chump blocker"
+   ],
+   "solves_or_advances": "Solves the thin 1-MV dork slot and fixes both colors for the Bond, Hexhaven and red cards.",
+   "cost_fit": "Perfect turn-1 play that enables a turn-2 legend plus a 1-drop, or 3 mana on turn 2.",
+   "intangibles": "It can chump a flier in a deck that is weak to evasion.",
+   "best_case": "Turn 1 Birds, turn 2 a legend, turn 3 the Bond plus another spell.",
+   "most_common_case": "An early fixer that accelerates the curve by a full turn.",
+   "worst_case": "A top-decked 0/1 late in the game, though it is still a discover-3 hit or chump blocker.",
+   "expected_value": 7,
+   "attention": "Low. It dies to sweepers.",
+   "marginal_value": "The deck is short on 1-2 MV dorks. Without it, early acceleration and fixing both suffer.",
+   "verdict": "core",
+   "reasoning": "A turn-1 dork that fixes either color directly addresses the plan's admitted gap in early dorks and keeps the turn-3 Bond on schedule.",
+   "mana_cost": "{G}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Delighted Halfling",
+   "jobs": [
+    "Turn-1 ramp",
+    "Fixing for legendary spells",
+    "Makes the Bond and legends uncounterable"
+   ],
+   "solves_or_advances": "Solves early ramp. Its colored mana casts the legendary sorcery commander and the 17 legends uncounterably.",
+   "cost_fit": "A turn-1 dork. Its restricted mana is still flexible here because most key casts are legendary.",
+   "intangibles": "Protection against counterspells for the commander and the Ghaltas.",
+   "best_case": "Turn 1 Halfling, turn 2 a legend, turn 3 an uncounterable Bond. Later it fixes for an uncounterable Ghalta.",
+   "most_common_case": "A colorless or fixing dork that accelerates the curve.",
+   "worst_case": "A 1/2 draw late in the game.",
+   "expected_value": 7,
+   "attention": "Low.",
+   "marginal_value": "It is better than the vanilla elves here because of the legend density and the legendary commander. Cutting it loses fixing.",
+   "verdict": "core",
+   "reasoning": "The Bond is a legendary spell and the deck runs about 17 legends. Halfling's restricted mana is effectively unrestricted fixing that also blanks counterspells on those casts.",
+   "mana_cost": "{G}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "The Earth King",
+   "jobs": [
+    "Legend enabling the Bond",
+    "4/4 token for ferocious and draw triggers",
+    "Land ramp on attack",
+    "Two bodies against spot removal"
+   ],
+   "solves_or_advances": "Advances several plans. It is a legend for the Bond, and the 4/4 Bear immediately switches on Fanatic, Garruk's Uprising and Elemental Bond. Each attack with power-4 creatures fetches basics, ramping and thinning the deck.",
+   "cost_fit": "MV 4 is fine on curve and a discover-4/5 hit. It is not a 3-or-less legend, so it does not help turn-3 Bond casts.",
+   "intangibles": "Splitting value across a token and a legend makes it resilient to spot removal. The attack trigger rewards swinging, which fits the plan.",
+   "best_case": "On turn 4 it lands, draws two cards off the draw enchantments and turns on Fanatic. Next turn's attack fetches 2-3 basics, putting the deck at 9+ mana.",
+   "most_common_case": "A legend plus a 4/4 that draws a card or two and ramps 1-2 lands per attack.",
+   "worst_case": "Swept immediately, leaving a single card's worth of value. It still enabled a Bond cast or a draw trigger.",
+   "expected_value": 8,
+   "attention": "Moderate. The Bear is a modest threat and the King is a small body.",
+   "marginal_value": "High. Few cards stack legend status, an immediate 4-power body and ramp in one slot.",
+   "verdict": "strong",
+   "reasoning": "The 4/4 token triggers Uprising, Elemental Bond, Packleader and Fanatic on the spot. Its attack trigger ramps basics while it serves as a Bond-enabling legend.",
+   "mana_cost": "{3}{G}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Up the Beanstalk",
+   "jobs": [
+    "Card advantage",
+    "Repeatable draw engine",
+    "Cheap early play"
+   ],
+   "solves_or_advances": "Solves card advantage. It draws immediately and then draws off every MV 5+ spell, and the deck's fatties, Craterhoof, Return of the Wildspeaker and discovered MV 5+ hits all qualify.",
+   "cost_fit": "Excellent. At MV 2 it fills the thin front of the curve and replaces itself on entry, so it never costs tempo.",
+   "intangibles": "Low-profile enchantment that rarely gets removed. It survives creature wipes, so it keeps drawing during the rebuild.",
+   "best_case": "It lands on turn 2 and draws 4-6 extra cards across the game as fatties and Bond-discovered threats chain out.",
+   "most_common_case": "It cantrips on turn 2-3 and draws 2-3 more cards off big creatures before the game ends.",
+   "worst_case": "It is drawn late, cantrips, and sees one or two MV 5+ casts.",
+   "expected_value": 8,
+   "attention": "Minimal. Opponents seldom spend removal on it.",
+   "marginal_value": "High. It is the cheapest draw engine keyed to what this deck already casts, and nothing else in the 99 does this job at MV 2.",
+   "verdict": "strong",
+   "reasoning": "Because it replaces itself, it is never a dead card. A deck whose payoffs sit at MV 5-8 triggers it repeatedly, and it survives the creature wipes that kill Garruk's Packleader-style engines.",
+   "mana_cost": "{1}{G}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Return of the Wildspeaker",
+   "jobs": [
+    "Card advantage",
+    "Post-wipe refuel",
+    "Finisher (overrun)",
+    "Instant-speed flexibility"
+   ],
+   "solves_or_advances": "Solves refueling. With a 7-12 power non-Human it draws a hand, and the other mode is a +3/+3 team pump for lethal.",
+   "cost_fit": "Fine at MV 5. It is an instant, and it triggers Up the Beanstalk.",
+   "intangibles": "Holding it open at instant speed lets you draw at end of turn or respond to a sweeper. It also threatens a surprise lethal pump.",
+   "best_case": "It draws 8+ cards off a Ghalta at end of turn, or adds 3+ power to each attacker for a lethal alpha strike.",
+   "most_common_case": "It draws 5-7 cards off the biggest creature, refilling after trades or ahead of a wipe.",
+   "worst_case": "No non-Human is on board after a wipe, so it can only wait. Neyith is Human and doesn't count.",
+   "expected_value": 8,
+   "attention": "Low until cast; the draw arrives at instant speed.",
+   "marginal_value": "High. It is the best burst draw in the deck and doubles as a finisher, which Harmonize cannot match.",
+   "verdict": "strong",
+   "reasoning": "In a deck built around 7-12 power bodies, the draw mode routinely beats Harmonize by double, and the overrun mode gives a second, instant-speed Craterhoof-lite.",
+   "mana_cost": "{4}{G}",
+   "mv": 5.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Siege Behemoth",
+   "jobs": [
+    "Finisher",
+    "Evasion for the whole team",
+    "Power-4+ body"
+   ],
+   "solves_or_advances": "Solves the chump-block problem. While it attacks, every creature may assign its combat damage as though unblocked, and hexproof protects it from targeted answers.",
+   "cost_fit": "MV 7 is steep without haste of its own. Goreclaw takes 2 off, and Natural Order or Sneak Attack can cheat it in.",
+   "intangibles": "Hexproof means opponents need a sweeper or an edict to stop it. Its presence forces sweepers out early.",
+   "best_case": "Lands next to Absorbing Man and a wide board, and the next attack deals unblockable doubled damage for the win.",
+   "most_common_case": "Comes down turn 6-7 and swings the following turn, pushing lethal or near-lethal past blockers.",
+   "worst_case": "Stuck in hand at 7 mana while the board is being answered, or it lands alone with nothing else to attack alongside it.",
+   "expected_value": 7,
+   "attention": "High once it is on board, but hexproof makes it resilient to spot removal.",
+   "marginal_value": "It is the main non-Craterhoof answer to wide blocker boards. Cutting it leaves the deck more dependent on trample alone.",
+   "verdict": "strong",
+   "reasoning": "Team-wide 'as though unblocked' damage turns a pile of fatties into a guaranteed kill. Hexproof makes it a reliable finisher, held back only by its 7 cost and summoning sickness.",
+   "mana_cost": "{5}{G}{G}",
+   "mv": 7.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Worldly Tutor",
+   "jobs": [
+    "Tutor",
+    "Finisher access",
+    "Engine access"
+   ],
+   "solves_or_advances": "Solves finisher and engine access at instant speed. It stacks the top of the library for Craterhoof, Goreclaw or Selvala, and the Bond's discover can then find a cheap hit lower down.",
+   "cost_fit": "MV 1 at instant speed is cheap enough to fire at end of turn, alongside other plays.",
+   "intangibles": "Instant speed lets it set up the next draw only after seeing what the opponents do.",
+   "best_case": "Cast at the end of an opponent's turn to find Craterhoof, then cast Hoof next turn on a wide board for the win.",
+   "most_common_case": "Finds Goreclaw or a draw creature early, or Hoof late, at the cost of the next draw step.",
+   "worst_case": "Card disadvantage when the found creature is too expensive or gets stuck after a wipe.",
+   "expected_value": 7,
+   "attention": "Low; revealing the card does telegraph the plan.",
+   "marginal_value": "Losing it means one less way to reach Craterhoof. Natural Order and organic draws cover some of that.",
+   "verdict": "strong",
+   "reasoning": "It costs 1 mana and finds whichever creature the game needs, usually Craterhoof. It is a Game Changer slot spent on consistency for a deck whose plan hinges on one finisher.",
+   "mana_cost": "{G}",
+   "mv": 1.0,
+   "instant_speed": true,
+   "game_changer": true
+  },
+  {
+   "name": "Sneak Attack",
+   "jobs": [
+    "Cheat expensive finishers into play",
+    "Haste source",
+    "Repeatable ETB-trigger engine"
+   ],
+   "solves_or_advances": "Advances the finisher requirement. For {R}, Craterhoof, Ghalta or Terror of the Peaks enters hasted, and its ETB still pumps the team or triggers draw enchantments.",
+   "cost_fit": "MV 4 is reasonable, and once it is down each activation costs only {R}. It is a discover-4/5 hit from Bond recasts.",
+   "intangibles": "It is a face-up threat that makes opponents hold enchantment removal. It also turns a hand of uncastable 7-12 drops into immediate pressure.",
+   "best_case": "On turn 5-6 it puts Craterhoof in with a board out for lethal. Alternatively, it loops several fatties each turn, drawing off Garruk's Uprising and Elemental Bond every time.",
+   "most_common_case": "Puts one or two big hasted attackers in per turn for chip damage and draw triggers, then sets up a Craterhoof win.",
+   "worst_case": "Comes down with no creature cards in hand. It is then a do-nothing enchantment until draw refills.",
+   "expected_value": 7,
+   "attention": "High once recognized, because it signals an impending kill. It is still cheap to recast a creature through, and it survives creature wipes.",
+   "marginal_value": "Meaningful. It is one of only 3-4 ways to cheat Craterhoof and the main source of haste outside Rhythm and Samut. A generic fatty would not replace that burst potential.",
+   "verdict": "strong",
+   "reasoning": "Each {R} activation turns a hand of 6+ MV creatures into hasted damage plus ETB value (Craterhoof's pump, draw-enchantment triggers). This compresses the clock to turn 6. Its weakness is needing creatures in hand.",
+   "mana_cost": "{3}{R}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Utopia Sprawl",
+   "jobs": [
+    "Turn-1 ramp",
+    "Color fixing (choose red)"
+   ],
+   "solves_or_advances": "Solves turn-1 ramp toward 3 mana on turn 2, letting the deck play a legend plus the Bond on turn 3. Choosing red fixes the deck's lighter color.",
+   "cost_fit": "MV 1 is the best possible slot for the early ramp gap. It is also a castable discover hit, though a weak one later.",
+   "intangibles": "It is quiet and rarely targeted. However, it dies to land destruction or removal of the Forest, and it needs Forest-typed lands to be castable.",
+   "best_case": "Turn-1 Sprawl leads to a turn-2 three-drop such as Garruk's Uprising or Selvala, then a turn-3 legend plus the Bond.",
+   "most_common_case": "One extra mana from turn 2 onward plus red fixing, putting the deck a full turn ahead.",
+   "worst_case": "Drawn with no Forest-typed land in hand, or drawn late when one mana barely matters.",
+   "expected_value": 7,
+   "attention": "Minimal.",
+   "marginal_value": "High at MV 1. The deck explicitly lacks 1-2 MV ramp, and the alternatives at this mana value are weaker dorks.",
+   "verdict": "strong",
+   "reasoning": "It is one of the few true turn-1 accelerants for a deck short on cheap ramp. Its value depends on running enough basic and dual Forests, which a RG base should.",
+   "mana_cost": "{G}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ghalta, Primal Hunger",
+   "jobs": [
+    "Cheap 12/12 trampling finisher",
+    "Legend enabling the Bond",
+    "Draw trigger"
+   ],
+   "solves_or_advances": "Advances the finisher plan. With 8-10 power on board, it costs GG and lands a 12/12 trampler that draws off both enchantments and triggers Selvala.",
+   "cost_fit": "Effectively 2-5 mana once the board has power, which fits the deck's turn 5-6 window. Discover never hits it (MV 12), so it never wastes a Bond cast.",
+   "intangibles": "Its huge body forces chump blocks or removal and draws fire away from the engine.",
+   "best_case": "Turn 5 for GG with 10 power out, drawing 2 cards and swinging with trample next turn or immediately via Sneak Attack/Rhythm.",
+   "most_common_case": "Cast for 3-5 mana on turn 5-7 as a threat and a draw trigger.",
+   "worst_case": "Stuck in hand after a wipe with no board to reduce its cost.",
+   "expected_value": 7,
+   "attention": "High. It eats removal, which protects the engine pieces.",
+   "marginal_value": "Solid. It is a cheap effective-cost finisher, and its cost reduction is also why it is one of the deck's best Sneak Attack and Natural Order targets.",
+   "verdict": "strong",
+   "reasoning": "In a deck that routinely has 10+ power out, it is a 2-4 mana 12/12 trampler that draws cards. It does lose most of its value after a wipe.",
+   "mana_cost": "{10}{G}{G}",
+   "mv": 12.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Garruk's Packleader",
+   "jobs": [
+    "Card draw engine on a body",
+    "Power-4 body for ferocious and Selvala"
+   ],
+   "solves_or_advances": "Solves card advantage by drawing off every other power 3+ creature. It is itself a 4/4 that turns on Fanatic and triggers the enchantments.",
+   "cost_fit": "MV 5 sits in the dense 4-5 band and is a good discover-5 hit, which the plan wants.",
+   "intangibles": "As a creature engine it dies to sweepers, unlike the enchantments, but it draws immediately alongside them.",
+   "best_case": "Lands with Uprising out, drawing 2-3 cards per later creature cast.",
+   "most_common_case": "Draws 1-3 cards before being removed or swept, and serves as a beater.",
+   "worst_case": "Removed on sight before any other creature enters.",
+   "expected_value": 7,
+   "attention": "Moderate. Opponents remove draw engines on bodies.",
+   "marginal_value": "Moderate to high. The third draw engine adds redundancy, and its 4/4 body makes it better than a vanilla MV 5 creature.",
+   "verdict": "strong",
+   "reasoning": "A 4-power body that draws off every power 3+ creature stacks with Uprising and Elemental Bond. It also triggers Fanatic's ferocious and is a quality discover-5 hit.",
+   "mana_cost": "{4}{G}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Three Visits",
+   "jobs": [
+    "Ramp",
+    "Color fixing"
+   ],
+   "solves_or_advances": "Solves early mana. It fetches an untapped Forest card on turn 2, including typed duals like Stomping Ground or Cinder Glade, which fixes red.",
+   "cost_fit": "Ideal at MV 2. It is exactly the cheap ramp the requirements say is thin.",
+   "intangibles": "It thins the deck slightly, and the land it fetches survives creature wipes, unlike dorks.",
+   "best_case": "Cast on turn 2, it fetches a dual, which makes turn 3 Domri or the Bond plus a 1-drop, or a turn 4 five-mana play.",
+   "most_common_case": "Turn 2 ramp into a turn 3 four-drop such as Goreclaw or Neyith.",
+   "worst_case": "Drawn on turn 8+, it is a weak card that only adds a land.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "Medium-high. The deck needs at least 8 ramp pieces at MV 1-2, and few untapped sorcery-speed options match it.",
+   "verdict": "strong",
+   "reasoning": "Wipe-proof, untapped, fixing ramp at MV 2 directly patches the deck's thin early-dork slot and enables the turn-3 legend-plus-Bond line.",
+   "mana_cost": "{1}{G}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Nature's Lore",
+   "jobs": [
+    "Ramp",
+    "Color fixing"
+   ],
+   "solves_or_advances": "Solves early mana. It puts an untapped Forest card such as Stomping Ground or Cinder Glade onto the battlefield on turn 2.",
+   "cost_fit": "Ideal at MV 2, and it is functionally identical to Three Visits.",
+   "intangibles": "It is wipe-proof ramp and fixes red through the typed duals.",
+   "best_case": "Cast on turn 2, it fetches a dual and enables turn 3 Domri plus a 1-drop, or a turn 3 legend and turn 4 Bond with spare mana.",
+   "most_common_case": "Turn 2 ramp into a turn 3 four-drop.",
+   "worst_case": "A late, weak draw that only adds a land.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "Medium-high. It is redundancy for the thin MV 1-2 ramp requirement.",
+   "verdict": "strong",
+   "reasoning": "Untapped, fixing, wipe-proof turn-2 ramp is what lets the deck hit 3 mana on turn 2 and 5-6 mana on turn 4.",
+   "mana_cost": "{1}{G}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Herd Heirloom",
+   "jobs": [
+    "Ramp",
+    "Card advantage",
+    "Trample/evasion"
+   ],
+   "solves_or_advances": "Solves early ramp and later grants trample plus a combat-damage draw to a power-4+ creature every turn.",
+   "cost_fit": "Excellent at MV 2. Its mana works only for creature spells, which still covers most of the deck.",
+   "intangibles": "An artifact that survives creature wipes. The trample grant helps fatties push past chump blockers.",
+   "best_case": "Turn 2 ramp into a turn 3 four-drop. Later it gives a big creature trample each turn and draws a card when that creature connects.",
+   "most_common_case": "Creature ramp early, then one extra card or trample hit every other turn.",
+   "worst_case": "Its mana can't cast the Bond, sorceries or enchantments, and it draws nothing if every attacker is blocked or dies.",
+   "expected_value": 7,
+   "attention": "Low.",
+   "marginal_value": "Medium-high. It is one of the few MV 2 ramp pieces that stays relevant late, which a plain mana rock would not.",
+   "verdict": "strong",
+   "reasoning": "It covers both early ramp and the trample/draw requirement. Its power-4 threshold matches the deck's creature base, so it stays relevant from turn 2 to the finish.",
+   "mana_cost": "{1}{G}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Chaos Warp",
+   "jobs": [
+    "Instant-speed removal of any permanent",
+    "Answer to indestructible or commander threats"
+   ],
+   "solves_or_advances": "Solves the instant-speed and noncreature interaction gap. It is red's catch-all answer to an enchantment, artifact, planeswalker or creature.",
+   "cost_fit": "MV 3 is efficient, and instant speed lets it be held up alongside threat deployment.",
+   "intangibles": "Holding up mana with red open makes opponents cautious.",
+   "best_case": "Shuffles away an opposing combo piece or a Propaganda-type effect at instant speed, and the reveal whiffs.",
+   "most_common_case": "Removes the one engine or blocker that matters, sometimes giving the opponent a random permanent back.",
+   "worst_case": "The reveal gives the opponent a strong permanent, or it sits in hand while the deck taps out for threats.",
+   "expected_value": 7,
+   "attention": "Low.",
+   "marginal_value": "Interaction is only partly covered and short on instant speed. Losing it leaves the deck with fewer answers to noncreature permanents.",
+   "verdict": "strong",
+   "reasoning": "It is one of the few instant-speed answers in red that hits any permanent type, which this creature-heavy deck needs for opposing engines.",
+   "mana_cost": "{2}{R}",
+   "mv": 3.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Raph & Mikey, Troublemakers",
+   "jobs": [
+    "Hasty trample threat",
+    "Free creature each attack",
+    "Legend for the Bond",
+    "Power-4+ body"
+   ],
+   "solves_or_advances": "Advances the kill. It attacks the turn it lands, and each attack puts a creature from the library onto the battlefield attacking, often another fatty, which also triggers Slash's alliance.",
+   "cost_fit": "MV 7, or 5 with Goreclaw. Haste makes the top-end cost worth it.",
+   "intangibles": "Immediate pressure and card advantage on the board, so opponents must answer it fast.",
+   "best_case": "Discounted on turn 5, it swings for 7 trample and pulls Craterhoof onto the battlefield attacking, ending the game.",
+   "most_common_case": "Hits for 7 and drops a free mid-size creature attacking, then gets wiped or chump-blocked.",
+   "worst_case": "Stuck in hand at 7 mana without Goreclaw or ramp.",
+   "expected_value": 7,
+   "attention": "High, but it gets value the moment it attacks.",
+   "marginal_value": "Among the best threats in the deck. A plain fatty would lose the haste and the free creature.",
+   "verdict": "strong",
+   "reasoning": "Haste plus an attack trigger that cheats a creature from the library onto the battlefield attacking means immediate value even against removal, and it can flip Craterhoof.",
+   "mana_cost": "{5}{R/G}{R/G}",
+   "mv": 7.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Titan of Industry",
+   "jobs": [
+    "Reach blocker for flyer defense",
+    "Artifact/enchantment removal",
+    "Shield counter protection",
+    "Extra 4/4 body",
+    "Trample threat"
+   ],
+   "solves_or_advances": "Solves several problems at once: flyer defense through its own reach, noncreature removal, and protection for a key creature. It is also a big trampler.",
+   "cost_fit": "MV 7 with {G}{G}{G}, or 5 with Goreclaw. Expensive but modal, and Bond discover can no longer reach 7 with Myth Unbound.",
+   "intangibles": "Flexibly answers whatever the table presents, including a lifegain mode in a pinch.",
+   "best_case": "Discounted on turn 5, it destroys an opposing enchantment, gives Goreclaw a shield counter, and holds off flyers with reach.",
+   "most_common_case": "A 7/7 reach trampler plus a 4/4 Rhino and either removal or a shield counter.",
+   "worst_case": "Stuck in hand at 7 mana with no discount.",
+   "expected_value": 7,
+   "attention": "Moderate; it is a big body but not an engine.",
+   "marginal_value": "It covers flyer defense and noncreature removal, which are thin in the deck. Losing it hurts those slots.",
+   "verdict": "strong",
+   "reasoning": "Reach for flyer defense, a removal or shield mode, and two bodies in one card. It fills several thin requirements at once and is discounted by Goreclaw.",
+   "mana_cost": "{4}{G}{G}{G}",
+   "mv": 7.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Beast Within",
+   "jobs": [
+    "Instant-speed removal of any permanent"
+   ],
+   "solves_or_advances": "Solves the instant-speed and noncreature interaction gap. It destroys any permanent, including lands and enchantments.",
+   "cost_fit": "MV 3 at instant speed, easy to hold up.",
+   "intangibles": "It can target your own permanent in response to a wipe to get a 3/3, and the 3/3 it gives an opponent rarely matters against 7-power creatures.",
+   "best_case": "Kills an opposing combo piece or engine at instant speed at the critical moment.",
+   "most_common_case": "Removes the one blocker or engine that matters, and the opponent's 3/3 is irrelevant.",
+   "worst_case": "The 3/3 token chump-blocks once or helps an opponent's token deck.",
+   "expected_value": 7,
+   "attention": "Low.",
+   "marginal_value": "Interaction is short on instant-speed answers to any permanent, so cutting it weakens the answer suite.",
+   "verdict": "strong",
+   "reasoning": "An instant answer to any permanent for 3. Its 3/3 drawback barely matters against a board of 7-power creatures.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "It's Clobberin' Time!",
+   "jobs": [
+    "Fight-style creature removal",
+    "Artifact/enchantment removal",
+    "Rebound gives two uses"
+   ],
+   "solves_or_advances": "Solves interaction. A big creature deals its power in damage to an opposing creature, and the noncreature mode answers artifacts and enchantments. Rebound recasts it next upkeep.",
+   "cost_fit": "MV 3 sorcery, efficient for two removal effects.",
+   "intangibles": "One-sided damage avoids fight risk, and the rebound gives a modal second shot next turn.",
+   "best_case": "Kills a blocker now and an opposing enchantment next upkeep.",
+   "most_common_case": "Removes two creatures or one creature plus one artifact over two turns.",
+   "worst_case": "No creature on board for the damage mode and no noncreature target, so it is dead in hand.",
+   "expected_value": 7,
+   "attention": "Low.",
+   "marginal_value": "Two-for-one removal is rare. A plain fight spell would be weaker.",
+   "verdict": "strong",
+   "reasoning": "The big bodies make the one-sided damage mode reliable, and rebound with a noncreature mode turns it into two flexible answers for one card.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "The Last Agni Kai",
+   "jobs": [
+    "Instant-speed creature removal",
+    "Ritual mana from excess fight damage"
+   ],
+   "solves_or_advances": "Solves interaction. A 2-mana instant fight that uses the deck's 7-12 power bodies to kill a blocker or engine creature, and refunds red mana from the overkill.",
+   "cost_fit": "Excellent at MV 2. It fits the front-loaded curve and counts toward the 4+ instant-speed answers.",
+   "intangibles": "Holding open two mana with a fatty out makes opponents wary of attacking into you or committing a key creature.",
+   "best_case": "An 8-power creature fights a 2-toughness engine creature. The fight adds 6 red mana, which you hold to cast a fatty or Craterhoof the same turn.",
+   "most_common_case": "Kills a mid-size blocker or utility creature at instant speed with a few mana refunded.",
+   "worst_case": "Stuck in hand with no creature on board, or the opponents' threats are noncreature permanents or fliers bigger than your bodies.",
+   "expected_value": 7,
+   "attention": "Low. It is a one-shot instant.",
+   "marginal_value": "Cutting it loses one of the few cheap instant answers. The replacement would be a weaker fight spell.",
+   "verdict": "strong",
+   "reasoning": "The big bodies make the fight one-sided, and the excess-damage mana turns removal into ramp. That makes it a cheap two-job instant in a deck short on instant interaction.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Wooded Foothills",
+   "jobs": [
+    "Mana base: fetches either color untapped",
+    "Fixing for Utopia Sprawl's Forest requirement"
+   ],
+   "solves_or_advances": "Solves mana: finds a basic Mountain or Forest, or a typed dual, untapped on turn 1.",
+   "cost_fit": "Free and untapped, so it costs nothing on the curve.",
+   "intangibles": "Thins the deck slightly ahead of discover reveals and big draws.",
+   "best_case": "Turn 1 it fetches a Forest for Utopia Sprawl or a dork, enabling the turn-2 legend and turn-3 Bond.",
+   "most_common_case": "An untapped land that supplies whichever color is missing.",
+   "worst_case": "Costs 1 life; with no typed duals in the deck it only finds basics.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "The deck loses a perfect fixer for Sprawl; a basic Forest would replace it.",
+   "verdict": "strong",
+   "reasoning": "An untapped land that fetches either color, including a Forest that Utopia Sprawl can enchant, is exactly what the front-loaded turn 1-3 plan needs.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Khalni Ambush // Khalni Territory",
+   "jobs": [
+    "Instant-speed creature removal (fight)",
+    "Land drop (MDFC)",
+    "Flyer defense via fight"
+   ],
+   "solves_or_advances": "Solves interaction: an instant fight that becomes one-sided with 7+ power bodies, and the deck's 4+ instant-speed answer target needs it.",
+   "cost_fit": "MV 3 instant, flexible enough to be a tapped Forest when no target exists; counts toward the 35-36 land target.",
+   "intangibles": "Held-up green mana with a fatty on board deters attackers and flyers; discover 3+ can hit the front face and cast it free.",
+   "best_case": "At instant speed a 10-power Ghalta kills an opposing flyer or commander, or a free discover cast removes a blocker.",
+   "most_common_case": "Kills the one key creature using a big body, or simply fills a missed land drop.",
+   "worst_case": "Played as a tapped Forest when no fight target is relevant.",
+   "expected_value": 7,
+   "attention": "Low; it is instant-speed and hidden in hand.",
+   "marginal_value": "The deck loses one of its few instant answers and a land; a basic plus a removal spell would cost two slots.",
+   "verdict": "strong",
+   "reasoning": "A modal land that is also instant-speed removal fits both the interaction gap and the mana base. The deck's huge powers make the fight one-sided.",
+   "mana_cost": "",
+   "mv": 3.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Stump Stomp // Burnwillow Clearing",
+   "jobs": [
+    "Creature/planeswalker removal (one-sided bite)",
+    "Land drop (MDFC, RG dual)"
+   ],
+   "solves_or_advances": "Solves interaction: a one-sided bite that also hits planeswalkers and flyers, keyed to the deck's high power.",
+   "cost_fit": "Cheap at MV 2 sorcery; the back face is a tapped RG dual, so it is never dead.",
+   "intangibles": "Discover hits on the front face give free removal.",
+   "best_case": "An early 2-mana bite that uses a 7+ power body to kill a commander or planeswalker with no risk to your creature.",
+   "most_common_case": "Removes a key blocker or flyer before the alpha strike.",
+   "worst_case": "A tapped dual land.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "The deck loses a cheap one-sided answer and a dual.",
+   "verdict": "strong",
+   "reasoning": "A bite never risks your engine creature, it reaches planeswalkers, and the floor is a tapped RG dual. It is excellent value in a big-power deck.",
+   "mana_cost": "",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Mosswort Bridge",
+   "jobs": [
+    "Mana base: green source",
+    "Card advantage / free spell (hideaway)"
+   ],
+   "solves_or_advances": "Advances the plan: the 10-power condition is trivial for this deck, so it plays a free card, potentially a finisher such as Craterhoof.",
+   "cost_fit": "Enters tapped, then costs {G} to cash in later.",
+   "intangibles": "Hidden information; a free Craterhoof threat.",
+   "best_case": "Hideaway finds Craterhoof or a Ghalta, which is played for free with one fatty on board.",
+   "most_common_case": "A free mid-game creature or draw enchantment once 10 power is out.",
+   "worst_case": "A tapped Forest with a weak card hidden.",
+   "expected_value": 7,
+   "attention": "Low.",
+   "marginal_value": "The deck loses a land that is also a free spell; a basic is much weaker.",
+   "verdict": "strong",
+   "reasoning": "With Ghaltas, Titans and power-keyed engines, the 10-power condition is near-guaranteed, turning a land drop into an extra free spell.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Chandra's Ignition",
+   "jobs": [
+    "Board wipe that favors the bigger side",
+    "Flyer defense",
+    "Direct damage to every opponent as a finisher"
+   ],
+   "solves_or_advances": "Solves mass interaction and flyer problems. With a 7-12 power source it also deals heavy damage to each opponent.",
+   "cost_fit": "Fine at MV 5 on turns 5-7, once a big creature is on board.",
+   "intangibles": "A one-card reset that also closes games, which keeps go-wide and flyer decks honest.",
+   "best_case": "A 10+ power creature wipes every opposing creature and deals 10+ to each opponent, setting up or completing lethal.",
+   "most_common_case": "A 7-8 power source clears the opposing boards and fliers. Some of your own smaller creatures die too.",
+   "worst_case": "Dead in hand with no big creature on board, for example right after a wipe.",
+   "expected_value": 7,
+   "attention": "Low until cast; it is a surprise sorcery.",
+   "marginal_value": "It is one of the deck's few sweeper-style answers and covers the flyer-defense requirement. Cutting it leaves the deck relying on spot fight effects.",
+   "verdict": "strong",
+   "reasoning": "The deck's 7-12 power creatures turn Ignition into a lopsided wipe plus table-wide burn. It covers both the interaction and flyer-defense gaps in one card.",
+   "mana_cost": "{3}{R}{R}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Konstrari Charm",
+   "jobs": [
+    "Instant-speed flyer removal",
+    "Ramp burst of three colorless mana",
+    "Adds trample and counters to push damage through"
+   ],
+   "solves_or_advances": "Solves flyer defense and instant-speed interaction. It doubles as ramp or a combat trick.",
+   "cost_fit": "Excellent at MV 2 at instant speed, which fits the front-loaded curve.",
+   "intangibles": "Flexible, open mana; it lets you answer a flyer on an opponent's turn.",
+   "best_case": "Kills an opposing flying commander at instant speed. Otherwise it ramps into a turn 3-4 fatty or gives the lethal attacker trample.",
+   "most_common_case": "Answers a flyer, or ramps into an early Goreclaw or Selvala.",
+   "worst_case": "A modest +2 counters when no flyer appears and the extra mana is not needed.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "It is a cheap instant answer, and the deck has few. Cutting it weakens flyer defense noticeably.",
+   "verdict": "strong",
+   "reasoning": "At two mana and instant speed it covers flyer removal, ramp and trample. Those are three of the deck's listed gaps in one card.",
+   "mana_cost": "{R}{G}",
+   "mv": 2.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Radagast of Rhosgobel",
+   "jobs": [
+    "Cost reduction on creatures",
+    "Lets creatures be cast at flash speed",
+    "Legend that enables the Bond"
+   ],
+   "solves_or_advances": "Advances ramp: every turn's first creature costs {2} less and can be cast at instant speed. Being a legend, it also enables the Bond.",
+   "cost_fit": "Good at MV 4 and a discover-4/5 hit.",
+   "intangibles": "Flash fatties dodge sorcery-speed wipes and can ambush attackers.",
+   "best_case": "From turn 4, chains discounted fatties every turn and flashes a creature in at end of turn to rebuild after a wipe.",
+   "most_common_case": "Saves 2 mana per turn and lets you hold up interaction while still deploying a threat.",
+   "worst_case": "A 2/5 that does not trigger the power-4 payoffs and dies to removal.",
+   "expected_value": 7,
+   "attention": "Low.",
+   "marginal_value": "It stacks with Goreclaw as cost reduction for a creature-dense deck. Cutting it slows turns 5-6.",
+   "verdict": "strong",
+   "reasoning": "A repeatable discount of 2 on a deck of 5-9 MV creatures, plus flash and a legend type for the Bond. Its own low power is the only drawback.",
+   "mana_cost": "{2}{G}{G}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ghalta the Unstoppable",
+   "jobs": [
+    "Finisher",
+    "Gives the team trample",
+    "Legend that enables the Bond"
+   ],
+   "solves_or_advances": "Advances the win: an 8/8 that gives your whole team trample, which pushes damage past chump blockers.",
+   "cost_fit": "It discounts only itself, and only its generic cost. Behind a 7+ power creature it costs 1-2 mana.",
+   "intangibles": "Team trample makes chump blocking useless.",
+   "best_case": "Costs {G} behind Zilortha, giving the whole board trample for a lethal swing.",
+   "most_common_case": "Costs 2-4 mana on turn 5-6 and makes the next attack lethal or close to it.",
+   "worst_case": "Costs 9 in hand with no big creature on board.",
+   "expected_value": 7,
+   "attention": "High once cast.",
+   "marginal_value": "It is the deck's main source of team trample and the core of its evasion plan.",
+   "verdict": "strong",
+   "reasoning": "Team trample turns the deck's 7-12 power board into lethal past blockers, and it is nearly free behind the fatties the deck already runs.",
+   "mana_cost": "{8}{G}",
+   "mv": 9.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Radha, Heir to Keld",
+   "jobs": [
+    "Mana dork",
+    "Cheap legend enabling the Bond",
+    "Burst mana when attacking"
+   ],
+   "solves_or_advances": "Solves the thin early dork slot and the requirement for a legend on board by turn 2-3 so the Bond can be cast on curve.",
+   "cost_fit": "Ideal at MV 2: tap for G on turn 3 into Bond plus another play. Attacking for RR is a later-game bonus that rarely fires safely early.",
+   "intangibles": "A 2/2 attacker that adds mana makes opponents consider blocking it, though they rarely bother.",
+   "best_case": "Turn 2 Radha, turn 3 Bond with spare mana. Later she attacks alongside fatties for RR to chain another threat post-combat.",
+   "most_common_case": "A legendary Llanowar Elves that turns on the Bond and taps for G every turn, with the attack trigger used once or twice when the board is safe.",
+   "worst_case": "Drawn late after a wipe it is still a cheap legend that lets the Bond refill, so it is rarely dead.",
+   "expected_value": 7,
+   "attention": "Low. It dies to any sweeper but is not targeted individually.",
+   "marginal_value": "Losing it removes one of the few MV-2 legends that also ramps. A generic dork would replace the mana but not the Bond enablement.",
+   "verdict": "strong",
+   "reasoning": "It fills two thin requirements at once: early ramp and a cheap legend that makes the Bond castable on turn 3. That makes it better here than a vanilla 2-drop dork.",
+   "mana_cost": "{R}{G}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Hexhaven Invigorator",
+   "jobs": [
+    "6-power body for Fanatic/Selvala/Goreclaw/draw triggers",
+    "Land ramp via fight or combat damage",
+    "Vigilant blocker"
+   ],
+   "solves_or_advances": "Advances threat density cheaply: a 6/6 at MV 4 turns on the draw enchantments and Fanatic of Rhonas. It also ramps when it fights or blocks.",
+   "cost_fit": "Four mana sits in the dense MV 4-5 band and is a discover-4/5 hit. However, GGGG is hard in a two-color deck before turn 5 without green dorks.",
+   "intangibles": "Vigilance makes it a deterrent blocker. Opponents avoid attacking into it because it fetches lands when damaged.",
+   "best_case": "Fights via It's Clobberin' Time or Arena, or blocks, and fetches 4-6 lands. That fuels a huge Ghalta/Craterhoof turn while drawing a card off Garruk's Uprising.",
+   "most_common_case": "A cheap 6/6 vigilance that draws a card and enables power-keyed mana. It fetches a few lands once or twice from fights or combat.",
+   "worst_case": "Stuck in hand on turns 4-5 for lack of GGGG.",
+   "expected_value": 7,
+   "attention": "Moderate, as a big body. It is not a priority removal target.",
+   "marginal_value": "Few 6-power creatures cost 4. Cutting it thins the curve band that discover should hit.",
+   "verdict": "strong",
+   "reasoning": "A 6/6 for 4 turns on every power-4 engine in the deck. The fight effects and its vigilant blocking turn its damage trigger into real land ramp, so the GGGG cost is worth it.",
+   "mana_cost": "{G}{G}{G}{G}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ragavan, Nimble Pilferer",
+   "jobs": [
+    "Commander enablement (MV 1 legend)",
+    "Ramp (Treasure)",
+    "Card advantage (exile and cast)"
+   ],
+   "solves_or_advances": "A one-mana legendary creature lets the Bond be cast as early as turn 2-3. It also fills the cheap-legend gap.",
+   "cost_fit": "MV 1 is perfect. Dash lets it re-enter with haste after a wipe so the Bond becomes castable again.",
+   "intangibles": "An early attacker that punishes empty boards. Dash also dodges sorcery-speed removal.",
+   "best_case": "Turn-1 Ragavan connects for a Treasure and a stolen spell, and the Bond resolves on turn 2-3.",
+   "most_common_case": "Connects once or twice before blockers arrive, then serves as a cheap legend that keeps the Bond online.",
+   "worst_case": "A 2/1 that is blocked immediately, so its value is only as a legend enabler.",
+   "expected_value": 7,
+   "attention": "Draws early blocks and removal, but it is cheap enough that the loss is small, and dash recovers it.",
+   "marginal_value": "The cheapest legend in the deck. Without it the Bond comes online later and the turn-3 Bond line is weaker.",
+   "verdict": "strong",
+   "reasoning": "As a MV 1 legend it uniquely enables a turn-2/3 Bond and post-wipe recasts via dash. The Treasure and theft upside on early hits is a bonus.",
+   "mana_cost": "{R}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Loot, Exuberant Explorer",
+   "jobs": [
+    "Ramp (extra land drop)",
+    "Commander enablement (MV3 legend)",
+    "Late-game creature cheating / card advantage",
+    "Early blocker (1/4)"
+   ],
+   "solves_or_advances": "Solves the thin early-mana problem with an extra land drop each turn and turns the Bond on by turn 3. Its activated ability later puts a creature from the top six onto the battlefield, which feeds the power-4 draw and Goreclaw engine.",
+   "cost_fit": "MV3 sits right in the band for cheap legends. The extra land drop needs lands in hand, which ramp spells and fetches help supply. The {4}{G}{G} activation is a turn-6+ mana sink that fits when the hand runs dry.",
+   "intangibles": "Its 1/4 body blocks early aggro. The activation can hit Craterhoof or a Ghalta once land count is high, and it is an instant-speed-irrelevant but repeatable threat generator.",
+   "best_case": "Turn 3 Loot into an extra land, turn 4 Bond plus a 4-power creature. From turn 6 onward it cheats a fatty or Craterhoof onto the battlefield each turn.",
+   "most_common_case": "Enables the Bond and nets one or two extra lands. Later it hits a creature with one or two activations.",
+   "worst_case": "Drawn with no extra lands in hand, it is a 1-power legend whose only value is enabling the Bond.",
+   "expected_value": 7,
+   "attention": "Low early. The activation draws removal only once it has hit something big; a 1/4 dodges damage-based sweepers.",
+   "marginal_value": "Without it the deck loses one of its few MV3 ramp legends. A generic dork would replace it but would not enable the Bond or produce late creatures.",
+   "verdict": "strong",
+   "reasoning": "It fills two thin requirements at once, a cheap legend for the Bond and early ramp. Its look-at-six put-onto-battlefield ability then converts spare late mana into power-4 bodies that trigger the draw engines.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Rishkar, Peema Renegade",
+   "jobs": [
+    "Ramp (turns creatures into dorks)",
+    "Commander enablement (MV3 legend)",
+    "Pushes 3-power creatures to 4 for draw/Fanatic triggers"
+   ],
+   "solves_or_advances": "Solves the thin early ramp: it makes itself and another creature tap for {G} immediately, and its counters can lift a 3-power body to 4 for Garruk's Uprising, Elemental Bond or Fanatic of Rhonas.",
+   "cost_fit": "MV3 lands on turn 3 alongside a legend requirement and makes 5-6 mana on turn 4 realistic.",
+   "intangibles": "Every later creature that gets a counter becomes a mana source, and it doubles as Bond enablement.",
+   "best_case": "Turn 3 Rishkar counters itself and a dork or a 3-power creature, producing 2+ extra mana next turn and turning on a power-4 draw trigger.",
+   "most_common_case": "Rishkar plus one other creature tap for mana, so it acts as a two-mana ramp piece that also enables the Bond.",
+   "worst_case": "Cast onto an empty board, it is a single-mana dork for 3 mana.",
+   "expected_value": 7,
+   "attention": "Low. A sweeper loses the mana, but the deck rebuilds.",
+   "marginal_value": "Clearly weaker without it, since it is one of the best cheap legends for both ramp and enablement.",
+   "verdict": "strong",
+   "reasoning": "Two counters put immediately on board create two mana sources and can push bodies to power 4, while satisfying the Bond's legend requirement on turn 3.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Grove of the Burnwillows",
+   "jobs": [
+    "Untapped dual-color land"
+   ],
+   "solves_or_advances": "Solves color fixing. It taps for {R} or {G} and enters untapped.",
+   "cost_fit": "A free land slot with no tempo cost.",
+   "intangibles": "The 1 life per opponent is irrelevant against a combat-damage plan.",
+   "best_case": "An untapped turn-1 source of either color.",
+   "most_common_case": "Quietly fixes both colors all game.",
+   "worst_case": "Gives opponents a few life over the course of the game.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "It is one of the best untapped duals available. A basic would replace it with slightly worse fixing.",
+   "verdict": "strong",
+   "reasoning": "An untapped R/G source keeps both colors available early. Its drawback barely matters in a deck that kills with 10+ power swings.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ghalta, Stampede Tyrant",
+   "jobs": [
+    "Finisher",
+    "Mass deployment from hand",
+    "Legend enabling the Bond",
+    "Trampler"
+   ],
+   "solves_or_advances": "Advances the plan. A 12/12 trampler dumps every creature in hand at once, refilling the board after a wipe or setting up a lethal Craterhoof or Siege Behemoth turn.",
+   "cost_fit": "MV 8 is expensive. Goreclaw drops it to 6 and Selvala's mana covers it, though it should be the curve's ceiling rather than a regular play.",
+   "intangibles": "A single resolution can drop Craterhoof or Siege Behemoth for free, so opponents must hold countermagic.",
+   "best_case": "Lands with Craterhoof Behemoth in hand, and Craterhoof's enter trigger wins the game on the spot.",
+   "most_common_case": "Puts two or three fatties onto the board at once, which draws cards via Garruk's Uprising and Elemental Bond.",
+   "worst_case": "Stuck in hand at 8 mana, or cast with an empty hand as a lone 12/12 without haste.",
+   "expected_value": 6,
+   "attention": "Very high, and it is weak to a sweeper after resolving.",
+   "marginal_value": "Its burst deployment of the hand is unique. Losing it lowers the comeback and win ceiling.",
+   "verdict": "strong",
+   "reasoning": "Putting every creature from hand onto the battlefield, including Craterhoof, is a win-or-rebuild bomb. Goreclaw and Selvala make its 8 cost payable.",
+   "mana_cost": "{5}{G}{G}{G}",
+   "mv": 8.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Generous Ent",
+   "jobs": [
+    "Flyer defense",
+    "Power-4+ body",
+    "Land fetch (forestcycling)",
+    "Lifegain via Food"
+   ],
+   "solves_or_advances": "Solves flyer defense with a 5/7 reach body and fixes land drops early via forestcycling for {1}. A 5-power body also switches on the draw and mana engines.",
+   "cost_fit": "Flexible at both ends: {1} cycling on turn 2-3 smooths the mana, and a hard cast at 6 (or discounted by Goreclaw) is a solid fatty.",
+   "intangibles": "A 7-toughness reach blocker deters flying attacks, and a modal card is rarely dead.",
+   "best_case": "Hard-cast mid-game, it triggers draw and Fanatic of Rhonas, walls a flyer deck and provides a Food buffer.",
+   "most_common_case": "Cycled early for a Forest, or cast mid-game as a reach wall that also attacks for 5.",
+   "worst_case": "Cycled away when the deck later wants a flyer blocker; still a land drop, so the floor is fine.",
+   "expected_value": 6,
+   "attention": "Low; a defensive body that rarely draws removal.",
+   "marginal_value": "Losing it costs a reach blocker and a land-smoothing flex slot. A generic fatty would not cover both jobs.",
+   "verdict": "strong",
+   "reasoning": "It is one of the few cards that covers the flyer-defense gap, and forestcycling makes it a land in openings that need mana. The flexibility means it is almost never a dead draw.",
+   "mana_cost": "{5}{G}",
+   "mv": 6.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Greater Good",
+   "jobs": [
+    "Card draw",
+    "Sacrifice outlet",
+    "Wipe insurance"
+   ],
+   "solves_or_advances": "It converts 7-12 power fatties into large refills, and it responds to sweepers or removal by sacrificing doomed creatures for cards.",
+   "cost_fit": "Four mana with no immediate impact; it needs fatties on board to function.",
+   "intangibles": "It deters targeted removal and wipes, since opponents know you will cash in creatures in response.",
+   "best_case": "In response to a wrath, it sacrifices two big creatures to draw 12+ cards, keeping the best and rebuilding immediately.",
+   "most_common_case": "Cashes in one or two creatures that are about to die for a large net card gain.",
+   "worst_case": "Played with no wipe coming, it just sits there, or the 3-card discard hurts when the board is small.",
+   "expected_value": 6,
+   "attention": "Moderate; it signals resilience.",
+   "marginal_value": "The deck loses its best answer to sweepers. A rebuild card like Return of the Wildspeaker partly overlaps.",
+   "verdict": "strong",
+   "reasoning": "Big power makes each sacrifice a net gain of three or more cards, and it turns opposing wipes into refills, which directly serves the recover-from-one-wipe target.",
+   "mana_cost": "{2}{G}{G}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Rootbound Crag",
+   "jobs": [
+    "Dual land"
+   ],
+   "solves_or_advances": "Solves color fixing. It is usually untapped given the many basics and typed duals.",
+   "cost_fit": "Untapped from turn 2 on in most games.",
+   "intangibles": "None.",
+   "best_case": "An untapped dual on turn 2.",
+   "most_common_case": "An untapped dual.",
+   "worst_case": "Enters tapped as the opening land.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "Minor upgrade over a basic.",
+   "verdict": "strong",
+   "reasoning": "In a two-color deck full of Mountains and Forests, the check condition is almost always met, so it behaves like an untapped dual.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Kessig Wolf Run",
+   "jobs": [
+    "Trample/pump mana sink",
+    "Colorless land"
+   ],
+   "solves_or_advances": "Advances the plan by pushing a fatty's damage past chump blockers, and it is a repeatable mana sink late.",
+   "cost_fit": "A colorless land that costs a color slot. The deck's heavy ramp offsets that.",
+   "intangibles": "An uncounterable trample source that sits on the battlefield, threatening a lethal pump every turn.",
+   "best_case": "Late-game: dumps 8+ mana into an unblocked or trampling creature to finish an opponent.",
+   "most_common_case": "Grants trample to one big attacker for a few mana per turn.",
+   "worst_case": "A colorless land when you need double-colored early spells.",
+   "expected_value": 6,
+   "attention": "Low; it is a land, so it rarely draws removal.",
+   "marginal_value": "It is one of the few repeatable trample sources. A basic would replace it.",
+   "verdict": "strong",
+   "reasoning": "Repeatable trample plus pump on a land fits the evasion requirement at almost no deck cost, and the ramp converts excess mana into damage.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Spire Garden",
+   "jobs": [
+    "Untapped dual"
+   ],
+   "solves_or_advances": "Solves fixing. In four-player Commander it is effectively always untapped.",
+   "cost_fit": "Untapped in multiplayer.",
+   "intangibles": "None.",
+   "best_case": "Untapped dual from turn 1.",
+   "most_common_case": "An untapped dual.",
+   "worst_case": "Tapped when only one opponent remains late in the game.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "Clean upgrade over a basic.",
+   "verdict": "strong",
+   "reasoning": "With two or more opponents it is a painless untapped dual, and it is reliable on the turns that matter.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Llanowar Elves",
+   "jobs": [
+    "Turn-1 ramp"
+   ],
+   "solves_or_advances": "Solves early ramp, the plan's stated weak point.",
+   "cost_fit": "Ideal turn-1 play that helps produce GGGG for Hexhaven.",
+   "intangibles": "None beyond tempo.",
+   "best_case": "Turn 1 Elves into a turn-2 three-mana play and a turn-3 Bond with mana to spare.",
+   "most_common_case": "Accelerates the deck one turn.",
+   "worst_case": "A late 1/1 draw.",
+   "expected_value": 6,
+   "attention": "Low.",
+   "marginal_value": "It is replaceable only by the other identical elves. Cutting it thins the 1-MV dork count below target.",
+   "verdict": "strong",
+   "reasoning": "The early dork count is the deck's main mana gap, and a green-only 1-drop helps the GGGG and green-heavy costs.",
+   "mana_cost": "{G}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Elvish Mystic",
+   "jobs": [
+    "Turn-1 ramp"
+   ],
+   "solves_or_advances": "Solves early ramp, duplicating Llanowar Elves.",
+   "cost_fit": "Ideal turn-1 play.",
+   "intangibles": "None.",
+   "best_case": "A turn-3 Bond with an extra mana for a draw enchantment the next turn.",
+   "most_common_case": "Accelerates the deck one turn.",
+   "worst_case": "A late 1/1 draw.",
+   "expected_value": 6,
+   "attention": "Low.",
+   "marginal_value": "It is redundant with the other elves, but the target is at least 8 ramp pieces at MV 1-2, so the slot is needed.",
+   "verdict": "strong",
+   "reasoning": "Redundant 1-mana green acceleration is exactly what the plan says it lacks. It is a needed copy toward the 8+ cheap ramp pieces.",
+   "mana_cost": "{G}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Fyndhorn Elves",
+   "jobs": [
+    "Turn-1 ramp"
+   ],
+   "solves_or_advances": "Solves early ramp. It is the third copy of the plain 1-mana green dork.",
+   "cost_fit": "Ideal turn-1 play.",
+   "intangibles": "None.",
+   "best_case": "Turn-1 acceleration into the Bond on turn 3 with mana to spare.",
+   "most_common_case": "Accelerates the deck one turn.",
+   "worst_case": "A late 1/1 draw.",
+   "expected_value": 6,
+   "attention": "Low.",
+   "marginal_value": "The 1-MV dork count is below target, so its marginal value is still real.",
+   "verdict": "strong",
+   "reasoning": "The plan explicitly needs at least 8 ramp pieces at MV 1-2 and calls that slot thin, so a third copy of a green 1-drop dork earns its slot.",
+   "mana_cost": "{G}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Arbor Elf",
+   "jobs": [
+    "Ramp",
+    "Utopia Sprawl amplifier"
+   ],
+   "solves_or_advances": "One of the few MV 1 ramp pieces, filling the thin early slot. Untapping a Forest enchanted by Utopia Sprawl yields two mana.",
+   "cost_fit": "MV 1 is ideal. It needs a Forest-typed land; basics and typed duals cover that reliably in R/G.",
+   "intangibles": "With Utopia Sprawl it is a 1-drop that makes two mana, which enables turn-2 three-drops.",
+   "best_case": "Turn 1 Sprawl, turn 2 Elf gives five mana on turn 3: a legend plus the Bond, or Goreclaw on turn 3.",
+   "most_common_case": "A turn-1 Llanowar-equivalent that puts a three-drop legend down on turn 2.",
+   "worst_case": "Drawn late, or with only non-Forest lands out, so it does little.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "MV 1 dorks are the deck's scarcest ramp resource, and few replacements are as cheap.",
+   "verdict": "strong",
+   "reasoning": "The plan explicitly lacks 1-2 MV dorks, and Arbor Elf is a turn-1 accelerant that doubles up with Utopia Sprawl.",
+   "mana_cost": "{G}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Incubation Druid",
+   "jobs": [
+    "Ramp",
+    "Late-game mana sink (adapt to tap for three)",
+    "Color fixing"
+   ],
+   "solves_or_advances": "An early dork that scales: adapting it makes it tap for three mana, which feeds the MV 6+ finishers.",
+   "cost_fit": "MV 2 early. Adapt costs 5, but it pays itself back in two turns and is a fine use of spare mana on turn 5.",
+   "intangibles": "Any +1/+1 counter source also turns it on, giving it extra upside late.",
+   "best_case": "Turn-2 Druid adapted on turn 4-5 taps for three, letting the deck cast Craterhoof or chain two fatties a turn.",
+   "most_common_case": "Taps for one early, then gets adapted midgame when mana is spare.",
+   "worst_case": "A 0/2 that taps for one and is swept before it is adapted.",
+   "expected_value": 6,
+   "attention": "Low; an adapted Druid can draw a spot removal spell.",
+   "marginal_value": "Better than a vanilla 2-mana dork because it scales into the finisher turns.",
+   "verdict": "strong",
+   "reasoning": "It fills the early ramp gap and grows into a three-mana source that directly enables hard-casting MV 6+ finishers.",
+   "mana_cost": "{1}{G}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Untimely Malfunction",
+   "jobs": [
+    "Instant-speed artifact removal",
+    "Spell/ability redirection",
+    "Removes up to two blockers"
+   ],
+   "solves_or_advances": "Solves interaction at instant speed. It can kill an artifact engine, redirect a removal spell or ability aimed at the deck's key creature, or stop two blockers for a lethal swing.",
+   "cost_fit": "MV 2 instant fits the cheap-interaction band of the curve.",
+   "intangibles": "Holding up 2 mana keeps opponents guessing, and the redirect mode can protect a legend or a finisher.",
+   "best_case": "Redirects a removal spell onto an opponent's creature during the lethal turn, or destroys a mana rock combo piece.",
+   "most_common_case": "Destroys an artifact or keeps two blockers out of the way so a fatty swing goes through.",
+   "worst_case": "No artifact is worth killing and no single-target spell shows up, so it becomes a narrow can't-block effect.",
+   "expected_value": 6,
+   "attention": "Low.",
+   "marginal_value": "It is one of the few cheap instants in the deck. Cutting it thins the 4+ instant-speed interaction target.",
+   "verdict": "playable",
+   "reasoning": "Three useful modes at instant speed for 2 mana fill the thin cheap-interaction slot. Its redirect mode doubles as protection for the deck's engine.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Overgrowth",
+   "jobs": [
+    "Land-based ramp (+2 mana)"
+   ],
+   "solves_or_advances": "Solves the turn-4 mana target. Turn-3 Overgrowth means 6 mana on turn 4, enough for Goreclaw plus a body or a large creature with Fanatic.",
+   "cost_fit": "MV 3 competes with Garruk's Uprising, Elemental Bond and the cheap legends for the crowded turn-3 slot. It is a good discover-3 hit, though.",
+   "intangibles": "It is land-based, so it survives creature wipes, unlike dorks. It is vulnerable to land removal.",
+   "best_case": "A discover-3 hit or a turn-3 cast gives 6-7 mana on turn 4, letting the deck chain two fatties or recast the Bond quickly.",
+   "most_common_case": "Two extra green from turn 4 onward, solid but replicable by other 3-mana ramp.",
+   "worst_case": "Drawn late, when +2 mana barely matters next to Selvala and Fanatic.",
+   "expected_value": 6,
+   "attention": "Low.",
+   "marginal_value": "Moderate. The deck needs ramp, but the MV 3 band is dense with draw engines and legends. A 2-mana dork or rock would serve the curve better.",
+   "verdict": "playable",
+   "reasoning": "Two mana of wipe-resistant ramp is real, but it lands on turn 3 where the draw enchantments want to be, so it is replaceable by cheaper ramp.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Goldvein Hydra",
+   "jobs": [
+    "Flexible hasty trampling threat",
+    "Treasure ramp on death",
+    "Draw trigger at X\u22653/4"
+   ],
+   "solves_or_advances": "Advances threat density as a mana sink with haste and trample. Its death leaves Treasures that rebuild after a wipe or removal.",
+   "cost_fit": "Scales to any mana, so it is castable early or late. It is a terrible discover hit: cast free, X is 0, so it dies as a 0/0 with no Treasures.",
+   "intangibles": "Removing it refunds mana, which makes opponents reluctant to kill it.",
+   "best_case": "Late game with lots of mana, an 8+ power haste trampler that draws a card, hits hard and leaves 8 Treasures if wiped.",
+   "most_common_case": "A 4-6 power hasty attacker on turn 4-5 that triggers draw and Fanatic and refunds mana when it dies.",
+   "worst_case": "Whiffs a Bond discover as a free 0/0, or is cast small with too little mana.",
+   "expected_value": 6,
+   "attention": "Low to moderate.",
+   "marginal_value": "Modest. Its flexibility is nice, but a fixed fatty also triggers draw and is a better discover hit.",
+   "verdict": "playable",
+   "reasoning": "Haste and trample at any size, plus Treasures on death, make it a fine mana sink. However, its X=0 discover hit actively wastes Bond casts.",
+   "mana_cost": "{X}{G}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Neyith of the Dire Hunt",
+   "jobs": [
+    "Card advantage",
+    "Legend enabler for the Bond",
+    "Power doubling",
+    "Forced block"
+   ],
+   "solves_or_advances": "Advances the plan. It is a legend that turns on the Bond, it draws off the deck's fight spells and blocked fatties, and it doubles a trampler's power.",
+   "cost_fit": "Acceptable at MV 4. The activation competes for mana on turns 4-5, but it pays off later.",
+   "intangibles": "Opponents hate blocking big tramplers when every block draws you a card, so it pressures chump-block decisions.",
+   "best_case": "Fight spells and blocks draw 2-3 cards a turn, and doubling a trampling Ghalta's power ends a player.",
+   "most_common_case": "It draws 1-2 cards per turn cycle off blocks and Domri or fight spells, while acting as a body that enables the Bond.",
+   "worst_case": "A 3/3 for 4 that eats removal immediately or sits behind a board opponents refuse to block.",
+   "expected_value": 6,
+   "attention": "Moderate. A visible draw engine on a fragile body.",
+   "marginal_value": "Medium. Another legend or a draw piece could fill the slot, but its overlap with the fight spells and its power doubling is unique.",
+   "verdict": "playable",
+   "reasoning": "It is a 3-power Human in a deck that wants power 4+, but its draw on each fight or block and its power doubling convert the deck's fight removal and tramplers into cards and lethal damage.",
+   "mana_cost": "{2}{G}{G}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Beast Whisperer",
+   "jobs": [
+    "Repeatable card draw on every creature cast",
+    "Redundancy for the draw-engine slot"
+   ],
+   "solves_or_advances": "Solves card flow. It draws on every creature spell regardless of power, which covers the dorks and small legends that Garruk's Uprising and Elemental Bond miss.",
+   "cost_fit": "Fine at MV 4. It sits in the dense 4-5 band, and Bond discover at 4-5 can find it. As a 2/3 it gets no Goreclaw discount and does not trigger Fanatic or the power-4 draw enchantments.",
+   "intangibles": "A visible engine that pushes opponents to kill it early. That soaks removal that would otherwise hit Goreclaw or Selvala.",
+   "best_case": "Lands turn 3-4 ahead of a creature-dense chain and draws 3-5 cards over two turns, fueling the turn 6 Craterhoof.",
+   "most_common_case": "Draws 2-3 cards before it dies to a sweeper or a spot removal spell.",
+   "worst_case": "A 2/3 body that dies immediately or arrives late with few creatures left in hand.",
+   "expected_value": 6,
+   "attention": "Moderate. A fragile creature engine, so it often dies to the first ping or wipe, unlike the enchantment draw engines.",
+   "marginal_value": "The deck already runs about 5 power-4 draw engines. Cutting it costs some redundancy, and a cheaper dork or another enchantment draw engine that survives wipes could take the slot.",
+   "verdict": "playable",
+   "reasoning": "It draws on every creature cast, including the non-4-power ones, which is real redundancy. However, its creature body is more fragile than the enchantment engines and gets no power-4 synergy.",
+   "mana_cost": "{2}{G}{G}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Aggravated Assault",
+   "jobs": [
+    "Finisher multiplier (extra combat)",
+    "Repeats Goreclaw and Raph & Mikey attack triggers"
+   ],
+   "solves_or_advances": "Advances the kill. A second combat doubles the damage of a big board, and Craterhoof's pump lasts until end of turn, so it applies in both combats.",
+   "cost_fit": "Cheap to cast at 3 but needs 5 mana per activation. It is a turn 6+ card that fits the late finish window, and activation is repeatable with enough mana.",
+   "intangibles": "Looks harmless on the table and rarely gets removed before it wins the game.",
+   "best_case": "Craterhoof or Goreclaw-pumped swing, then untap and swing again for lethal on the whole table.",
+   "most_common_case": "Adds one extra combat on turn 7-8 that knocks out one player or sets up lethal.",
+   "worst_case": "A blank enchantment on a stalled or wiped board, or when the deck lacks 5 spare mana.",
+   "expected_value": 6,
+   "attention": "Low until activated.",
+   "marginal_value": "It turns a strong board into a win a turn earlier. A haste source or protection piece could replace it, but the deck has few true damage multipliers.",
+   "verdict": "playable",
+   "reasoning": "Double combat with 7-12 power tramplers is a real closer that also re-triggers Goreclaw and Raph & Mikey. It contributes nothing on an empty board, though.",
+   "mana_cost": "{2}{R}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Summon: Kujata",
+   "jobs": [
+    "Hasty 7-power trampler",
+    "Removal of up to two small creatures",
+    "Makes blockers unable to block",
+    "Card filtering and direct damage"
+   ],
+   "solves_or_advances": "Advances the stompy plan with a power-4+ body that triggers Fanatic and the draw enchantments. It also kills mana dorks or utility creatures and removes blockers before the alpha strike.",
+   "cost_fit": "MV 6, discounted to 4 by Goreclaw. That is a reasonable top-end slot.",
+   "intangibles": "Flexible. It answers small boards and pressures the table immediately.",
+   "best_case": "Discounted on turn 5, it kills two dorks and swings for 7. Next turn it stops three blockers for the team alpha strike, then loots a fatty for 6+ damage to each opponent.",
+   "most_common_case": "A hasty 7-damage hit plus 3 damage to one or two creatures, then it gets removed or sacrificed after chapter III.",
+   "worst_case": "Stuck in hand at 6 mana with no Goreclaw, or the 3-damage chapter has no good targets against large boards.",
+   "expected_value": 6,
+   "attention": "Moderate. It is temporary anyway, so removal spent on it is mostly a fair trade.",
+   "marginal_value": "It overlaps with other 6-drops, but its combination of removal and blocker denial is unique. A plain fatty would lose that interaction.",
+   "verdict": "playable",
+   "reasoning": "A Goreclaw-discounted hasty 7/5 trampler that also removes small creatures and stops three blockers. It pulls double duty as threat and interaction, but the saga sacrifice limits its staying power.",
+   "mana_cost": "{5}{R}",
+   "mv": 6.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Slash, Reptile Rampager",
+   "jobs": [
+    "Legend for the Bond",
+    "Power-4+ body",
+    "Incremental damage per creature entering",
+    "Token generation on attack"
+   ],
+   "solves_or_advances": "Advances threat density and Bond enablement. Every creature entering deals 2 damage to each opponent, and that includes Raph & Mikey's attack hits and the Titan's Rhino token.",
+   "cost_fit": "MV 5, discounted to 3 by Goreclaw. It sits in the dense 4-5 band that discover 5 should find.",
+   "intangibles": "Its pinging adds a clock that pressures all three opponents at once.",
+   "best_case": "Several creatures entering per turn means 6-8 damage per opponent on top of combat, closing games without a full alpha strike.",
+   "most_common_case": "2-6 damage per opponent over a few turns plus a 7/5 attacker making 2/2 tokens.",
+   "worst_case": "A vanilla-ish 7/5 with no haste that dies before attacking.",
+   "expected_value": 6,
+   "attention": "High once it starts pinging. It is fragile to removal but doesn't cost a card to rebuild.",
+   "marginal_value": "Replaceable by another fatty, but its table-wide damage and legend status make it more than filler.",
+   "verdict": "playable",
+   "reasoning": "It is a discounted 7-power legend that keeps the Bond live and converts each creature entry into 2 damage to each opponent, which pairs well with Raph & Mikey.",
+   "mana_cost": "{3}{R}{R}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Rockfall Vale",
+   "jobs": [
+    "Mana base: dual-color source",
+    "Fixing for R and G"
+   ],
+   "solves_or_advances": "Solves the mana-base requirement by giving both colors from one land drop.",
+   "cost_fit": "Enters tapped only on turns 1-2; from turn 3 on it is an untapped dual, which is when the deck is casting a legend plus the Bond.",
+   "intangibles": "None; a quiet land.",
+   "best_case": "Played turn 3 or later untapped, it fixes RG for Bond plus a cheap legend.",
+   "most_common_case": "An untapped dual most of the game that occasionally costs an early tempo point.",
+   "worst_case": "Turn-1 or turn-2 drop that enters tapped and delays a dork or Utopia Sprawl.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "Replaceable by a basic or another dual with a small loss in color consistency.",
+   "verdict": "playable",
+   "reasoning": "A two-color deck with heavy R and G pips benefits from duals. The tapped clause only matters on the turns where the deck mostly wants a dork drop anyway.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Fabled Passage",
+   "jobs": [
+    "Mana base: fetches either basic",
+    "Fixing"
+   ],
+   "solves_or_advances": "Solves mana: finds the missing basic color.",
+   "cost_fit": "Enters tapped early but untaps once you have four lands; it is still a land drop of either color.",
+   "intangibles": "Light deck thinning.",
+   "best_case": "A turn-1 fetch for a Forest so Utopia Sprawl lands on turn 2.",
+   "most_common_case": "A tapped-early fixer that finds whichever basic is needed.",
+   "worst_case": "Enters tapped on turn 2 and costs the curve-out turn.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "A basic or another dual covers this slot with a minor fixing loss.",
+   "verdict": "playable",
+   "reasoning": "It reliably fixes both colors and feeds Sprawl a Forest, but the early tapped fetch is slower than Foothills.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Raging Ravine",
+   "jobs": [
+    "Mana base: RG dual",
+    "Wipe-resilient threat (manland)"
+   ],
+   "solves_or_advances": "Solves fixing and adds a creature that survives sorcery-speed board wipes.",
+   "cost_fit": "Always enters tapped, but the 4-mana activation is affordable late, when the deck has excess mana.",
+   "intangibles": "A threat that dodges wraths and keeps pressure on after a sweeper.",
+   "best_case": "After a wipe it attacks repeatedly, growing each swing; it also gets pumped by Craterhoof.",
+   "most_common_case": "A tapped dual that occasionally animates as a 4/4+ attacker late.",
+   "worst_case": "An early tapped land that delays the curve.",
+   "expected_value": 6,
+   "attention": "Low.",
+   "marginal_value": "A modest loss of fixing and post-wipe pressure.",
+   "verdict": "playable",
+   "reasoning": "Dual fixing plus a wrath-proof body fits the resilience requirement, offset by always entering tapped in a tempo-sensitive curve.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Bridgeworks Battle // Tanglespan Bridgeworks",
+   "jobs": [
+    "Creature removal (fight with +2/+2)",
+    "Land drop (MDFC, optionally untapped)",
+    "Combat trick / pump"
+   ],
+   "solves_or_advances": "Solves interaction: a fight with a pump makes even mid-size bodies win, and the back face is a land.",
+   "cost_fit": "MV 3 sorcery; the back face can enter untapped for 3 life, which suits the early curve.",
+   "intangibles": "Discover 3+ can hit the front face for a free fight.",
+   "best_case": "A free discover cast kills a blocker, or the pump turns a 4-power body into a one-sided kill.",
+   "most_common_case": "Kills an opposing creature, or plays as an untapped Forest.",
+   "worst_case": "An untapped Forest for 3 life.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "Slightly worse than Stump Stomp, because it is a sorcery fight that risks your creature; still a solid flex slot.",
+   "verdict": "playable",
+   "reasoning": "Removal that doubles as an untapped land is efficient, though the two-sided fight and sorcery speed rank it below the bite and instant options.",
+   "mana_cost": "",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Zilortha, Strength Incarnate",
+   "jobs": [
+    "Legend that enables the Bond",
+    "Power-7 trampler that turns on Bugenhagen and power-4 draw triggers",
+    "Large discount for Ghalta and The Skullspore Nexus",
+    "Makes fight damage less lethal to its own big-power side"
+   ],
+   "solves_or_advances": "Advances the plan: a 7-power trampling legend at MV 5 that switches on the deck's power-keyed payoffs and satisfies the Bond's legend requirement.",
+   "cost_fit": "Good. It sits in the dense MV 4-5 band, is a discover-5 hit and can be cast on turn 4-5 off ramp.",
+   "intangibles": "Its static makes the deck's high-power, low-toughness creatures hard to kill with damage. Fight spells and blocks become lopsided, so opponents stop blocking profitably.",
+   "best_case": "Lands on turn 4. Bugenhagen draws every upkeep, Ghalta and Nexus come down nearly free, and fatties trade up in combat and fights without dying.",
+   "most_common_case": "A 7/3 trampler that draws a card through Garruk's Uprising or Elemental Bond, discounts Ghalta, and counts as a legend for recasting the Bond.",
+   "worst_case": "Stuck in hand on a mana-light draw, or a fragile 7/3 that dies to any spot removal.",
+   "expected_value": 6,
+   "attention": "Moderate. It is an obvious attacker and dies to every removal spell, but it does not anchor the engine.",
+   "marginal_value": "Losing it costs one of the cleaner MV 5 legends that also has 7 power. A generic 5-drop fatty could take the slot but would not enable the Bond.",
+   "verdict": "playable",
+   "reasoning": "It fills three slots at once: a legend for the Bond, 7 power for Bugenhagen and the Ghalta/Nexus discounts, and a trampling threat. Its static is a mild bonus rather than the reason to play it.",
+   "mana_cost": "{3}{R}{G}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "The Skullspore Nexus",
+   "jobs": [
+    "Rebuilds after a wipe with tokens sized to the total power that died",
+    "Doubles a creature's power for lethal or for Selvala and Fanatic mana",
+    "Deters wipes"
+   ],
+   "solves_or_advances": "Solves resilience: a sweeper becomes one huge Fungus Dinosaur. The doubling ability adds reach to combat.",
+   "cost_fit": "Its cost reduction applies only to itself. With a 6+ power creature on board it costs just {G}{G}, but it is clunky without one. At MV 8 it is out of reach for discover.",
+   "intangibles": "A rattlesnake: wiping your board hands you a giant token, so opponents hold their sweepers.",
+   "best_case": "Costs {G}{G} on turn 4-5. After a wipe it returns a 25+ power token, and the doubling ability adds 8+ damage on the lethal swing.",
+   "most_common_case": "Comes down cheap behind a fatty. It doubles an attacker's power each turn and insures against one wipe.",
+   "worst_case": "Uncastable in hand when no large creature is on board.",
+   "expected_value": 6,
+   "attention": "Moderate. It is an artifact, so artifact removal hits it, but the threat it poses is indirect.",
+   "marginal_value": "It is the deck's best wipe insurance that is not a creature. Without it the deck leans on Return of the Wildspeaker and Bond recasts.",
+   "verdict": "playable",
+   "reasoning": "It covers the resilience requirement and the cost reduction almost always makes it cheap here. However, it is not a legend for the Bond and does nothing to advance the board on an empty field.",
+   "mana_cost": "{6}{G}{G}",
+   "mv": 8.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Verdant Kraken",
+   "jobs": [
+    "Explosive ramp",
+    "Wide 3/3 bodies for Craterhoof",
+    "Rebuilds after a wipe"
+   ],
+   "solves_or_advances": "Advances the plan by flooding the board: it makes a 3/3 mana land every upkeep, four per round.",
+   "cost_fit": "Heavy at MV 7, but Goreclaw and Radagast discount it, and it is a discover-7 hit when Myth Unbound is not in play.",
+   "intangibles": "It keeps generating bodies after a single removal or wipe that misses some tokens.",
+   "best_case": "Lands on turn 5-6, makes four mana creatures before your next turn, and sets up a lethal Craterhoof.",
+   "most_common_case": "Makes 2-4 tokens before it is answered, which ramps and widens the board.",
+   "worst_case": "Stuck in hand at 7 mana on a slow draw.",
+   "expected_value": 6,
+   "attention": "High. Opponents see the snowball and target it quickly.",
+   "marginal_value": "Replaceable by another top-end threat, but it is the deck's best Craterhoof enabler.",
+   "verdict": "playable",
+   "reasoning": "It produces about four bodies per round that ramp and widen the board for Craterhoof, though the 3/3 tokens do not trigger the power-4 payoffs. Its MV 7 cost keeps it at playable.",
+   "mana_cost": "{4}{G}{G}{G}",
+   "mv": 7.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Shamanic Revelation",
+   "jobs": [
+    "Card advantage (burst)",
+    "Lifegain vs aggro"
+   ],
+   "solves_or_advances": "Refuels the hand when the board is wide. Ferocious life gain is a bonus with many power-4 bodies.",
+   "cost_fit": "MV5 sorcery, competing with fatties in the dense MV4-5 band.",
+   "intangibles": "A large life swing can stabilize against aggressive tables.",
+   "best_case": "With 5-6 creatures out it draws 5-6 and gains 16+ life.",
+   "most_common_case": "Draws 3 and gains 8 on a mid board.",
+   "worst_case": "After a sweeper it draws 0-1 and is dead in hand.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "The deck already has well-covered draw. It is replaceable by another engine but is a solid burst.",
+   "verdict": "playable",
+   "reasoning": "It scales with the creature board the deck builds, but it is weakest after a wipe, which is exactly when refuel matters, and the draw slot is already well stocked.",
+   "mana_cost": "{3}{G}{G}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Colossal Majesty",
+   "jobs": [
+    "Card advantage (repeatable engine)"
+   ],
+   "solves_or_advances": "Advances the draw engine: one card every upkeep while a power-4 creature is on board, and the enchantment survives creature wipes.",
+   "cost_fit": "MV3 fits the MV3 draw-engine band and is a plausible discover-3 hit.",
+   "intangibles": "Low profile, so it rarely draws removal.",
+   "best_case": "Turn 3, then draws 4-6 cards over the game.",
+   "most_common_case": "Draws 2-4 cards, pausing after wipes until a fatty returns.",
+   "worst_case": "No power-4 creature, so it draws nothing.",
+   "expected_value": 6,
+   "attention": "Low.",
+   "marginal_value": "Draw is well covered, so it is redundant with Elemental Bond and Garruk's Uprising, but it is still steady value.",
+   "verdict": "playable",
+   "reasoning": "A reliable MV3 upkeep draw keyed to the same power-4 condition the deck naturally meets, but it is redundant with the existing engines rather than essential.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Skyshroud Claim",
+   "jobs": [
+    "Land ramp (two lands untapped)",
+    "Thins the deck"
+   ],
+   "solves_or_advances": "Solves mana. It puts two Forest cards onto the battlefield untapped, including typed duals such as Stomping Ground, so it nets mana the same turn.",
+   "cost_fit": "MV 4 is late for ramp against a turn-2/turn-4 target. Even so, it jumps from 4 to 7 mana in time for a Ghalta or Craterhoof.",
+   "intangibles": "Durable mana that survives creature wipes, unlike dorks.",
+   "best_case": "Turn 4 Claim fetching two typed duals, then cast the Bond or a 3-drop with the leftover mana, and hold 7+ mana on turn 5.",
+   "most_common_case": "Fixes colors and enables the 6-8 MV finishers a turn early.",
+   "worst_case": "A dead-ish draw late in the game when the deck needs threats instead of lands.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "The deck already has Selvala and Fanatic for big mana, so a cheaper ramp piece or a dork could replace it with little loss.",
+   "verdict": "playable",
+   "reasoning": "Two untapped lands are wipe-proof ramp toward the 7-8 MV finishers. Its MV 4 cost misses the early-ramp window the curve prioritizes.",
+   "mana_cost": "{3}{G}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Yavimaya, Cradle of Growth",
+   "jobs": [
+    "Turns every land into a Forest",
+    "Green fixing",
+    "Utopia Sprawl enabler"
+   ],
+   "solves_or_advances": "Solves fixing. Every land, including colorless utility lands, taps for {G}, and Utopia Sprawl can go on any land.",
+   "cost_fit": "An untapped land with no cost.",
+   "intangibles": "It also makes opponents' lands Forests, which can help them, though this rarely matters. It is a legendary land, so it does not enable the Bond.",
+   "best_case": "Turns utility and colorless lands into green sources and lets Utopia Sprawl go down on turn 1 on any land.",
+   "most_common_case": "A Forest-plus that smooths green mana.",
+   "worst_case": "An extra green source the deck didn't need.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "It is a minor upgrade over a basic Forest.",
+   "verdict": "playable",
+   "reasoning": "Making every land a Forest guarantees green from colorless utility lands and Sprawl targets at no deckbuilding cost. It does nothing for library searches such as Skyshroud Claim.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Genesis Storm",
+   "jobs": [
+    "Rebuild after a wipe",
+    "Threat deployment",
+    "Commander synergy"
+   ],
+   "solves_or_advances": "Advances rebuild and threat density. The cast trigger adds one copy per Bond cast from the command zone, so after two Bond casts it puts three free nonland permanents onto the battlefield.",
+   "cost_fit": "Six mana is steep, but it sits in the rebuild/payoff tier the curve reserves for MV 6+. It is weak if cast before the Bond has been cast.",
+   "intangibles": "Each copy can flip Craterhoof or Terror of the Peaks, so it can end games out of nowhere. The copies are not cast, so they do not trigger cast-based draw.",
+   "best_case": "Late game after two or three Bond casts, it puts three or four permanents onto the battlefield, including a Hoof or Ghalta, and wins on the spot.",
+   "most_common_case": "With one or two prior Bond casts, it deploys two or three random permanents, usually fatties, dorks or draw enchantments, for six mana.",
+   "worst_case": "Stuck in hand early, or cast with zero Bond casts for a single random permanent at six mana.",
+   "expected_value": 5,
+   "attention": "Moderate; the sudden board jump is visible, but the spell itself resolves before anyone reacts to its output.",
+   "marginal_value": "The deck loses one of its few dedicated multi-permanent rebuild spells. A plain fatty could replace it, but would not refill after a wipe.",
+   "verdict": "playable",
+   "reasoning": "It scales directly with how often the Bond has been cast, giving two to four free permanents late, which is a real post-wipe refill. Its floor at six mana with no copies keeps it from strong.",
+   "mana_cost": "{4}{G}{G}",
+   "mv": 6.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Exotic Orchard",
+   "jobs": [
+    "Untapped dual (conditional)"
+   ],
+   "solves_or_advances": "Solves fixing in most four-player pods.",
+   "cost_fit": "Enters untapped.",
+   "intangibles": "None.",
+   "best_case": "Any color untapped.",
+   "most_common_case": "Taps for red or green, since opponents usually have one of them.",
+   "worst_case": "Opponents' lands give no red or green, or it is the opening land.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "About equal to a basic.",
+   "verdict": "playable",
+   "reasoning": "It is usually an untapped dual in multiplayer, but opponents' lands can leave it unable to make red or green, so it ranks below true duals.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Karplusan Forest",
+   "jobs": [
+    "Untapped dual"
+   ],
+   "solves_or_advances": "Solves fixing with an untapped red or green source.",
+   "cost_fit": "Always untapped. The pings are minor.",
+   "intangibles": "None.",
+   "best_case": "Turn-1 untapped color for a dork.",
+   "most_common_case": "An untapped dual for occasional 1 damage.",
+   "worst_case": "Accumulated chip damage.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Slight upgrade over a basic.",
+   "verdict": "playable",
+   "reasoning": "It is always untapped and fixes both colors, which suits the early curve. Its lack of basic land types is the only downside.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Cinder Glade",
+   "jobs": [
+    "Dual land",
+    "Fetchable Mountain Forest"
+   ],
+   "solves_or_advances": "Solves fixing. It can be fetched and enables Utopia Sprawl.",
+   "cost_fit": "Tapped early unless you control two basics, so it is often untapped from turn 3 onward.",
+   "intangibles": "Its land types matter for Utopia Sprawl, Rootbound Crag and fetches.",
+   "best_case": "Untapped dual from turn 3 onward.",
+   "most_common_case": "Tapped if drawn early, untapped later.",
+   "worst_case": "Tapped on turn 2, delaying the 3-mana target.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Comparable to a basic.",
+   "verdict": "playable",
+   "reasoning": "Its land types support Sprawl and the fetches, but it often enters tapped on the early turns the curve targets.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ornithopter of Paradise",
+   "jobs": [
+    "Ramp (any-color dork)",
+    "Color fixing",
+    "Chump-blocks fliers"
+   ],
+   "solves_or_advances": "Solves the thin MV 1-2 ramp slot: on turn 3 it makes four mana, enough for a cheap legend plus mana toward the Bond.",
+   "cost_fit": "Fine at MV 2 and colorless, so it is castable off any land or Sol Ring. It does nothing to switch on the power-4 engines.",
+   "intangibles": "A flying 0/2 can block an early evasive attacker. It stays in play and repeats that every turn.",
+   "best_case": "Turn-2 dork leads to a turn-3 legend plus the Bond, or Goreclaw on turn 3, and it later chumps a flying commander.",
+   "most_common_case": "A plain mana dork that fixes red for Ruby, Radha or Chaos Warp and accelerates by one turn.",
+   "worst_case": "Drawn on turn 7+ as a 0/2 that adds one mana to an already-developed board.",
+   "expected_value": 5,
+   "attention": "None; nobody spends removal on it, and it dies to any sweeper like every dork.",
+   "marginal_value": "Interchangeable with other 2-mana dorks. Its edge over Bloom Tender or Sanctum Weaver is guaranteed any-color mana and the flying blocker.",
+   "verdict": "playable",
+   "reasoning": "The deck needs 8+ ramp pieces at MV 1-2, and this reliable any-color dork fills one. It is replaceable but the flying-blocker side job keeps it above generic dorks.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Bloom Tender",
+   "jobs": [
+    "Ramp",
+    "Color fixing (R/G)"
+   ],
+   "solves_or_advances": "Fills the early dork gap. It taps for G on its own, and for RG once any red permanent is out (Ruby, Radha, Ragavan, Birgi, Utopia Sprawl naming red does not count since that is mana, not a permanent color).",
+   "cost_fit": "MV 2 on curve. It only produces two mana after a red permanent lands, which is usually turn 2-3 at the earliest.",
+   "intangibles": "Low profile; it reads like a single-mana elf to most opponents.",
+   "best_case": "With a red legend out it taps for two, enabling a turn-3 five-drop or a legend plus the Bond on turn 3.",
+   "most_common_case": "Taps for G on turn 3, then for RG from turn 4 onward.",
+   "worst_case": "A 1/1 that taps for one green when the hand has no red permanents.",
+   "expected_value": 5,
+   "attention": "Minimal; it dies to sweepers with the rest of the board.",
+   "marginal_value": "Roughly equal to Ornithopter. In a two-color deck the vivid ceiling is two, so it is a modest upgrade over a basic elf.",
+   "verdict": "playable",
+   "reasoning": "In R/G its ceiling is two mana, and it reaches that because red legends are common in this list. That makes it a solid but unspectacular 2-drop accelerant.",
+   "mana_cost": "{1}{G}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Lotus Cobra",
+   "jobs": [
+    "Ramp (burst)",
+    "Color fixing"
+   ],
+   "solves_or_advances": "Turns each land drop into extra mana, and fetches into two triggers. That front-loads mana toward the 5-6 by turn 4 target.",
+   "cost_fit": "MV 2, but it needs land drops to keep paying off. In the late game, when the deck has 6+ lands, it adds little.",
+   "intangibles": "It can fuel explosive turns: a turn-3 land plus fetch makes five or six mana for Goreclaw plus a threat.",
+   "best_case": "Turn-2 Cobra into a turn-3 fetch gives five mana: a legend plus the Bond, or a hard-cast 5-drop.",
+   "most_common_case": "About one extra mana per turn during turns 3-5, and only on the turn a land is played.",
+   "worst_case": "A 2/1 drawn after land drops have stopped, adding nothing.",
+   "expected_value": 5,
+   "attention": "A known ramp threat, but rarely targeted; it dies to sweepers.",
+   "marginal_value": "Higher ceiling than plain dorks but less consistent, because it only produces mana when you play a land.",
+   "verdict": "playable",
+   "reasoning": "It accelerates on the turns that matter most (3-4) when backed by fetches, but it depends on land drops and so is less consistent than a tap dork.",
+   "mana_cost": "{1}{G}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Sanctum Weaver",
+   "jobs": [
+    "Ramp",
+    "Enchantment synergy"
+   ],
+   "solves_or_advances": "Taps for one per enchantment. It counts itself, Utopia Sprawl, Garruk's Uprising, Elemental Bond, Rhythm of the Wild and Sneak Attack, so it scales as the draw engines land.",
+   "cost_fit": "MV 2. It makes one mana on turn 3 and usually two or three by turns 4-5.",
+   "intangibles": "It rewards the deck's enchantment-based draw engines, which also survive creature wipes.",
+   "best_case": "With Sprawl and Uprising out it taps for three on turn 4, which means Craterhoof on turn 5.",
+   "most_common_case": "Taps for two by midgame.",
+   "worst_case": "A 0/2 that taps for one when no enchantments are drawn.",
+   "expected_value": 5,
+   "attention": "Low.",
+   "marginal_value": "Its ceiling is higher than a plain dork, but it depends on drawing the enchantments.",
+   "verdict": "playable",
+   "reasoning": "The deck runs enough enchantments (Sprawl, Uprising, Elemental Bond, Rhythm, Sneak Attack) that Weaver usually taps for two or more. It is a decent scaling 2-drop.",
+   "mana_cost": "{1}{G}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Bolt Bend",
+   "jobs": [
+    "Protection (instant speed)",
+    "Interaction (redirect removal)"
+   ],
+   "solves_or_advances": "Solves engine protection: for {R} with a power-4 creature out, it redirects a single-target removal spell or ability aimed at Goreclaw, a draw engine or a finisher, at instant speed.",
+   "cost_fit": "Effectively MV1 in this deck, since a power-4 creature is almost always on board when it matters.",
+   "intangibles": "Held open for one red mana, it makes opponents' targeted removal backfire or fizzle.",
+   "best_case": "Redirects a Swords or Chaos Warp onto an opponent's threat.",
+   "most_common_case": "Saves one key creature from spot removal.",
+   "worst_case": "No single-target spell to bend, or the threat is a sweeper, so it sits in hand.",
+   "expected_value": 5,
+   "attention": "None until revealed.",
+   "marginal_value": "The deck has little protection, so it would be missed somewhat, but a Heroic Intervention-style card would serve a similar role.",
+   "verdict": "playable",
+   "reasoning": "The power-4 discount makes it a one-mana instant answer to spot removal on the engine, but it does nothing against the board wipes this deck fears most.",
+   "mana_cost": "{3}{R}",
+   "mv": 4.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Myriad Landscape",
+   "jobs": [
+    "Land ramp",
+    "Deck thinning"
+   ],
+   "solves_or_advances": "Advances mana modestly. It sacrifices to fetch two basics of the same type, which nets one extra land.",
+   "cost_fit": "Enters tapped and needs another {2} to activate, which is slow against the turn-2 three-mana goal.",
+   "intangibles": "Provides Forests for Utopia Sprawl.",
+   "best_case": "Played turn 1 and cracked on turn 3, leaving 5 lands on turn 4.",
+   "most_common_case": "Nets one extra land around turn 4-5 at the cost of tempo.",
+   "worst_case": "A tapped land that costs mana to use when the deck wants to curve out.",
+   "expected_value": 4,
+   "attention": "None.",
+   "marginal_value": "An untapped dual or a cheap dork would serve the early curve better.",
+   "verdict": "fringe",
+   "reasoning": "The +1 land comes too slowly for a deck targeting 3 mana on turn 2, and the entry tap and activation cost hurt the curve.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Harmonize",
+   "jobs": [
+    "Card advantage"
+   ],
+   "solves_or_advances": "Solves card advantage with a flat draw-3, but the deck already has many repeatable and scaling draw sources.",
+   "cost_fit": "Mediocre. At MV 4 it competes with Goreclaw, Fanatic and other engine pieces on the key turn.",
+   "intangibles": "None. It is a sorcery with no board impact.",
+   "best_case": "Drawing three cards on turn 4-5 finds a finisher and lands.",
+   "most_common_case": "A tempo-negative draw-3 cast on a turn where the deck would rather develop a threat.",
+   "worst_case": "It is cast instead of deploying a body and leaves you behind on board.",
+   "expected_value": 4,
+   "attention": "None.",
+   "marginal_value": "Low. Return of the Wildspeaker, Up the Beanstalk and the power-4 draw engines all outperform it, so a ramp piece or threat would serve the slot better.",
+   "verdict": "fringe",
+   "reasoning": "A fixed draw-3 with no board presence is redundant in a deck that already draws 1+ per fatty and has scaling burst draw, and the MV 4 band is better filled by Bond-discoverable threats.",
+   "mana_cost": "{2}{G}{G}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Polyraptor",
+   "jobs": [
+    "Threat",
+    "Late-game combo with Terror of the Peaks"
+   ],
+   "solves_or_advances": "Advances the plan with a large threat. With Terror of the Peaks on board, each new copy triggers Terror to deal 5 damage, which can target another Polyraptor to make another copy. Once you have enough copies, aim the 5-damage triggers at opponents for an arbitrarily large board and lethal damage.",
+   "cost_fit": "Poor. At MV 8 it is discounted only by Goreclaw. Ghalta the Unstoppable reduces only itself.",
+   "intangibles": "Copies multiply off fight spells, Domri's \u22122 and Chandra's Ignition, and opponents avoid damaging it.",
+   "best_case": "Polyraptor plus Terror of the Peaks wins on the spot: an arbitrarily large board of 5/5s and repeated 5-damage pings at opponents.",
+   "most_common_case": "An 8-mana 5/5 that makes one or two copies through fights. That is underwhelming next to the deck's 7-12 power tramplers.",
+   "worst_case": "Stuck in hand at 8 mana, or exiled before it copies.",
+   "expected_value": 4,
+   "attention": "High once it lands, especially alongside Terror.",
+   "marginal_value": "Low-medium. A trampling fatty or another ramp piece would usually do more. The combo is a Bracket 3-legal late-game line, but it needs a specific 13+ mana two-card pairing.",
+   "verdict": "fringe",
+   "reasoning": "Without trample or a cheap way to deal it damage, it is an overcosted 5/5. Its Terror of the Peaks combo is real but too narrow and expensive to justify the slot over the deck's consistent stompers.",
+   "mana_cost": "{6}{G}{G}",
+   "mv": 8.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Gruul Turf",
+   "jobs": [
+    "Dual land",
+    "Extra mana (2 mana from one land)"
+   ],
+   "solves_or_advances": "Solves mana, netting an extra mana later, but it slows the early turns.",
+   "cost_fit": "Enters tapped and bounces a land, which hurts the turn-2 3-mana target.",
+   "intangibles": "It can re-buy a utility land or a used landfall land.",
+   "best_case": "Played on turn 3 or later, it provides 2 colored mana from one land slot.",
+   "most_common_case": "A tempo-negative dual that becomes a fine land later.",
+   "worst_case": "Played early, it loses a turn's tempo, or with no land to bounce it is a liability.",
+   "expected_value": 4,
+   "attention": "None.",
+   "marginal_value": "Slightly worse than an untapped dual for this fast curve.",
+   "verdict": "fringe",
+   "reasoning": "The tapped entry plus bounce clashes with the turn-2-to-3 tempo the deck needs. It only gains value later, when lands matter less.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Mossfire Valley",
+   "jobs": [
+    "Mana base: filter for RG"
+   ],
+   "solves_or_advances": "Fixes double pips but needs another mana source to use.",
+   "cost_fit": "Untapped but cannot make colored mana alone; poor on turn 1.",
+   "intangibles": "None.",
+   "best_case": "Turns a colorless Sol Ring mana into {R}{G}.",
+   "most_common_case": "A fixer that works once two other sources exist.",
+   "worst_case": "An opening land that cannot cast a turn-1 dork or Sprawl.",
+   "expected_value": 4,
+   "attention": "None.",
+   "marginal_value": "A basic or dual is about as good; little lost.",
+   "verdict": "fringe",
+   "reasoning": "A filter land fails the turn-1 dork/Sprawl plan the deck relies on. Its fixing is only marginally better than a basic in a two-color deck.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Training Compound",
+   "jobs": [
+    "Land that taps for red or green when a basic land is in play"
+   ],
+   "solves_or_advances": "Mana base fixing only. It grants no haste.",
+   "cost_fit": "A free land slot that enters untapped.",
+   "intangibles": "None.",
+   "best_case": "An untapped dual land on turn 1 or 2.",
+   "most_common_case": "Taps for red or green, because the deck runs basics.",
+   "worst_case": "Colorless on an opening hand with only nonbasic lands.",
+   "expected_value": 4,
+   "attention": "None.",
+   "marginal_value": "Interchangeable with a basic or another dual land.",
+   "verdict": "fringe",
+   "reasoning": "It is a marginal dual land whose basic-land condition is usually met. It does not provide the haste the plan assumed, so its value is purely fixing.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Azusa, Lost but Seeking",
+   "jobs": [
+    "Commander enablement (MV 3 legend)",
+    "Ramp (extra land drops)"
+   ],
+   "solves_or_advances": "A three-mana legend for the Bond that ramps only when lands are in hand.",
+   "cost_fit": "MV 3 crowds the band holding draw engines. The extra land drops need a hand full of lands, which the draw engines partly provide.",
+   "intangibles": "Low threat profile.",
+   "best_case": "Lands two extra lands off a full hand and refuels from Uprising, jumping toward the Craterhoof turn.",
+   "most_common_case": "One extra land over a couple of turns while serving as a legend.",
+   "worst_case": "A 1/2 with an empty hand of lands.",
+   "expected_value": 4,
+   "attention": "None.",
+   "marginal_value": "Its ramp is inconsistent, and cheap legends that also do more (Selvala, Radha) are better.",
+   "verdict": "fringe",
+   "reasoning": "It counts as a cheap legend for the Bond, but its ramp needs surplus lands in hand, which this deck rarely has early. That makes it the weakest of the MV 3 legends.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
+   "jobs": [
+    "Commander enablement (MV 3 legend)",
+    "Ramp (R per spell, including free discover casts)"
+   ],
+   "solves_or_advances": "A legend for the Bond that adds R per spell cast, including the free spell the Bond discovers.",
+   "cost_fit": "MV 3. It makes red only, while most of the deck's fatties demand green.",
+   "intangibles": "The boast clause is irrelevant here. The Harnfel back face is a 6-mana impulse-draw outlet.",
+   "best_case": "Casting the Bond plus the discovered spell refunds RR to chain into another threat.",
+   "most_common_case": "About one extra red mana per turn, plus serving as a legend.",
+   "worst_case": "A 3-mana 3/3 adding red the deck cannot use for green costs.",
+   "expected_value": 4,
+   "attention": "Low.",
+   "marginal_value": "A replaceable MV 3 legend; Selvala and Radha do more for this deck.",
+   "verdict": "fringe",
+   "reasoning": "It enables the Bond and adds some mana, but the deck casts only one or two spells per turn and its costs are green-heavy, so its red-only mana adds little.",
+   "mana_cost": "",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Marwyn, the Nurturer",
+   "jobs": [
+    "Ramp (mana dork)",
+    "Commander enablement (MV3 legend)"
+   ],
+   "solves_or_advances": "Partly. With few Elves in the deck she stays near 1 power and taps for a single {G}.",
+   "cost_fit": "MV3 for one mana is a poor rate, though it does enable the Bond.",
+   "intangibles": "Rishkar's counter can make her tap for 2.",
+   "best_case": "Grows with a counter or two and taps for 2-3 mana.",
+   "most_common_case": "A 1/1 legend that taps for {G}.",
+   "worst_case": "A 3-mana 1/1 that dies to any ping.",
+   "expected_value": 4,
+   "attention": "Low.",
+   "marginal_value": "Small. Loot and Rishkar cover the same role better.",
+   "verdict": "fringe",
+   "reasoning": "Without an Elf count she is an overpriced one-mana dork. She is acceptable only as a backup ramp legend.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Arena",
+   "jobs": [
+    "Repeatable fight removal on a land",
+    "Hexhaven trigger enabler"
+   ],
+   "solves_or_advances": "Partly solves interaction: a repeatable fight. However, the opponent picks which of their creatures fights, so it rarely hits the creature that matters.",
+   "cost_fit": "A colorless land that costs a colored source in a deck with GGGG and RG demands. The {3} activation competes with casting fatties.",
+   "intangibles": "Lets the deck pick off small utility creatures each turn, and it pairs with Hexhaven Invigorator for ramp.",
+   "best_case": "Against a single-creature opponent it is a repeatable kill spell, and with Hexhaven it fetches lands every turn.",
+   "most_common_case": "The opponent offers a chump token or their least valuable creature, so it acts as an expensive token remover.",
+   "worst_case": "A colorless land that hurts the colored mana with no worthwhile target.",
+   "expected_value": 3,
+   "attention": "Low.",
+   "marginal_value": "A basic Forest or a dual land would improve the mana more than Arena's choice-limited fight improves interaction.",
+   "verdict": "fringe",
+   "reasoning": "The opponent chooses which creature fights, so it cannot answer the engine or threat that matters. It also costs a colored source in a deck with heavy color demands.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Kodama of the West Tree",
+   "jobs": [
+    "Commander enablement (MV3 legend)",
+    "Flyer defense (reach)",
+    "Conditional ramp"
+   ],
+   "solves_or_advances": "Only marginally. Trample and the land search apply solely to modified creatures, and this deck runs few counters, Equipment or Auras, so most fatties gain nothing.",
+   "cost_fit": "MV3 is fine, but the payoff needs a modified creature that also connects in combat.",
+   "intangibles": "A 3/3 reach body blocks small fliers, and it enables the Bond.",
+   "best_case": "Paired with Rishkar counters, the modified fatties gain trample and fetch a land each hit.",
+   "most_common_case": "A vanilla 3/3 reach legend that enables the Bond.",
+   "worst_case": "A 3-power body with no modified creatures, adding nothing to the engine.",
+   "expected_value": 3,
+   "attention": "Minimal.",
+   "marginal_value": "The deck loses little. Any ramp legend or dork does more.",
+   "verdict": "fringe",
+   "reasoning": "Its text keys off modified creatures, which this big-power deck barely has. It plays as a 3/3 reach legend whose only real job is enabling the Bond.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Captain Lannery Storm",
+   "jobs": [
+    "Commander enablement (MV3 legend)",
+    "Conditional ramp (Treasure on attack)"
+   ],
+   "solves_or_advances": "Weakly. She needs to attack as a 2/2 to make a Treasure, and that is unsafe past turn 3.",
+   "cost_fit": "MV3 with haste, so it makes one Treasure immediately, but the ongoing value relies on attacking.",
+   "intangibles": "The Treasure can fix colors, and she enables the Bond.",
+   "best_case": "Attacks on turn 3 for a Treasure, which enables a turn-4 Bond plus a 4-drop.",
+   "most_common_case": "One or two Treasures, then she stops attacking.",
+   "worst_case": "A 2/2 that cannot attack safely.",
+   "expected_value": 3,
+   "attention": "Low.",
+   "marginal_value": "Negligible. A real dork is more reliable.",
+   "verdict": "fringe",
+   "reasoning": "The attack-gated Treasure makes her an unreliable ramp legend compared with Rishkar or Loot, which ramp without risking combat.",
+   "mana_cost": "{2}{R}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Magda, Brazen Outlaw",
+   "jobs": [
+    "Commander enablement (MV2 legend)",
+    "Conditional ramp"
+   ],
+   "solves_or_advances": "Only as a cheap legend. Her Treasure trigger works only for Dwarves tapping, and she is the only Dwarf, so she must attack or tap as a 2/1.",
+   "cost_fit": "MV2 is the cheapest legend in the pool and enables a turn-3 Bond.",
+   "intangibles": "The five-Treasure tutor ability will essentially never activate.",
+   "best_case": "A turn-2 legend that makes one or two Treasures attacking early.",
+   "most_common_case": "A 2/1 that enables the Bond and dies to anything.",
+   "worst_case": "A 2/1 that cannot attack.",
+   "expected_value": 3,
+   "attention": "None.",
+   "marginal_value": "Minor. The deck has better cheap legends and dorks.",
+   "verdict": "fringe",
+   "reasoning": "With no Dwarf support she is a fragile 2/1 whose only real function is a cheap legend for the Bond.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Evolving Wilds",
+   "jobs": [
+    "Color fixing",
+    "Deck thinning"
+   ],
+   "solves_or_advances": "Solves color fixing slightly by fetching a basic Forest or Mountain tapped.",
+   "cost_fit": "A tempo loss because it enters tapped.",
+   "intangibles": "None of note.",
+   "best_case": "Finds the missing color early.",
+   "most_common_case": "A slow basic that enters tapped.",
+   "worst_case": "Delays a turn-2 play.",
+   "expected_value": 3,
+   "attention": "None.",
+   "marginal_value": "In a two-color deck it is barely better than a basic, and an untapped dual or a basic would replace it with no loss.",
+   "verdict": "cut",
+   "reasoning": "A tapped basic-fetcher costs tempo in a deck that wants turn-2 legends and turn-3 Bond, and two-color fixing is already easy here.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Molten-Core Maestro",
+   "jobs": [
+    "Ramp (conditional)",
+    "Cheap body"
+   ],
+   "solves_or_advances": "Barely. Opus counts only instants and sorceries the deck actually casts, and this deck runs few of them: the Bond, fight spells, Beast Within, Chaos Warp, Natural Order, Harmonize, Genesis Storm. Spells cast free through discover have 0 mana spent, so they never reach the 5-mana mana clause.",
+   "cost_fit": "MV 2 fits the thin early band. Its mana payoff, though, needs a 5+ mana instant or sorcery, which only a taxed Bond or Genesis Storm provides.",
+   "intangibles": "Menace makes it a slightly annoying early attacker, but it is a 2/2 that does not switch on any of the power-4 draw or mana engines.",
+   "best_case": "It grows to 4-5 power off a couple of early sorceries. A Bond recast with 5+ mana spent then adds 4-5 red, which chains straight into a fatty.",
+   "most_common_case": "A 2/2 or 3/3 menace that picks up a counter or two over the game and adds mana once, if ever.",
+   "worst_case": "A vanilla 2/2 drawn late that does nothing in a deck of 7-power creatures.",
+   "expected_value": 3,
+   "attention": "Low; nobody fears it, and it dies to any incidental removal or block.",
+   "marginal_value": "Cutting it loses almost nothing. A real MV 1-2 mana dork or a cheap legend fills the slot better and actually fixes the early-ramp gap.",
+   "verdict": "cut",
+   "reasoning": "Its opus is built for spell-heavy decks. Here it triggers maybe two or three times a game, and its mana half only fires off a taxed Bond cast, so it is a 2/2 in a deck that needs MV 1-2 ramp or legends.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Myth Unbound",
+   "jobs": [
+    "Card draw",
+    "Commander cost reduction"
+   ],
+   "solves_or_advances": "Partly. It draws a card each time the Bond resolves and goes back to the command zone. However, its mandatory discount lowers the mana spent and so shrinks the discover: recasts become 4 and 5 instead of 5 and 7.",
+   "cost_fit": "MV 3 competes with stronger draw engines like Bitter Work and Garruk's Uprising in a crowded band.",
+   "intangibles": "An unassuming enchantment that draws little attention.",
+   "best_case": "Played early, it nets three or four cards across repeated Bond casts while making each recast cheaper to fit alongside other spells.",
+   "most_common_case": "Draws one or two cards over a game and cuts the Bond's discover from 5/7 down to 4/5.",
+   "worst_case": "Drawn late, or with no legend to enable the Bond, it does nothing, and it actively denies the X=7 discover hits.",
+   "expected_value": 3,
+   "attention": "Very low.",
+   "marginal_value": "Cutting it restores the full-scale discover on recasts. A power-keyed draw engine or a ramp piece is better use of the slot.",
+   "verdict": "cut",
+   "reasoning": "The discount works against a commander whose only effect scales with mana spent, so it trades discover value for one card per cast. That is a poor exchange next to Bitter Work or Garruk's Uprising.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Reliquary Tower",
+   "jobs": [
+    "No maximum hand size with draw engines"
+   ],
+   "solves_or_advances": "Marginal; it prevents discarding to hand size when the draw enchantments overdraw.",
+   "cost_fit": "Untapped, but colorless in a deck with heavy RG pips.",
+   "intangibles": "None.",
+   "best_case": "Keeps an overflow hand from Garruk's Uprising and Elemental Bond draws.",
+   "most_common_case": "A colorless land that does nothing extra; the deck dumps its hand into the board anyway.",
+   "worst_case": "A colorless land that strands a {G}{G} or {R}{G} spell early.",
+   "expected_value": 3,
+   "attention": "None.",
+   "marginal_value": "A basic is better; the deck casts its draws fast enough that hand size rarely matters.",
+   "verdict": "cut",
+   "reasoning": "The draw engines feed a cost-reduced, mana-rich board that empties the hand, so the upside rarely occurs, while colorless mana hurts the two-color pips.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Peregrin Took",
+   "jobs": [
+    "Commander enablement (MV 3 legend)"
+   ],
+   "solves_or_advances": "It only advances the plan as a legend for the Bond. The deck makes very few tokens, so the Food and draw clauses rarely trigger.",
+   "cost_fit": "MV 3, competing with stronger three-drops.",
+   "intangibles": "None relevant.",
+   "best_case": "Doubles up the occasional Treasure or Rhino token into Food, and draws one card over several turns.",
+   "most_common_case": "A 2/3 legend whose only role is enabling the Bond.",
+   "worst_case": "A vanilla 2/3 that is outclassed by other cheap legends.",
+   "expected_value": 2,
+   "attention": "None.",
+   "marginal_value": "Any other legend or a dork is better in this slot.",
+   "verdict": "cut",
+   "reasoning": "Its Food-and-draw engine needs a steady token stream this stompy deck does not produce, leaving only a body that satisfies the Bond's legend requirement.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Jaheira, Friend of the Forest",
+   "jobs": [
+    "Commander enablement (MV3 legend)"
+   ],
+   "solves_or_advances": "Barely. The deck makes almost no tokens, so 'Tokens you control have {T}: Add {G}' rarely matters.",
+   "cost_fit": "MV3 is fine, but the effect is not worth the slot.",
+   "intangibles": "None relevant here. The Background clause is irrelevant because she is not the commander.",
+   "best_case": "Titan of Industry's rhino or a stray Treasure taps for mana.",
+   "most_common_case": "A 2/3 legend that only enables the Bond.",
+   "worst_case": "A 2/3 vanilla body.",
+   "expected_value": 2,
+   "attention": "None.",
+   "marginal_value": "No loss. Any ramping legend is better.",
+   "verdict": "cut",
+   "reasoning": "Her ability needs a token base this big-creature deck does not have, so she is a 2/3 Bond enabler and nothing more.",
+   "mana_cost": "{2}{G}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  }
+ ]
+}

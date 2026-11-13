@@ -1,0 +1,3023 @@
+{
+ "decomposition": {
+  "commander_role": {
+   "role": "amplifier",
+   "evidence": "The 99 already contains its own engine: cheap self-replacing artifacts (Mishra's and Urza's Bauble, Chromatic Star, Ichor Wellspring, Implement of Combustion, Mephitic Draught). Recursion returns them: Salvaging Station, Scrap Trawler, Myr Retriever, Junk Diver, Goblin Welder, Goblin Engineer, Daretti, Buried Ruin. Free sacrifice outlets consume them: KCI, Arcbound Ravager, Warren Soultrader, Evereth. Drain payoffs that don't need the command zone are already in the list: Ultron the Annihilator and Mayhem Devil. The two combo kills (KCI + Scrap Trawler + Myr Retriever + Foundry Inspector or Lotus Petal, and Salvaging Station + Imotekh + KCI or Ravager) function with no commander on the board at all. Agent of the Iron Throne turns every artifact or creature death into a third drain source, but only while Gut, a commander creature, is on the battlefield. Gut adds a repeatable free sacrifice on each attack that turns fodder into a 4/1 menace body. Both multiply the existing loops rather than create them.",
+   "deck_cards_using_it": [
+    "Krark-Clan Ironworks",
+    "Arcbound Ravager",
+    "Warren Soultrader",
+    "Evereth, Viceroy of Plunder",
+    "Scrap Trawler",
+    "Myr Retriever",
+    "Junk Diver",
+    "Salvaging Station",
+    "Imotekh the Stormlord",
+    "Pitiless Plunderer",
+    "Mayhem Devil",
+    "Crime Novelist",
+    "Obsessive Pursuit",
+    "Nimblewright Schematic",
+    "Mouser Foundry",
+    "Ichor Wellspring",
+    "Mephitic Draught",
+    "Prized Statue",
+    "Chromatic Star",
+    "Implement of Combustion",
+    "Deadly Dispute",
+    "Bolas's Citadel",
+    "Spymaster's Vault"
+   ],
+   "swap_test": "Ultron the Annihilator as a solo commander already drains on every artifact to graveyard, including milled artifact cards, and supplies Robot fodder. It would replace Agent's drain almost one-for-one and lose only Gut's attack sacrifice, so about 2-3 slots change. Daretti, Scrap Savant (it can be a commander) would run nearly the identical 99 with recursion from the command zone in place of the drain, so a few more drain payoffs would need to be added. Imotekh the Stormlord as commander would keep the Salvaging Station loop permanently available and change perhaps 3-4 cards. In every case the deck would stay recognisably the same, which marks Gut and Agent as an amplifier, not the engine.",
+   "what_it_covers": [
+    "A third drain outlet (alongside Ultron and Mayhem Devil) that converts every loop iteration, including token deaths, into each-opponent life loss",
+    "Makes the KCI and Station combos lethal without needing Ultron or Devil, as long as Gut is on the battlefield",
+    "A free, repeatable sacrifice outlet available from the command zone on turn 3, so cantrip artifacts like Ichor Wellspring, Mephitic Draught and Chromatic Star cash in their death draw without spending mana",
+    "Turns spare fodder (Treasures, Clues, Robots, Constructs, Necrons) into 4/1 menace attackers that also die later for one more drain",
+    "Chip-damage pressure that softens the table before the combo turn"
+   ]
+  },
+  "plan_source": "player_theme",
+  "primitive": {
+   "what_it_does": "Cheap artifacts that replace themselves (draw, mana, tokens) are sacrificed, which puts them in the graveyard, and are then pulled back by recursion pieces to be sacrificed again. Every lap nets cards or mana and fires death and artifact-to-graveyard payoffs. When the recursion becomes self-sustaining it goes infinite. KCI + Scrap Trawler + Myr Retriever with Foundry Inspector (net mana) or Lotus Petal (mana-neutral) loops endlessly. Salvaging Station + Imotekh + a free sac outlet (KCI or Ravager) loops returning a bauble: each return makes two Necrons, each sacrificed Necron untaps the Station. Either loop produces unbounded deaths for Agent (via Gut), Ultron and Mayhem Devil to drain the table.",
+   "supplies": [
+    "Card flow from death and enter cantrips (Ichor Wellspring, Mephitic Draught, Chromatic Star, Implement of Combustion, the baubles, Dross Skullbomb, Pyrite Spellbomb)",
+    "Mana from sacrifice (KCI, Lotus Petal, Treasures from Prized Statue, Plunderer, Soultrader, Deadly Dispute, Big Score, Crime Novelist)",
+    "A stream of artifact and creature bodies (Necron Warriors, Robots, Constructs, Thopters, Gut's Skeletons) as fodder",
+    "Repeated artifact-to-graveyard and creature-death events for drain payoffs"
+   ],
+   "demands": [
+    "High density of MV 0-1 noncreature artifacts, since Salvaging Station and Scrap Trawler only return lesser or MV 1 or lower cards",
+    "Multiple free sacrifice outlets, ideally ones that also produce mana (KCI, Arcbound Ravager, Warren Soultrader)",
+    "Redundant recursion so one removed piece doesn't end the engine (Trawler, Retriever, Junk Diver, Station, Welder, Engineer, Buried Ruin, Daretti)",
+    "Gut on the battlefield for Agent's drain, and so protection or recastable timing for Gut",
+    "Tutors to assemble 3-4 card combos (Wishclaw Talisman, Inventors' Fair, Goblin Engineer, Urza's Saga)",
+    "Mana to recast returned creature-artifacts until a net-positive loop is online"
+   ],
+   "rewards": [
+    "Agent of the Iron Throne (via Gut): each artifact or creature you control going to the graveyard drains each opponent for 1, tokens included",
+    "Ultron the Annihilator: drains on every other artifact to graveyard, including milled artifact cards from Ripples of Undeath and Grinding Station",
+    "Mayhem Devil: 1 damage for every sacrifice by any player, including Treasures and Clues",
+    "Imotekh: two 2/2 artifact Necrons each time artifact cards leave the graveyard via any recursion",
+    "Pitiless Plunderer, Crime Novelist and KCI turn deaths and sacrifices into mana",
+    "Salvaging Station untaps on any creature death",
+    "Obsessive Pursuit counts every permanent sacrificed that turn",
+    "Bolas's Citadel's ten-permanent sacrifice also fires ten drain triggers per payoff"
+   ],
+   "does_not_affect": [
+    "Agent grants its trigger only to commander creatures: if Gut is dead or in the command zone, Agent does nothing",
+    "Agent cares only about permanents dying; milled or discarded artifact cards drain only via Ultron",
+    "Welding Jar's regeneration replaces destruction, so a regenerated artifact never hits the graveyard and nothing drains",
+    "Mystic Forge's exile, Gemstone Caverns' exile and Urza's Saga's self-sacrifice (an enchantment land) never trigger artifact-death payoffs",
+    "Salvaging Station only returns noncreature artifacts with MV 1 or less, so it cannot loop Ichor Wellspring, Mephitic Draught, Prized Statue or Nimblewright Schematic",
+    "Scrap Trawler only returns an artifact with strictly lesser MV than the one that hit the graveyard",
+    "Mishra's and Urza's Bauble draws are delayed to the next upkeep; in a loop only Chromatic Star, Ichor Wellspring and Implement of Combustion draw immediately",
+    "Gut triggers when you attack, not on combat damage, and the Skeleton enters already attacking so it never triggers attack payoffs",
+    "Imotekh's +2/+2 and menace target another artifact creature, so it cannot pump Gut's black Skeleton token",
+    "Chandra, Spark Hunter's -7 emblem is unrealistic, so she is a +2 loot and Vehicle-fodder card here"
+   ]
+  },
+  "theses": [
+   {
+    "name": "Bauble Loop Recursion into KCI Drain (stated plan)",
+    "win_condition": "Assemble KCI + Scrap Trawler + Myr Retriever (or Junk Diver) with Foundry Inspector or Lotus Petal, or Salvaging Station + Imotekh + KCI or Ravager. Either loops unbounded artifact deaths that Agent (with Gut out), Ultron and Mayhem Devil turn into lethal drain. Bolas's Citadel's ten-sacrifice is the backup burst.",
+    "how_the_commander_converts": "Agent converts each lap of the loop into each-opponent life loss while Gut is on the battlefield, making the combo lethal without Ultron or Devil. Gut is a free early outlet that cashes in death cantrips during attacks and keeps opponents' life totals dropping before the combo turn.",
+    "game_plan": "Turns 1-3: deploy cheap artifacts, Sol Ring and Arcane Signet, Urza's Saga, cantrip artifacts and an early outlet (Gut with Agent, Arcbound Ravager, Warren Soultrader). Turns 3-5: build card flow with Ripples of Undeath and Mystic Forge, and grind incremental drain and cards by sacrificing Ichor Wellspring, Mephitic Draught and Chromatic Star to Gut and Ravager. Return them with Scrap Trawler, Myr Retriever, Goblin Welder and Buried Ruin. Turns 6-8: tutor missing pieces with Wishclaw Talisman, Goblin Engineer and Inventors' Fair, then run KCI or Salvaging Station loops for the kill. Hold Terminate, Bedevil and Deadly Rollick for hate pieces such as Stony Silence or graveyard exile.",
+    "systems_emphasis": "Leans on: card draw from artifacts, recursion redundancy, free sac outlets, tutors, and cheap interaction to clear artifact hate. Can skimp on: combat, heavy colored fixing (the curve is mostly colorless), and large creatures. Board wipes stay few because the deck itself has many bodies.",
+    "strengths": [
+     "Extremely resilient: most pieces return each other, so spot removal rarely ends the engine",
+     "Generates value every turn even when the combo isn't assembled",
+     "Multiple redundant finishers (Agent, Ultron, Devil, Citadel) so one answer doesn't stop the kill",
+     "The combo is a late, 3-4 card assembly, which fits the bracket 3 rules"
+    ],
+    "weaknesses": [
+     "Graveyard hate and artifact hate (Rest in Peace, Stony Silence, Collector Ouphe) shut down much of the deck",
+     "Agent's drain depends on Gut surviving",
+     "Complex loops take time to execute and explain at the table",
+     "Little early pressure, so fast combat decks can race it"
+    ],
+    "pool_queries": [
+     "t:artifact o:\"put into a graveyard from the battlefield\" o:\"draw a card\"",
+     "o:\"return target artifact card\" o:\"graveyard\"",
+     "o:\"sacrifice an artifact\" (o:\"add {c}\" OR o:\"add one mana\" OR o:\"+1/+1 counter\")",
+     "t:artifact mv<=1 o:\"sacrifice this artifact\" o:\"draw\""
+    ],
+    "signature_cards": [
+     "Krark-Clan Ironworks",
+     "Scrap Trawler",
+     "Myr Retriever",
+     "Salvaging Station",
+     "Chromatic Star",
+     "Ichor Wellspring"
+    ],
+    "pool": [
+     {
+      "query": "t:artifact o:\"put into a graveyard from the battlefield\" o:\"draw a card\"",
+      "matches": 12
+     },
+     {
+      "query": "o:\"return target artifact card\" o:\"graveyard\"",
+      "matches": 9
+     },
+     {
+      "query": "o:\"sacrifice an artifact\" (o:\"add {c}\" OR o:\"add one mana\" OR o:\"+1/+1 counter\")",
+      "matches": 18
+     },
+     {
+      "query": "t:artifact mv<=1 o:\"sacrifice this artifact\" o:\"draw\"",
+      "matches": 34
+     }
+    ]
+   },
+   {
+    "name": "Necron Aristocrats Token Engine",
+    "win_condition": "Stack creature-death payoffs (Agent via Gut, Mayhem Devil, Ultron, Zulaport Cutthroat, Blood Artist) on a steady supply of artifact creature tokens from Imotekh, Ultron, Mouser Foundry, Nimblewright Schematic and Stridehangar Automaton. Drain incrementally each turn, then close with the Salvaging Station + Imotekh loop or a Bolas's Citadel ten-sacrifice.",
+    "how_the_commander_converts": "Agent is the central drain payoff: every Necron, Robot, Thopter, Treasure or Skeleton dying is 1 life from each opponent while Gut lives. Gut's attack trigger is a free outlet each combat that also replaces the sacrificed body with a 4/1 menace Skeleton that itself dies for another drain.",
+    "game_plan": "Early: Gut with Agent, Mouser Foundry, Nimblewright Schematic and Prized Statue for bodies, plus Warren Soultrader or Arcbound Ravager as outlets. Mid: Imotekh plus any recursion (Trawler, Buried Ruin, Station, Welder) mints two Necrons per return, and Pitiless Plunderer turns each death into Treasure. Stridehangar Automaton adds Thopters to every artifact token made. Late: Salvaging Station + Imotekh + KCI or Ravager goes infinite, or Citadel sacrifices ten for ten drain triggers per payoff on top of its own 10 life loss.",
+    "systems_emphasis": "Leans on: token makers, death payoffs, free creature sac outlets, and recursion that triggers Imotekh. Can skimp on: dedicated card-draw artifacts (Plunderer Treasures and Deadly Dispute fill in) and tutors, since the incremental drain wins without a full combo.",
+    "strengths": [
+     "Drains even when no combo is assembled; the table bleeds every turn",
+     "Board wipes feed the engine because every death triggers payoffs",
+     "Less dependent on any single piece than the KCI line"
+    ],
+    "weaknesses": [
+     "Exiling or sweeping the payoffs first (Farewell, Rest in Peace) blunts the deck",
+     "Ultron and Imotekh are expensive, slow targets",
+     "Less card advantage than the bauble build, so it can run out of gas against heavy interaction"
+    ],
+    "pool_queries": [
+     "o:\"whenever a creature you control dies\" o:\"each opponent loses\"",
+     "o:\"create\" o:\"artifact creature token\"",
+     "o:\"whenever another creature you control dies\"",
+     "o:\"sacrifice another creature\" -t:land"
+    ],
+    "signature_cards": [
+     "Imotekh the Stormlord",
+     "Pitiless Plunderer",
+     "Mayhem Devil",
+     "Zulaport Cutthroat",
+     "Stridehangar Automaton",
+     "Warren Soultrader"
+    ],
+    "pool": [
+     {
+      "query": "o:\"whenever a creature you control dies\" o:\"each opponent loses\"",
+      "matches": 6
+     },
+     {
+      "query": "o:\"create\" o:\"artifact creature token\"",
+      "matches": 126
+     },
+     {
+      "query": "o:\"whenever another creature you control dies\"",
+      "matches": 15
+     },
+     {
+      "query": "o:\"sacrifice another creature\" -t:land",
+      "matches": 131
+     }
+    ]
+   },
+   {
+    "name": "Gut Skeleton Pressure",
+    "win_condition": "Attack every turn, sacrificing a cantrip artifact or token to Gut for a 4/1 menace Skeleton. Obsessive Pursuit grows an attacker by the number of permanents sacrificed this turn (lifelink at three or more), and Evereth's death burst finishes. Combat damage plus Agent's per-death drain ends the game around turns 7-8, with the recursion engine refuelling the fodder.",
+    "how_the_commander_converts": "Gut is the primary threat generator: each attack converts a spent artifact into a 4-power evasive body, and every Skeleton that dies blocking or being swept drains through Agent. The commander is closer to an engine in this build.",
+    "game_plan": "Turns 1-3: Gut on curve with cheap fodder (Treasures, Clues from Obsessive Pursuit, Mouser Foundry, Nimblewright Schematic). Turns 3-5: attack each turn and sacrifice death-cantrip artifacts (Chromatic Star, Ichor Wellspring, Mephitic Draught) to Gut, drawing while making Skeletons. Add Obsessive Pursuit and treasure-on-damage effects. Turns 5-8: stack sacrifices before combat (Ravager, Evereth, Deadly Dispute) to put large counters on an attacker with lifelink, Imotekh pumps an artifact attacker, and Evereth's death burst or Agent's drain from chump-blocked Skeletons closes.",
+    "systems_emphasis": "Leans on: a low curve, cheap fodder, protection for Gut, and removal to clear blockers. Can skimp on: heavy combo pieces like KCI and Salvaging Station, and long tutor chains.",
+    "strengths": [
+     "Fast and proactive: threatens damage from turn 4",
+     "Menace Skeletons are hard for four-player boards to block profitably",
+     "Every blocked or swept Skeleton still drains through Agent"
+    ],
+    "weaknesses": [
+     "Leans heavily on Gut surviving; commander tax slows rebuilding",
+     "Weak to fog effects, Propaganda-style taxes and wide boards of chump blockers",
+     "Gives up some of the deck's late-game inevitability"
+    ],
+    "pool_queries": [
+     "o:\"number of permanents you've sacrificed\" OR o:\"whenever you sacrifice\"",
+     "o:\"deals combat damage to a player\" o:\"treasure\"",
+     "t:artifact o:\"when\" o:\"enters\" o:\"create\" o:\"token\" mv<=2",
+     "o:\"sacrifice another creature or artifact\""
+    ],
+    "signature_cards": [
+     "Obsessive Pursuit",
+     "Evereth, Viceroy of Plunder",
+     "Professional Face-Breaker",
+     "Nimblewright Schematic",
+     "Mouser Foundry",
+     "Arcbound Ravager"
+    ],
+    "pool": [
+     {
+      "query": "o:\"number of permanents you've sacrificed\" OR o:\"whenever you sacrifice\"",
+      "matches": 37
+     },
+     {
+      "query": "o:\"deals combat damage to a player\" o:\"treasure\"",
+      "matches": 27
+     },
+     {
+      "query": "t:artifact o:\"when\" o:\"enters\" o:\"create\" o:\"token\" mv<=2",
+      "matches": 29
+     },
+     {
+      "query": "o:\"sacrifice another creature or artifact\"",
+      "matches": 26
+     }
+    ]
+   }
+  ],
+  "which_thesis": {
+   "index": 0,
+   "why": "The player stated this gameplan and it outranks the commander and the list. The list already pursues it: the full bauble and cantrip-artifact suite, Salvaging Station, Scrap Trawler, Myr Retriever, Junk Diver, Mystic Forge, Bolas's Citadel, Ripples of Undeath and KCI are all present. Its 3-4 card, late-assembled loops fit the top of bracket 3 without tipping into 4, and only two Game Changers are used (Opposition Agent, Bolas's Citadel)."
+  }
+ },
+ "thesis_index": 0,
+ "peak": {
+  "peak_summary": "A great game opens with Sol Ring or Lotus Petal into cheap cantrip artifacts. Gut lands on turn 3 and Agent of the Iron Throne by turn 4-5. Gut's trigger fires whenever you attack with anything, so Gut can stay home while Ragavan, a Construct or a Skeleton attacks. Each attack turns a spent Bauble, Treasure or Clue into a 4/1 menace attacker, and every artifact or creature death drains the table by 1. Mystic Forge, Ripples of Undeath and the self-sacrificing cantrips keep cards flowing. Scrap Trawler, Myr Retriever, Goblin Welder and Buried Ruin rebuy the fodder, so a single removal spell or board wipe rarely resets you. Around turns 6-8, Goblin Engineer, Inventors' Fair, Urza's Saga or Wishclaw Talisman finds the last piece. Then a Krark-Clan Ironworks or Salvaging Station loop produces unbounded deaths that Agent, Mayhem Devil or Ultron convert into lethal drain. Bolas's Citadel sacrificing ten artifacts and creatures with Agent active (10 + 10 per opponent) is the backup burst.",
+  "engine_online_turn": 4,
+  "threaten_win_turn": 7,
+  "winning_lines": [
+   {
+    "line": "KCI artifact loop. With Foundry Inspector, sacrifice Scrap Trawler to KCI (+2), and its own trigger returns Myr Retriever. Cast Retriever for 1 and sacrifice it (+2) to return Trawler, then recast Trawler for 2. Net +1 colorless and two artifact deaths per lap. The Lotus Petal version is mana-neutral and needs Trawler and Retriever to die simultaneously during one cost payment, so Retriever can target Trawler while Trawler's triggers return Retriever and Petal. Each death drains via Agent (with Gut on the battlefield) and pings via Mayhem Devil.",
+    "pieces_needed": "Krark-Clan Ironworks + Scrap Trawler + Myr Retriever + Foundry Inspector (or Lotus Petal), plus one payoff: Gut with Agent, Mayhem Devil, or Ultron the Annihilator. Junk Diver can stand in for Retriever in grindier versions. Goblin Engineer fetches KCI and its trigger mills Trawler or Retriever straight into the graveyard, where the loop starts from.",
+    "how_often": "Roughly 25-30% of games, usually turns 6-8. It is the primary kill when Engineer, Inventors' Fair or Wishclaw resolves."
+   },
+   {
+    "line": "Station/Imotekh loop. Salvaging Station returns Mishra's Bauble, Urza's Bauble, Lotus Petal or Welding Jar from the graveyard. Imotekh sees an artifact card leave the graveyard and makes a 2/2 Necron artifact creature. Sacrifice the returned artifact (Baubles sacrifice themselves for free) and sacrifice the Necron to KCI or Arcbound Ravager. The creature death untaps Station, and the loop repeats with two drain-triggering deaths per lap.",
+    "pieces_needed": "Salvaging Station + Imotekh the Stormlord + a free creature outlet (Krark-Clan Ironworks or Arcbound Ravager; Warren Soultrader works at 1 life per lap) + any MV 0-1 noncreature artifact in the graveyard + a payoff (Gut with Agent, Mayhem Devil, or Ultron).",
+    "how_often": "About 15% of games. It is expensive (6 + 5 mana), so it is the mid-late redundant line after KCI is answered."
+   },
+   {
+    "line": "Grind-and-burst. Gut converts fodder into 4/1 menace attackers every combat while Agent drains 1 per death, plus Braids and Mayhem Devil chip damage. Bolas's Citadel or a big Ravager/KCI sacrifice turn finishes. Sacrificing ten artifacts or creatures to Citadel with Agent active costs each opponent 20.",
+    "pieces_needed": "Gut + Agent on the battlefield, a steady token and fodder supply (Treasure, Clue, Constructs, Skeletons), and Bolas's Citadel or a mass-sacrifice outlet.",
+    "how_often": "About 30% of wins. It is the default when combo pieces are answered or exiled, and it pairs naturally with a self-Blasphemous Act turn."
+   }
+  ],
+  "requirements": [
+   {
+    "system": "Mana",
+    "capability": "Reach 4-5 mana by turn 4 to cast Gut and Agent and still deploy artifacts; produce burst colorless mana for KCI turns",
+    "why": "Two 3-MV command-zone pieces plus 4-6 MV combo pieces (KCI, Imotekh, Station, Citadel) demand ramp. Treasure and token ramp doubles as sacrifice fodder.",
+    "covered_by_commander_or_engine": "Partly: KCI, Crime Novelist, Pitiless Plunderer and Warren Soultrader turn sacrifices into mana; Urza's Saga Constructs; Treasure from Big Score and Deadly Dispute",
+    "rough_count": "10-12 ramp sources (most also fodder), 34-35 lands with utility lands counted"
+   },
+   {
+    "system": "Fodder",
+    "capability": "Present cheap artifacts that replace themselves when sacrificed",
+    "why": "Every outlet and drain trigger needs bodies that cost no card; cantrip artifacts make each Gut attack and each Ravager sacrifice card-neutral or better.",
+    "covered_by_commander_or_engine": "Engine: Baubles, Chromatic Star, Ichor Wellspring, Mephitic Draught, Implement of Combustion, Dross Skullbomb, Pyrite Spellbomb, Welding Jar, Treasure and Clue makers",
+    "rough_count": "14-18 artifacts at MV 0-2, with at least 6 at MV 0-1 for Urza's Saga and Salvaging Station"
+   },
+   {
+    "system": "Sacrifice outlets",
+    "capability": "Sacrifice artifacts and creatures for free at instant speed, repeatedly",
+    "why": "Turns removal into value and runs both combo loops. A free outlet also lets you sacrifice in response to targeted removal and exile effects.",
+    "covered_by_commander_or_engine": "Gut covers one sacrifice per combat (attack-only, not instant). Engine: Krark-Clan Ironworks, Arcbound Ravager, Warren Soultrader, Daretti -2, Grinding Station",
+    "rough_count": "5-7 repeatable outlets beyond Gut"
+   },
+   {
+    "system": "Recursion",
+    "capability": "Return artifacts and creatures from graveyard repeatedly and rebuild after a wipe",
+    "why": "It is half of each loop, and the deck's resilience against spot removal comes from pieces returning each other.",
+    "covered_by_commander_or_engine": "Engine: Scrap Trawler, Myr Retriever, Junk Diver, Goblin Welder, Daretti, Buried Ruin, Salvaging Station, Ripples of Undeath",
+    "rough_count": "8-10"
+   },
+   {
+    "system": "Payoffs",
+    "capability": "Convert each death or sacrifice into opponent life loss",
+    "why": "Loops only win with a drain outlet; redundancy means one removal spell doesn't blank the kill.",
+    "covered_by_commander_or_engine": "Commander: Agent (only while Gut is on the battlefield). Engine: Mayhem Devil, Ultron the Annihilator, Bolas's Citadel, Braids, Arisen Nightmare",
+    "rough_count": "4-5 including Agent"
+   },
+   {
+    "system": "Card flow",
+    "capability": "Draw 1-2 extra cards per turn from turn 3 onward",
+    "why": "Combo assembly at turn 6-8 needs 4-piece access; the cantrip artifacts alone are card-neutral.",
+    "covered_by_commander_or_engine": "Engine: Mystic Forge, Sensei's Divining Top, Ripples of Undeath, Obsessive Pursuit, Ichor Wellspring and Mephitic Draught death draws, Braids, Deadly Dispute",
+    "rough_count": "8-10 sources of advantage (not counting simple cantrips)"
+   },
+   {
+    "system": "Tutors",
+    "capability": "Find the missing combo piece, ideally into the graveyard where recursion already works",
+    "why": "The KCI loop is four specific cards; without tutors it assembles too rarely to hit turn 7.",
+    "covered_by_commander_or_engine": "Engine: Goblin Engineer, Inventors' Fair, Wishclaw Talisman, Urza's Saga (Lotus Petal, Welding Jar, Baubles)",
+    "rough_count": "5-7"
+   },
+   {
+    "system": "Interaction",
+    "capability": "Answer graveyard and artifact hate at instant speed or low cost (Rest in Peace, Stony Silence, Grafdigger's Cage, Collector Ouphe)",
+    "why": "Hate pieces are the deck's single biggest loss condition; enchantment answers are scarce in black-red and must be counted deliberately.",
+    "covered_by_commander_or_engine": "Not covered. List: Chaos Warp, Withering Torment, Bedevil, Terminate, Deadly Rollick, Red Elemental Blast",
+    "rough_count": "4-5 that can hit noncreature hate, including at least 3 enchantment-capable"
+   },
+   {
+    "system": "Interaction",
+    "capability": "Kill an opposing creature or combo piece for 2 mana or less, at instant speed",
+    "why": "Keeps fast decks and opposing combos in check through turn 7 while you assemble yours.",
+    "covered_by_commander_or_engine": "Partly: Executioner's Capsule can be rebought by Salvaging Station",
+    "rough_count": "7-9 total spot removal (overlapping with the hate answers above)"
+   },
+   {
+    "system": "Board control",
+    "capability": "Reset an overrun board and profit from it",
+    "why": "Combat decks can race a slow artifact deck. With Gut out, Blasphemous Act drains for each of your own dying artifact and creature bodies, because the granted trigger looks back.",
+    "covered_by_commander_or_engine": "Engine recursion rebuilds after your own wipe",
+    "rough_count": "2-3 wipes"
+   },
+   {
+    "system": "Resilience",
+    "capability": "Recover from one wipe or one exile of a key piece",
+    "why": "Bracket 3 tables will remove Gut and KCI; the deck must still threaten a kill afterwards.",
+    "covered_by_commander_or_engine": "Engine: recursion suite, redundant payoffs (Mayhem Devil, Ultron), two independent combo lines",
+    "rough_count": "Covered by recursion and payoff counts; aim for 2+ ways to rebuy any single combo piece"
+   }
+  ],
+  "curve_shape": "Bottom-heavy and wide. About 15-18 spells at MV 0-1 (Baubles, Petal, Sol Ring, cantrip artifacts, 1-mana removal) fuel Gut, Saga and Station. About 14-16 at MV 2-3 cover outlets, recursion, removal and Gut and Agent themselves. Only 6-8 cards sit at MV 4-6, reserved for KCI, Imotekh, Salvaging Station, Bolas's Citadel, Mayhem Devil-tier payoffs and wipes. Average nonland MV of about 2.0-2.3 lets you deploy several pieces per turn on combo turns, rebuild in one turn after a wipe, and keep 2 mana up for interaction while developing.",
+  "bracket_guardrails": [
+   "Stay at 3 or fewer Game Changers: Bolas's Citadel and Opposition Agent are already in, so only one slot is open.",
+   "No compact two-card infinites that can land by turns 3-5, e.g. Exquisite Blood + Sanguine Bond or Basalt Monolith + Forsaken Monument.",
+   "Don't add Underworld Breach or Lion's Eye Diamond style engines that collapse the multi-piece combos into a fast kill.",
+   "No mass land destruction (Armageddon, Ruination, Sunder-style effects).",
+   "No extra-turn cards.",
+   "Avoid stacking Game Changer fast mana (Chrome Mox, Mana Vault, Grim Monolith) on top of Lotus Petal, Sol Ring and KCI; it pushes the combo turn below 6.",
+   "Keep the KCI and Station loops as 3-4 card assemblies with no shortcut that turns them into a 2-card kill before turn 6."
+  ],
+  "candidate_queries": [
+   {
+    "purpose": "Self-sacrificing cantrip artifacts (fodder that draws)",
+    "query": "t:artifact mv<=2 o:\"sacrifice ~\" o:\"draw a card\""
+   },
+   {
+    "purpose": "Free repeatable sacrifice outlets for artifacts or creatures",
+    "query": "(o:\"sacrifice an artifact:\" or o:\"sacrifice another creature:\" or o:\"sacrifice a creature:\" or o:\"sacrifice an artifact or creature:\")"
+   },
+   {
+    "purpose": "Artifact recursion, especially on-death or repeatable",
+    "query": "(o:\"return target artifact card from your graveyard\" or o:\"return another target artifact card\") -t:land"
+   },
+   {
+    "purpose": "Death-drain payoffs that convert loops into life loss",
+    "query": "(o:\"is put into a graveyard from the battlefield\" or o:dies or o:sacrifice) o:\"each opponent loses\""
+   },
+   {
+    "purpose": "Cheap answers to artifact and graveyard hate that also hit threats",
+    "query": "mv<=3 (t:instant or t:sorcery or t:artifact) (o:\"target enchantment\" or o:\"target artifact\" or o:\"target nonland permanent\" or o:\"target permanent\")"
+   },
+   {
+    "purpose": "Artifact tutors, preferably to graveyard or battlefield",
+    "query": "o:\"search your library for an artifact\""
+   },
+   {
+    "purpose": "Fodder producers that make artifact tokens when things die or are sacrificed",
+    "query": "(o:treasure or o:clue or o:\"artifact creature token\") (o:dies or o:\"whenever you sacrifice\" or o:\"put into a graveyard\")"
+   },
+   {
+    "purpose": "Card draw or mana triggered by sacrificing artifacts",
+    "query": "o:\"whenever you sacrifice\" (o:draw or o:add)"
+   },
+   {
+    "purpose": "Artifact cost reducers and untappers to make loops mana-positive",
+    "query": "(o:\"artifact spells you cast cost\" or o:\"whenever an artifact enters\" o:untap)"
+   },
+   {
+    "purpose": "Zero- and one-mana artifacts for Urza's Saga and Salvaging Station",
+    "query": "t:artifact (mana:{0} or mana:{1}) -t:creature (o:sacrifice or o:draw or o:add)"
+   }
+  ],
+  "cards_mentioned": [
+   "Gut, True Soul Zealot",
+   "Agent of the Iron Throne",
+   "Krark-Clan Ironworks",
+   "Scrap Trawler",
+   "Myr Retriever",
+   "Junk Diver",
+   "Foundry Inspector",
+   "Lotus Petal",
+   "Salvaging Station",
+   "Imotekh the Stormlord",
+   "Arcbound Ravager",
+   "Warren Soultrader",
+   "Mishra's Bauble",
+   "Urza's Bauble",
+   "Welding Jar",
+   "Mayhem Devil",
+   "Ultron the Annihilator",
+   "Bolas's Citadel",
+   "Braids, Arisen Nightmare",
+   "Goblin Engineer",
+   "Inventors' Fair",
+   "Urza's Saga",
+   "Wishclaw Talisman",
+   "Goblin Welder",
+   "Daretti, Scrap Savant",
+   "Buried Ruin",
+   "Ripples of Undeath",
+   "Mystic Forge",
+   "Sensei's Divining Top",
+   "Obsessive Pursuit",
+   "Ichor Wellspring",
+   "Mephitic Draught",
+   "Chromatic Star",
+   "Implement of Combustion",
+   "Dross Skullbomb",
+   "Pyrite Spellbomb",
+   "Executioner's Capsule",
+   "Grinding Station",
+   "Crime Novelist",
+   "Pitiless Plunderer",
+   "Big Score",
+   "Deadly Dispute",
+   "Sol Ring",
+   "Ragavan, Nimble Pilferer",
+   "Chaos Warp",
+   "Withering Torment",
+   "Bedevil",
+   "Terminate",
+   "Deadly Rollick",
+   "Red Elemental Blast",
+   "Blasphemous Act",
+   "Opposition Agent",
+   "Rest in Peace",
+   "Stony Silence",
+   "Grafdigger's Cage",
+   "Collector Ouphe",
+   "Exquisite Blood",
+   "Sanguine Bond",
+   "Basalt Monolith",
+   "Forsaken Monument",
+   "Underworld Breach",
+   "Lion's Eye Diamond",
+   "Armageddon",
+   "Ruination",
+   "Chrome Mox",
+   "Mana Vault",
+   "Grim Monolith"
+  ],
+  "issues": [
+   {
+    "where": "cards",
+    "claim": "Rest in Peace",
+    "fix": "drop it",
+    "problem": "outside the deck's color identity (W)"
+   },
+   {
+    "where": "cards",
+    "claim": "Stony Silence",
+    "fix": "drop it",
+    "problem": "outside the deck's color identity (W)"
+   },
+   {
+    "where": "cards",
+    "claim": "Collector Ouphe",
+    "fix": "drop it",
+    "problem": "outside the deck's color identity (G)"
+   },
+   {
+    "where": "cards",
+    "claim": "Armageddon",
+    "fix": "drop it",
+    "problem": "outside the deck's color identity (W)"
+   },
+   {
+    "where": "peak_plan.winning_lines[0].pieces_needed and how_often; thesis game_plan; peak_summary",
+    "claim": "Goblin Engineer fetches KCI, and its trigger mills Trawler or Retriever. KCI is the primary kill when Engineer resolves.",
+    "problem": "Goblin Engineer's ETB searches for one artifact and puts it into the graveyard, not into your hand. Its activated ability only returns artifacts with MV 3 or less, so it can never put KCI (MV 4) onto the battlefield. Engineer cannot find KCI, and it cannot both fetch KCI and mill a loop piece.",
+    "fix": "Describe Engineer as entombing Scrap Trawler or Myr Retriever (or reanimating MV 3 or less pieces). KCI itself must come from Inventors' Fair, Wishclaw Talisman or natural draws, so drop Engineer from the list of cards that find KCI."
+   },
+   {
+    "where": "peak_plan.winning_lines[0].pieces_needed",
+    "claim": "Junk Diver can stand in for Myr Retriever in grindier versions of the KCI loop.",
+    "problem": "The loop needs Scrap Trawler (MV 3) to return the Retriever piece, and Trawler only returns an artifact with strictly lesser MV. Junk Diver is MV 3, so Trawler can never return it and the loop breaks.",
+    "fix": "State that Junk Diver is grind-value recursion only and cannot replace Myr Retriever in the Trawler loop."
+   },
+   {
+    "where": "peak_plan.winning_lines[1].line",
+    "claim": "Imotekh makes a 2/2 Necron when an artifact card leaves the graveyard, giving two drain-triggering deaths per lap.",
+    "problem": "Imotekh's Phaeron creates two 2/2 Necron Warrior artifact creature tokens per trigger. Each lap therefore yields three deaths (the returned artifact plus two Necrons), and two creature deaths each untap Station.",
+    "fix": "Say Imotekh makes two Necron tokens, so each lap has three drain-triggering deaths."
+   },
+   {
+    "where": "peak_plan.winning_lines[1].how_often",
+    "claim": "It is expensive (6 + 5 mana).",
+    "problem": "Imotekh the Stormlord is MV 4, not 5. Station plus Imotekh costs 10, or 14 with KCI.",
+    "fix": "Change to '6 + 4 mana (plus 4 for KCI if Ravager isn't available)'."
+   },
+   {
+    "where": "peak_plan.requirements Fodder (covered_by) and peak_summary",
+    "claim": "Baubles, Dross Skullbomb, Pyrite Spellbomb, Welding Jar, Treasure and Clue are cheap artifacts that replace themselves when sacrificed, making each Gut attack card-neutral. Each attack turns a 'spent' Bauble, Treasure or Clue into a Skeleton.",
+    "problem": "Only Chromatic Star, Ichor Wellspring, Implement of Combustion and Mephitic Draught draw when put into the graveyard by any means. Baubles, Skullbomb, Spellbomb, Clues and Welding Jar only give value through their own sacrifice ability. Sacrificed to Gut, Ravager or KCI instead, they draw nothing. An artifact already 'spent' via its own ability is no longer on the battlefield to feed Gut.",
+    "fix": "List only the four graveyard-trigger cantrips as card-neutral fodder. Describe Baubles, bombs, Jar, Treasure and Clue as fodder that trades away its own ability when fed to an outlet."
+   },
+   {
+    "where": "peak_plan.requirements Interaction (noncreature hate) and thesis game_plan",
+    "claim": "Chaos Warp, Withering Torment, Bedevil, Terminate, Deadly Rollick and Red Elemental Blast cover 4-5 noncreature hate answers, at least 3 of them enchantment-capable. Terminate, Bedevil and Deadly Rollick are held for hate pieces such as Stony Silence or graveyard exile.",
+    "problem": "Terminate and Deadly Rollick only hit creatures. Bedevil hits artifacts, creatures and planeswalkers, so it can kill Grafdigger's Cage but not enchantments. Red Elemental Blast only hits blue cards. Only Chaos Warp and Withering Torment can remove Stony Silence or Rest in Peace, which is 2, not 3. None of the three cards named in the game plan can answer Stony Silence.",
+    "fix": "Count only Chaos Warp and Withering Torment as enchantment answers and add more (e.g. another enchantment-capable removal spell). In the game plan, name Chaos Warp and Withering Torment for Stony Silence or Rest in Peace, Bedevil for artifact hate like Cage, and Terminate or Rollick for creature hate like Collector Ouphe."
+   }
+  ]
+ },
+ "scores": [
+  {
+   "name": "Scrap Trawler",
+   "jobs": [
+    "Primary KCI combo piece",
+    "Chain recursion of cheaper artifacts",
+    "Card advantage from sacrifice"
+   ],
+   "solves_or_advances": "Advances the plan as the linchpin of the KCI loop with Myr Retriever and Lotus Petal or Foundry Inspector. Every artifact death returns a lower-MV artifact to hand, and those returns also trigger Imotekh.",
+   "cost_fit": "MV 3 colorless, castable on turn 3 alongside or after Gut.",
+   "intangibles": "It turns every Gut attack or outlet sacrifice into a rebuy, so wipes and removal cost little. It also cascades on death, returning a 2-drop which returns a 1-drop and so on.",
+   "best_case": "Completes the KCI loop for unbounded artifact deaths and lethal drain.",
+   "most_common_case": "A value engine that returns Baubles, cantrip artifacts and Petal each time Gut or KCI sacrifices something, keeping fodder flowing.",
+   "worst_case": "Exiled or removed before the combo turn. Goblin Welder or Daretti can often recover it.",
+   "expected_value": 9,
+   "attention": "Moderate once opponents recognise it as a combo piece, but it looks like a modest 3/2.",
+   "marginal_value": "The primary combo has no substitute. Junk Diver cannot stand in because Trawler only returns lower MV. The deck would lose its main kill.",
+   "verdict": "core",
+   "reasoning": "The main KCI kill does not exist without it, and in non-combo games its lesser-MV chain recursion is the deck's best grind engine.",
+   "mana_cost": "{3}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Sol Ring",
+   "jobs": [
+    "Ramp",
+    "Colorless burst mana for KCI turns",
+    "Artifact fodder late"
+   ],
+   "solves_or_advances": "It solves the turn-4 mana target outright and is an artifact for Gut, KCI or Ravager once it is no longer needed.",
+   "cost_fit": "Ideal at MV 1.",
+   "intangibles": "None beyond raw tempo.",
+   "best_case": "A turn-1 Sol Ring puts Gut out on turn 2 and Agent on turn 3, and it is later sacrificed to KCI for a drain and mana.",
+   "most_common_case": "It is +2 colorless mana per turn, which pays for artifacts, Myr Retriever recasts and Station activations.",
+   "worst_case": "A late topdeck that still converts into fodder.",
+   "expected_value": 9,
+   "attention": "Low.",
+   "marginal_value": "Nothing in the deck replaces this much acceleration.",
+   "verdict": "core",
+   "reasoning": "Two colorless mana for one, in a deck whose spells are mostly colorless artifacts, is the best enabler for reaching the turn-4 engine target.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Mayhem Devil",
+   "jobs": [
+    "drain/damage payoff",
+    "combo kill",
+    "incidental removal"
+   ],
+   "solves_or_advances": "Advances the plan directly. Every sacrifice by any player, including KCI, Ravager and Gut sacrifices and opponents' Treasures, deals 1 damage. That makes both KCI and Station loops lethal without Gut on the battlefield.",
+   "cost_fit": "3 mana, castable turn 3 and cheap to recast after recursion.",
+   "intangibles": "Its pings can snipe mana dorks and finish planeswalkers. Opponents' own Treasure and Food sacrifices become damage for you.",
+   "best_case": "Online before a KCI or Station loop, turning unbounded sacrifices into unbounded damage for the win.",
+   "most_common_case": "Pings 2-5 times a turn cycle off Gut, Braids, death cantrips and opponents' Treasures, killing small creatures and chipping life totals until a loop finishes the game.",
+   "worst_case": "Killed before a combo turn. It is a fragile 3/3 that every opponent recognizes.",
+   "expected_value": 9,
+   "attention": "High, as a known combo payoff. The deck has Ultron and Agent as redundant converters, so losing it does not end the plan.",
+   "marginal_value": "The deck gets much worse. It is one of three converters that make the loops lethal and the only one that hits creatures too.",
+   "verdict": "core",
+   "reasoning": "Mayhem Devil triggers on every sacrifice from KCI, Ravager, Gut and opponents' Treasures. It is a commander-independent win condition for both combo lines plus repeatable removal.",
+   "mana_cost": "{1}{B}{R}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Krark-Clan Ironworks",
+   "jobs": [
+    "Primary combo piece",
+    "Free unbounded sacrifice outlet",
+    "Burst colorless mana"
+   ],
+   "solves_or_advances": "Advances the plan directly. It is the free mana-producing outlet in both kill lines: KCI + Scrap Trawler + Myr Retriever + Foundry Inspector or Lotus Petal, and Station + Imotekh + KCI. Each sacrifice drains with Agent, Mayhem Devil or Ultron.",
+   "cost_fit": "MV 4 is in the reserved 4-6 slots. It pays itself back immediately by sacrificing Treasures and Baubles.",
+   "intangibles": "Even without the combo, it turns every artifact into 2 mana for big turns like Citadel or Station plus Imotekh.",
+   "best_case": "With Trawler, Retriever and Petal in place, it loops unbounded artifact deaths for lethal drain with Agent and Gut out.",
+   "most_common_case": "An instant-speed outlet that converts fodder into mana and drains, and chains into big deploy turns.",
+   "worst_case": "Artifact hate such as Stony Silence or Null Rod shuts it off, or it eats removal before the combo assembles.",
+   "expected_value": 9,
+   "attention": "High among informed players, and it draws artifact removal.",
+   "marginal_value": "Irreplaceable. The primary combo line falls apart without it.",
+   "verdict": "core",
+   "reasoning": "It is the centerpiece outlet that makes the Trawler/Retriever loop unbounded, and it doubles as the deck's burst mana.",
+   "mana_cost": "{4}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Urza's Saga",
+   "jobs": [
+    "Tutor Lotus Petal, Welding Jar or a Bauble directly onto the battlefield",
+    "Construct token generator",
+    "Mana land early"
+   ],
+   "solves_or_advances": "Advances the plan by fetching Lotus Petal, a KCI loop piece, straight to play. Its Constructs grow with the artifact count and serve as attackers or fodder.",
+   "cost_fit": "A land slot. Chapter II's {2} activation is cheap on turns 2-3.",
+   "intangibles": "Large Constructs give Gut attackers while Gut stays home. The Saga itself is not an artifact or creature, so sacrificing it does not trigger Agent.",
+   "best_case": "Two Constructs plus Lotus Petal on turn 3-4. The Constructs attack as 5/5s and fuel Gut triggers, with the Petal staged for the KCI loop.",
+   "most_common_case": "One or two Constructs and a free 0-1 MV artifact, then the land is lost.",
+   "worst_case": "Played late or with no mana to activate chapter II, it becomes a temporary land that tutors one cheap artifact and disappears.",
+   "expected_value": 8,
+   "attention": "Moderate. Constructs scale and draw attacks, and land destruction or an enchantment wipe can hit it.",
+   "marginal_value": "Significant loss. It is the land-slot tutor for Petal plus a threat generator, and nothing else does both.",
+   "verdict": "core",
+   "reasoning": "With ~14-18 cheap artifacts, Constructs are large and the chapter III tutor finds Petal for the KCI combo, all from a land slot.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Myr Retriever",
+   "jobs": [
+    "KCI combo piece",
+    "Artifact recursion",
+    "Creature fodder"
+   ],
+   "solves_or_advances": "It is a required piece of the KCI + Scrap Trawler loop and the only MV-2 retriever that Trawler can return. It also rebuys any artifact whenever it dies.",
+   "cost_fit": "Cheap at MV 2, which is easy to recast mid-loop.",
+   "intangibles": "It looks like a harmless 1/1, so it rarely draws removal.",
+   "best_case": "It completes the KCI loop for unbounded deaths and lethal drain via Agent, Devil or Ultron.",
+   "most_common_case": "It is a Gut sacrifice that returns Lotus Petal, a death cantrip or Executioner's Capsule to hand.",
+   "worst_case": "A 1/1 chump body with nothing worthwhile in the graveyard yet.",
+   "expected_value": 8,
+   "attention": "Low.",
+   "marginal_value": "Junk Diver cannot replace it in the loop, so cutting it kills the primary combo.",
+   "verdict": "core",
+   "reasoning": "The KCI kill depends on Trawler returning an MV-2 artifact that rebuys the rest. Myr Retriever is that piece and is useful value fodder even without the combo.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Lotus Petal",
+   "jobs": [
+    "KCI combo closer",
+    "Burst ramp and fixing",
+    "MV-0 fodder",
+    "Saga, Station and Retriever target"
+   ],
+   "solves_or_advances": "It closes the KCI loop. MV 0 means Retriever and Trawler can keep returning it. It also fixes colors and accelerates Gut.",
+   "cost_fit": "Free, and fetchable by Urza's Saga.",
+   "intangibles": "None.",
+   "best_case": "It completes the KCI loop for lethal drain, or Station returns it each lap for mana.",
+   "most_common_case": "A one-shot accelerant for an early Gut or Agent that later rebuys through Retriever or Station.",
+   "worst_case": "One-time mana, and it puts itself in the graveyard where recursion wants it anyway.",
+   "expected_value": 8,
+   "attention": "None.",
+   "marginal_value": "It is irreplaceable as the MV-0 loop piece.",
+   "verdict": "core",
+   "reasoning": "The KCI combo's cheapest closer and the best Saga target, Lotus Petal is both acceleration and a recursion-friendly loop component.",
+   "mana_cost": "{0}",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ultron the Annihilator",
+   "jobs": [
+    "drain payoff",
+    "combo kill",
+    "fodder generation",
+    "evasive threat"
+   ],
+   "solves_or_advances": "Advances the plan directly. Every other artifact put into your graveyard, including tokens, drains each opponent 1, and so do artifact cards milled by Ripples. That makes KCI and Station loops lethal without Gut, and its Robots are free fodder.",
+   "cost_fit": "5 mana in the MV 4-6 band. Heavy but a primary payoff, and KCI or Treasure mana helps cast it.",
+   "intangibles": "As an artifact itself it can be rebought by Goblin Welder. Its flying body adds pressure.",
+   "best_case": "Lands before a loop and turns unbounded artifact deaths into an each-opponent drain, while making Robots on entry and each attack.",
+   "most_common_case": "Drains 2-4 per opponent per turn cycle off Gut sacrifices, death cantrips and Robots, then finishes the game when a loop assembles.",
+   "worst_case": "Stuck in hand at 5 mana early or killed on entry, leaving one Robot behind.",
+   "expected_value": 8,
+   "attention": "High. It is an obvious payoff and soaks removal, but it leaves a Robot and is redundant with Devil and Agent.",
+   "marginal_value": "Clear loss. It is the payoff that also counts milled artifact cards, and a commander-independent kill.",
+   "verdict": "core",
+   "reasoning": "Ultron turns every artifact death in the KCI and Station loops into each-opponent life loss without needing Gut. It also supplies its own fodder.",
+   "mana_cost": "{3}{B}{B}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Arcbound Ravager",
+   "jobs": [
+    "free instant-speed sacrifice outlet",
+    "combo piece (Station + Imotekh line)",
+    "fodder"
+   ],
+   "solves_or_advances": "Advances the engine. It is one of the two outlets named in the Salvaging Station + Imotekh loop, and it turns every artifact into an instant-speed Agent drain and Wellspring or Draught death draw.",
+   "cost_fit": "MV 2 colorless fits the bottom-heavy curve. It is castable turn 2 and is a target for Scrap Trawler, Goblin Engineer and Goblin Welder recursion.",
+   "intangibles": "An instant-speed outlet blanks opposing artifact removal and exile, because you sacrifice in response for value. Modular moves its counters to a Construct or Necron when it dies.",
+   "best_case": "Completes Station + Imotekh for unbounded artifact and Necron deaths, draining the table out with Agent, Devil or Ultron.",
+   "most_common_case": "Acts as a free outlet that cashes in death cantrips at will and converts doomed artifacts into counters and drains in response to removal or wipes.",
+   "worst_case": "It is drawn with little fodder, sits as a small body that needs other artifacts to matter, and dies to cheap removal.",
+   "expected_value": 8,
+   "attention": "Moderate. Experienced players know it, but at 2 mana it is cheap to recast or recur.",
+   "marginal_value": "Without it the Station line relies solely on KCI, cutting combo redundancy in half. No other 2-drop does this job.",
+   "verdict": "core",
+   "reasoning": "It is a free, repeatable, instant-speed artifact outlet that completes the Station loop. That gives the deck a second kill outlet at a fraction of KCI's cost.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Deadly Dispute",
+   "jobs": [
+    "Free instant-speed sacrifice outlet",
+    "Card draw",
+    "Ramp (Treasure)",
+    "Drain trigger with Agent",
+    "Creates fodder"
+   ],
+   "solves_or_advances": "Advances the plan on several axes. It sacrifices a death-cantrip artifact (Ichor Wellspring or Mephitic Draught) for extra cards, the sacrifice drains with Agent and Gut out, and the Treasure it leaves is fresh fodder for Gut, KCI or Ravager.",
+   "cost_fit": "Two mana at instant speed, and the sacrificed Treasure or Bauble nearly pays for itself. It is ideal for the bottom-heavy curve.",
+   "intangibles": "An instant-speed outlet that can dodge exile removal on a combo piece or rescue a creature from a wipe for value.",
+   "best_case": "Sacrificing Ichor Wellspring with Agent active draws three cards, drains the table for 1 and leaves a Treasure for the next Gut attack.",
+   "most_common_case": "Turns a spent Treasure or Clue into two cards and a new Treasure, effectively costing 1 mana.",
+   "worst_case": "No artifact or creature to sacrifice early, so it sits uncastable until fodder appears, which is rare in this list.",
+   "expected_value": 8,
+   "attention": "Low.",
+   "marginal_value": "Few cards combine an instant outlet, draw and fodder replacement at this cost. Card flow and outlet density both drop without it.",
+   "verdict": "core",
+   "reasoning": "Every piece of it lines up with the engine: the sacrifice is a drain, the cards refuel, and the Treasure is the next Skeleton or KCI activation.",
+   "mana_cost": "{1}{B}",
+   "mv": 2.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Command Tower",
+   "jobs": [
+    "Untapped B/R fixing",
+    "Land drop"
+   ],
+   "solves_or_advances": "Solves color access for Gut (R) and Agent (B) plus colored activations like Goblin Engineer's {R} and Spymaster's Vault's {B}, at no tempo cost.",
+   "cost_fit": "Free, enters untapped. In a two-color deck it is a perfect dual.",
+   "intangibles": "None; draws no attention.",
+   "best_case": "Turn-1 land that casts anything the deck needs, on curve, every turn.",
+   "most_common_case": "An untapped dual that keeps Gut on turn 3 and Agent on turn 4-5 on schedule.",
+   "worst_case": "A plain land when you flood, which any land would also be.",
+   "expected_value": 8,
+   "attention": "None.",
+   "marginal_value": "Any replacement dual is the same or worse, often entering tapped. The deck is slightly worse without it.",
+   "verdict": "core",
+   "reasoning": "An untapped land that makes both colors costs nothing in a deck already strained by many colorless utility lands (Ruin, Reliquary, Saga, Fair). It protects the turn-3/4 Gut-plus-Agent curve.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Goblin Engineer",
+   "jobs": [
+    "Tutor to graveyard",
+    "Artifact recursion",
+    "Sacrifice outlet"
+   ],
+   "solves_or_advances": "Advances both combos. It mills Scrap Trawler, Myr Retriever or KCI (KCI then comes back via Buried Ruin or Welder) and returns MV 3 or less pieces like Trawler, Retriever, Ichor Wellspring or Executioner's Capsule to the battlefield. Each activation is also an artifact death for Agent.",
+   "cost_fit": "2 mana, on curve and cheap to redeploy.",
+   "intangibles": "A repeatable reanimation engine that opponents must kill.",
+   "best_case": "Mills Trawler, then reanimates it while sacrificing fodder, assembling the KCI loop with a turn to spare.",
+   "most_common_case": "Tutors a key piece into the graveyard and recurs cantrip artifacts each turn.",
+   "worst_case": "Removed before activating, but the tutor value is already banked.",
+   "expected_value": 8,
+   "attention": "Moderate; it is a known removal target.",
+   "marginal_value": "The deck loses its best graveyard tutor and a repeatable recursion engine. Nothing in the list replaces both.",
+   "verdict": "core",
+   "reasoning": "It finds a combo piece into the graveyard, where Ruin, Welder and Station already work, and it puts MV 3 or less loop pieces straight onto the battlefield.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Goblin Welder",
+   "jobs": [
+    "Recursion",
+    "Combo assembly",
+    "Sacrifice outlet",
+    "Artifact interaction"
+   ],
+   "solves_or_advances": "Advances the plan heavily. For one red mana it swaps a spent Bauble or Treasure on the battlefield for KCI, Salvaging Station or Trawler in the graveyard. That cheats the expensive pieces in after Engineer, Daretti +2 or Vision of Love bins them, and the sacrificed artifact triggers Agent.",
+   "cost_fit": "MV 1 is perfect for the bottom-heavy curve. It is live from turn 2.",
+   "intangibles": "It can also swap an opponent's strong artifact for a dead one in their graveyard. It reads as a known threat that eats removal meant for KCI.",
+   "best_case": "Goblin Engineer mills Salvaging Station and Welder swaps it in for a Bauble a turn later, putting a 6-drop out for 1 mana. Each later activation rebuys whatever was destroyed.",
+   "most_common_case": "It repeatedly upgrades junk artifacts into Wellsprings or Myr Retriever-tier value pieces each turn, draining 1 per swap with Agent.",
+   "worst_case": "Drawn early with no artifacts in the graveyard, it is a 1/1 that dies to any sweeper.",
+   "expected_value": 8,
+   "attention": "Experienced players kill it on sight, but it is cheap enough to recur via the deck's creature recursion.",
+   "marginal_value": "The deck loses its cheapest way to put KCI or Station onto the battlefield from the graveyard. Nothing else at MV 1 replaces that.",
+   "verdict": "core",
+   "reasoning": "Welder plus the graveyard tutors (Engineer, Daretti, Vision) turn MV 4-6 combo pieces into 1-mana plays while every swap drains through Agent.",
+   "mana_cost": "{R}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ashnod's Altar",
+   "jobs": [
+    "Free instant-speed sacrifice outlet",
+    "Burst colorless mana",
+    "Combo enabler"
+   ],
+   "solves_or_advances": "Advances the plan directly. It is a free outlet that converts Necrons, Skeletons, Constructs and Myr Retriever into colorless mana for KCI turns.",
+   "cost_fit": "MV 3 fits the curve and pays for itself immediately.",
+   "intangibles": "An open free outlet makes removal on your creatures much less effective.",
+   "best_case": "In the Station + Imotekh loop with a self-sacrificing Bauble or Welding Jar, each lap yields two Necrons. Sacrificing them gives 4 colorless and untaps Station, producing unbounded mana and deaths for Agent and Devil to drain.",
+   "most_common_case": "Ramps a turn ahead by sacrificing tokens, and saves creatures from removal for an Agent drain.",
+   "worst_case": "It cannot sacrifice noncreature artifacts and does nothing with no creatures out.",
+   "expected_value": 8,
+   "attention": "Moderate; experienced players recognize it as a combo artifact.",
+   "marginal_value": "The deck would lose a key KCI-turn mana burst and a Station-loop outlet.",
+   "verdict": "core",
+   "reasoning": "Creature deaths are what untap Salvaging Station, so a free creature outlet that also makes 2 mana turns the Imotekh loop into unbounded mana and drain. It also powers explosive KCI turns.",
+   "mana_cost": "{3}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Goblin Bombardment",
+   "jobs": [
+    "Free instant-speed sacrifice outlet",
+    "Damage payoff",
+    "Removal",
+    "Combo finisher"
+   ],
+   "solves_or_advances": "Advances and finishes the plan. Each creature death becomes 1 damage to any target on top of the Agent, Devil and Ultron drains.",
+   "cost_fit": "MV 2 enchantment, cheap and sturdy against artifact hate.",
+   "intangibles": "A major rattlesnake: it threatens to kill utility creatures and planeswalkers at instant speed, so opponents hesitate to tap out or attack you.",
+   "best_case": "In the Station + Imotekh + Bauble loop, every Necron becomes damage, so the deck wins even without Gut, Agent, Devil or Ultron in play.",
+   "most_common_case": "Snipes x/1 utility creatures like Collector Ouphe, finishes planeswalkers, and turns Skeletons into extra reach while each death also drains through Agent.",
+   "worst_case": "Without creatures it is an inert enchantment.",
+   "expected_value": 8,
+   "attention": "High once its threat is recognized, but as an enchantment it dodges artifact hate.",
+   "marginal_value": "The deck loses a self-contained kill outlet and its best answer to creature-based hate.",
+   "verdict": "core",
+   "reasoning": "It is a free creature outlet that is also a win condition, so the Station loop kills with no other payoff present. It also handles creature hosers like Collector Ouphe, which this deck otherwise struggles to answer.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Blood Crypt",
+   "jobs": [
+    "Mana fixing"
+   ],
+   "solves_or_advances": "Solves fixing with an untapped dual whenever needed.",
+   "cost_fit": "Free, with 2 life to enter untapped.",
+   "intangibles": "It has Swamp and Mountain types for any type-matters effects, and Thespian-style copies can copy it.",
+   "best_case": "An untapped BR on the turn it matters.",
+   "most_common_case": "A dual that enters tapped early or for 2 life when tempo matters.",
+   "worst_case": "It costs 2 life on a turn you needed it untapped.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "It is one of the best duals available. The deck is clearly worse with a basic here.",
+   "verdict": "core",
+   "reasoning": "An untapped dual in both colors is the baseline mana for a deck that wants Gut on 3 and Agent by 4-5 alongside cheap spells.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Chromatic Star",
+   "jobs": [
+    "Death draw",
+    "Color fixing",
+    "MV 1 target for Salvaging Station and Saga-adjacent loops"
+   ],
+   "solves_or_advances": "Advances the plan. It draws whenever it hits the graveyard from any outlet, and it is MV 1, so Salvaging Station rebuys it.",
+   "cost_fit": "1 mana, perfect for the 0-1 slot and for early Gut fodder.",
+   "intangibles": "None.",
+   "best_case": "Looped by Station or Trawler, it draws a card on every lap and fixes colors on combo turns.",
+   "most_common_case": "Cast on turn 1-2, sacrificed to Gut for a Skeleton plus a card.",
+   "worst_case": "A 1-mana cantrip.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "Few cards replace it. It is the cheapest any-death draw artifact.",
+   "verdict": "core",
+   "reasoning": "At 1 mana it draws when sacrificed to Gut, KCI or Evereth and fits the MV-1 Station recursion window, so it is irreplaceable fodder.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Implement of Combustion",
+   "jobs": [
+    "Death draw",
+    "Sacrifice fodder",
+    "Ping a player or planeswalker"
+   ],
+   "solves_or_advances": "Advances the plan. It draws on any death, so Gut and other outlets turn it into a card, and its self-sacrifice ping adds reach.",
+   "cost_fit": "1 mana, ideal for the bottom of the curve.",
+   "intangibles": "Can finish a low-life opponent or a planeswalker.",
+   "best_case": "Looped by Station or Trawler, it adds a card per lap, and its ping closes out a drained opponent.",
+   "most_common_case": "Early cantrip artifact that becomes a Skeleton plus a card.",
+   "worst_case": "A 1-mana cantrip.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "It is one of four any-death draw artifacts. Losing it thins the best fodder.",
+   "verdict": "core",
+   "reasoning": "It costs 1 mana and draws whenever any outlet sacrifices it, and it is MV 1 for Station loops, which makes it premium engine fodder.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Salvaging Station",
+   "jobs": [
+    "Combo piece",
+    "Recursion",
+    "Fodder engine"
+   ],
+   "solves_or_advances": "It is half of the second kill. With Imotekh and KCI or Ravager, each artifact returned from the graveyard makes two Necrons. Sacrificing them untaps Station, giving unbounded artifact and creature deaths for Agent, Devil and Ultron. Outside the combo it rebuys a MV 0-1 Bauble, Wellspring or Petal every turn.",
+   "cost_fit": "MV 6 is the most expensive card, but Goblin Welder and Daretti can cheat it in, and it is the reason the deck runs many MV 0-1 artifacts.",
+   "intangibles": "A colorless 6-drop that looks slow, so it often survives until the combo turn.",
+   "best_case": "Welder swaps it in turn 4. With Imotekh and KCI, the loop of sacrifice, return, two Necrons and untap generates infinite mana and deaths for lethal drain.",
+   "most_common_case": "Hard-cast around turn 6, it recurs a cantrip artifact or Petal each turn and threatens the combo the turn Imotekh lands.",
+   "worst_case": "Stuck in hand at 6 mana with no Welder or Daretti line to cheat it.",
+   "expected_value": 7,
+   "attention": "Low on its own. It becomes a must-answer only once Imotekh is visible.",
+   "marginal_value": "Without it the second independent combo line disappears and resilience drops to the KCI-Trawler loop alone.",
+   "verdict": "core",
+   "reasoning": "It is the engine of the Imotekh kill and the repeatable rebuy for every MV 0-1 artifact, so the thesis depends on it.",
+   "mana_cost": "{6}",
+   "mv": 6.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Inventors' Fair",
+   "jobs": [
+    "Tutor for any artifact to hand",
+    "Colorless mana land",
+    "Minor incidental lifegain"
+   ],
+   "solves_or_advances": "Advances the plan by finding whichever artifact piece is missing: KCI, Salvaging Station, Scrap Trawler, Bolas's Citadel or Mystic Forge. It costs no spell slot.",
+   "cost_fit": "Free as a land. The {4} activation fits turns 5-7, when the deck controls three or more artifacts almost every game because Baubles, Treasures and Robots are artifacts.",
+   "intangibles": "It is an uncounterable tutor hidden in a land slot that opponents rarely respect until it activates.",
+   "best_case": "Turn 6: tap out to fetch KCI or Salvaging Station with the rest of the loop already on board, then win the following turn.",
+   "most_common_case": "Taps for colorless for a few turns, then cashes in mid-game for the best engine piece or a payoff to rebuild after removal.",
+   "worst_case": "Drawn early as a colorless land with fewer than three artifacts out, or stranded when four spare mana never comes. It still makes mana.",
+   "expected_value": 7,
+   "attention": "Low. It is a land, and its activation resolves before anyone can react to the specific target.",
+   "marginal_value": "Losing it means one fewer tutor among only ~5-7, which noticeably slows assembly of three- and four-piece combos. A basic would replace it.",
+   "verdict": "strong",
+   "reasoning": "The deck reliably controls three artifacts, so this is a land-slot tutor that reaches every combo piece, including KCI, which Goblin Engineer cannot put into play.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Imotekh the Stormlord",
+   "jobs": [
+    "Combo piece in the Salvaging Station line",
+    "Fodder generator from recursion",
+    "Combat pump with menace"
+   ],
+   "solves_or_advances": "Advances the plan. With Salvaging Station plus KCI or Ravager, each lap returns a 0-1 MV artifact, which triggers Phaeron for two Necrons. Sacrificing the Necrons untaps Station, giving three deaths per lap and an unbounded drain with Agent, Devil or Ultron.",
+   "cost_fit": "MV 4 with {B}{B} sits in the reserved 4-6 band. The combo turn is expensive (Station plus Imotekh is 10 mana, 14 with KCI), but Imotekh can land a turn earlier as a value engine.",
+   "intangibles": "Every Scrap Trawler, Goblin Welder or Buried Ruin rebuy also makes two artifact-creature bodies. That feeds Gut's attack trigger and gives KCI mana.",
+   "best_case": "With Station and an outlet out, it goes infinite immediately. Outside the combo, it turns each Trawler return into two Necrons that die later for more drain.",
+   "most_common_case": "A 3/3 that makes 2-4 Necrons over a couple of turns from incidental recursion and pumps a Construct or Skeleton by +2/+2 with menace.",
+   "worst_case": "Stuck in hand while BB is unavailable, or answered by removal before the Station turn.",
+   "expected_value": 7,
+   "attention": "Moderate. It is a legendary creature that generates tokens, so it eats spot removal. Recursion such as Goblin Welder or Daretti can bring it back.",
+   "marginal_value": "Without it, the second independent combo line disappears and resilience depends solely on KCI plus Trawler.",
+   "verdict": "strong",
+   "reasoning": "It is the piece that makes the Station loop self-sustaining, because two creature deaths per lap untap Station. It also rewards the recursion suite with fodder in every game.",
+   "mana_cost": "{2}{B}{B}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Chaos Warp",
+   "jobs": [
+    "Universal permanent removal at instant speed",
+    "Answer to Rest in Peace, Stony Silence and other enchantment hate"
+   ],
+   "solves_or_advances": "Solves interaction. It is one of only two cards in the list (with Withering Torment) that removes enchantment-based artifact or graveyard hate.",
+   "cost_fit": "MV 3 instant, affordable to hold up from mid-game.",
+   "intangibles": "Its flexibility lets it hit opposing combo pieces, planeswalkers or a commander.",
+   "best_case": "In response to a Grafdigger's Cage or on the combo turn, it clears Rest in Peace so the Station or Trawler loop resolves.",
+   "most_common_case": "Removes the biggest threat on the table at instant speed.",
+   "worst_case": "The owner reveals another permanent and puts it onto the battlefield. It can also sit in hand with no worthy target.",
+   "expected_value": 7,
+   "attention": "Low.",
+   "marginal_value": "Losing it leaves the deck with one enchantment answer against hate that would shut off both combos.",
+   "verdict": "strong",
+   "reasoning": "The corrected count shows only Chaos Warp and Withering Torment can remove Stony Silence or Rest in Peace, so this card protects the whole engine.",
+   "mana_cost": "{2}{R}",
+   "mv": 3.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Foundry Inspector",
+   "jobs": [
+    "KCI combo enabler",
+    "Artifact cost reduction (ramp)",
+    "Creature fodder"
+   ],
+   "solves_or_advances": "It is one of the two cards that close the KCI + Trawler + Retriever loop by making the recast pieces cheaper. Outside the combo, it accelerates the whole artifact-heavy hand.",
+   "cost_fit": "Fair at MV 3. It turns MV-1 artifacts free and MV-2 artifacts into 1 mana.",
+   "intangibles": "Its 3/2 body attacks to trigger Gut while Gut stays home.",
+   "best_case": "With KCI, Trawler and Retriever out, it makes the loop net mana, producing unbounded artifact deaths and lethal Agent drain.",
+   "most_common_case": "It lets you deploy 2-3 cheap artifacts in a turn, then becomes a Gut sacrifice later.",
+   "worst_case": "Drawn late with few artifacts left in hand, it is a 3-mana 3/2.",
+   "expected_value": 7,
+   "attention": "Moderate once KCI is visible.",
+   "marginal_value": "Without it, Lotus Petal is the only closer, which makes the loop fragile.",
+   "verdict": "strong",
+   "reasoning": "It supplies redundancy for the KCI loop's closing piece while acting as real ramp in an artifact-dense list.",
+   "mana_cost": "{3}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Warren Soultrader",
+   "jobs": [
+    "Free repeatable instant-speed sacrifice outlet",
+    "Ramp (Treasure)",
+    "Double-death drain engine"
+   ],
+   "solves_or_advances": "It advances the plan. Each creature sacrificed becomes a Treasure, which is itself artifact fodder, so one body yields two Agent drains plus mana. It also sacrifices Necrons in the Imotekh and Station loop.",
+   "cost_fit": "Good at MV 3. Each activation costs only 1 life.",
+   "intangibles": "An instant-speed outlet that blanks opposing exile removal and steal effects on your creatures.",
+   "best_case": "With Imotekh and Station, the Necrons become Treasures that pay for the loop while every death drains.",
+   "most_common_case": "It converts Constructs, Skeletons and Retriever into Treasures for Mayhem Devil drains and spare mana.",
+   "worst_case": "A 3/3 body without creatures to sacrifice. Life payments add up against an aggressive table.",
+   "expected_value": 7,
+   "attention": "Moderate. It is an obvious engine and a likely removal target, but it can sacrifice itself to nothing; only others.",
+   "marginal_value": "Without it, the deck loses its best instant-speed creature outlet, leaving Ravager and Grinding Station.",
+   "verdict": "strong",
+   "reasoning": "Turning each creature death into an artifact that dies again doubles the drain per fodder body and supplies combo-turn mana, which few outlets do.",
+   "mana_cost": "{2}{B}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Braids, Arisen Nightmare",
+   "jobs": [
+    "card draw",
+    "drain payoff",
+    "free end-step sacrifice outlet",
+    "pressure"
+   ],
+   "solves_or_advances": "Advances the plan. Every end step it converts a spent Treasure, Clue, Bauble shell or token into a sacrifice that fires Agent and Mayhem Devil. Each opponent then either gives up a matching permanent or loses 2 while you draw.",
+   "cost_fit": "3 mana on the low curve, fits turn 3-4 alongside Gut or Agent. BB is easy in a two-color deck.",
+   "intangibles": "Hands opponents a punisher choice they hate. Sacrificing artifact tokens forces opponents with few artifacts to take 2 and give you a card, which makes it a slow-burning rattlesnake.",
+   "best_case": "Lands turn 3. Each end step it sacrifices a Treasure or Robot, drains 1 per opponent via Agent and 2 more each, and draws up to 3 cards a turn.",
+   "most_common_case": "Sacrifices a token or spent artifact each turn for 1-2 cards and 3-6 total life loss across the table, with opponents occasionally sacrificing a Treasure instead.",
+   "worst_case": "Removed on sight or stranded behind a removal-heavy table, giving one trigger or none.",
+   "expected_value": 7,
+   "attention": "Moderate. It is a 3/3 that visibly drains and draws, so it eats spot removal, but recursion is cheap fodder-side and it usually trades for a removal spell after a cycle.",
+   "marginal_value": "The deck loses a repeatable draw-plus-drain engine that works without Gut. A generic cantrip artifact would take its slot and be clearly weaker.",
+   "verdict": "strong",
+   "reasoning": "Braids turns the deck's surplus artifact tokens into cards and life loss every turn, and each sacrifice also feeds Agent and Mayhem Devil. That makes it one of the best value engines at 3 mana here.",
+   "mana_cost": "{1}{B}{B}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Weapons Manufacturing",
+   "jobs": [
+    "fodder generation",
+    "damage payoff",
+    "loop amplifier"
+   ],
+   "solves_or_advances": "Advances the plan. Each nontoken artifact entering, including Baubles, Wellspring and loop pieces recast via Trawler or returned by Station, creates a Munitions token. Munitions deals 2 damage when it leaves and also triggers Agent and Ultron when sacrificed.",
+   "cost_fit": "2 mana, early and cheap. It slots into the MV 2-3 band without strain.",
+   "intangibles": "Munitions tokens act as a deterrent board of pingers, and the damage can hit creatures or players.",
+   "best_case": "Played early, it doubles every cheap artifact into fodder. During a KCI-Trawler or Station loop each lap adds a Munitions worth 2 damage plus Agent and Ultron drains.",
+   "most_common_case": "Generates 3-6 Munitions over a game that feed Gut, Braids and KCI. Each one is worth 2 damage plus a drain.",
+   "worst_case": "Drawn late with few nontoken artifacts left to play, it makes one or two tokens.",
+   "expected_value": 7,
+   "attention": "Low. It is an innocuous enchantment that rarely gets removed until it has generated value.",
+   "marginal_value": "Noticeable loss. It is both a fodder doubler and a third damage payoff stacked onto the loops. A plain fodder artifact is weaker.",
+   "verdict": "strong",
+   "reasoning": "With 15+ cheap nontoken artifacts and recursion loops, Weapons Manufacturing turns every artifact cast or reanimated into a 2-damage token. That both feeds and pays off the sacrifice engine.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Bolas's Citadel",
+   "jobs": [
+    "card advantage",
+    "burst win condition",
+    "mana substitute"
+   ],
+   "solves_or_advances": "Advances the plan. It casts the deck's many 0-2 MV spells off the top for life, digging into combo pieces. Its ten-permanent sacrifice deals 10 to each opponent plus 10 Agent drains and up to 10 Devil pings and Ultron drains.",
+   "cost_fit": "6 mana with BBB is the top of the curve and uses one of three Game Changer slots. It is justified by the low-curve deck it fuels.",
+   "intangibles": "Looking at the top card helps every turn. The threat of a 10-point burst forces opponents to respond.",
+   "best_case": "Resolves turn 6, chains several cheap artifacts off the top, then sacrifices ten permanents to wipe out the table's remaining life with Agent active.",
+   "most_common_case": "Draws 3-5 effective cards over a turn or two and puts opponents in burst range for a later activation.",
+   "worst_case": "Stuck in hand as a 6-drop without the mana, or played at low life where paying life is dangerous.",
+   "expected_value": 7,
+   "attention": "High. It is a known Game Changer and the table will target it, but it often generates value immediately.",
+   "marginal_value": "Loses the backup burst and a premier card-advantage engine. A cheaper draw engine would replace it with less upside.",
+   "verdict": "strong",
+   "reasoning": "In a deck averaging about 2 MV with tokens everywhere, Citadel is both a card-flow engine and a second win route through its ten-sacrifice activation.",
+   "mana_cost": "{3}{B}{B}{B}",
+   "mv": 6.0,
+   "instant_speed": false,
+   "game_changer": true
+  },
+  {
+   "name": "Bedevil",
+   "jobs": [
+    "removal",
+    "artifact hate answer",
+    "planeswalker answer"
+   ],
+   "solves_or_advances": "Solves interaction. At instant speed it destroys an artifact, creature or planeswalker, covering Grafdigger's Cage, creature hate pieces and opposing combo pieces.",
+   "cost_fit": "3 mana with BBR is a little heavy, but at instant speed it can be held up on opponents' turns.",
+   "intangibles": "Its flexible targets make it rarely dead, and it can stop rival combos.",
+   "best_case": "Kills Grafdigger's Cage at instant speed in response to a lock attempt, freeing the recursion loop on the combo turn.",
+   "most_common_case": "Removes the most threatening creature, artifact or planeswalker on the table.",
+   "worst_case": "Held while the real problem is an enchantment such as Rest in Peace, which it cannot hit.",
+   "expected_value": 7,
+   "attention": "Low until it is cast.",
+   "marginal_value": "Clear loss. It is one of the few answers to artifact-based graveyard hate in these colors.",
+   "verdict": "strong",
+   "reasoning": "Bedevil's artifact-or-creature-or-planeswalker range at instant speed handles Grafdigger's Cage and creature hate pieces that would stop the recursion loops.",
+   "mana_cost": "{B}{B}{R}",
+   "mv": 3.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Infernal Grasp",
+   "jobs": [
+    "removal",
+    "combo disruption"
+   ],
+   "solves_or_advances": "Solves interaction. It is a 2-mana instant that kills any creature, including creature hate pieces like grave-hating dorks and opposing combo creatures.",
+   "cost_fit": "2 mana instant fits the bottom-heavy curve and the plan to keep 2 mana open.",
+   "intangibles": "Cheap instant removal lets you develop and still protect the combo turn.",
+   "best_case": "Kills a creature-based hate piece or a rival commander at instant speed for 2 mana.",
+   "most_common_case": "Efficiently trades with the table's biggest creature threat.",
+   "worst_case": "No relevant creature target, or the 2 life matters at a low total.",
+   "expected_value": 7,
+   "attention": "Low.",
+   "marginal_value": "Losing it noticeably thins the cheap instant removal the deck needs. Replacements in these colors are similar but rarely better.",
+   "verdict": "strong",
+   "reasoning": "Unconditional instant creature removal at 2 mana keeps the deck's low curve intact. It also answers creature hate pieces before the loop turn.",
+   "mana_cost": "{1}{B}",
+   "mv": 2.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Mystic Forge",
+   "jobs": [
+    "card advantage",
+    "virtual ramp",
+    "library filtering"
+   ],
+   "solves_or_advances": "Solves card flow: the artifact-dense 99 casts Baubles, Chromatic Star, Wellspring, Petal and combo pieces like Trawler, Retriever, KCI and Ravager straight off the top. The free tap-and-pay-1-life exile digs past lands and non-artifacts toward the next castable piece.",
+   "cost_fit": "MV 4 sits in the small 4-6 slot band, but it is colorless and usually cast turn 3-4 off Sol Ring or Petal. It competes with KCI and Imotekh for that band.",
+   "intangibles": "Lets you see the top card at all times, so you can sequence Top and cantrips precisely. It looks like a value artifact rather than a combo threat.",
+   "best_case": "Turn 3-4 Forge chains two or three cheap artifacts off the top each turn, effectively drawing 2+ cards per turn and finding KCI or Station for the kill.",
+   "most_common_case": "Casts one extra cheap artifact or cantrip per turn and filters a land off the top once per turn cycle.",
+   "worst_case": "It lands late into a top dominated by lands and black or red spells, and gives only a slow filter for 4 mana.",
+   "expected_value": 7,
+   "attention": "Low to moderate. It is a 4-mana do-nothing to most tables, so it rarely draws removal until it has clearly generated value.",
+   "marginal_value": "Losing it drops one of the few repeatable draw engines, and the replacement would be a weaker 2-3 mana draw spell. The deck feels noticeably slower to find pieces without it.",
+   "verdict": "strong",
+   "reasoning": "With roughly 30 artifacts and colorless cards, Forge turns most of the library into extra cards, and its free exile clears dead tops. That makes it the best repeatable digger for the KCI and Station pieces.",
+   "mana_cost": "{4}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Treasure Vault",
+   "jobs": [
+    "mana",
+    "sac fodder",
+    "burst ramp"
+   ],
+   "solves_or_advances": "Advances the plan as an artifact land. It is free fodder for KCI (worth 2 mana), Ravager and Gut, and its death drains via Agent. As an MV 0 noncreature artifact, it can be returned by Salvaging Station and Scrap Trawler.",
+   "cost_fit": "Enters untapped and taps for colorless. It can be cashed in late for X Treasures, each of which is more fodder.",
+   "intangibles": "A land that doubles as an artifact count for KCI turns. It is vulnerable to artifact wipes.",
+   "best_case": "Late game it cracks for 2-3 Treasures, which are then sacrificed to KCI for mana and drains. Alternatively it is sacrificed and rebought with Station.",
+   "most_common_case": "Acts as a colorless land that eventually becomes Treasure or fodder on the combo turn.",
+   "worst_case": "A colorless land that dies to an artifact sweeper, costing a land drop.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "It converts a land slot into combo fuel and a Station target. A basic does none of that.",
+   "verdict": "strong",
+   "reasoning": "As an MV 0 artifact land it feeds KCI, Ravager and Gut, triggers Agent when it dies, and can come back through Station or Trawler. That makes it a real engine piece in a land slot.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Executioner's Capsule",
+   "jobs": [
+    "spot removal",
+    "Station target",
+    "fodder"
+   ],
+   "solves_or_advances": "Solves cheap creature removal. As an MV 1 noncreature artifact, Salvaging Station can return it every lap, making it repeatable destruction.",
+   "cost_fit": "Costs 1 to deploy and 2 to fire, which matches the 2-mana removal target and lets it be pre-deployed on an artifact-dense curve.",
+   "intangibles": "Sitting on board, it acts as a face-up rattlesnake. Its mana cost is {B}, so Urza's Saga cannot fetch it. It cannot hit black creatures.",
+   "best_case": "With Station, it kills an opposing nonblack creature each turn.",
+   "most_common_case": "Deployed early and held up to kill a hate creature or commander for 2 mana.",
+   "worst_case": "The key threat is black, or it gets removed with other artifacts.",
+   "expected_value": 7,
+   "attention": "Low. A deployed Capsule tends to deter attacks rather than invite removal.",
+   "marginal_value": "It is one of the cheapest removal spells and an engine-compatible one. Replacing it with a non-artifact removal spell loses the Station synergy.",
+   "verdict": "strong",
+   "reasoning": "It is efficient instant-speed removal that also counts as an artifact for KCI and Agent, and Salvaging Station can rebuy it repeatedly.",
+   "mana_cost": "{B}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Sulfurous Springs",
+   "jobs": [
+    "color fixing"
+   ],
+   "solves_or_advances": "Solves mana as an untapped land producing B or R. Key for casting Gut and Agent on curve.",
+   "cost_fit": "Free land drop that always enters untapped.",
+   "intangibles": "Each colored tap costs 1 life, which is minor in a combo deck.",
+   "best_case": "Enables turn 3 Gut and turn 4 Agent with both colors on time.",
+   "most_common_case": "Acts as an untapped dual for a few points of life over the game.",
+   "worst_case": "Pings you a few times in a long game.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "Untapped two-color sources are scarce in BR, and a basic in its place hurts curve consistency.",
+   "verdict": "strong",
+   "reasoning": "An untapped dual in a two-color deck that must cast BR commanders and colored interaction on curve is reliably valuable.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Terminate",
+   "jobs": [
+    "Instant-speed creature removal",
+    "Answer to creature-based hate pieces and opposing combo creatures"
+   ],
+   "solves_or_advances": "Solves the 2-mana instant spot-removal requirement. It kills creature hate like Collector Ouphe in an opponent's deck, Drannith Magistrate-style stax creatures or a blocker wall, but it cannot touch Grafdigger's Cage or enchantment hate.",
+   "cost_fit": "Two mana at instant speed fits the plan of keeping 2 up while developing, and sits squarely in the MV 2-3 band.",
+   "intangibles": "Unconditional and uncounterable by regeneration. Open B/R mana makes opponents hesitate to tap out for a creature combo piece.",
+   "best_case": "Kills an opposing creature that stops artifact or graveyard recursion during your combo turn, at end of turn, for 2 mana.",
+   "most_common_case": "Removes the table's most threatening creature or a blocker that stops Gut's Skeletons.",
+   "worst_case": "Held against a board of noncreature hate (Cage, Rest in Peace-type cards) where it has no target.",
+   "expected_value": 7,
+   "attention": "None. It is a reactive card.",
+   "marginal_value": "The deck is thin on cheap interaction. Cutting it leaves fewer than the 7-9 spot-removal target, and only weaker removal could replace it.",
+   "verdict": "strong",
+   "reasoning": "Efficient, unconditional instant removal is exactly what the 2-mana interaction requirement asks for. It only falls short of core because it can't hit artifact or enchantment hate.",
+   "mana_cost": "{B}{R}",
+   "mv": 2.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Deadly Rollick",
+   "jobs": [
+    "Free instant-speed creature exile",
+    "Protects the combo turn without spending mana"
+   ],
+   "solves_or_advances": "Solves creature-removal needs. Gut costs 3 and is usually on board, so this is often free exile that lets you spend all your mana on a KCI or Station turn.",
+   "cost_fit": "Effectively MV 0 while Gut is out, and Gut is cheap and easy to recast. The fallback 4-mana cost is poor but rarely needed.",
+   "intangibles": "Free removal held up while tapped out is a strong surprise. Exile handles indestructible and recursive creatures.",
+   "best_case": "Free, at instant speed during your all-in combo turn, it exiles a Collector Ouphe-type hate creature or a blocker.",
+   "most_common_case": "Exiles the scariest opposing creature for zero mana while Gut is on the battlefield.",
+   "worst_case": "Gut is dead or in the command zone, opponents have no creature threats, and it costs 4.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "Free interaction is rare in B/R. Cutting it weakens the deck's ability to tap out for combos.",
+   "verdict": "strong",
+   "reasoning": "A cheap commander makes this a near-free instant exile, which is ideal for a deck that wants to spend all its mana on KCI or Station turns.",
+   "mana_cost": "{3}{B}",
+   "mv": 4.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Pitiless Plunderer",
+   "jobs": [
+    "Ramp (Treasure on each creature death)",
+    "Fodder generator",
+    "Mana engine in the Station loop"
+   ],
+   "solves_or_advances": "Advances the plan. Every Skeleton, Necron, Construct or Myr death makes a Treasure, which is more fodder for Gut, KCI or Ravager and more Agent drains. In the Station plus Imotekh loop, each Necron death leaves a Treasure, adding mana and further deaths.",
+   "cost_fit": "MV 4 competes for the limited 4-6 slots, but its payoff grows quickly.",
+   "intangibles": "Its 1/4 body blocks well and survives small removal.",
+   "best_case": "With Imotekh and Station, every lap leaves Treasures that KCI turns into mana while Agent drains on each death.",
+   "most_common_case": "Each Gut attack sacrifices a creature, makes a Treasure, and that Treasure feeds the next attack.",
+   "worst_case": "Removed on sight, or drawn with no creatures dying and no fodder in play.",
+   "expected_value": 7,
+   "attention": "Moderate. Aristocrat players recognize it.",
+   "marginal_value": "It is the deck's best creature-death mana engine. Without it, combo turns run thinner on mana.",
+   "verdict": "strong",
+   "reasoning": "It turns every creature death into a new artifact, which closes the deck's fodder and mana loop across both Gut attacks and the Imotekh lines.",
+   "mana_cost": "{3}{B}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ragavan, Nimble Pilferer",
+   "jobs": [
+    "Turn-1 threat",
+    "Triggers Gut's attack sacrifice",
+    "Ramp (Treasure)",
+    "Card advantage",
+    "Fodder"
+   ],
+   "solves_or_advances": "Advances the plan. Gut triggers whenever you attack, so Ragavan, especially Dashed for haste, enables a Skeleton every turn while Gut stays home. Its Treasures are fodder and mana.",
+   "cost_fit": "MV 1, and the 2-mana Dash dodges sorcery-speed removal. It is perfect for the bottom-heavy curve.",
+   "intangibles": "An early, aggressive threat that takes resources, and Dash makes it hard to remove.",
+   "best_case": "Turn 1 Ragavan connects repeatedly, making Treasures and stolen cards, then from turn 3 every Ragavan attack also makes a 4/1 menace Skeleton.",
+   "most_common_case": "Dashed or cast as an attacker that triggers Gut each turn, occasionally connecting for a Treasure.",
+   "worst_case": "A late 2/1 that gets blocked, though it still triggers Gut by attacking.",
+   "expected_value": 7,
+   "attention": "Draws early removal or blockers as a known card.",
+   "marginal_value": "It is the cheapest reliable attacker to enable Gut. Cutting it slows early pressure and fodder.",
+   "verdict": "strong",
+   "reasoning": "Its attack alone fires Gut's sacrifice-for-Skeleton trigger, and every hit adds Treasure fodder, so it is useful far beyond turn 1.",
+   "mana_cost": "{R}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Dragonskull Summit",
+   "jobs": [
+    "Untapped B/R fixing"
+   ],
+   "solves_or_advances": "Solves color fixing for both commanders.",
+   "cost_fit": "Free. Enters untapped most games after turn 1-2, given basics in the deck.",
+   "intangibles": "None.",
+   "best_case": "Untapped dual every turn.",
+   "most_common_case": "Untapped from turn 2 onward.",
+   "worst_case": "Enters tapped on turn 1 or alongside only colorless utility lands.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "Only another real dual would replace it. Cutting it hurts the colored-mana count.",
+   "verdict": "strong",
+   "reasoning": "A near-untapped B/R dual that offsets the deck's many colorless utility lands and keeps the Gut-then-Agent curve intact.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Buried Ruin",
+   "jobs": [
+    "Artifact recursion",
+    "Combo-piece rebuy",
+    "Mana"
+   ],
+   "solves_or_advances": "Advances the plan. It returns any artifact card to hand: a destroyed KCI or Salvaging Station, Scrap Trawler, or Myr Retriever. It also returns KCI after Goblin Engineer mills it, since Engineer itself cannot return MV 4.",
+   "cost_fit": "Land slot with a {2} activation. Fits the 'recursion that costs no spell slot' role.",
+   "intangibles": "Recursion hidden in a land is hard to play around and survives creature wipes.",
+   "best_case": "Engineer mills KCI, then Ruin returns it to hand for the combo turn.",
+   "most_common_case": "Rebuys a removed engine piece or combo artifact mid-game.",
+   "worst_case": "A colorless land when you need colors early, or graveyard hate exiles the target.",
+   "expected_value": 7,
+   "attention": "Low.",
+   "marginal_value": "The deck loses a resilient way to rebuy any single combo piece. A basic would replace it.",
+   "verdict": "strong",
+   "reasoning": "It is a land-slot answer to artifact removal on KCI and Station. It also completes the Engineer-mills-KCI line that Engineer cannot finish alone.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Wishclaw Talisman",
+   "jobs": [
+    "Tutor",
+    "Artifact fodder"
+   ],
+   "solves_or_advances": "Advances the plan by finding any missing combo piece to hand. On the combo turn you can activate it, then sacrifice it to KCI or Ravager in response, so no opponent ever receives it.",
+   "cost_fit": "2 mana plus {1} to activate. Cheap enough to hold until the combo turn.",
+   "intangibles": "Politically awkward if an opponent receives it, which is why you keep a sacrifice outlet ready.",
+   "best_case": "Find KCI or Station, then sacrifice Wishclaw in response for value and a drain with Agent.",
+   "most_common_case": "Held until an outlet is out, then a one-shot tutor that wins or sets up the win.",
+   "worst_case": "Used without an outlet, it hands an opponent a tutor that they can use.",
+   "expected_value": 7,
+   "attention": "High once passed. Low while held.",
+   "marginal_value": "The deck loses an unrestricted tutor that finds any piece. Inventors' Fair and Saga only find small artifacts.",
+   "verdict": "strong",
+   "reasoning": "Its drawback disappears in this deck because KCI, Ravager or Soultrader can sacrifice it in response to its own activation. That makes it a clean 2-mana tutor for the final piece.",
+   "mana_cost": "{1}{B}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Toxic Deluge",
+   "jobs": [
+    "Board wipe",
+    "Reset an overrun board",
+    "Kill creature-based hate such as opposing Ouphe-style stax creatures"
+   ],
+   "solves_or_advances": "Solves the board-control requirement with the most flexible wipe in black. You can choose X to spare your own 4/1 Skeletons' toughness-irrelevant role or to clear everything before rebuilding.",
+   "cost_fit": "3 mana plus life fits the 2.0-2.3 curve far better than the 4-6 MV wipes. You can cast it and still redeploy Baubles in the same turn.",
+   "intangibles": "Flexible X lets you tune the wipe to keep a high-toughness piece like Stridehangar or Ultron alive. Every creature you lose also drains through Agent if Gut survives the stack, though Gut dies at X\u22652.",
+   "best_case": "Wipes three opposing boards on turn 5-6 for X=2-3, killing hatebears. You then rebuild with Scrap Trawler, Welder and Buried Ruin and win the race.",
+   "most_common_case": "A one-sided-enough reset that costs you Gut and a few cheap creatures. Your artifact base survives and your recursion rebuilds faster than the table.",
+   "worst_case": "You are ahead on board and it sits in hand because casting it would kill your own engine creatures.",
+   "expected_value": 7,
+   "attention": "Neutral. Wipes are cast reactively and reduce the threats pointed at you.",
+   "marginal_value": "The deck wants 2-3 wipes. This is the cheapest and most flexible, and the slot would otherwise go to a clunkier 4-5 MV sweeper.",
+   "verdict": "strong",
+   "reasoning": "The deck's recursion means it recovers from its own wipe faster than opponents do. A 3-mana, X-scaled sweeper lets it reset creature hate and opposing boards without spending a combo turn.",
+   "mana_cost": "{2}{B}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Obsessive Pursuit",
+   "jobs": [
+    "Card draw",
+    "Repeatable artifact fodder (Clue each upkeep)",
+    "Combat pump with lifelink"
+   ],
+   "solves_or_advances": "Advances the plan by creating a free artifact every upkeep for Gut, KCI or Ravager to consume. That gives a death trigger for Agent and Devil without spending a card.",
+   "cost_fit": "2 mana on turn 2 puts a Clue on board before Gut arrives on turn 3, which fits the curve exactly.",
+   "intangibles": "Sacrificing several permanents in a turn makes the attacking Skeleton huge with lifelink. That offsets the life spent on Deluge and shocklands.",
+   "best_case": "Every turn's Clue feeds Gut's Skeleton. After two or three sacrifices that Skeleton grows by +3 with lifelink, and leftover Clues are cracked for cards or turned into KCI mana.",
+   "most_common_case": "A steady Clue per turn that becomes either a card or a drain-triggering sacrifice.",
+   "worst_case": "Cast with no outlet out, it trickles Clues that cost 2 mana each to cash in.",
+   "expected_value": 7,
+   "attention": "Low. It looks like a slow value enchantment.",
+   "marginal_value": "Few cards make recurring sacrifice fodder this cheaply. Cutting it weakens both the card-flow and fodder requirements.",
+   "verdict": "strong",
+   "reasoning": "An upkeep Clue is exactly the free fodder Gut wants each attack. The sacrifice-count pump rewards the deck's natural turn pattern.",
+   "mana_cost": "{1}{B}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Luxury Suite",
+   "jobs": [
+    "Mana fixing"
+   ],
+   "solves_or_advances": "Solves fixing with an untapped dual in four-player games.",
+   "cost_fit": "Free and untapped in multiplayer.",
+   "intangibles": "None.",
+   "best_case": "An untapped BR land on turn 1.",
+   "most_common_case": "The same: an untapped dual.",
+   "worst_case": "It enters tapped only in a one-on-one endgame.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "A replacement basic would make color screw slightly more likely. It's a low-cost upgrade worth keeping.",
+   "verdict": "strong",
+   "reasoning": "In a four-player game it is effectively an untapped dual. That supports fast turns where you deploy Gut and cheap artifacts.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Sensei's Divining Top",
+   "jobs": [
+    "Card selection",
+    "Card draw",
+    "Cheap artifact for Urza's Saga and artifact counts"
+   ],
+   "solves_or_advances": "Solves card flow and digs for the missing combo piece every turn. It is a 1-MV artifact that Urza's Saga can fetch.",
+   "cost_fit": "1 mana fits the bottom-heavy curve. Spinning costs 1 each time, which competes with development early.",
+   "intangibles": "With Mystic Forge, Top can draw itself and be recast from the top of the library over and over to dig deep. That is a real engine with the deck's own Forge.",
+   "best_case": "Top plus Mystic Forge chains through the library to assemble KCI plus Trawler plus Retriever in a single turn.",
+   "most_common_case": "It filters the top three each turn to set up draws toward KCI, Station or Citadel pieces.",
+   "worst_case": "A 1-mana artifact that eats spare mana every turn without changing the hand quickly.",
+   "expected_value": 7,
+   "attention": "Low, though experienced players recognize the Forge interaction.",
+   "marginal_value": "Without it the deck loses a cheap Saga target and its best Forge partner. Another cantrip would be worse.",
+   "verdict": "strong",
+   "reasoning": "It sets up the combo pieces every turn and turns Mystic Forge into a draw engine. It does this while being a 1-MV artifact that Saga can tutor.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Spire of Industry",
+   "jobs": [
+    "Land drop",
+    "Color fixing for BR",
+    "Colorless mana for KCI turns"
+   ],
+   "solves_or_advances": "Solves fixing. With 14-18 cheap artifacts, the any-color mode is live from turn 1-2 nearly every game, so it acts as a dual land that also taps for colorless.",
+   "cost_fit": "Free land slot that enters untapped. The 1 life per colored activation is trivial at a 40-life table.",
+   "intangibles": "None. It reads as an ordinary utility land.",
+   "best_case": "Turn-1 Bauble into a Spire that pays {B}{B} or {R}{R} on time for Gut, Agent, Mephitic Draught and Withering Torment all game.",
+   "most_common_case": "An untapped dual that costs a few life over the game and occasionally just taps for {C}.",
+   "worst_case": "Drawn with no artifact out, it taps for {C} only until an artifact lands, which happens quickly in this deck.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "Its replacement would be a basic or a tapped dual, which is a real loss in a deck with color-heavy spells. It is cheap to keep.",
+   "verdict": "strong",
+   "reasoning": "The artifact condition is almost always met here, so it is a near-free untapped dual land in a two-color deck that needs both {B}{B} and {R} early.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Mephitic Draught",
+   "jobs": [
+    "Card draw on ETB",
+    "Card draw on death",
+    "Sacrifice fodder"
+   ],
+   "solves_or_advances": "Advances the plan. It draws a card on entering and another on dying, so every sacrifice to Gut, Evereth or KCI is card-positive, and Scrap Trawler can rebuy it.",
+   "cost_fit": "2 mana that replaces itself immediately, ideal for the bottom-heavy curve.",
+   "intangibles": "None.",
+   "best_case": "Recast through Welder or Trawler loops, it draws two cards per lap while feeding drains.",
+   "most_common_case": "A 2-mana cantrip that later becomes a Skeleton and draws again.",
+   "worst_case": "Drawn when the deck is short on {B}, it costs 2 life and 2 mana for two cards.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "The deck has few fodder pieces that draw on any death. Replacing it with a vanilla artifact would cost card flow.",
+   "verdict": "strong",
+   "reasoning": "It is one of only four artifacts that draw when put into the graveyard by any means, and it also draws on entry, making it the best Gut and outlet fodder.",
+   "mana_cost": "{1}{B}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Withering Torment",
+   "jobs": [
+    "Instant-speed enchantment removal",
+    "Instant-speed creature removal"
+   ],
+   "solves_or_advances": "Solves the deck's biggest gap: it is one of only two cards in the list that can remove Rest in Peace or Stony Silence, and it also kills hate creatures and combo creatures.",
+   "cost_fit": "3 mana at instant speed is acceptable for a flexible answer.",
+   "intangibles": "Held up, it deters opponents from landing enchantment hate.",
+   "best_case": "It kills Rest in Peace in response to the combo turn, and the loop goes off.",
+   "most_common_case": "It removes a threatening creature or a problem enchantment.",
+   "worst_case": "A 3-mana removal spell, costing 2 life, against a target that is less than ideal.",
+   "expected_value": 7,
+   "attention": "None.",
+   "marginal_value": "Without it, only Chaos Warp answers enchantment hate. The deck would be much more fragile.",
+   "verdict": "strong",
+   "reasoning": "It is one of only two enchantment answers in a graveyard-recursion deck, and it works at instant speed against both hate pieces and creatures.",
+   "mana_cost": "{2}{B}",
+   "mv": 3.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Daretti, Scrap Savant",
+   "jobs": [
+    "Recursion",
+    "Sacrifice outlet",
+    "Card filtering",
+    "Combo assembly"
+   ],
+   "solves_or_advances": "Advances the plan: the -2 sacrifices a spent artifact (an Agent drain trigger) and returns any artifact card, including KCI, Salvaging Station or Scrap Trawler, straight to the battlefield. This pairs with Goblin Engineer milling a piece. The +2 loots away dead cards or bins combo pieces for recursion.",
+   "cost_fit": "MV 4 sits in the deck's small top band but deploys a combo piece the same turn. It fits the turn 5-7 assembly window.",
+   "intangibles": "A planeswalker that reanimates artifacts makes opponents spend combat or removal on it. That pressure is pressure not aimed at Gut.",
+   "best_case": "Turn 5, -2 sacrifices a Bauble (drain with Agent) to return a milled KCI or Salvaging Station. A later -2 rebuys the other piece after removal, and the loop wins.",
+   "most_common_case": "A one-shot -2 rebuys a destroyed or milled combo piece or a Wellspring, then +2 looting smooths draws until it is attacked down.",
+   "worst_case": "Cast with an empty artifact graveyard, it can only loot and dies to an attack before the -2 matters.",
+   "expected_value": 7,
+   "attention": "Moderate. Starting loyalty 3 is fragile, but Skeletons and Constructs can wall for it.",
+   "marginal_value": "It is one of only a few effects that put MV 4+ artifacts back onto the battlefield, and losing it shrinks the 2+ rebuys per combo piece target. A generic recursion creature would replace it worse.",
+   "verdict": "strong",
+   "reasoning": "Its -2 is both a sacrifice outlet and unrestricted artifact reanimation, so it directly re-assembles the KCI or Station loop after removal or an Engineer mill.",
+   "mana_cost": "{3}{R}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Phyrexian Altar",
+   "jobs": [
+    "Free instant-speed sacrifice outlet",
+    "Colored burst mana",
+    "Combo enabler"
+   ],
+   "solves_or_advances": "Advances the plan. It turns each creature death into colored mana, and in a Station loop that becomes unbounded black and red.",
+   "cost_fit": "MV 3 fits the curve.",
+   "intangibles": "Like Ashnod's, it blanks targeted removal on your creatures.",
+   "best_case": "In the Station + Imotekh loop it makes unbounded colored mana to dump into Gut-side spells or Daretti while Agent drains out.",
+   "most_common_case": "Turns spare tokens into colored mana to deploy several pieces in one turn.",
+   "worst_case": "It makes only half the mana of Ashnod's and does nothing without creatures.",
+   "expected_value": 7,
+   "attention": "Moderate as a known combo piece.",
+   "marginal_value": "It lowers the deck's density of free creature outlets.",
+   "verdict": "strong",
+   "reasoning": "It is a second free creature outlet for the Station combo, and colored mana fixes BR casting on combo turns. It sits slightly below Ashnod's Altar for raw KCI-turn mana.",
+   "mana_cost": "{3}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Yawgmoth, Thran Physician",
+   "jobs": [
+    "Free instant-speed creature sacrifice outlet",
+    "Card draw per sacrifice",
+    "Repeatable creature removal via -1/-1 counters",
+    "Discard outlet"
+   ],
+   "solves_or_advances": "It turns every creature death the deck forces into a card plus a -1/-1 counter. That solves card flow and kills small hatebears such as Collector Ouphe-style pieces or utility creatures.",
+   "cost_fit": "Four mana in the reserved 4-6 band. BB is manageable in a BR deck with this many lands.",
+   "intangibles": "Wipes x/1 boards on the table and threatens removal at instant speed, so opponents hesitate to deploy small creatures.",
+   "best_case": "In the Station + Imotekh loop each Necron sacrifice draws a card and shrinks enemy creatures, digging to Ultron or Citadel while Agent drains.",
+   "most_common_case": "Sacrifices Skeletons and Necrons and spent creatures for 1 card each, picking off mana dorks and x/1s.",
+   "worst_case": "The 1-life cost per activation limits it when your life is low, and it is a 4-drop that eats removal.",
+   "expected_value": 7,
+   "attention": "High. It is a known combo commander and gets removed often. The deck's recursion can rebuy creatures only via Fortuitous Find-style effects.",
+   "marginal_value": "High. No other card in the list combines a free outlet, draw and removal.",
+   "verdict": "strong",
+   "reasoning": "Every creature death the deck already produces becomes a card and a -1/-1 counter. That covers the card-flow and cheap-removal gaps in one free outlet.",
+   "mana_cost": "{2}{B}{B}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Mirkwood Bats",
+   "jobs": [
+    "Drain payoff for token creation and token sacrifice",
+    "Evasive body"
+   ],
+   "solves_or_advances": "A fourth drain payoff that doesn't need Gut. Each Gut attack drains twice: once for Sacrificing a Treasure, Clue or Construct token, and once for creating the Skeleton. Each Station + Imotekh lap creates and sacrifices two Necrons for four drains.",
+   "cost_fit": "Four mana in the reserved payoff band. It is fine.",
+   "intangibles": "A flier that pressures alongside Gut's chip damage.",
+   "best_case": "Makes the Station + Imotekh loop lethal on its own, and turns Deadly Dispute, Treasure and Saga Constructs into extra drains.",
+   "most_common_case": "Drains 2-4 per turn cycle from Treasures, Clues and Skeletons, accelerating the clock before the combo.",
+   "worst_case": "It is removed on sight, and the KCI loop on nontoken artifacts doesn't trigger it.",
+   "expected_value": 7,
+   "attention": "High once it is recognized as a payoff, and its 2/3 body is fragile.",
+   "marginal_value": "High. It adds payoff redundancy that works without the commander on board.",
+   "verdict": "strong",
+   "reasoning": "It doubly rewards the deck's token stream (Treasure and Clue sacrifices, Skeleton and Necron creation) and makes the Imotekh loop lethal without Agent. That makes it a key payoff redundancy.",
+   "mana_cost": "{3}{B}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Wayfarer's Bauble",
+   "jobs": [
+    "Ramp and fixing",
+    "Cheap artifact fodder",
+    "Saga and Station target"
+   ],
+   "solves_or_advances": "It solves land ramp and color fixing for {R} and {B}. It is an MV-1 artifact for Urza's Saga, Salvaging Station and Gut.",
+   "cost_fit": "Good: 1 mana to deploy, and the activation fits turns 2-3.",
+   "intangibles": "None.",
+   "best_case": "Repeated Station rebuys turn every lap into a land plus a death drain.",
+   "most_common_case": "An early land drop that thins the deck and puts an artifact in the graveyard for recursion.",
+   "worst_case": "A late draw when mana is no longer needed. It is still a 1-mana fodder artifact.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "Mind Stone or another rock could fill the slot, but would lose the Saga and Station compatibility.",
+   "verdict": "strong",
+   "reasoning": "Permanent land ramp that is also MV-1 fodder serves both the mana target and the Saga and Station engine. Its own sacrifice does not draw, but it never dead-ends.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ichor Wellspring",
+   "jobs": [
+    "fodder",
+    "card draw",
+    "Trawler-loop target"
+   ],
+   "solves_or_advances": "Advances the plan. It is one of only four artifacts that draw when they die from any source, so sacrificing it to Gut, KCI or Ravager replaces itself twice in total.",
+   "cost_fit": "2 mana. It is not a 0-1 drop for Saga or Station, but it is cheap enough to deploy alongside other plays.",
+   "intangibles": "Scrap Trawler and Myr Retriever loops rebuy it, and Goblin Welder can swap it for card draw on both ends.",
+   "best_case": "Draws on entry, gets sacrificed to Gut for a Skeleton and another draw, then is recurred to repeat.",
+   "most_common_case": "Cantrips in, later dies to Gut or KCI for another card plus an Agent drain.",
+   "worst_case": "A 2-mana cantrip with no outlet ready, still drawing one card.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "The deck has few death-draw artifacts. Losing one reduces how card-neutral Gut attacks are, and a non-drawing artifact is a step down.",
+   "verdict": "strong",
+   "reasoning": "Unlike Baubles or Clues, Wellspring draws when sacrificed to Gut, KCI or Ravager. That makes it the ideal free-outlet fodder in this deck.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Fell the Profane // Fell Mire",
+   "jobs": [
+    "spot removal",
+    "land"
+   ],
+   "solves_or_advances": "Solves interaction by killing an opposing creature or planeswalker combo piece at instant speed. As Fell Mire it is a black land that enters untapped for 3 life.",
+   "cost_fit": "At 4 mana the removal side is above the 2-mana target, but the land side means it never rots in hand.",
+   "intangibles": "MDFC flexibility lets the deck run interaction without cutting a land.",
+   "best_case": "Instant-speed kill on a commander, a Collector Ouphe-style hate creature or a planeswalker, after it was a land in the early game.",
+   "most_common_case": "Played as an untapped black land early, or as a 4-mana removal spell mid-game.",
+   "worst_case": "An expensive removal spell on a tight combo turn, or a 3-life land.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "It occupies a land slot while adding removal, so cutting it costs a removal spell for free. It is hard to replace efficiently.",
+   "verdict": "strong",
+   "reasoning": "Taking a land slot while giving instant-speed creature and planeswalker removal adds interaction at zero deck-space cost. That offsets its 4-mana spell side.",
+   "mana_cost": "",
+   "mv": 4.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Crime Novelist",
+   "jobs": [
+    "Ramp",
+    "Combo mana",
+    "Growing body"
+   ],
+   "solves_or_advances": "Advances the KCI turn. Every artifact sacrificed to KCI, Ravager, Gut or Engineer also adds {R}, which supplies surplus mana for the KCI-Trawler-Retriever loop alongside or instead of Foundry Inspector or Petal.",
+   "cost_fit": "3 mana, matching the 2-3 MV outlet and engine band.",
+   "intangibles": "Grows quickly, becoming a modest attacker or blocker.",
+   "best_case": "On the combo turn it adds a mana per artifact death, fueling unbounded loops and extra Wishclaw activations.",
+   "most_common_case": "Adds a few red each turn from incidental sacrifices and grows into a 3-5 power body.",
+   "worst_case": "A 1/3 that dies to any removal before you have a sacrifice outlet.",
+   "expected_value": 6,
+   "attention": "Moderate once large.",
+   "marginal_value": "Without it the KCI line relies more heavily on Inspector or Petal. Another ramp piece could fill the slot.",
+   "verdict": "strong",
+   "reasoning": "Mana per artifact sacrifice stacks directly with KCI, making loops net-positive and acting as redundancy for the surplus-mana piece.",
+   "mana_cost": "{2}{R}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Evereth, Viceroy of Plunder",
+   "jobs": [
+    "Free repeatable sacrifice outlet (sorcery speed)",
+    "Combo outlet for the Salvaging Station + Imotekh loop on your own turn",
+    "Evasive threat with a death-trigger burn finisher"
+   ],
+   "solves_or_advances": "Advances the plan. It is an unbounded free outlet for artifacts and creatures, so it can stand in for KCI or Ravager in the Station + Imotekh loop during your main phase, and it grows with every lap.",
+   "cost_fit": "3 mana fits the curve and comes down alongside or right after Gut.",
+   "intangibles": "A growing flier draws removal away from the real engine pieces, and its death trigger punishes that removal.",
+   "best_case": "Station + Imotekh loop with Evereth as the outlet: unbounded drain through Agent or Devil, and Evereth itself becomes huge.",
+   "most_common_case": "A sorcery-speed outlet that cashes in Mephitic Draught and Chromatic Star death draws and grows into a flying clock.",
+   "worst_case": "It cannot respond to removal or wipes because the outlet only works at sorcery speed. It dies to everything and leaves a pay-{2} burn behind.",
+   "expected_value": 6,
+   "attention": "Moderate once it is large and flying.",
+   "marginal_value": "It is a redundant combo outlet. Without it the Station line depends on KCI or Ravager alone.",
+   "verdict": "strong",
+   "reasoning": "A free unbounded outlet is a combo piece for the Station + Imotekh loop, and sorcery speed costs little on your own combo turn.",
+   "mana_cost": "{2}{B}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Mishra's Bauble",
+   "jobs": [
+    "Fodder",
+    "Card flow",
+    "Urza's Saga target",
+    "Station loop target"
+   ],
+   "solves_or_advances": "It advances the plan as a free artifact that replaces itself through its own ability. As a MV 0 noncreature artifact, it is a perfect Station rebuy.",
+   "cost_fit": "Free, ideal for the curve and for Saga.",
+   "intangibles": "It also peeks at an opponent's top card.",
+   "best_case": "With Station, each lap returns and re-cracks it for a card. Otherwise Gut sacrifices it for a Skeleton and Agent drains.",
+   "most_common_case": "Cracked for a delayed card, then rebought by Trawler, Station or Welder as grinding fuel.",
+   "worst_case": "Sacrificed to Gut or KCI rather than its own ability, it draws nothing.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "Cutting it lowers the 0-MV artifact count that Saga and Station rely on. Urza's Bauble is the closest equal.",
+   "verdict": "strong",
+   "reasoning": "A free, self-replacing artifact that Saga can fetch and Station can recur is exactly the fuel this engine wants.",
+   "mana_cost": "{0}",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Trash for Treasure",
+   "jobs": [
+    "Artifact reanimation (puts onto battlefield)",
+    "Converts spent fodder into a key piece",
+    "Death trigger for Agent drain"
+   ],
+   "solves_or_advances": "It returns KCI, Citadel, Ultron or Station directly to the battlefield from the graveyard. That pairs with Goblin Engineer's tutor-to-graveyard and rebuys a removed combo piece.",
+   "cost_fit": "Three mana sorcery at MV 3. It is cheap enough to cast on a combo turn.",
+   "intangibles": "Its targets are hidden in the graveyard until cast, making a surprise turn possible.",
+   "best_case": "Engineer bins Ultron or Citadel, then Trash for Treasure puts it into play by saccing a Bauble that drains via Agent.",
+   "most_common_case": "Rebuys a destroyed KCI or Station after removal.",
+   "worst_case": "No valuable artifact is in the graveyard, or no artifact is available to sac, and it sits in hand.",
+   "expected_value": 6,
+   "attention": "Low until it resolves.",
+   "marginal_value": "Meaningful. It is one of the few ways to put MV 4+ artifacts back onto the battlefield, since Engineer can't.",
+   "verdict": "strong",
+   "reasoning": "It completes the Goblin Engineer line that the corrections broke by reanimating any binned artifact. It also gives the 2+ rebuys of KCI or Station the resilience target requires.",
+   "mana_cost": "{2}{R}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Nimblewright Schematic",
+   "jobs": [
+    "Sacrifice fodder (two deaths per card)",
+    "Token maker",
+    "Recursion target"
+   ],
+   "solves_or_advances": "It advances the drain engine. The Schematic itself plus the Construct from entering, plus another Construct when it dies, gives repeated artifact and creature deaths that Agent, Mayhem Devil and Ultron convert into drain.",
+   "cost_fit": "Fine at MV 2 in the bottom-heavy curve. It is too expensive for Urza's Saga and Salvaging Station, which only fetch MV 0-1 or return MV 1 or less.",
+   "intangibles": "It looks harmless while seeding many death triggers.",
+   "best_case": "Each time Myr Retriever or Goblin Welder rebuys it, it produces two Constructs and three deaths, feeding Gut Skeletons and drains.",
+   "most_common_case": "It provides two fodder bodies for Gut attacks and Soultrader Treasures over a couple of turns.",
+   "worst_case": "A 2-mana card that does nothing without a sacrifice outlet or payoff on board.",
+   "expected_value": 6,
+   "attention": "Low.",
+   "marginal_value": "Another death-cantrip artifact such as Ichor Wellspring could replace it. The deck loses some multi-death density without it, but not much.",
+   "verdict": "playable",
+   "reasoning": "Its enter and leave Construct triggers mean one card supplies three deaths and two creature bodies for Gut, Soultrader and Agent. That is efficient fodder, even though it falls outside the Saga and Station MV windows.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ripples of Undeath",
+   "jobs": [
+    "card selection",
+    "graveyard filling",
+    "drain enabler with Ultron"
+   ],
+   "solves_or_advances": "Solves card flow and advances the plan. Milling three a turn puts artifacts into the yard for Welder, Trawler, Retriever and Buried Ruin, and milled artifact cards trigger Ultron. It also lets you pick a card for 1 mana and 3 life.",
+   "cost_fit": "2 mana, cheap and early. The 3-life cost adds up against aggro.",
+   "intangibles": "Fills the yard so Goblin Engineer and Welder targets appear naturally.",
+   "best_case": "Online turn 2. It mills combo pieces into recursion range and hand-picks the best card each turn, with Ultron draining on milled artifacts.",
+   "most_common_case": "Draws the best of three for 1 mana and 3 life most turns, while milling the others for later recursion.",
+   "worst_case": "Life loss strains you under pressure, or graveyard hate shuts off the mill value.",
+   "expected_value": 6,
+   "attention": "Low. It rarely draws removal.",
+   "marginal_value": "Moderate loss of card flow and graveyard setup. Another draw engine could replace it, but few also fuel recursion.",
+   "verdict": "playable",
+   "reasoning": "Ripples gives steady card selection and stocks the graveyard that Welder, Trawler and Buried Ruin draw from. The life cost keeps it from being higher.",
+   "mana_cost": "{1}{B}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Mirrex",
+   "jobs": [
+    "mana",
+    "mana sink",
+    "fodder generation"
+   ],
+   "solves_or_advances": "Advances the plan by making a 1/1 Phyrexian Mite artifact creature for {3}. The Mite is free fodder for Gut, Ravager or KCI, and its death counts as both an artifact and a creature for Agent and Devil.",
+   "cost_fit": "A land that taps for any color the turn it enters, then colorless afterward.",
+   "intangibles": "The Mite cannot block, but it attacks with toxic. The ability is a late-game mana sink that floods the board with sac fodder.",
+   "best_case": "Late game it makes a Mite every turn. Each Mite feeds Gut into a 4/1 Skeleton or gives KCI 2 mana and a drain.",
+   "most_common_case": "Acts as a colorless land that makes one or two Mites over a long game.",
+   "worst_case": "It is a colorless land that strains color early.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "It turns flood into fodder, which a basic cannot do. It is a fine utility slot but replaceable.",
+   "verdict": "playable",
+   "reasoning": "Repeatable artifact creature tokens from a land slot fuel every outlet and payoff in the deck. That justifies the colorless mana in a two-color list with Urborg and duals.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Pyrite Spellbomb",
+   "jobs": [
+    "removal/reach",
+    "cantrip",
+    "Saga and Station target"
+   ],
+   "solves_or_advances": "Advances the plan as an MV 1 artifact that Urza's Saga can fetch (mana cost {1}) and Salvaging Station can recur. Each Station lap can sacrifice it for 2 damage, giving repeatable ping removal or reach.",
+   "cost_fit": "MV 1 fits the bottom-heavy curve. Using it costs {R} or {1} more.",
+   "intangibles": "It only draws or deals damage through its own sacrifice ability. Sacrificed to Gut or KCI it gives nothing beyond the death trigger.",
+   "best_case": "Fetched by Saga, then repeatedly recurred by Station to shoot down creatures or finish players.",
+   "most_common_case": "Kills a small utility creature or cycles itself, and adds an artifact count.",
+   "worst_case": "A 2-mana cycler with no worthwhile target.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "It is one of the few Saga targets with interaction. Other Baubles could fill the slot with less flexibility.",
+   "verdict": "playable",
+   "reasoning": "Being Saga-fetchable and Station-recurrable turns a modest Shock into repeatable removal and reach. Its value is real but depends on Station.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Blasphemous Act",
+   "jobs": [
+    "Board wipe",
+    "Mass drain with Agent (each of your creatures dying triggers it)",
+    "Fills the graveyard for recursion"
+   ],
+   "solves_or_advances": "Covers the 2-3 wipe requirement. Gut and the other creatures die together, so Gut's leaves-the-battlefield ability sees each of your creature deaths and drains the table. Your artifact recursion rebuilds faster than opponents can.",
+   "cost_fit": "Nominally MV 9, but on a typical Commander board with tokens and Constructs it often costs 1-4 mana. It is a sorcery.",
+   "intangibles": "It is a reset button when the deck is behind on board and keeps creature-combo opponents honest.",
+   "best_case": "Cast for R with Agent active: it kills ten or more creatures including your own Skeletons, Necrons and Constructs, drains each opponent for each of your creatures, and leaves you to rebuild with Welder, Station and Buried Ruin.",
+   "most_common_case": "A cheap wipe when opponents' creatures outpace yours. You lose Gut temporarily and rebuild from artifact recursion.",
+   "worst_case": "Stuck in hand on a sparse board where it costs 6+, or it kills your own engine creatures (Plunderer, Trawler) at a bad time.",
+   "expected_value": 6,
+   "attention": "Moderate after it resolves; players remember who wipes.",
+   "marginal_value": "The plan wants 2-3 wipes, and this is the cheapest-in-practice red option. Without it, board control falls to pricier sweepers.",
+   "verdict": "playable",
+   "reasoning": "It fills the wipe slot cheaply and turns your own creature losses into Agent drain, but a sorcery wipe that kills Gut and engine creatures is a sometimes-card in a go-wide sacrifice deck.",
+   "mana_cost": "{8}{R}",
+   "mv": 9.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Big Score",
+   "jobs": [
+    "Card draw",
+    "Ramp (two Treasures)",
+    "Fodder",
+    "Self-discard of recursion targets"
+   ],
+   "solves_or_advances": "Solves card flow and adds burst mana. Discarding Myr Retriever, Trawler or a Bauble sets up Welder, Station or Buried Ruin.",
+   "cost_fit": "MV 4 at instant speed is effectively 2 net mana, but it takes one of the scarce 4-MV slots.",
+   "intangibles": "Instant speed lets you hold mana up for interaction and spend it at end of turn.",
+   "best_case": "End-of-turn, it discards a Retriever into the graveyard for the loop, draws two, and the two Treasures fund a KCI turn.",
+   "most_common_case": "Card-neutral filtering plus two Treasures that become fodder for Gut and KCI.",
+   "worst_case": "Stuck in hand with fewer than 4 mana or no card worth discarding.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "Replaceable by other draw spells, but the double Treasure and graveyard setup are a good fit.",
+   "verdict": "playable",
+   "reasoning": "Two artifact tokens plus a discard that sets up recursion fit the engine. However, a 4-MV card-neutral spell is weaker than the deck's cheaper draw.",
+   "mana_cost": "{3}{R}",
+   "mv": 4.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Roadside Reliquary",
+   "jobs": [
+    "Mana",
+    "Card draw late game"
+   ],
+   "solves_or_advances": "Solves flood. It cashes in for 1-2 cards, since you almost always control an artifact and often an enchantment (Agent on the battlefield, Ripples of Undeath, Obsessive Pursuit).",
+   "cost_fit": "Free land, but colorless. The {2} plus sacrifice cost is fine on late turns.",
+   "intangibles": "Its draw is uncounterable and comes from a land slot, so it is hard to deny.",
+   "best_case": "Late game it is sacrificed for 2 cards to dig toward KCI or Station pieces.",
+   "most_common_case": "Taps for {C} early, then turns into 1-2 cards once lands are surplus.",
+   "worst_case": "A colorless land when you need B and R early for Gut and Agent.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "A basic would fix better. The deck loses a little late-game gas without it.",
+   "verdict": "playable",
+   "reasoning": "Two cards from a land slot is real value with an artifact always present and Agent counting as an enchantment. Its cost is another colorless source competing with Buried Ruin, Saga and Inventors' Fair.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Valakut Awakening // Valakut Stoneforge",
+   "jobs": [
+    "Card filtering",
+    "Land drop"
+   ],
+   "solves_or_advances": "Solves flood or bad hands at instant speed and doubles as a tapped red land early.",
+   "cost_fit": "Flexible. A land early, and a 3-mana instant refill late when you hold dead removal or excess lands.",
+   "intangibles": "Instant speed lets you dig at end of turn for a missing piece without tapping down during your own turn.",
+   "best_case": "At end of turn, cycle 4-5 dead cards into a fresh hand that contains the missing combo piece.",
+   "most_common_case": "Played as a tapped Mountain in a land-light opening, or used to filter two cards late.",
+   "worst_case": "A tapped land that slows a turn.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "It's a low-risk land slot that adds late-game card flow. Its land half can take a basic's spot with little cost.",
+   "verdict": "playable",
+   "reasoning": "As a land that becomes card filtering late, it covers both mana and the combo dig at very low opportunity cost.",
+   "mana_cost": "",
+   "mv": 3.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Prized Statue",
+   "jobs": [
+    "Ramp (Treasure on ETB)",
+    "Sacrifice fodder that yields two deaths",
+    "Mana engine with KCI"
+   ],
+   "solves_or_advances": "Advances the plan. It makes two artifacts from one card, each a death for Agent, Gut, Mayhem Devil or Ultron, and the second Treasure arrives when the Statue dies.",
+   "cost_fit": "2 mana that refunds 1 immediately, so it is effectively 1 mana for a body plus a stored Treasure.",
+   "intangibles": "Its Treasures feed Evereth's lifelink clause and Gut's Skeleton.",
+   "best_case": "With KCI out, Statue plus its two Treasures make 6 colorless off a 2-mana cast. Rebought by Welder or Buried Ruin, it fuels a combo turn.",
+   "most_common_case": "Cast on turn 2, its Treasure ramps into a turn-3 four-drop, and later it is sacrificed to Gut for a Skeleton plus another Treasure.",
+   "worst_case": "A 2-mana artifact that draws no card, so it is mana-neutral with no card advantage.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "It overlaps with Treasure makers like Big Score. A cantrip artifact could take the slot, but this one's double death and mana are better for KCI.",
+   "verdict": "playable",
+   "reasoning": "It is good fodder that ramps and creates two deaths per card, but it adds no cards, so it trails the cantrip artifacts.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Vision of Love",
+   "jobs": [
+    "Card draw",
+    "Sacrifice outlet",
+    "Graveyard setup"
+   ],
+   "solves_or_advances": "It solves card flow at instant speed by sacrificing a spent Treasure or Bauble (an Agent drain) for two cards. It can also discard a combo piece for Welder or Daretti to reanimate.",
+   "cost_fit": "MV 2 instant fits the plan to hold up mana while developing.",
+   "intangibles": "Instant speed lets it cash in an artifact in response to removal.",
+   "best_case": "In response to artifact removal, sacrifice the targeted Ichor Wellspring: draw three total and drain the table.",
+   "most_common_case": "End-of-turn, sacrifice a Treasure or Clue for two cards plus a 1-point drain.",
+   "worst_case": "With no artifact and an empty hand, it has no cost to pay and does nothing.",
+   "expected_value": 6,
+   "attention": "None.",
+   "marginal_value": "It is one of the cleaner 2-for-1 draw spells that also feeds the drain. Deadly Dispute is similar.",
+   "verdict": "playable",
+   "reasoning": "An instant sacrifice outlet that nets two cards and an Agent drain fits the fodder-rich list well, though it is a one-shot.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Viscera Seer",
+   "jobs": [
+    "Free instant-speed sacrifice outlet",
+    "Gut fodder body",
+    "Card selection"
+   ],
+   "solves_or_advances": "Advances the plan as a 1-mana free creature outlet for the Station loop and for dodging removal.",
+   "cost_fit": "MV 1 creature, easy to deploy early or on a combo turn.",
+   "intangibles": "Holds removal hostage by sacrificing targeted creatures in response.",
+   "best_case": "Drives the Station + Imotekh + Bauble loop with unbounded scry while Agent drains out.",
+   "most_common_case": "A cheap outlet that saves creatures from removal and sets up draws, then dies to Gut itself.",
+   "worst_case": "A 1/1 that only scries if no loop forms.",
+   "expected_value": 6,
+   "attention": "Low.",
+   "marginal_value": "A noticeable but small drop. Ashnod's Altar, Phyrexian Altar and Bombardment cover the same role better.",
+   "verdict": "playable",
+   "reasoning": "It provides redundancy for the free creature outlet that Station loops need, at the lowest cost in the deck. Its scry payoff is weaker than the mana from the Altars or the damage from Bombardment.",
+   "mana_cost": "{B}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Mouser Foundry",
+   "jobs": [
+    "Two bodies of artifact fodder for one card",
+    "Sacrifice-outlet food that drains twice",
+    "Expensive creature removal"
+   ],
+   "solves_or_advances": "Advances the plan. It is an artifact plus two Robot tokens (one on entry, one on leaving), so it supplies several artifact or creature deaths for Agent and several Gut triggers.",
+   "cost_fit": "Cheap at MV 2 for the early curve. The {4}{R} removal mode is overcosted and is only a late-game fallback.",
+   "intangibles": "Scrap Trawler can return it when a 3+ MV artifact dies, and replaying it generates more Robots.",
+   "best_case": "Turn 2 cast plus Robot. Gut sacrifices the Foundry for a Skeleton and another Robot, and each death drains with Agent, giving three drain events from one card.",
+   "most_common_case": "Supplies 2-3 sacrifice targets across the early turns, smoothing Gut attacks and KCI mana.",
+   "worst_case": "A low-impact 2-drop whose Robots get swept, leaving a 5-mana Shock-equivalent.",
+   "expected_value": 5,
+   "attention": "Minimal.",
+   "marginal_value": "Mild loss. Any other Treasure or token maker fills the slot, but few give two bodies for two mana with a removal fallback.",
+   "verdict": "playable",
+   "reasoning": "Its enter and leave triggers double the fodder per card, which matters for Gut and Agent, but the removal mode is too expensive to count as real interaction.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Arcane Signet",
+   "jobs": [
+    "Ramp and color fixing",
+    "Artifact count for Inventors' Fair and Saga Constructs",
+    "Sacrifice fodder"
+   ],
+   "solves_or_advances": "Solves mana toward the turn-4 target of casting Gut plus Agent and still deploying artifacts.",
+   "cost_fit": "Fine at MV 2, though it only nets mana from turn 3 on.",
+   "intangibles": "Scrap Trawler can return it when a 3+ MV artifact dies. Late in a game it doubles as a KCI or Gut sacrifice.",
+   "best_case": "Turn 2 Signet into turn 3 Gut plus a Bauble, then Agent on turn 4 with mana to spare.",
+   "most_common_case": "One extra mana of either color that later becomes sacrifice fodder.",
+   "worst_case": "A late draw when mana is no longer the constraint. It still feeds an outlet.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Replaceable by another rock, but the deck needs ~10-12 ramp sources and this is among the cleanest.",
+   "verdict": "playable",
+   "reasoning": "Reliable fixing ramp that also counts as an artifact for every artifact-matters piece. It is solid filler rather than a standout.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Conjurer's Bauble",
+   "jobs": [
+    "Cantrip artifact on its own sacrifice",
+    "Urza's Saga and Salvaging Station target",
+    "Graveyard-to-library tuck"
+   ],
+   "solves_or_advances": "Advances the plan as cheap self-replacing fodder. Activating it is its own sacrifice, so it triggers Agent drain and Trawler recursion.",
+   "cost_fit": "MV 1, which fits the bottom-heavy curve and the Saga and Station targets (MV 0-1).",
+   "intangibles": "It can put an opponent's reanimation target on the bottom of their library, because the target is any card in your graveyard... (only yours), so the tuck is mostly a way to recycle a key piece back into the library for a later tutor.",
+   "best_case": "With Salvaging Station, each lap returns and re-sacrifices it for a card and a drain.",
+   "most_common_case": "Cast for 1, cracked for a card at a convenient time, triggering one drain with Agent out.",
+   "worst_case": "Sacrificed to Gut or KCI instead of to its own ability, so it draws nothing. It costs 1 mana as a pure fodder body.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Minor loss. Another 0-1 MV cantrip artifact would do the same.",
+   "verdict": "playable",
+   "reasoning": "Its draw comes only from its own sacrifice, but that still counts as an artifact death for Agent and Trawler, making it decent low-MV fodder for Saga and Station.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Urza's Bauble",
+   "jobs": [
+    "Free artifact fodder",
+    "Delayed cantrip on its own sacrifice",
+    "Saga and Station target"
+   ],
+   "solves_or_advances": "Advances the plan as zero-mana fodder. With KCI it is net mana: cast for 0, sacrifice for {C}{C}.",
+   "cost_fit": "MV 0, ideal for the bottom-heavy curve and Station loops.",
+   "intangibles": "Its peek reveals opposing answers before the combo turn.",
+   "best_case": "Repeatedly returned by Salvaging Station or Trawler while KCI turns each copy into mana and Agent drains on every death.",
+   "most_common_case": "Deployed for free and sacrificed to Gut for a Skeleton, or cracked for a card next upkeep.",
+   "worst_case": "Fed to an outlet for no card. It is still free.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Small loss, though zero-mana artifacts are scarce and specifically power KCI turns.",
+   "verdict": "playable",
+   "reasoning": "It costs nothing, so each copy fuels Gut, KCI mana and Agent drains with zero tempo loss, even though it only draws through its own ability.",
+   "mana_cost": "{0}",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Dross Skullbomb",
+   "jobs": [
+    "Cheap artifact fodder",
+    "Card draw (own ability)",
+    "Creature recursion (Trawler or Retriever)",
+    "Saga and Station target"
+   ],
+   "solves_or_advances": "It advances the plan. MV 1 makes it findable with Urza's Saga and returnable with Salvaging Station, and its sorcery-speed ability rebuys a dead Scrap Trawler, Myr Retriever or payoff creature.",
+   "cost_fit": "Good at MV 1. The recursion mode costs {2}{B}, a fair price for rebuilding after a wipe.",
+   "intangibles": "It quietly helps rebuild after removal on a combo creature.",
+   "best_case": "After a wipe, it returns Scrap Trawler or Mayhem Devil and draws a card, and its own death drains with Agent active.",
+   "most_common_case": "It is played early as fodder and later cycled for a card, or fed to Gut. Fed to Gut, it draws nothing.",
+   "worst_case": "A 1-mana artifact that becomes a Skeleton without replacing itself.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Another MV-0-1 artifact would fill the slot. Its creature-recursion mode is the part that is hard to replace.",
+   "verdict": "playable",
+   "reasoning": "It is fodder in the MV-1 band that Saga and Station need, and it adds a way to rebuy combo creatures. That supports the requirement of two or more ways to recover each combo piece.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Chandra, Spark Hunter",
+   "jobs": [
+    "fodder generation",
+    "card filtering",
+    "enables Gut attacks"
+   ],
+   "solves_or_advances": "Advances the plan. The 0 makes a Vehicle artifact token, and her static animates it with haste each combat. The Vehicle attacks to trigger Gut, and Gut can then sacrifice another artifact. The +2 loots by sacrificing an artifact, which triggers Agent.",
+   "cost_fit": "4 mana sits in the thin MV 4-6 band, competing with KCI, Imotekh and Station. Acceptable but not cheap.",
+   "intangibles": "A planeswalker draws attacks away from the combo pieces. The ultimate is a real alternate payoff with artifact recursion loops, but it is rarely reached.",
+   "best_case": "Makes a Vehicle each turn that attacks hasted, triggering Gut for a Skeleton. Later she +2s to cash in Bauble shells for cards, every sacrifice draining via Agent.",
+   "most_common_case": "Produces 1-2 Vehicle tokens and a couple of looting sacrifices before being attacked down, netting a card or two and some fodder.",
+   "worst_case": "Stuck in hand at 4 mana on a turn the deck needs KCI or interaction, or attacked off immediately with no protection.",
+   "expected_value": 5,
+   "attention": "Planeswalkers draw combat. With few blockers beyond Skeletons and Robots she often dies within a turn cycle.",
+   "marginal_value": "Mild loss. A cheaper fodder maker or an extra interaction spell would fill the slot about as well.",
+   "verdict": "playable",
+   "reasoning": "Her animated hasty Vehicle reliably triggers Gut and her +2 converts artifacts into cards. However, 4 mana for modest value competes with the deck's critical 4-drops.",
+   "mana_cost": "{3}{R}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Urborg, Tomb of Yawgmoth",
+   "jobs": [
+    "color fixing"
+   ],
+   "solves_or_advances": "Solves black mana by turning colorless lands such as Buried Ruin, Inventors' Fair, Urza's Saga, Treasure Vault and Mirrex into black sources.",
+   "cost_fit": "It is a free land drop and enters untapped.",
+   "intangibles": "It also fixes opponents' black, which is a minor downside, and Bloodstained Mire cannot fetch it.",
+   "best_case": "Makes every utility land tap for black, smoothing out Agent, Executioner's Capsule and the black removal.",
+   "most_common_case": "Acts as an untapped land that occasionally lets a colorless utility land cast a black spell.",
+   "worst_case": "It is a colorless-in-practice land with nothing to fix, effectively a Wastes.",
+   "expected_value": 5,
+   "attention": "Minimal.",
+   "marginal_value": "A basic Swamp would be nearly as good in most games. Its value scales with how many colorless utility lands the list runs.",
+   "verdict": "playable",
+   "reasoning": "With several colorless utility lands, Urborg turns them all into black sources at no cost. However, it does nothing for red and adds little beyond a Swamp otherwise.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Bloodstained Mire",
+   "jobs": [
+    "color fixing",
+    "deck thinning"
+   ],
+   "solves_or_advances": "Solves mana modestly by fetching a basic Swamp or Mountain to fix either color on demand.",
+   "cost_fit": "Costs 1 life and effectively enters untapped.",
+   "intangibles": "Shuffles the library after Sensei's Divining Top or Mystic Forge have revealed a bad top card. Land deaths do not trigger Agent.",
+   "best_case": "Fetches the exact missing color on turn 1-2 and shuffles away a dead top card.",
+   "most_common_case": "Fetches a basic, acting as an untapped dual for 1 life.",
+   "worst_case": "Few basics remain, or the life loss matters against an aggressive table.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "It is roughly a basic land with slightly better fixing. The slot could become another untapped dual or a utility land with little loss.",
+   "verdict": "playable",
+   "reasoning": "It only fetches basics in this list, so it plays as a flexible two-color untapped land. The Top and Forge reshuffle is its small extra.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Foreboding Ruins",
+   "jobs": [
+    "Untapped dual-color fixing"
+   ],
+   "solves_or_advances": "Solves color fixing for the {B}{R} costs of Terminate, Gut and Agent.",
+   "cost_fit": "Usually untapped if you hold a Mountain, Swamp or typed dual such as Smoldering Marsh. It enters tapped late, when your hand is empty.",
+   "intangibles": "None.",
+   "best_case": "Enters untapped on turn 1-3 to cast Gut or hold up Terminate.",
+   "most_common_case": "Enters untapped early and occasionally tapped later.",
+   "worst_case": "Enters tapped on a key turn when you have no basic in hand.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Replaceable by another dual or a basic. It is a modest upgrade in a two-color deck.",
+   "verdict": "playable",
+   "reasoning": "A two-color dual that is usually untapped early is a fine mana base filler. Its value depends on basic count, but it costs no spell slot.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Smoldering Marsh",
+   "jobs": [
+    "Dual-color fixing",
+    "Counts as Swamp and Mountain for Foreboding Ruins"
+   ],
+   "solves_or_advances": "Solves color fixing.",
+   "cost_fit": "Enters tapped on turns 1-2 but usually untapped from turn 3 on, if the deck runs a reasonable number of basics.",
+   "intangibles": "Its basic land types enable Foreboding Ruins' reveal.",
+   "best_case": "Untapped by turn 3 for Gut while fixing both colors.",
+   "most_common_case": "An early tapped dual on turn 1-2 that costs little in tempo.",
+   "worst_case": "Enters tapped on turn 2 when you wanted to Dash Ragavan or hold up Dispute.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Interchangeable with other duals.",
+   "verdict": "playable",
+   "reasoning": "Reliable fixing that is usually untapped in the midgame. Its land types also help Foreboding Ruins, so it is a solid mana base inclusion.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Exotic Orchard",
+   "jobs": [
+    "Untapped fixing"
+   ],
+   "solves_or_advances": "Solves color access in most pods, since opponents usually run Swamps, Mountains or duals that make B or R.",
+   "cost_fit": "Free, untapped.",
+   "intangibles": "None.",
+   "best_case": "An untapped dual from turn 1.",
+   "most_common_case": "Makes at least one of B or R, often both.",
+   "worst_case": "Against a mono-W/U/G table it fixes neither color, and early it depends on what opponents have played.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Replaceable by a basic or another dual with little loss.",
+   "verdict": "playable",
+   "reasoning": "It is usually an untapped dual, which helps cast Gut and Agent on curve. Its dependence on opponents makes it the weakest of the fixing lands.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Spymaster's Vault",
+   "jobs": [
+    "Black mana",
+    "Card filtering",
+    "Graveyard filling"
+   ],
+   "solves_or_advances": "Advances card flow. After Gut attacks, sacrifice chains or a wipe, it connives several cards. The discards put artifacts in the graveyard for Welder, Engineer, Station and Ruin.",
+   "cost_fit": "Land slot. Enters tapped without a Swamp, and the activation costs only {B}.",
+   "intangibles": "End-of-turn or post-combat digging is flexible.",
+   "best_case": "After a big sacrifice turn or a wipe, it connives 4+ to find the missing piece and bins recursion targets.",
+   "most_common_case": "Connives 1-2 after a Gut attack, smoothing draws.",
+   "worst_case": "A tapped Swamp in early turns when nothing has died.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "A basic Swamp could take the slot, at the cost of some filtering.",
+   "verdict": "playable",
+   "reasoning": "This deck reliably kills creatures every turn, so the connive count is real. Discarding feeds artifact recursion, though the tapped entry and colored-land cost keep it from strong.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Raucous Theater",
+   "jobs": [
+    "Mana fixing",
+    "Surveil to fill the graveyard"
+   ],
+   "solves_or_advances": "Solves fixing. Surveil can bin Scrap Trawler, Myr Retriever or a Bauble for Welder and Buried Ruin recursion.",
+   "cost_fit": "Free but tapped, which slows turn-3 Gut sequencing.",
+   "intangibles": "Its Swamp and Mountain types support any type-matters effects.",
+   "best_case": "It surveils a combo piece the recursion package wants straight into the graveyard.",
+   "most_common_case": "A tapped dual that smooths one draw.",
+   "worst_case": "It enters tapped on the turn you needed 3 mana for Gut.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "It's replaceable with a basic or another dual. The surveil gives a small graveyard edge.",
+   "verdict": "playable",
+   "reasoning": "The surveil does help this graveyard-recursion deck, but entering tapped every time costs tempo in a low-curve list.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Stridehangar Automaton",
+   "jobs": [
+    "Token amplifier",
+    "Extra fodder for Agent drains"
+   ],
+   "solves_or_advances": "Advances the plan by adding a Thopter to every token event: Treasures, Clues, Saga Constructs, Necrons and Skeleton-adjacent Treasure makers. That means more deaths and more drains.",
+   "cost_fit": "3 mana for a 1/4 that does nothing on its own. It competes with the many MV 2-3 engine pieces.",
+   "intangibles": "Its high toughness survives small wipes like a low-X Deluge, and the 1/1 flyers chip in damage.",
+   "best_case": "Each Imotekh trigger in a Station loop creates an extra Thopter, so each lap gets one more death for Agent and Devil. Obsessive Pursuit's Clue each upkeep also brings a Thopter.",
+   "most_common_case": "It adds one Thopter per turn from Clues and Treasures, giving Gut more fodder.",
+   "worst_case": "A vanilla 1/4 when no token makers are in play.",
+   "expected_value": 5,
+   "attention": "Moderate. Doubling-style creatures draw removal.",
+   "marginal_value": "The combo lines don't need it. Another recursion piece or interaction would fill the slot comparably.",
+   "verdict": "playable",
+   "reasoning": "It adds a death per token event, but every line already wins without it. That leaves it as a medium-value amplifier at 3 mana.",
+   "mana_cost": "{3}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Junk Diver",
+   "jobs": [
+    "Artifact recursion on death",
+    "Flying sacrifice fodder"
+   ],
+   "solves_or_advances": "Solves recursion in a grindy way: any death returns another artifact to hand. It is not part of the Scrap Trawler loop, because Trawler cannot return a MV 3 card.",
+   "cost_fit": "3 mana for a 1/1 is slow, and it competes with Gut and Evereth at MV 3.",
+   "intangibles": "Low-profile chump blocker.",
+   "best_case": "Sacrificed to Gut, it returns KCI or Bolas's Citadel from the graveyard while making a Skeleton and draining through Agent.",
+   "most_common_case": "Fodder that rebuys a spent cantrip artifact or a removed piece.",
+   "worst_case": "A 3-mana 1/1 that only returns a Bauble.",
+   "expected_value": 5,
+   "attention": "Low.",
+   "marginal_value": "Myr Retriever and Welder overlap with it. A cheaper cantrip artifact or interaction spell could take the slot.",
+   "verdict": "playable",
+   "reasoning": "It provides real recursion that rebuys combo pieces after removal, but its MV 3 keeps it out of the Trawler loop and makes it clunky.",
+   "mana_cost": "{3}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Grinding Station",
+   "jobs": [
+    "Artifact sacrifice outlet",
+    "Self-mill to stock recursion targets",
+    "Alternate mill kill with entering-artifact loops"
+   ],
+   "solves_or_advances": "Advances the plan modestly. It is a tap-limited outlet that untaps whenever an artifact enters, so Treasure, Necron and recast loops make it repeatable, and milling yourself puts combo pieces where Welder, Engineer and Trawler can reach them.",
+   "cost_fit": "2 mana is fine, but the card adds no value without engines.",
+   "intangibles": "It doubles as an alternate win: with Station + Imotekh, each lap's Necrons untap it for unbounded opponent mill.",
+   "best_case": "In a recursion loop where each artifact entering untaps it, it mills an opponent out or keeps feeding deaths to Agent.",
+   "most_common_case": "An instant-speed outlet used once or twice per turn, often to self-mill for recursion targets.",
+   "worst_case": "A 2-mana artifact that sacrifices one thing per turn and mills three random cards.",
+   "expected_value": 5,
+   "attention": "Low until it is milling heavily.",
+   "marginal_value": "KCI, Ravager, Soultrader and Evereth already cover sacrifice outlets. A cantrip artifact could replace it.",
+   "verdict": "playable",
+   "reasoning": "Its instant-speed sacrifice and self-mill support the recursion engine, but its tap limit makes it weaker than the free outlets.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Welding Jar",
+   "jobs": [
+    "Fodder",
+    "Combo-piece protection",
+    "Urza's Saga target"
+   ],
+   "solves_or_advances": "It advances the plan as a free MV 0 artifact for Gut, KCI, Saga and Station loops. Its regenerate saves KCI or Station from destroy effects.",
+   "cost_fit": "Free, ideal for Urza's Saga and Salvaging Station.",
+   "intangibles": "Holding up a regeneration shield discourages spot destroy removal on the engine piece.",
+   "best_case": "It protects KCI from a Shatter on the combo turn, then is rebought by Station for the loop.",
+   "most_common_case": "It sits as free fodder that feeds a Gut attack or a KCI activation for an Agent drain.",
+   "worst_case": "Exile or bounce removal ignores it, and drawn alone it is a card that does nothing by itself.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Replaceable by any free artifact, but its protection mode and Saga eligibility give it more than blank fodder.",
+   "verdict": "playable",
+   "reasoning": "It draws nothing when sacrificed to Gut or KCI, but a free Saga- and Station-eligible artifact that can shield KCI earns its slot in this density-hungry list.",
+   "mana_cost": "{0}",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Mind Stone",
+   "jobs": [
+    "Ramp",
+    "Fodder",
+    "Card draw"
+   ],
+   "solves_or_advances": "It solves mana, enabling Gut plus a play on turn 3 and Agent on turn 4. Later it cashes in for a card or serves as Gut and KCI fodder.",
+   "cost_fit": "MV 2 rock that hits the 4-5 mana by turn 4 target.",
+   "intangibles": "None.",
+   "best_case": "Turn 2 Mind Stone into turn 3 Gut plus a Bauble. Later it is sacrificed to KCI for mana and an Agent drain.",
+   "most_common_case": "Ramp for several turns, then cycled or fed to Gut.",
+   "worst_case": "Topdecked late as a weak ramp piece. MV 2 also means Station cannot rebuy it.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Replaceable by other 2-mana rocks, but its sacrifice draw suits the deck better than most.",
+   "verdict": "playable",
+   "reasoning": "Solid ramp that turns into a card or fodder late, though as MV 2 it sits outside the Station loop.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Idol of Oblivion",
+   "jobs": [
+    "Card draw",
+    "Fodder"
+   ],
+   "solves_or_advances": "It solves card flow. The deck creates tokens most turns (Gut's Skeleton, Treasures, Clues, Constructs, Necrons), so it reliably taps for a card. It is also an artifact to sacrifice later.",
+   "cost_fit": "MV 2 fits the curve, and draws begin the turn after it lands.",
+   "intangibles": "The 10/10 mode is a late-game mana sink.",
+   "best_case": "Draws a card every turn from Gut attacks and Treasure making, then is sacrificed for a 10/10 or to KCI for an Agent drain.",
+   "most_common_case": "Draws on most turns Gut attacks or a Treasure is made, two to four cards over a game.",
+   "worst_case": "Wiped boards and no token makers leave it inactive.",
+   "expected_value": 5,
+   "attention": "Low.",
+   "marginal_value": "It hits the 1-2 extra cards per turn target cheaply. A comparable draw artifact would be needed to replace it.",
+   "verdict": "playable",
+   "reasoning": "Gut's attack-trigger Skeleton and the Treasure and Clue makers satisfy its token clause most turns, making it a cheap repeatable draw artifact that doubles as fodder.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Soul-Guide Lantern",
+   "jobs": [
+    "Artifact fodder",
+    "Graveyard hate",
+    "Paid cantrip",
+    "Urza's Saga target"
+   ],
+   "solves_or_advances": "Solves opposing graveyard decks and adds cheap fodder for Gut, KCI and Ravager.",
+   "cost_fit": "MV 1, so Urza's Saga can fetch it and Salvaging Station can return it.",
+   "intangibles": "Its graveyard wipe sits ready as a deterrent to reanimator and recursion players. Its ETB can snipe a single key card.",
+   "best_case": "Its ETB exiles a reanimation target, it later wipes an opponent's graveyard at instant speed, and it then gets rebought by Station or Trawler.",
+   "most_common_case": "Snipes one graveyard card, then becomes Gut fodder or a 1-mana cantrip.",
+   "worst_case": "Little value against a table with no graveyard plan. It draws nothing when sacrificed to an outlet.",
+   "expected_value": 5,
+   "attention": "Low.",
+   "marginal_value": "A modest drop. It is the deck's best Saga-tutorable graveyard hate.",
+   "verdict": "playable",
+   "reasoning": "It is cheap fodder that Saga can find, Station can loop and Trawler can rebuy, and it doubles as flexible graveyard hate. That makes it a fine filler artifact even though it does not draw on death.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Altar of Dementia",
+   "jobs": [
+    "Free instant-speed creature sacrifice outlet",
+    "Alternate win via mill with unbounded Necrons or Skeletons",
+    "Artifact body for KCI, Gut and Saga-style counts"
+   ],
+   "solves_or_advances": "Adds a free creature outlet that is itself an artifact. Combined with unbounded Necron tokens from the Station + Imotekh loop, it gives a second way to finish an opponent.",
+   "cost_fit": "Two mana, colorless, castable on any turn. It fits the MV 2 band.",
+   "intangibles": "Mill can strip an opponent's graveyard plans or finish a single player. It reads as a combo piece to experienced tables.",
+   "best_case": "Sacrifices Necrons each Station lap for drain plus mill, and doubles as KCI fodder when spent.",
+   "most_common_case": "A free outlet that turns doomed creatures into Agent drains, with a light mill side effect.",
+   "worst_case": "Sits without creatures to sacrifice. It can't sac the noncreature Baubles that fuel most of the engine.",
+   "expected_value": 5,
+   "attention": "Moderate once loops appear. It is a cheap artifact that is easy to rebuy if destroyed.",
+   "marginal_value": "It is a modest upgrade over Carrion Feeder because it is an artifact that Trawler, Welder and Engineer can interact with.",
+   "verdict": "playable",
+   "reasoning": "A free creature outlet that is itself recursion-friendly artifact fodder earns a slot as backup to Soultrader. It still can't handle the noncreature-artifact half of the loops.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Workshop Assistant",
+   "jobs": [
+    "Artifact creature fodder",
+    "Recursion to hand on death",
+    "Gut and Station fodder that refunds"
+   ],
+   "solves_or_advances": "Every sacrifice to Gut, Ravager, KCI or Soultrader rebuys another artifact and drains via Agent. It is card-neutral fodder.",
+   "cost_fit": "Three mana for a 1/2 is slightly pricey but colorless. Trawler can't return it, being MV 3, while Welder and Retriever-style effects can.",
+   "intangibles": "Removal on it is card-neutral for you.",
+   "best_case": "Dies to Gut's trigger, returns KCI or Citadel to hand, and the creature death untaps Salvaging Station.",
+   "most_common_case": "Fodder that refunds a cantrip artifact when it dies.",
+   "worst_case": "A slow 3-drop body early with nothing in the graveyard.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Moderate. It is a sticky value piece that adds to recursion density.",
+   "verdict": "playable",
+   "reasoning": "As artifact-creature fodder that refunds an artifact, it makes Gut and Ravager sacrifices card-neutral and adds recursion density, even though it doesn't loop with Trawler.",
+   "mana_cost": "{3}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Fortuitous Find",
+   "jobs": [
+    "Two-for-one recursion of an artifact and a creature",
+    "Rebuilding after a wipe"
+   ],
+   "solves_or_advances": "It rebuys a combo artifact plus a creature piece such as Imotekh, Devil or Trawler, covering the creature-recursion gap after a wipe.",
+   "cost_fit": "Three-mana sorcery. That is fair for a two-for-one but competes in the MV 2-3 band.",
+   "intangibles": "Flexible single-target mode when only one half is needed.",
+   "best_case": "After a wipe returns KCI and Scrap Trawler, rebuilding the loop in one turn.",
+   "most_common_case": "Returns a dead payoff and a cantrip artifact.",
+   "worst_case": "Empty graveyard early, so it is a dead card.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "Moderate. The deck has many artifact rebuys but few creature rebuys.",
+   "verdict": "playable",
+   "reasoning": "Its creature mode recovers Imotekh, Devil or Yawgmoth, which the artifact-only recursion suite can't. That earns it a slot for the wipe-recovery requirement.",
+   "mana_cost": "{2}{B}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Opposition Agent",
+   "jobs": [
+    "Interaction vs tutors",
+    "Card advantage (steals searched cards)",
+    "Sacrifice fodder creature"
+   ],
+   "solves_or_advances": "It hoses opposing tutors and fetches at instant speed. Its 3/2 body is creature fodder for Gut, Soultrader and Agent drains. It does not advance the loops.",
+   "cost_fit": "A fine 3-mana flash play that can be held up with interaction mana. The bigger cost is one of only three Game Changer slots, which Bolas's Citadel and other engine cards want.",
+   "intangibles": "A rattlesnake: a face-down threat of flash makes opponents hesitate to crack fetches or tutor.",
+   "best_case": "You flash it in response to an opponent's tutor for their combo piece, steal that piece, then later sacrifice the Agent to Gut for a Skeleton and a drain.",
+   "most_common_case": "It steals a land or two from a fetch or Cultivate effect, then becomes sacrifice fodder.",
+   "worst_case": "It is held in hand against a table that rarely searches, and it spends a Game Changer slot to do so.",
+   "expected_value": 5,
+   "attention": "Moderate. It is a fragile 3/2 that eats removal, which ironly helps by triggering death drains.",
+   "marginal_value": "A cheaper hate answer such as Withering Torment or Chaos Warp better fills the deck's real gap against Rest in Peace and Stony Silence, and would free the Game Changer slot.",
+   "verdict": "fringe",
+   "reasoning": "Its value depends on what opponents do, not on this deck's loops, and it costs a scarce Game Changer slot. The plan's actual weak spot is answering enchantment-based hate, which Opposition Agent does not address.",
+   "mana_cost": "{2}{B}",
+   "mv": 3.0,
+   "instant_speed": true,
+   "game_changer": true
+  },
+  {
+   "name": "Shadowblood Ridge",
+   "jobs": [
+    "Mana fixing"
+   ],
+   "solves_or_advances": "Solves color fixing only, turning one generic mana into BR.",
+   "cost_fit": "Free to play, but it produces nothing on its own. It is a poor turn-1 land for casting Bauble-plus-colored spells.",
+   "intangibles": "Untapped every turn and enables double-colored turns like Gut plus Terminate.",
+   "best_case": "Late game it converts a Sol Ring or colorless land mana into both colors.",
+   "most_common_case": "An awkward dual that needs another land to work and occasionally strands you on turn 1-2.",
+   "worst_case": "It is your only land with colored spells in hand and taps for nothing.",
+   "expected_value": 4,
+   "attention": "None.",
+   "marginal_value": "In a two-color deck, a basic or a check/slow land does the same fixing more reliably. Little is lost by cutting it.",
+   "verdict": "fringe",
+   "reasoning": "Two colors rarely need filter mana, and the deck's many colorless sources make it marginally better. It still can't make mana alone, which hurts the cheap-artifact opening.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Descent into Avernus",
+   "jobs": [
+    "Ramp",
+    "Fodder generation",
+    "Pressure"
+   ],
+   "solves_or_advances": "Partly solves mana. It makes escalating Treasures each upkeep that feed Gut, KCI and Ravager, and each Treasure death drains with Agent. It also burns everyone, including you.",
+   "cost_fit": "MV 3 is fine, but it gives opponents equal Treasures, so it accelerates the table, not just you.",
+   "intangibles": "A symmetrical clock invites combo from opponents and can kill the deck that is lowest on life. In a Bracket 3 pod it can be politically awkward.",
+   "best_case": "Out by turn 3, it produces 2, then 4, then 6 Treasures. KCI and Gut turn them into Skeletons and Agent drains, while the damage softens opponents for the loop.",
+   "most_common_case": "It ramps you and everyone else two or three turns, and opponents use the mana to deploy threats or interaction against you.",
+   "worst_case": "Opponents convert the free Treasures faster than you, and the self-damage makes you the first one out.",
+   "expected_value": 4,
+   "attention": "High. Every player sees the escalating Treasures and damage, and opponents may remove it or race it.",
+   "marginal_value": "Gift symmetry undercuts the deck's own acceleration. A one-sided Treasure maker like Deadly Dispute or Big Score does the fodder job without arming the table.",
+   "verdict": "fringe",
+   "reasoning": "The Treasures are good fodder for Gut and KCI, but symmetric ramp and damage give opponents as much as you in a deck that already makes one-sided Treasures.",
+   "mana_cost": "{2}{R}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Bolt Bend",
+   "jobs": [
+    "Protection"
+   ],
+   "solves_or_advances": "It solves protection by redirecting single-target removal on KCI, Station or Gut. It often costs just R because Gut's 4/1 Skeleton tokens stay on the battlefield.",
+   "cost_fit": "Usually 1 mana with a Skeleton out. At 4 mana without one it is clunky.",
+   "intangibles": "Untapped red mana with Skeletons visible makes opponents hesitate to target engine pieces.",
+   "best_case": "Redirects an opponent's removal onto their own creature on the combo turn for R.",
+   "most_common_case": "Held up a few turns, then protects one piece or redirects a minor spell.",
+   "worst_case": "Facing wipes, exile enchantments or static hate, it has no target and sits dead.",
+   "expected_value": 4,
+   "attention": "None.",
+   "marginal_value": "It does not address Rest in Peace or Cage, the deck's real gap. A Chaos Warp-type answer would serve the interaction requirement better.",
+   "verdict": "fringe",
+   "reasoning": "It is cheap protection thanks to Skeleton power, but single-target redirection doesn't fix the deck's noncreature-hate weakness.",
+   "mana_cost": "{3}{R}",
+   "mv": 4.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Stone of Erech",
+   "jobs": [
+    "Artifact fodder",
+    "Graveyard hate",
+    "Paid cantrip",
+    "Urza's Saga target"
+   ],
+   "solves_or_advances": "Solves opposing graveyard and recursion strategies while adding MV 1 fodder.",
+   "cost_fit": "MV 1 and fetchable by Saga, but its graveyard exile costs 2 to activate.",
+   "intangibles": "Its static ability passively stops opponents' creature recursion and death triggers.",
+   "best_case": "Shuts down an opposing aristocrats or reanimator deck, then cracks to exile a graveyard and draw.",
+   "most_common_case": "Sits quietly as a hoser, then becomes fodder or a 2-mana cantrip.",
+   "worst_case": "It is legendary, so a second copy does nothing. It is also redundant with Lantern against tables with no graveyard focus.",
+   "expected_value": 4,
+   "attention": "Low to moderate from graveyard players.",
+   "marginal_value": "Small. Soul-Guide Lantern covers most of the same ground more cheaply.",
+   "verdict": "fringe",
+   "reasoning": "It is decent hate-plus-fodder, but the exile replacement only touches opponents' creatures and its 2-mana crack is clunky next to Lantern's free graveyard wipe.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Chromatic Sphere",
+   "jobs": [
+    "Artifact fodder",
+    "Mana fixing",
+    "Paid cantrip",
+    "Urza's Saga target"
+   ],
+   "solves_or_advances": "Advances the plan as a cheap self-replacing artifact for Saga, Station and Trawler loops.",
+   "cost_fit": "MV 1, fetchable by Saga, and its instant-speed crack nets fixing plus a card.",
+   "intangibles": "None.",
+   "best_case": "Cracked for colored mana and a card, then rebought by Station or Myr Retriever repeatedly.",
+   "most_common_case": "A 1-mana cantrip that fixes colors, or fodder for Gut.",
+   "worst_case": "Sacrificed to Gut or KCI it draws nothing, unlike Chromatic Star.",
+   "expected_value": 4,
+   "attention": "None.",
+   "marginal_value": "A slight drop. It is the next-best Bauble-style card after Chromatic Star.",
+   "verdict": "fringe",
+   "reasoning": "It is a fine 1-drop for Station loops and Saga, but it draws only through its own ability, not on death. That makes it a lower-tier version of Chromatic Star in a Gut deck.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Carrion Feeder",
+   "jobs": [
+    "Free instant-speed creature sacrifice outlet",
+    "Early Gut attacker or fodder"
+   ],
+   "solves_or_advances": "Adds a repeatable free outlet for creatures such as Necrons, Skeletons, Constructs and Trawler, turning each death into an Agent drain on demand. It does nothing for noncreature Baubles or Treasures.",
+   "cost_fit": "One mana fits the bottom-heavy curve perfectly, but its body can't block and grows slowly.",
+   "intangibles": "Lets you respond to removal or exile by saccing the target for value. It is a low-profile threat.",
+   "best_case": "Turn 1, then it sits as an instant-speed outlet that converts every creature targeted by removal into a drain. In the Station + Imotekh loop it sacrifices the Necrons that untap Station.",
+   "most_common_case": "A 1/1 that occasionally sacrifices a doomed creature and is itself Gut fodder later.",
+   "worst_case": "A redundant creature-only outlet in a deck that already has KCI, Ravager, Soultrader and Gut, and it can't touch the artifact half of the loops.",
+   "expected_value": 4,
+   "attention": "Minimal. It dies to anything, but nobody targets it.",
+   "marginal_value": "Low. Warren Soultrader and Ravager already cover creature sacrifice with upside, and a cantrip artifact would serve Saga and Gut better.",
+   "verdict": "fringe",
+   "reasoning": "It is a free creature outlet, but the deck's loops need artifact sacrifice and it already runs better creature outlets, so it is a cheap redundancy at best.",
+   "mana_cost": "{B}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Trading Post",
+   "jobs": [
+    "Artifact recursion to hand",
+    "Card draw by sacrificing artifacts",
+    "Goat token fodder",
+    "Life buffer"
+   ],
+   "solves_or_advances": "It gives repeatable recursion and draw from fodder. Every mode requires tapping and paying mana, so it is one activation per turn.",
+   "cost_fit": "Four mana for a slow, tap-limited engine. It is awkward in a curve that wants only 6-8 cards at MV 4+.",
+   "intangibles": "Flexible toolbox that is low-threat.",
+   "best_case": "Each turn it sacrifices a spent artifact for a card or rebuys KCI or a cantrip artifact, while making Goats for Gut.",
+   "most_common_case": "One extra card or one rebought artifact per turn for 1 mana. That is a slow grind.",
+   "worst_case": "A 4-mana artifact that does one minor thing per turn, and it doesn't speed up the combo.",
+   "expected_value": 4,
+   "attention": "Low.",
+   "marginal_value": "Low. Mystic Forge, Trawler and Retriever already supply this value more efficiently.",
+   "verdict": "fringe",
+   "reasoning": "The single tap-per-turn limit makes it a grindy value piece that occupies a scarce 4-drop slot better spent on KCI-tier cards.",
+   "mana_cost": "{4}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Gemstone Caverns",
+   "jobs": [
+    "Turn-0 colored mana when not on the play",
+    "Colorless land otherwise"
+   ],
+   "solves_or_advances": "Solves early mana only in specific openings.",
+   "cost_fit": "Free in an opening hand when not the starting player (about 75% of four-player games), but exiling a card makes it card disadvantage.",
+   "intangibles": "It is legendary and unfixed when drawn later.",
+   "best_case": "Opening hand, not on the play: exile a spare land for a turn-2 Gut.",
+   "most_common_case": "Drawn mid-game as a colorless land that cannot use its opening ability.",
+   "worst_case": "A colorless land that strains BR-heavy costs like Imotekh's {B}{B}.",
+   "expected_value": 3,
+   "attention": "None.",
+   "marginal_value": "Negligible. A dual or a basic would improve the color base more often.",
+   "verdict": "fringe",
+   "reasoning": "Its upside needs both an opening-hand draw and a card exiled, so most games it is a colorless land in a deck that needs {B}{B} and {R}.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Cabal Coffers",
+   "jobs": [
+    "Ramp (black burst mana)"
+   ],
+   "solves_or_advances": "Solves mana only, and only once several Swamps are out. A two-color list with utility lands (Urza's Saga, Buried Ruin, Inventors' Fair) runs few Swamps.",
+   "cost_fit": "Poor early. It needs {2} input and nets nothing with two or fewer Swamps. It only becomes positive in the late game the deck wants to end by turns 7-9.",
+   "intangibles": "None. It is a colorless-producing land slot that competes with the utility lands that tutor and recur.",
+   "best_case": "Turn 7+ with 4-5 Swamps, it nets 2-3 extra black mana to cast Imotekh plus Station or several recursion activations in one turn.",
+   "most_common_case": "It taps for net +0 or +1 with 2-3 Swamps, or sits as a colorless-ish land that strains the red requirement.",
+   "worst_case": "An early draw that taps only for nothing useful while you need {R} for Gut and black for Agent.",
+   "expected_value": 3,
+   "attention": "None.",
+   "marginal_value": "A basic Swamp or another utility land (Inventors' Fair, Buried Ruin) does more in this list. Nothing is lost by cutting it.",
+   "verdict": "fringe",
+   "reasoning": "The deck's mana base is split between two colors and stocked with artifact utility lands, so Coffers rarely sees enough Swamps to beat a basic. The burst mana the KCI turns need already comes from KCI itself, Treasures and Petal.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Fabled Passage",
+   "jobs": [
+    "Fixing (basic fetch)"
+   ],
+   "solves_or_advances": "Solves color fixing only weakly, because a two-color deck with few basics has little to fetch and nothing rewards landfall or land deaths.",
+   "cost_fit": "Effectively a tapped land early and slow fixing.",
+   "intangibles": "Minor deck thinning.",
+   "best_case": "Fetches the missing basic color untapped late.",
+   "most_common_case": "A slow basic.",
+   "worst_case": "Tapped land on a key early turn, or few basics left to find.",
+   "expected_value": 3,
+   "attention": "None.",
+   "marginal_value": "A basic or an untapped dual is about as good or better. The deck won't miss it.",
+   "verdict": "fringe",
+   "reasoning": "With no landfall or land-sacrifice synergy and a light basic count, it is just a slower basic. Its slot is better spent on an untapped dual or a basic.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Red Elemental Blast",
+   "jobs": [
+    "Counter a blue spell",
+    "Destroy a blue permanent"
+   ],
+   "solves_or_advances": "Solves a narrow problem: it stops a blue counterspell aimed at the combo turn. It does nothing against the white enchantment hate the plan fears most.",
+   "cost_fit": "1 mana at instant speed, cheap enough to hold up on the combo turn.",
+   "intangibles": "It protects the combo against blue tables.",
+   "best_case": "It counters the Counterspell aimed at KCI or Citadel, and the loop wins.",
+   "most_common_case": "Live against one blue opponent, otherwise a weak card.",
+   "worst_case": "Dead in hand with no blue at the table.",
+   "expected_value": 3,
+   "attention": "None.",
+   "marginal_value": "A flexible answer like Chaos Warp or another enchantment answer would serve the deck's stated interaction gap better.",
+   "verdict": "fringe",
+   "reasoning": "It only hits blue, so it cannot answer the graveyard and artifact hate the deck most needs to remove.",
+   "mana_cost": "{R}",
+   "mv": 1.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Lembas",
+   "jobs": [
+    "Cantrip on entry",
+    "Artifact fodder"
+   ],
+   "solves_or_advances": "Replaces itself when it enters and gives Gut or KCI a body to sacrifice.",
+   "cost_fit": "MV 2 is slightly high for fodder, and it is out of range for Saga and Station.",
+   "intangibles": "None.",
+   "best_case": "Scry 1 and draw, then sacrificed to Gut for a Skeleton and a drain.",
+   "most_common_case": "A 2-mana cantrip artifact that gets sacrificed once.",
+   "worst_case": "When it hits the graveyard it shuffles back into the library, so Scrap Trawler, Myr Retriever, Welder and Buried Ruin can never return it.",
+   "expected_value": 3,
+   "attention": "None.",
+   "marginal_value": "Negligible. Ichor Wellspring or a Bauble does this job better.",
+   "verdict": "cut",
+   "reasoning": "The shuffle-away clause cuts it out of the deck's whole recursion suite. It is a one-shot cantrip in a deck built to loop its fodder.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Yahenni, Undying Partisan",
+   "jobs": [
+    "Free creature sacrifice outlet",
+    "Haste attacker that triggers Gut"
+   ],
+   "solves_or_advances": "It is a creature-only outlet whose payoff is indestructibility. That protects Yahenni, not the engine.",
+   "cost_fit": "Three mana is fine, but the body rarely grows in a drain deck.",
+   "intangibles": "Hard to kill with damage-based removal while fodder exists.",
+   "best_case": "A hasty attacker that triggers Gut on turn 3 and sacrifices creatures freely for drains.",
+   "most_common_case": "A 2/2 sac outlet that adds little beyond what Soultrader and Ravager already provide.",
+   "worst_case": "A vanilla body that doesn't advance either combo.",
+   "expected_value": 3,
+   "attention": "Low.",
+   "marginal_value": "Negligible. Any cantrip artifact or Mirkwood Bats does more.",
+   "verdict": "cut",
+   "reasoning": "Its outlet only protects itself and can't sacrifice artifacts, so it adds nothing the deck's existing outlets don't do better.",
+   "mana_cost": "{2}{B}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Shuri's Fabricator",
+   "jobs": [
+    "Artifact-only ramp",
+    "Indestructible artifact fodder",
+    "Slow artifact reanimation"
+   ],
+   "solves_or_advances": "It yields two Vibranium tokens toward KCI or artifact spells. Its reanimation costs 6 and exiles the piece afterward, which breaks loops.",
+   "cost_fit": "Four mana for delayed restricted ramp plus a 6-mana sorcery-speed activation is too slow for a turn 7 target.",
+   "intangibles": "Indestructible tokens survive artifact wipes and still sacrifice to Gut or KCI.",
+   "best_case": "Turn 4, then turn 5 KCI plus a cheap artifact, and late game it reanimates a key piece.",
+   "most_common_case": "A clunky 4-drop that ramps by one artifact-only mana per turn on net.",
+   "worst_case": "It lands too late to matter and the finality counter makes its reanimation one-shot.",
+   "expected_value": 3,
+   "attention": "Low.",
+   "marginal_value": "Low. Treasure makers and Sol Ring do the ramp job far cheaper.",
+   "verdict": "cut",
+   "reasoning": "The finality counter makes its recursion useless for repeated loops, and the restricted ramp arrives too slowly for a deck that targets 4-5 mana by turn 4.",
+   "mana_cost": "{4}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Thespian's Stage",
+   "jobs": [
+    "Colorless mana",
+    "Copy a utility land"
+   ],
+   "solves_or_advances": "Neither solves nor advances much. It can copy Buried Ruin or Inventors' Fair at 2 extra mana, but makes only colorless.",
+   "cost_fit": "Colorless mana with a 2-mana activation in a two-color deck that already strains on colors.",
+   "intangibles": "It copies opponents' utility lands, but the deck has no Dark Depths-style payoff.",
+   "best_case": "It copies Buried Ruin for a second artifact rebuy.",
+   "most_common_case": "A colorless land that costs you a colored source.",
+   "worst_case": "It leaves you color screwed with Gut and Agent stuck in hand.",
+   "expected_value": 2,
+   "attention": "None.",
+   "marginal_value": "A dual or basic does more for the deck's turn 3-5 deployment.",
+   "verdict": "cut",
+   "reasoning": "Without a land combo, copying Buried Ruin or Inventors' Fair for 2 mana doesn't justify losing a colored source in a BR deck.",
+   "mana_cost": "",
+   "mv": 0.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Vexing Bauble",
+   "jobs": [
+    "Artifact fodder",
+    "Paid cantrip via own ability",
+    "Stax against free spells"
+   ],
+   "solves_or_advances": "Mostly neither. Its static ability counters every spell cast with no mana spent, and that includes this deck's own Lotus Petal, Mishra's Bauble, Urza's Bauble and Welding Jar.",
+   "cost_fit": "MV 1 and fetchable by Urza's Saga, but its static effect taxes the deck's own 0-drops for as long as it sits on the battlefield.",
+   "intangibles": "Shuts off opponents' Force of Will-style free counters and free-spell combos, which might protect a combo turn.",
+   "best_case": "Stops an opponent's free counterspell on the KCI turn, then gets sacrificed to Gut for a Skeleton and a drain.",
+   "most_common_case": "Either delays your own 0-cost artifacts until you sacrifice it, or gets fed to Gut or KCI early as plain fodder that draws nothing.",
+   "worst_case": "Counters your own Lotus Petal or Baubles during a combo turn.",
+   "expected_value": 2,
+   "attention": "Low; opponents mostly ignore it.",
+   "marginal_value": "The deck gets better without it. Any self-replacing MV 0-1 artifact is a better slot.",
+   "verdict": "cut",
+   "reasoning": "The deck leans on 0-mana artifacts like Petal, the Baubles and Welding Jar, so a card that counters free spells fights its own curve. It is only fodder with a 2-mana cantrip attached.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Bag of Holding",
+   "jobs": [
+    "Rummage engine"
+   ],
+   "solves_or_advances": "Gives weak card filtering. It does not advance the sacrifice plan.",
+   "cost_fit": "MV 1, but each rummage costs 2 and a tap, and the sacrifice mode costs 4 more.",
+   "intangibles": "None.",
+   "best_case": "Rummages away excess lands each turn, then returns them late.",
+   "most_common_case": "A slow 2-mana rummage. Sacrificing it as fodder forfeits the cards it exiled.",
+   "worst_case": "It exiles discarded artifacts that Trawler, Welder and Buried Ruin could otherwise rebuy.",
+   "expected_value": 2,
+   "attention": "None.",
+   "marginal_value": "None. Any cantrip artifact is better.",
+   "verdict": "cut",
+   "reasoning": "Its exile clause pulls discarded artifacts away from the deck's graveyard recursion. It is mana-hungry filtering that never cashes in on a sacrifice.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  }
+ ]
+}

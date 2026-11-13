@@ -1,0 +1,2101 @@
+{
+ "thesis": "Bauble Loop Recursion into KCI Drain (stated plan)",
+ "classes": [
+  {
+   "key": "ramp",
+   "description": "Mana rocks, Treasure makers and burst colorless mana (Sol Ring, Signets, Talismans, Lotus Petal, Treasure producers) that put Gut + Agent down by turn 4 and fund KCI turns",
+   "target_count": 12
+  },
+  {
+   "key": "expendable_artifacts",
+   "description": "Cheap artifacts or artifact-token makers that replace themselves when sacrificed (Baubles, Welding Jar, Clue/Treasure makers, Ichor Wellspring); MV 0-1 noncreature ones also feed the Station loop",
+   "target_count": 16
+  },
+  {
+   "key": "creature_fodder",
+   "description": "Cheap creatures or creature-token makers you are happy to lose; they feed Gut's attack trigger and creature-only outlets",
+   "target_count": 8
+  },
+  {
+   "key": "instant_artifact_sac_outlets",
+   "description": "Free, at-will, instant-speed outlets that accept artifacts, including artifact creatures (Krark-Clan Ironworks, Arcbound Ravager, Ashnod's Altar, Bolas's Citadel); can respond to removal on the stack",
+   "target_count": 5
+  },
+  {
+   "key": "instant_creature_sac_outlets",
+   "description": "Free, at-will, instant-speed outlets that accept creatures only, not noncreature artifacts (Warren Soultrader, Viscera Seer, Carrion Feeder, Goblin Bombardment)",
+   "target_count": 3
+  },
+  {
+   "key": "triggered_sac_outlets",
+   "description": "Outlets that sacrifice only when a trigger fires, such as Gut on attack; they cannot answer spells or abilities on the stack",
+   "target_count": 2
+  },
+  {
+   "key": "artifact_recursion",
+   "description": "Repeatable effects that return artifact cards from the graveyard to hand or battlefield (Scrap Trawler, Myr Retriever, Junk Diver, Salvaging Station, Goblin Welder, Emry)",
+   "target_count": 7
+  },
+  {
+   "key": "creature_recursion",
+   "description": "Effects that return creature cards or rebuild the board after a wipe (Phyrexian Reclamation, Unearth effects, mass reanimation)",
+   "target_count": 3
+  },
+  {
+   "key": "drain_payoffs",
+   "description": "Permanents that turn each artifact or creature death into opponent life loss or damage: Agent of the Iron Throne with Gut on the battlefield, Mayhem Devil, Ultron the Annihilator, Blood Artist-style drainers",
+   "target_count": 6
+  },
+  {
+   "key": "kci_loop_mana_enablers",
+   "description": "Pieces that make the Trawler/Retriever KCI lap mana-positive or mana-neutral: Foundry Inspector or Lotus Petal",
+   "target_count": 2
+  },
+  {
+   "key": "card_draw_engines",
+   "description": "Repeatable or burst card draw, especially draw-on-sacrifice or draw-on-artifact-to-graveyard (Braids, Arcbound Crusher-style engines, Clue makers, Bolas's Citadel, Night's Whisper)",
+   "target_count": 8
+  },
+  {
+   "key": "tutors",
+   "description": "Effects that find a missing combo piece, ideally artifact or graveyard tutors (Goblin Engineer, Inventors' Fair, Wishclaw Talisman, Demonic Tutor, Vampiric Tutor, Buried Alive)",
+   "target_count": 7
+  },
+  {
+   "key": "cheap_interaction",
+   "description": "Removal for 2 mana or less, at instant speed or low cost, that kills a creature, artifact or enchantment hate piece (Rest in Peace holders, Grafdigger's Cage, Collector Ouphe)",
+   "target_count": 7
+  },
+  {
+   "key": "board_resets",
+   "description": "Sweepers that reset an overrun board and profit from your own deaths via Agent (Blasphemous Act, Toxic Deluge)",
+   "target_count": 3
+  }
+ ],
+ "lines": [
+  {
+   "key": "line_0",
+   "name": "KCI Trawler/Retriever loop",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Krark-Clan Ironworks",
+     "count": 1,
+     "found_by": [
+      "Goblin Engineer",
+      "Inventors' Fair",
+      "Wishclaw Talisman",
+      "Demonic Tutor",
+      "Vampiric Tutor"
+     ]
+    },
+    {
+     "kind": "card",
+     "name": "Scrap Trawler",
+     "count": 1,
+     "found_by": [
+      "Goblin Engineer",
+      "Inventors' Fair",
+      "Wishclaw Talisman",
+      "Demonic Tutor",
+      "Vampiric Tutor",
+      "Buried Alive"
+     ]
+    },
+    {
+     "kind": "card",
+     "name": "Myr Retriever",
+     "count": 1,
+     "found_by": [
+      "Goblin Engineer",
+      "Inventors' Fair",
+      "Wishclaw Talisman",
+      "Demonic Tutor",
+      "Vampiric Tutor",
+      "Buried Alive"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "kci_loop_mana_enablers",
+     "count": 1,
+     "found_by": [
+      "Goblin Engineer",
+      "Inventors' Fair",
+      "Wishclaw Talisman",
+      "Demonic Tutor",
+      "Vampiric Tutor"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "found_by": [
+      "Wishclaw Talisman",
+      "Demonic Tutor",
+      "Vampiric Tutor"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "line_1",
+   "name": "Salvaging Station + Imotekh loop",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Salvaging Station",
+     "count": 1,
+     "found_by": [
+      "Goblin Engineer",
+      "Inventors' Fair",
+      "Wishclaw Talisman",
+      "Demonic Tutor",
+      "Vampiric Tutor"
+     ]
+    },
+    {
+     "kind": "card",
+     "name": "Imotekh the Stormlord",
+     "count": 1,
+     "found_by": [
+      "Goblin Engineer",
+      "Inventors' Fair",
+      "Wishclaw Talisman",
+      "Demonic Tutor",
+      "Vampiric Tutor"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "found_by": [
+      "Goblin Engineer",
+      "Inventors' Fair",
+      "Wishclaw Talisman",
+      "Demonic Tutor",
+      "Vampiric Tutor"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "found_by": [
+      "Goblin Engineer",
+      "Inventors' Fair",
+      "Buried Alive"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "found_by": [
+      "Wishclaw Talisman",
+      "Demonic Tutor",
+      "Vampiric Tutor"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "line_2",
+   "name": "Gut/Agent grind into mass-sacrifice burst",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Gut, True Soul Zealot",
+     "count": 1,
+     "found_by": []
+    },
+    {
+     "kind": "card",
+     "name": "Agent of the Iron Throne",
+     "count": 1,
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 4,
+     "found_by": [
+      "Goblin Engineer",
+      "Inventors' Fair"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 2,
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "found_by": [
+      "Goblin Engineer",
+      "Inventors' Fair",
+      "Wishclaw Talisman",
+      "Demonic Tutor",
+      "Vampiric Tutor"
+     ]
+    }
+   ]
+  }
+ ],
+ "tags": {
+  "scrap trawler": [
+   "artifact_recursion"
+  ],
+  "sol ring": [
+   "ramp"
+  ],
+  "mayhem devil": [
+   "drain_payoffs"
+  ],
+  "krark-clan ironworks": [
+   "instant_artifact_sac_outlets",
+   "ramp"
+  ],
+  "urza's saga": [
+   "ramp",
+   "tutors"
+  ],
+  "myr retriever": [
+   "artifact_recursion",
+   "creature_fodder"
+  ],
+  "lotus petal": [
+   "ramp",
+   "kci_loop_mana_enablers"
+  ],
+  "ultron the annihilator": [
+   "drain_payoffs"
+  ],
+  "arcbound ravager": [
+   "instant_artifact_sac_outlets",
+   "creature_fodder"
+  ],
+  "deadly dispute": [
+   "card_draw_engines",
+   "expendable_artifacts",
+   "ramp"
+  ],
+  "command tower": [],
+  "goblin engineer": [
+   "tutors",
+   "artifact_recursion",
+   "creature_fodder"
+  ],
+  "goblin welder": [
+   "artifact_recursion",
+   "creature_fodder"
+  ],
+  "ashnod's altar": [
+   "instant_creature_sac_outlets",
+   "ramp"
+  ],
+  "goblin bombardment": [
+   "instant_creature_sac_outlets"
+  ],
+  "blood crypt": [],
+  "chromatic star": [
+   "ramp",
+   "expendable_artifacts",
+   "card_draw_engines"
+  ],
+  "implement of combustion": [
+   "expendable_artifacts",
+   "card_draw_engines"
+  ],
+  "salvaging station": [
+   "artifact_recursion"
+  ],
+  "inventors' fair": [
+   "tutors"
+  ],
+  "imotekh the stormlord": [],
+  "chaos warp": [],
+  "foundry inspector": [
+   "kci_loop_mana_enablers"
+  ],
+  "warren soultrader": [
+   "instant_creature_sac_outlets",
+   "ramp"
+  ],
+  "braids, arisen nightmare": [
+   "card_draw_engines"
+  ],
+  "weapons manufacturing": [
+   "expendable_artifacts"
+  ],
+  "bolas's citadel": [
+   "card_draw_engines"
+  ],
+  "bedevil": [],
+  "infernal grasp": [
+   "cheap_interaction"
+  ],
+  "mystic forge": [],
+  "treasure vault": [
+   "ramp",
+   "expendable_artifacts"
+  ],
+  "executioner's capsule": [
+   "cheap_interaction"
+  ],
+  "sulfurous springs": [],
+  "terminate": [
+   "cheap_interaction"
+  ],
+  "deadly rollick": [
+   "cheap_interaction"
+  ],
+  "pitiless plunderer": [
+   "ramp"
+  ],
+  "ragavan, nimble pilferer": [
+   "creature_fodder"
+  ],
+  "dragonskull summit": [],
+  "buried ruin": [],
+  "wishclaw talisman": [
+   "tutors"
+  ],
+  "toxic deluge": [
+   "board_resets"
+  ],
+  "obsessive pursuit": [
+   "expendable_artifacts",
+   "card_draw_engines"
+  ],
+  "luxury suite": [],
+  "sensei's divining top": [
+   "card_draw_engines"
+  ],
+  "spire of industry": [],
+  "mephitic draught": [
+   "expendable_artifacts",
+   "card_draw_engines"
+  ],
+  "withering torment": [],
+  "daretti, scrap savant": [
+   "artifact_recursion",
+   "card_draw_engines"
+  ],
+  "phyrexian altar": [
+   "ramp",
+   "instant_creature_sac_outlets"
+  ],
+  "yawgmoth, thran physician": [
+   "instant_creature_sac_outlets",
+   "card_draw_engines"
+  ],
+  "mirkwood bats": [
+   "drain_payoffs"
+  ],
+  "wayfarer's bauble": [
+   "expendable_artifacts"
+  ],
+  "ichor wellspring": [
+   "expendable_artifacts",
+   "card_draw_engines"
+  ],
+  "fell the profane // fell mire": [],
+  "crime novelist": [],
+  "evereth, viceroy of plunder": [],
+  "mishra's bauble": [
+   "expendable_artifacts",
+   "card_draw_engines"
+  ],
+  "trash for treasure": [],
+  "nimblewright schematic": [
+   "expendable_artifacts",
+   "creature_fodder"
+  ],
+  "ripples of undeath": [
+   "card_draw_engines"
+  ],
+  "mirrex": [
+   "creature_fodder"
+  ],
+  "pyrite spellbomb": [
+   "expendable_artifacts",
+   "cheap_interaction"
+  ],
+  "blasphemous act": [
+   "board_resets"
+  ],
+  "big score": [
+   "ramp",
+   "card_draw_engines"
+  ],
+  "roadside reliquary": [],
+  "valakut awakening // valakut stoneforge": [],
+  "prized statue": [
+   "ramp",
+   "expendable_artifacts"
+  ],
+  "vision of love": [
+   "card_draw_engines"
+  ],
+  "viscera seer": [
+   "instant_creature_sac_outlets"
+  ],
+  "mouser foundry": [
+   "creature_fodder"
+  ],
+  "arcane signet": [
+   "ramp"
+  ],
+  "conjurer's bauble": [
+   "expendable_artifacts"
+  ],
+  "urza's bauble": [
+   "expendable_artifacts"
+  ],
+  "dross skullbomb": [
+   "expendable_artifacts",
+   "creature_recursion"
+  ],
+  "chandra, spark hunter": [
+   "card_draw_engines"
+  ],
+  "urborg, tomb of yawgmoth": [],
+  "bloodstained mire": [],
+  "foreboding ruins": [],
+  "smoldering marsh": [],
+  "exotic orchard": [],
+  "spymaster's vault": [
+   "card_draw_engines"
+  ],
+  "raucous theater": [],
+  "stridehangar automaton": [
+   "creature_fodder"
+  ],
+  "junk diver": [
+   "artifact_recursion"
+  ],
+  "grinding station": [
+   "instant_artifact_sac_outlets"
+  ],
+  "welding jar": [
+   "expendable_artifacts"
+  ],
+  "mind stone": [
+   "ramp",
+   "expendable_artifacts"
+  ],
+  "idol of oblivion": [
+   "card_draw_engines"
+  ],
+  "soul-guide lantern": [
+   "expendable_artifacts",
+   "cheap_interaction"
+  ],
+  "altar of dementia": [
+   "instant_creature_sac_outlets"
+  ],
+  "workshop assistant": [
+   "creature_fodder",
+   "artifact_recursion"
+  ],
+  "fortuitous find": [
+   "artifact_recursion",
+   "creature_recursion"
+  ],
+  "opposition agent": [
+   "card_draw_engines"
+  ],
+  "shadowblood ridge": [],
+  "descent into avernus": [
+   "ramp"
+  ],
+  "bolt bend": [],
+  "stone of erech": [
+   "expendable_artifacts",
+   "cheap_interaction"
+  ],
+  "chromatic sphere": [
+   "ramp",
+   "expendable_artifacts",
+   "card_draw_engines"
+  ],
+  "carrion feeder": [
+   "creature_fodder",
+   "instant_creature_sac_outlets"
+  ],
+  "trading post": [
+   "expendable_artifacts",
+   "instant_artifact_sac_outlets",
+   "artifact_recursion",
+   "card_draw_engines",
+   "creature_fodder"
+  ],
+  "gemstone caverns": [
+   "ramp"
+  ],
+  "cabal coffers": [
+   "ramp"
+  ],
+  "fabled passage": [
+   "ramp"
+  ],
+  "red elemental blast": [
+   "cheap_interaction"
+  ],
+  "lembas": [
+   "expendable_artifacts",
+   "card_draw_engines"
+  ],
+  "yahenni, undying partisan": [
+   "creature_fodder",
+   "drain_payoffs",
+   "instant_creature_sac_outlets"
+  ],
+  "shuri's fabricator": [
+   "ramp",
+   "artifact_recursion"
+  ],
+  "thespian's stage": [],
+  "vexing bauble": [
+   "expendable_artifacts",
+   "card_draw_engines"
+  ],
+  "bag of holding": [
+   "card_draw_engines"
+  ],
+  "gut, true soul zealot": [
+   "triggered_sac_outlets",
+   "creature_fodder"
+  ],
+  "agent of the iron throne": [
+   "drain_payoffs"
+  ]
+ },
+ "needs": {
+  "scrap trawler": {
+   "name": "Scrap Trawler",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: cheap artifacts dying around it rebuy smaller artifacts. Ceiling: it is the core of the KCI/Retriever loop."
+  },
+  "sol ring": {
+   "name": "Sol Ring",
+   "needs": [],
+   "why": "Floor: fast colorless mana on its own that speeds out Gut, Agent and KCI turns. Ceiling: the same, with no extra pieces required."
+  },
+  "mayhem devil": {
+   "name": "Mayhem Devil",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: Treasures, baubles and other sacrifices turn into pings. Ceiling: an unbounded sacrifice loop becomes lethal damage."
+  },
+  "krark-clan ironworks": {
+   "name": "Krark-Clan Ironworks",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: converts spare artifacts into burst mana and death triggers. Ceiling: it is the outlet for the Trawler/Retriever loop."
+  },
+  "urza's saga": {
+   "name": "Urza's Saga",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 3,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a mana land that makes Constructs and fetches Sol Ring, Lotus Petal or a bauble. Ceiling: with a wide artifact board its Constructs grow large."
+  },
+  "myr retriever": {
+   "name": "Myr Retriever",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: it needs a sacrifice outlet to die on demand and rebuy an artifact. Ceiling: it is the loop partner for Trawler and KCI."
+  },
+  "lotus petal": {
+   "name": "Lotus Petal",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: free fixing burst that dies on its own. Ceiling: it makes the KCI Trawler/Retriever lap mana-positive."
+  },
+  "ultron the annihilator": {
+   "name": "Ultron the Annihilator",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a flying threat whose artifact deaths and Robot tokens drain opponents. Ceiling: it turns unbounded artifact deaths into a lethal drain."
+  },
+  "arcbound ravager": {
+   "name": "Arcbound Ravager",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_1",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a free instant-speed artifact outlet that grows and dodges removal. Ceiling: it serves as the outlet in the Station/Imotekh loop."
+  },
+  "deadly dispute": {
+   "name": "Deadly Dispute",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: sacrifices a spare artifact or creature to draw two and make a Treasure. Ceiling: the same, adding a death trigger for the drain payoffs."
+  },
+  "command tower": {
+   "name": "Command Tower",
+   "needs": [],
+   "why": "Floor: untapped mana in both colors. Ceiling: the same, with no extra pieces required."
+  },
+  "goblin engineer": {
+   "name": "Goblin Engineer",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: entombs an artifact and swaps fodder for MV 3 or less reanimation. Ceiling: it finds and returns Scrap Trawler or Myr Retriever to assemble the KCI loop."
+  },
+  "goblin welder": {
+   "name": "Goblin Welder",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "card",
+     "name": "Imotekh the Stormlord",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": [
+      "inventors' fair",
+      "wishclaw talisman",
+      "goblin engineer"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: swaps a spent Treasure or Bauble on the battlefield for a used Bauble or broken piece in the graveyard, re-buying its draw or effect each turn. Ceiling: every swap triggers Imotekh for two Necron tokens and drains through Agent or Mayhem Devil, and Goblin Engineer can bin Imotekh for Welder to put into play."
+  },
+  "ashnod's altar": {
+   "name": "Ashnod's Altar",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_2",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a free instant-speed creature outlet that turns fodder and artifact creatures into {C}{C} and dodges removal. Ceiling: converts a wide Gut/Imotekh token board into mana plus Agent drains during the mass-sacrifice burst."
+  },
+  "goblin bombardment": {
+   "name": "Goblin Bombardment",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_2",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a free instant-speed creature outlet that turns each fodder creature into 1 damage. Ceiling: with Agent and Gut out, each sacrificed creature hits for 1 and also drains every opponent, closing the burst."
+  },
+  "blood crypt": {
+   "name": "Blood Crypt",
+   "needs": [],
+   "why": "Untapped dual land for both colors; it needs nothing."
+  },
+  "chromatic star": {
+   "name": "Chromatic Star",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_1",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a self-sacrificing cantrip that fixes mana and feeds Agent on its own. Ceiling: an MV 1 noncreature artifact that Salvaging Station loops for repeated draws and drains."
+  },
+  "implement of combustion": {
+   "name": "Implement of Combustion",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_1",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a self-sacrificing cantrip that pings and triggers Agent without help. Ceiling: Salvaging Station fodder that loops for a card, 1 damage and drains each lap."
+  },
+  "salvaging station": {
+   "name": "Salvaging Station",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "card",
+     "name": "Imotekh the Stormlord",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": [
+      "inventors' fair",
+      "wishclaw talisman"
+     ]
+    },
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: recurs a spent MV 0-1 Bauble each turn, with creature deaths untapping it for extra uses. Ceiling: Imotekh tokens dying to KCI or Ravager untap it endlessly for an unbounded drain loop."
+  },
+  "inventors' fair": {
+   "name": "Inventors' Fair",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 3,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a colorless land that gains life and turns on the tutor with three artifacts out. Ceiling: fetches the missing artifact piece, such as KCI, Trawler, Retriever or Station, to complete a combo."
+  },
+  "imotekh the stormlord": {
+   "name": "Imotekh the Stormlord",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "artifact_recursion",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_1",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: needs artifact cards leaving the graveyard, via Retriever, Trawler, Welder or Station, to make Necron tokens that fuel Gut and the sac outlets. Ceiling: with Salvaging Station and a free outlet it creates an unbounded token and death loop."
+  },
+  "chaos warp": {
+   "name": "Chaos Warp",
+   "needs": [],
+   "why": "Flexible instant answer to any permanent, including hate pieces; it needs nothing."
+  },
+  "foundry inspector": {
+   "name": "Foundry Inspector",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: discounts a stream of cheap artifacts so they come down faster or free. Ceiling: makes the KCI Trawler/Retriever loop mana-positive for an unbounded drain."
+  },
+  "warren soultrader": {
+   "name": "Warren Soultrader",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: an instant-speed creature outlet that turns fodder into Treasure, which in turn is artifact fuel. Ceiling: each sacrifice drains twice, once for the creature and once for the Treasure, through Agent or Mayhem Devil."
+  },
+  "braids, arisen nightmare": {
+   "name": "Braids, Arisen Nightmare",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: each end step it sacrifices a spare artifact, such as a Clue, Treasure or Bauble, to tax opponents or draw cards. Ceiling: with Agent plus Gut or Mayhem Devil out, that sacrifice also drains."
+  },
+  "weapons manufacturing": {
+   "name": "Weapons Manufacturing",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_1",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: cheap nontoken artifacts entering make Munitions that later deal 2 damage. Ceiling: in a Station or recursion loop, each re-entering artifact adds 2 damage, turning the loop into a kill on its own."
+  },
+  "bolas's citadel": {
+   "name": "Bolas's Citadel",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 4,
+     "for": "ceiling",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 2,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: it plays cards off the top of the library as a card-advantage engine on its own. Ceiling: a wide board of tokens and baubles fuels the ten-permanent sacrifice for 10 drain each, with Agent adding more."
+  },
+  "bedevil": {
+   "name": "Bedevil",
+   "needs": [],
+   "why": "Instant removal for an artifact, creature or planeswalker; works on its own."
+  },
+  "infernal grasp": {
+   "name": "Infernal Grasp",
+   "needs": [],
+   "why": "Cheap instant creature removal; works on its own."
+  },
+  "mystic forge": {
+   "name": "Mystic Forge",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 3,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: it casts artifacts and colorless spells off the top and can exile dead draws. Ceiling: a dense artifact count chains several casts off the top in one turn."
+  },
+  "treasure vault": {
+   "name": "Treasure Vault",
+   "needs": [],
+   "why": "A colorless land that later converts spare mana into Treasures, which become sacrifice fodder; it does its job on its own."
+  },
+  "executioner's capsule": {
+   "name": "Executioner's Capsule",
+   "needs": [],
+   "why": "Floor: removal for a nonblack creature on its own, and an artifact that drains via Agent when it is sacrificed. Recursion can rebuy it, but it doesn't need any."
+  },
+  "sulfurous springs": {
+   "name": "Sulfurous Springs",
+   "needs": [],
+   "why": "A painland that taps for black or red; works on its own."
+  },
+  "terminate": {
+   "name": "Terminate",
+   "needs": [],
+   "why": "Cheap instant creature removal; works on its own."
+  },
+  "deadly rollick": {
+   "name": "Deadly Rollick",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Gut, True Soul Zealot",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: it is free creature exile while Gut, the only creature commander, is on the battlefield; otherwise it costs four mana."
+  },
+  "pitiless plunderer": {
+   "name": "Pitiless Plunderer",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: each creature death, including sacrifices to Gut, makes a Treasure for ramp and further fodder. Ceiling: with a free outlet and recursive artifact creatures, it supplies loop mana and extra Agent drains."
+  },
+  "ragavan, nimble pilferer": {
+   "name": "Ragavan, Nimble Pilferer",
+   "needs": [],
+   "why": "Floor: a one-drop that turns early connects into Treasure and stolen cards on its own. Ceiling: same, with no extra pieces required."
+  },
+  "dragonskull summit": {
+   "name": "Dragonskull Summit",
+   "needs": [],
+   "why": "Floor: an untapped B/R dual alongside the deck's Swamp/Mountain-typed lands. Ceiling: nothing beyond fixing."
+  },
+  "buried ruin": {
+   "name": "Buried Ruin",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a colorless land. Ceiling: rebuys a destroyed or discarded KCI-loop piece to reassemble line_0."
+  },
+  "wishclaw talisman": {
+   "name": "Wishclaw Talisman",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a tutor for whatever is missing. Ceiling: fetches the last piece of the KCI loop and wins before the opponent who receives it can use it."
+  },
+  "toxic deluge": {
+   "name": "Toxic Deluge",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a one-sided-by-choice sweeper that resets an overrun board. Ceiling: with Gut+Agent or Mayhem Devil out, every creature dying at once drains opponents."
+  },
+  "obsessive pursuit": {
+   "name": "Obsessive Pursuit",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_2",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a Clue every upkeep. Ceiling: Gut attacks after several sacrifices, putting a large counter and lifelink on an attacker."
+  },
+  "luxury suite": {
+   "name": "Luxury Suite",
+   "needs": [],
+   "why": "Floor: an untapped B/R land in multiplayer. Ceiling: nothing beyond fixing."
+  },
+  "sensei's divining top": {
+   "name": "Sensei's Divining Top",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: smooths draws every turn. Ceiling: activate the draw ability, then sacrifice Top in response to an outlet for mana or a drain while still drawing the card."
+  },
+  "spire of industry": {
+   "name": "Spire of Industry",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "ramp",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: needs any artifact, usually a rock, to make colored mana. Ceiling: a five-color source in an artifact-dense board."
+  },
+  "mephitic draught": {
+   "name": "Mephitic Draught",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "artifact_recursion",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a cantrip artifact that draws again when it dies. Ceiling: sacrificed and recurred repeatedly as a two-card engine."
+  },
+  "withering torment": {
+   "name": "Withering Torment",
+   "needs": [],
+   "why": "Floor: instant removal for a creature or enchantment hate piece. Ceiling: same."
+  },
+  "daretti, scrap savant": {
+   "name": "Daretti, Scrap Savant",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: loots, or trades a spent bauble for a better artifact in the graveyard. Ceiling: \u22122 reanimates a destroyed combo piece to complete the KCI loop."
+  },
+  "phyrexian altar": {
+   "name": "Phyrexian Altar",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a free instant-speed creature outlet that turns fodder, Constructs and Skeletons into colored mana, but it cannot touch noncreature artifacts. Ceiling: with a drain payoff, every creature sacrificed also pings each opponent while funding more plays."
+  },
+  "yawgmoth, thran physician": {
+   "name": "Yawgmoth, Thran Physician",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: needs creatures to sacrifice to draw cards and shrink X/1 attackers or blockers at instant speed. Ceiling: with Agent or Mayhem Devil out, each sacrifice also drains, turning a creature stack into a draw-and-burn engine."
+  },
+  "mirkwood bats": {
+   "name": "Mirkwood Bats",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_2",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: Treasure, Clue and Construct makers create and then sacrifice tokens, so each one pings twice. Ceiling: in the Gut/Agent grind, Skeleton creation, token sacrifices and Agent triggers stack into heavy repeated drain."
+  },
+  "wayfarer's bauble": {
+   "name": "Wayfarer's Bauble",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "artifact_recursion",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: works alone, ramping a basic land and putting a cheap artifact in the graveyard. Ceiling: recursion lets it be replayed and resacrificed as repeatable ramp and death triggers."
+  },
+  "ichor wellspring": {
+   "name": "Ichor Wellspring",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "artifact_recursion",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: replaces itself on entry and again whenever any outlet, Gut included, sacrifices it. Ceiling: recursion loops it into repeated two-card cycles that also feed death triggers."
+  },
+  "fell the profane // fell mire": {
+   "name": "Fell the Profane // Fell Mire",
+   "needs": [],
+   "why": "Floor: instant-speed creature or planeswalker removal, or an untapped black land when needed. It is self-sufficient, so it has no ceiling needs."
+  },
+  "crime novelist": {
+   "name": "Crime Novelist",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: Treasures, Baubles and Clues sacrificed in normal play each add {R} and grow it. Ceiling: it adds mana on every artifact sacrifice in the KCI Trawler/Retriever loop, making the lap mana-positive like a kci_loop_mana_enablers piece."
+  },
+  "evereth, viceroy of plunder": {
+   "name": "Evereth, Viceroy of Plunder",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 2,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "instant_creature_sac_outlets",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: it eats spare Treasures and tokens at sorcery speed to grow into a flying threat, with lifelink when the sacrifice is a Treasure. Ceiling: a creature outlet can sacrifice the grown Evereth in response to removal for a big death-trigger burn to each opponent."
+  },
+  "mishra's bauble": {
+   "name": "Mishra's Bauble",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "artifact_recursion",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: free cantrip that is also free artifact fodder and an artifact death. Ceiling: as an MV 0 artifact it is ideal recursion fuel for Station, Welder and Trawler loops."
+  },
+  "trash for treasure": {
+   "name": "Trash for Treasure",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: it sacrifices a cheap artifact to reanimate the best artifact in the graveyard, such as Ravager, Citadel or Station. Ceiling: it returns a destroyed KCI or loop piece to complete the Trawler/Retriever combo."
+  },
+  "nimblewright schematic": {
+   "name": "Nimblewright Schematic",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: it makes a Construct on entry and another when it dies, even when Gut sacrifices it. Ceiling: a free artifact outlet turns it into two artifact creatures plus extra death triggers on demand."
+  },
+  "ripples of undeath": {
+   "name": "Ripples of Undeath",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "artifact_recursion",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: steady card selection each turn, with the milled cards adding graveyard value. Ceiling: milled artifacts become targets for Trawler, Welder, Station and Retriever recursion."
+  },
+  "mirrex": {
+   "name": "Mirrex",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_2",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: an untapped colorless land that taps for any color on the turn it enters. Ceiling: late-game Mite artifact creature tokens become repeatable fodder for Gut's attack trigger and the Agent drain."
+  },
+  "pyrite spellbomb": {
+   "name": "Pyrite Spellbomb",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "artifact_recursion",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a self-sacrificing artifact that shocks a target or cycles. Ceiling: with recursion it loops repeatedly, and each death drains through Agent or Mayhem Devil."
+  },
+  "blasphemous act": {
+   "name": "Blasphemous Act",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a cheap board wipe on crowded tables. Ceiling: with Agent and Gut out, or Mayhem Devil, every creature of yours that dies drains each opponent."
+  },
+  "big score": {
+   "name": "Big Score",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: instant-speed draw two plus two Treasures. Ceiling: the Treasures are sac fodder that drains on death and funds a KCI turn."
+  },
+  "roadside reliquary": {
+   "name": "Roadside Reliquary",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "ramp",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "card",
+     "name": "Agent of the Iron Throne",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a colorless land that cashes in for a card while you control any artifact. Ceiling: with Agent of the Iron Throne cast from the command zone it draws two."
+  },
+  "valakut awakening // valakut stoneforge": {
+   "name": "Valakut Awakening // Valakut Stoneforge",
+   "needs": [],
+   "why": "Floor: either a red land or an instant hand refill; it has no ceiling dependency."
+  },
+  "prized statue": {
+   "name": "Prized Statue",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a mana rock-ish artifact that leaves a Treasure on entry and on death. Ceiling: with a free outlet it becomes two deaths of drain plus mana."
+  },
+  "vision of love": {
+   "name": "Vision of Love",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: instant draw two by discarding a card. Ceiling: sacrifice a spent Bauble or Treasure instead, gaining card advantage and an Agent drain."
+  },
+  "viscera seer": {
+   "name": "Viscera Seer",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a free instant-speed creature outlet that needs fodder and scries. Ceiling: each sacrifice drains through Agent with Gut or Mayhem Devil; it cannot sacrifice noncreature artifacts."
+  },
+  "mouser foundry": {
+   "name": "Mouser Foundry",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: makes a Robot on entry and another when it leaves, feeding Gut. Ceiling: sacrificed to an outlet it yields multiple artifact deaths that drain."
+  },
+  "arcane signet": {
+   "name": "Arcane Signet",
+   "needs": [],
+   "why": "Floor: a two-mana fixing rock that powers out Gut plus Agent; it needs nothing else."
+  },
+  "conjurer's bauble": {
+   "name": "Conjurer's Bauble",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "artifact_recursion",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a cantrip artifact that also tucks a graveyard card. Ceiling: a recurring zero-net Bauble whose deaths drain via Agent, Mayhem Devil or Ultron."
+  },
+  "urza's bauble": {
+   "name": "Urza's Bauble",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_1",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a free self-sacrificing cantrip that feeds Agent drains and artifact counts with no help. Ceiling: an MV 0 noncreature artifact that Salvaging Station loops endlessly once the Imotekh line is assembled."
+  },
+  "dross skullbomb": {
+   "name": "Dross Skullbomb",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a self-contained cycler or creature-recursion piece. Ceiling: each sacrifice also drains the table while Agent with Gut or Mayhem Devil is out."
+  },
+  "chandra, spark hunter": {
+   "name": "Chandra, Spark Hunter",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_1",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: +2 turns a spare bauble or token into a card, and 0 makes Vehicle bodies for Gut to sacrifice. Ceiling: the -7 emblem turns every artifact re-entering through the Station loop into 3 damage."
+  },
+  "urborg, tomb of yawgmoth": {
+   "name": "Urborg, Tomb of Yawgmoth",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Cabal Coffers",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: fixes black and turns on Spymaster's Vault untapped. Ceiling: with Cabal Coffers it produces large black mana for KCI turns."
+  },
+  "bloodstained mire": {
+   "name": "Bloodstained Mire",
+   "needs": [],
+   "why": "Floor: fetches Blood Crypt, Smoldering Marsh or Raucous Theater for both colors. Ceiling: same; it is a self-sufficient fixer."
+  },
+  "foreboding ruins": {
+   "name": "Foreboding Ruins",
+   "needs": [],
+   "why": "Floor: a B/R dual that enters untapped only when a Swamp- or Mountain-typed dual is in hand, which this basic-less deck rarely has, so it is usually a tapped dual. Ceiling: same."
+  },
+  "smoldering marsh": {
+   "name": "Smoldering Marsh",
+   "needs": [],
+   "why": "Floor: a fetchable B/R dual that almost always enters tapped because the deck runs no basics. Ceiling: same."
+  },
+  "exotic orchard": {
+   "name": "Exotic Orchard",
+   "needs": [],
+   "why": "Floor: usually taps for B or R off opponents' lands. Ceiling: same."
+  },
+  "spymaster's vault": {
+   "name": "Spymaster's Vault",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 2,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: an untapped black source alongside Urborg or the typed duals. Ceiling: after several creature deaths from Gut attacks or sacrifice turns it connives for multiple cards."
+  },
+  "raucous theater": {
+   "name": "Raucous Theater",
+   "needs": [],
+   "why": "Floor: a fetchable tapped B/R dual with surveil 1. Ceiling: same."
+  },
+  "stridehangar automaton": {
+   "name": "Stridehangar Automaton",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_2",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: adds a Thopter to every Treasure or Clue maker, doubling the fodder count. Ceiling: in the Gut/Agent grind, each extra Thopter is another body to sacrifice and another drain."
+  },
+  "junk diver": {
+   "name": "Junk Diver",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: needs a sacrifice outlet (or Gut's attack trigger) to die and regrow an artifact. Ceiling: it substitutes for Myr Retriever in the KCI/Scrap Trawler loop."
+  },
+  "grinding station": {
+   "name": "Grinding Station",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a tap-to-sacrifice artifact outlet that needs cheap artifacts to feed it. Ceiling: each artifact entering untaps it, so artifact churn turns it into repeated sacrifices that drain with a payoff out."
+  },
+  "stone of erech": {
+   "name": "Stone of Erech",
+   "needs": [],
+   "why": "Floor: a 1-mana graveyard hate piece that cantrips and stops opposing death-trigger value by itself. Ceiling: the same; it is an artifact that replaces itself when sacrificed, so it needs no partner."
+  },
+  "chromatic sphere": {
+   "name": "Chromatic Sphere",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_1",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a self-contained cantrip artifact that fixes mana and feeds any sacrifice outlet. Ceiling: as an MV 1 noncreature artifact it is repeatable fodder for the Salvaging Station + Imotekh loop."
+  },
+  "carrion feeder": {
+   "name": "Carrion Feeder",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a free instant-speed outlet that needs expendable creatures to sacrifice; it cannot take noncreature artifacts. Ceiling: with drain payoffs out, each creature it eats drains the table."
+  },
+  "trading post": {
+   "name": "Trading Post",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: turns spare artifacts into cards, and its own Goats feed the artifact-recursion mode. Ceiling: each sacrifice it makes also pings opponents through drain payoffs."
+  },
+  "gemstone caverns": {
+   "name": "Gemstone Caverns",
+   "needs": [],
+   "why": "Floor and ceiling: a land that works alone; on the draw it gives a free head start of any-color mana."
+  },
+  "cabal coffers": {
+   "name": "Cabal Coffers",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Urborg, Tomb of Yawgmoth",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: the list has very few Swamps, so it needs Urborg to make more mana than it costs. Ceiling: with Urborg it pays for big KCI and Citadel turns."
+  },
+  "fabled passage": {
+   "name": "Fabled Passage",
+   "needs": [],
+   "why": "Floor and ceiling: a self-contained fetch land that fixes colors and adds a land to the graveyard."
+  },
+  "red elemental blast": {
+   "name": "Red Elemental Blast",
+   "needs": [],
+   "why": "Floor and ceiling: a 1-mana answer to blue spells or permanents. Its value depends on opponents playing blue, not on anything in this list."
+  },
+  "lembas": {
+   "name": "Lembas",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a cantrip artifact that shuffles itself back into the library when it dies. Ceiling: each time it goes to the graveyard, drain payoffs turn it into life loss for opponents."
+  },
+  "yahenni, undying partisan": {
+   "name": "Yahenni, Undying Partisan",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: needs spare creatures to sacrifice for indestructibility and to act as a creature-only outlet. Ceiling: each of those sacrifices drains opponents through drain payoffs."
+  },
+  "shuri's fabricator": {
+   "name": "Shuri's Fabricator",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: two Vibranium tokens ramp toward artifact spells and can serve as sacrifice fodder. Ceiling: it reanimates a destroyed combo artifact such as Krark-Clan Ironworks to rebuild a loop."
+  },
+  "thespian's stage": {
+   "name": "Thespian's Stage",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Cabal Coffers",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a colorless land that needs nothing. Ceiling: it copies Cabal Coffers, or Urborg, to add a second big mana land."
+  },
+  "vexing bauble": {
+   "name": "Vexing Bauble",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_1",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a 1-mana artifact that taxes opposing free spells and cycles itself for a card, and it needs nothing else to do that. It also counters our own zero-mana casts like Lotus Petal and Mishra's Bauble. Ceiling: as an MV 1 noncreature artifact it is Salvaging Station fodder, so it can be looped repeatedly once the Station/Imotekh line is assembled."
+  },
+  "bag of holding": {
+   "name": "Bag of Holding",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a self-contained rummage engine and mana sink that exiles discards so its own sacrifice can later return them to hand as card advantage. Ceiling: that self-sacrifice also counts as an artifact death, so with a drain payoff out (such as Agent with Gut on the battlefield) the cash-in drains opponents as well."
+  },
+  "welding jar": {
+   "name": "Welding Jar",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_1",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a free self-sacrificing artifact that feeds Gut, KCI and Ravager or protects a key artifact on its own. Ceiling: as an MV 0 noncreature artifact it is ideal fuel for the Salvaging Station + Imotekh loop, with each death draining through a payoff."
+  },
+  "mind stone": {
+   "name": "Mind Stone",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a standalone mana rock that later cashes itself in for a card. Ceiling: its self-sacrifice also counts as an artifact death that pings each opponent while a drain payoff is out."
+  },
+  "idol of oblivion": {
+   "name": "Idol of Oblivion",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "line",
+     "name": "line_2",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: draws a card each turn you make a token, so it needs Clue or Treasure makers. Ceiling: Gut's attack-trigger Skeleton enables it every turn of the grind plan, and the Idol can later become a 10/10 or sacrifice fodder."
+  },
+  "soul-guide lantern": {
+   "name": "Soul-Guide Lantern",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_1",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: standalone graveyard hate that also cycles itself for a card and is cheap Gut or KCI fodder. Ceiling: as an MV 1 noncreature artifact, Salvaging Station can return it every loop, re-triggering its exile effect and its death drain."
+  },
+  "altar of dementia": {
+   "name": "Altar of Dementia",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "creature_fodder",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "drain_payoffs",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a free instant-speed outlet that accepts creatures only, including artifact creatures like Retriever and Trawler, so it needs fodder. Ceiling: with a drain payoff out, every sacrifice drains each opponent."
+  },
+  "workshop assistant": {
+   "name": "Workshop Assistant",
+   "needs": [
+    {
+     "kind": "class",
+     "name": "instant_artifact_sac_outlets",
+     "count": 1,
+     "for": "floor",
+     "found_by": []
+    }
+   ],
+   "why": ""
+  },
+  "bolt bend": {
+   "name": "Bolt Bend",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Gut, True Soul Zealot",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    },
+    {
+     "kind": "class",
+     "name": "expendable_artifacts",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": "Floor: a 4-mana instant that redirects a single-target removal spell or ability away from a key piece, with no other pieces required. Ceiling: Gut sacrifices a spare artifact on attack to make a 4/1 Skeleton, which drops Bolt Bend to {R} so it can cheaply protect a combo piece while a line is being assembled."
+  },
+  "fortuitous find": {
+   "name": "Fortuitous Find",
+   "needs": [
+    {
+     "kind": "line",
+     "name": "line_0",
+     "count": 1,
+     "for": "ceiling",
+     "found_by": []
+    }
+   ],
+   "why": ""
+  }
+ }
+}

@@ -1,0 +1,2045 @@
+{
+ "decomposition": {
+  "primitive": {
+   "what_it_does": "Isshin is a trigger doubler for one event only: a creature being declared as an attacker. Any triggered ability of a permanent you control that fires because a creature attacked fires twice. This covers 'whenever this attacks', 'whenever a creature you control attacks', 'whenever you attack', 'attacks for the first time each turn', exalted, battle cry, mentor, myriad and dethrone. It also covers your permanents' triggers on opponents' creatures attacking, such as Kazuul. Each attack step yields twice the tokens, drain, pump, mana or extra combats.",
+   "supplies": [
+    "Double tokens from attack-token makers (Hero of Bladehold makes 4 Soldiers and resolves 2 battle cries; Adeline makes 6 Humans at a 4-player table)",
+    "Double per-attacker drain or burn (Hellrider and Brutal Hordechief each hit for 2 per attacking creature)",
+    "Double extra combats from 'first attack each turn' cards (Aurelia and Karlach each add two extra combat phases)",
+    "Double 'put onto the battlefield attacking' cheats (Kaalia drops two fatties, Winota digs twice)",
+    "Double value triggers on attack (Goldspan Dragon makes 2 Treasures, Etali casts from two rounds of exiles)",
+    "A sturdy 3-mana 3/4 body that blocks well while the engine assembles"
+   ],
+   "demands": [
+    "Creatures that actually get declared as attackers each turn, ideally many: wide boards, evasion, haste",
+    "A density of 'whenever ... attacks / whenever you attack' permanents; Isshin alone does nothing",
+    "Isshin surviving to your combat: protection such as Lightning Greaves, Boros Charm, Flawless Maneuver, Teferi's Protection",
+    "Haste or safe attacks so the triggers happen the turn a piece lands",
+    "Fixing for three colors on a cheap curve"
+   ],
+   "rewards": [
+    "Cards that create tokens tapped and attacking (those tokens then feed per-attacker payoffs like Hellrider)",
+    "Per-attacking-creature payoffs (Hellrider, Brutal Hordechief, Raid Bombardment, Shared Animosity)",
+    "Extra-combat effects keyed to attacking, since each new attack step re-fires every doubled trigger",
+    "Damage amplifiers like Torbran that scale each doubled ping",
+    "Exalted, battle cry, mentor, dethrone and myriad (Blade of Selves, Legion Loyalty)"
+   ],
+   "does_not_affect": [
+    "Combat-damage triggers (Swords of X and Y, Ragavan, Ophidian-style draw, Professional Face-Breaker): dealing damage is not attacking",
+    "Creatures put onto the battlefield tapped and attacking: they were never declared attackers, so their own attack triggers and 'whenever a creature attacks' payoffs do not fire for them",
+    "ETB triggers, including Impact Tremors and Cathars' Crusade on attacking tokens",
+    "Beginning-of-combat triggers (Goblin Rabblemaster and Legion Warboss token creation), block triggers, and end-step triggers",
+    "Activated abilities and static abilities (anthems, Ghostly Prison, Brutal Hordechief's activated ability)",
+    "Non-stacking effects: a second 'gains first strike', 'becomes X/X' or flip/transform adds nothing",
+    "Intervening-if checks still apply, but both copies are checked at the same time (two Karlach copies both resolve in the first combat)"
+   ]
+  },
+  "theses": [
+   {
+    "name": "Doubled Swarm: Attack-Token Army with Drain Finishers",
+    "win_condition": "Flood the board with doubled tapped-and-attacking tokens, pump them with doubled battle cry and anthems, and close with per-attacker drain/burn (Hellrider, Brutal Hordechief) that ends the game even through blockers.",
+    "how_the_commander_converts": "Every token maker that keys off attacking produces twice. Every creature you declare then triggers Hellrider/Hordechief twice, so 6 attackers with Hellrider deal 12 damage before blocks, and 24 with Hordechief also out. Tokens made attacking don't trigger the drain themselves, but they swing the following turn as declared attackers and do.",
+    "game_plan": "Turns 1-3: two-mana rocks or cheap token makers (Legion Warboss, Mardu Ascendancy), then Isshin on 3. Turns 4-5: land Adeline, Hero of Bladehold, Brimaz, Anim Pakal or Krenko Tin Street Kingpin and swing behind Isshin; each attack doubles the board. Turns 6-8: a drain/burn piece (Hellrider, Brutal Hordechief, Raid Bombardment, Torbran) plus a protection spell turns one alpha strike into a table kill. After a wipe, one surviving token maker rebuilds the board in a single attack.",
+    "systems_emphasis": "Leans on a dense creature curve of attack-token makers, per-attacker payoffs, haste enablers, and team protection (Flawless Maneuver, Boros Charm, Teferi's Protection, Lightning Greaves). Moderate ramp (2-mana rocks, Arcane Signet, Talismans) and grindy draw (Skullclamp on tokens, Phyrexian Arena, Bitter Reunion). Can skimp on big spells, tutors and heavy removal; carry a few instant answers and one or two Goblin Bombardment-style sac outlets for reach.",
+    "strengths": [
+     "Highly redundant: dozens of Mardu cards make tokens on attack, so the deck functions even if Isshin is removed",
+     "Damage is dealt on declaration, so it ignores blockers and fogs that only prevent combat damage",
+     "Recovers well from a single wipe because the token engines regenerate the board",
+     "Hits all three opponents each turn, ideal for multiplayer pressure"
+    ],
+    "weaknesses": [
+     "Weak to repeated sweepers and to static hate like Propaganda/Ghostly Prison taxing many attackers",
+     "Settle the Wreckage-style or Comeuppance effects punish all-in swings",
+     "Low individual card quality; can run out of gas if the token makers die before attacking"
+    ],
+    "pool_queries": [
+     "o:\"whenever you attack\"",
+     "o:\"whenever a creature you control attacks\"",
+     "o:\"tapped and attacking\" o:create",
+     "t:creature o:\"whenever ~ attacks\" o:token"
+    ],
+    "signature_cards": [
+     "Adeline, Resplendent Cathar",
+     "Hero of Bladehold",
+     "Hellrider",
+     "Brutal Hordechief",
+     "Anim Pakal, Thousandth Moon",
+     "Mardu Ascendancy"
+    ],
+    "pool": [
+     {
+      "query": "o:\"whenever you attack\"",
+      "matches": 111
+     },
+     {
+      "query": "o:\"whenever a creature you control attacks\"",
+      "matches": 37
+     },
+     {
+      "query": "o:\"tapped and attacking\" o:create",
+      "matches": 57
+     },
+     {
+      "query": "t:creature o:\"whenever ~ attacks\" o:token",
+      "matches": 98
+     }
+    ]
+   },
+   {
+    "name": "Reinforcements: Cheat Fatties in Attacking",
+    "win_condition": "Use doubled attack triggers to put high-impact Angels, Demons, Dragons and Humans onto the battlefield attacking, overwhelming the table with a few huge evasive threats and their static/ETB effects.",
+    "how_the_commander_converts": "Kaalia of the Vast drops two Angels/Demons/Dragons per attack. Winota digs six cards twice per non-Human attacker. Utvara Hellkite makes two 6/6 Dragons per Dragon attacking. Etali casts from two rounds of exiled top cards. Each attack turns one cheap body into multiple expensive permanents for free.",
+    "game_plan": "Turns 1-3: ramp and cheap non-Human bodies (token makers like Mardu Ascendancy or Goblin tokens to trigger Winota). Turn 3-4: Isshin, then Kaalia or Winota with haste support (Lightning Greaves, Fervor). Turns 5-7: attack to cheat in Angels/Demons/Dragons or Humans whose ETBs and statics take over; Utvara or Goldspan compound value. Close with evasive fliers and big ETB swings.",
+    "systems_emphasis": "Leans on haste and protection for the cheat engine, a payload package (high-MV Angels/Demons/Dragons or strong Humans), and card advantage to keep the hand stocked for Kaalia. Ramp matters for backup hard-casting. Skimps on wide-board payoffs and anthems.",
+    "strengths": [
+     "Explosive: one unanswered attack can deploy 15+ mana of threats",
+     "Payloads with ETB effects (removal, draw) generate value on top of combat",
+     "Winota is a Game Changer that fits the bracket budget"
+    ],
+    "weaknesses": [
+     "Cheated creatures enter attacking and never trigger their own attack abilities that turn",
+     "Kaalia needs a full hand; discard or a stalled draw cripples it",
+     "Single-point-of-failure engines get removed on sight; dead payloads in hand without the engine",
+     "Heavier curve makes it slower to recover from a wipe"
+    ],
+    "pool_queries": [
+     "o:\"onto the battlefield tapped and attacking\"",
+     "(t:angel or t:demon or t:dragon) mv>=5",
+     "t:dragon o:\"whenever\" o:\"attacks\""
+    ],
+    "signature_cards": [
+     "Kaalia of the Vast",
+     "Winota, Joiner of Forces",
+     "Utvara Hellkite",
+     "Etali, Primal Storm",
+     "Goldspan Dragon"
+    ],
+    "pool": [
+     {
+      "query": "o:\"onto the battlefield tapped and attacking\"",
+      "matches": 12
+     },
+     {
+      "query": "(t:angel or t:demon or t:dragon) mv>=5",
+      "matches": 470
+     },
+     {
+      "query": "t:dragon o:\"whenever\" o:\"attacks\"",
+      "matches": 33
+     }
+    ]
+   },
+   {
+    "name": "Doubled Extra Combats",
+    "win_condition": "Stack 'attacks for the first time' extra-combat creatures so each attack grants two additional combat phases, re-firing every attack trigger in every combat for lethal in one turn.",
+    "how_the_commander_converts": "Aurelia, the Warleader and Karlach, Fury of Avernus each trigger twice on their first attack, creating two extra combats and untapping the team. Hellkite Charger can be paid for twice. Every extra combat re-declares attackers, so value triggers (Goldspan Treasures to pay Hellkite Charger, Hellrider pings) fire doubled again each phase.",
+    "game_plan": "Turns 1-3: ramp and cheap evasive attackers. Turn 3: Isshin. Turns 4-6: mana and an extra-combat creature with haste; swing three times with a moderate board. Turns 6-8: add a damage multiplier (Hellrider, Torbran, Shared Animosity) and let three or more combat phases deliver lethal, backed by protection.",
+    "systems_emphasis": "Leans on ramp (Treasure on attack, rocks), haste, protection for the key creature, and evasive or first-strike attackers. Skimps on token volume and long-game card draw; tutors for the combat piece are valuable.",
+    "strengths": [
+     "Multiplies everything else on the board threefold or more in one turn",
+     "Not an infinite: fits bracket 3 rules while still threatening sudden kills",
+     "Untap effects provide vigilance-like defense after the turn"
+    ],
+    "weaknesses": [
+     "Heavily dependent on a few creatures surviving to combat",
+     "Mana-hungry in red (Hellkite Charger needs 7 per payment)",
+     "Fragile versus spot removal and instant-speed fog effects",
+     "Lower redundancy than the swarm plan"
+    ],
+    "pool_queries": [
+     "o:\"additional combat phase\"",
+     "o:\"attacks for the first time each turn\"",
+     "o:\"whenever\" o:\"attacks\" o:\"untap\""
+    ],
+    "signature_cards": [
+     "Aurelia, the Warleader",
+     "Karlach, Fury of Avernus",
+     "Hellkite Charger",
+     "Scourge of the Throne",
+     "Goldspan Dragon"
+    ],
+    "pool": [
+     {
+      "query": "o:\"additional combat phase\"",
+      "matches": 37
+     },
+     {
+      "query": "o:\"attacks for the first time each turn\"",
+      "matches": 4
+     },
+     {
+      "query": "o:\"whenever\" o:\"attacks\" o:\"untap\"",
+      "matches": 44
+     }
+    ]
+   }
+  ],
+  "which_thesis": {
+   "index": 0,
+   "why": "The doubled swarm has by far the deepest and most redundant card pool in Mardu. Its damage is dealt on attack declaration, so it dodges blockers. It hits all three opponents at once and rebuilds after a board wipe through attack-token engines. That matches bracket 3's turn 6-8 kill window without relying on a single fragile piece or a Game Changer."
+  }
+ },
+ "thesis_index": 0,
+ "peak": {
+  "peak_summary": "Isshin lands on turn 3 behind a two-mana rock or a cheap token maker. On turn 4 or 5 a doubled attack trigger (Adeline, Hero of Bladehold, Brimaz, Anim Pakal, Krenko, Mardu Ascendancy) roughly doubles the board in one swing. Skullclamp, Mentor of the Meek or Phyrexian Arena turn the spare tokens into cards. On turn 6 or 7 a per-attacker payoff (Hellrider, Brutal Hordechief, Raid Bombardment) arrives, with Torbran or battle cry as an amplifier. The next declaration of 8-12 attackers then deals 2 damage or drain per attacker before blockers, backed by Flawless Maneuver or Teferi's Protection. If someone sweeps the board, one surviving token maker plus Bitter Reunion or Skullclamp rebuilds within a turn or two.",
+  "engine_online_turn": 4,
+  "threaten_win_turn": 7,
+  "winning_lines": [
+   {
+    "line": "Declaration drain. Hellrider and/or Brutal Hordechief see every declared attacker. Isshin doubles each trigger, so each attacker deals 2 damage (Hellrider) or drains 2 (Hordechief) to the player it attacks, before blocks and through combat-damage fogs. Raid Bombardment adds 2 per attacker with power 2 or less. Torbran adds +2 to each red ping. Tokens created tapped and attacking were never declared, so they don't trigger these. They do on the following turn.",
+    "pieces_needed": "Isshin, one per-attacker payoff, about 6-10 creatures able to attack (token engine already running or haste), ideally a protection spell held up.",
+    "how_often": "Assembled in about half of games by turn 6-8 because the deck plays 5-7 such payoffs plus redundant token makers. Without Isshin the same line still works at half rate."
+   },
+   {
+    "line": "Doubled-token alpha strike. Hero of Bladehold's doubled battle cry plus anthems turn a board of 1/1s into 3/1s and 4/2s. Adeline, Brimaz, Anim Pakal or Krenko add a fresh wave of attacking tokens each turn, overwhelming blockers across three opponents. The usual pumps are Hero's battle cry, Intangible Virtue and Jetmir, Nexus of Revels.",
+    "pieces_needed": "Isshin plus two token engines, or one engine plus an anthem/battle-cry source. Haste or a turn of survival.",
+    "how_often": "The default line most games. It usually kills one or two opponents and sets up the drain line or Bombardment reach for the rest."
+   },
+   {
+    "line": "Token-flood reach. Impact Tremors or Purphoros, God of the Forge punish every token that enters. Doubled attack triggers create 4-10 tokens per combat, each pinging every opponent. Goblin Bombardment, Skullclamp and Mentor of the Meek convert leftover tokens into damage or cards for a finish at instant speed after blockers or in response to a wipe.",
+    "pieces_needed": "A token engine plus an enter-the-battlefield damage enchantment or Goblin Bombardment. Isshin strongly preferred.",
+    "how_often": "Roughly a third of games, mostly as the closer for the last opponent or a punish against a sweeper."
+   }
+  ],
+  "requirements": [
+   {
+    "system": "Mana / curve",
+    "capability": "Cast Isshin on turn 3 and a 4-5 drop on turn 4, with spare mana to hold protection by turn 6",
+    "why": "Every attack trigger is worth double only with Isshin out. The thesis needs the first doubled swing on turn 4 to threaten a win on turn 7.",
+    "covered_by_commander_or_engine": "Not covered. The commander costs 3 in three colors, so fixing matters as much as acceleration.",
+    "rough_count": "36-37 lands (tapped Mardu tri-lands are acceptable), plus 7-9 two-mana or cheaper rocks: Sol Ring, Arcane Signet, Talisman of Conviction, Talisman of Indulgence, Talisman of Hierarchy, Fellwar Stone, Mind Stone, plus Smothering Tithe."
+   },
+   {
+    "system": "Token engine",
+    "capability": "Create multiple tokens per attack from triggers that Isshin doubles",
+    "why": "This is the board-building core that feeds every win line and the recovery after wipes.",
+    "covered_by_commander_or_engine": "Isshin doubles them but makes none itself.",
+    "rough_count": "12-15 cards: Adeline, Resplendent Cathar; Hero of Bladehold; Brimaz, King of Oreskos; Anim Pakal, Thousandth Moon; Krenko, Tin Street Kingpin; Mardu Ascendancy (nontoken attackers only); Legion Warboss; Goblin Rabblemaster; Caesar, Legion's Emperor; and similar."
+   },
+   {
+    "system": "Payoff / finisher",
+    "capability": "Turn the number of attackers into damage or drain that ignores blockers",
+    "why": "Tokens alone stall against big blockers or fogs. Payoffs that trigger on declaration close games through them.",
+    "covered_by_commander_or_engine": "Isshin doubles the per-attacker triggers. Torbran amplifies red damage but is a replacement effect, so it is not doubled.",
+    "rough_count": "6-8 cards: Hellrider, Brutal Hordechief, Raid Bombardment, Torbran, Thane of Red Iron, Impact Tremors, Purphoros, God of the Forge, Goblin Bombardment."
+   },
+   {
+    "system": "Pump",
+    "capability": "Make a wide board of 1/1s lethal",
+    "why": "Raw 1/1 tokens are too small to finish three opponents through blockers.",
+    "covered_by_commander_or_engine": "Hero of Bladehold's battle cry is doubled by Isshin and stacks. Static anthems are not doubled.",
+    "rough_count": "3-5 cards: Hero of Bladehold, Intangible Virtue, Jetmir, Nexus of Revels, Rally the Ranks-style anthems. Count Hero toward both the engine and pump jobs."
+   },
+   {
+    "system": "Haste",
+    "capability": "Let a freshly cast token maker or payoff attack immediately",
+    "why": "Most engines only trigger on attack. Losing a turn of attacks to removal costs a whole wave of tokens.",
+    "covered_by_commander_or_engine": "Partially covered: Hellrider and some goblins have haste natively.",
+    "rough_count": "3-4 cards: Lightning Greaves, Anger, Fervor, Hellrider. Lightning Greaves also counts toward protection."
+   },
+   {
+    "system": "Card advantage",
+    "capability": "Turn spare tokens into cards and refill after a board wipe",
+    "why": "Low individual card quality means the deck runs out of gas without a token-to-card converter.",
+    "covered_by_commander_or_engine": "The token engine supplies the fodder. Skullclamp and Mentor of the Meek cash it in.",
+    "rough_count": "7-9 cards: Skullclamp, Mentor of the Meek, Phyrexian Arena, Bitter Reunion, Smothering Tithe, plus impulse-draw red cards. Skullclamp and Smothering Tithe each count twice: Skullclamp toward draw and recovery, Tithe toward ramp and draw."
+   },
+   {
+    "system": "Protection",
+    "capability": "Protect the board or Isshin through a sweeper or the turn of the alpha strike",
+    "why": "Repeated sweepers are the deck's main weakness, and an all-in swing invites Settle the Wreckage.",
+    "covered_by_commander_or_engine": "Not covered. Token makers rebuild, but they rebuild faster if they survive.",
+    "rough_count": "5-7 cards: Flawless Maneuver, Boros Charm, Teferi's Protection, Lightning Greaves, Heroic Intervention-style effects available in Mardu, plus Swiftfoot Boots."
+   },
+   {
+    "system": "Interaction",
+    "capability": "Answer a combo piece, a Propaganda-style tax or a blocker wall, mostly at instant speed",
+    "why": "The deck must not lose to faster combo decks, and must remove the static hate that blanks a swarm.",
+    "covered_by_commander_or_engine": "Not covered.",
+    "rough_count": "8-10 cheap answers: Swords to Plowshares, Path to Exile, Terminate, Lightning Helix, Anguished Unmaking, Vindicate, Despark, Kolaghan's Command, Chaos Warp. Instants preferred; 1-2 hit enchantments and artifacts."
+   },
+   {
+    "system": "Sac outlet / reach",
+    "capability": "Convert the board into damage in response to removal or after blockers",
+    "why": "Provides reach and insurance against wipes and Settle effects.",
+    "covered_by_commander_or_engine": "Not covered.",
+    "rough_count": "1-2 cards: Goblin Bombardment, plus Skullclamp as a pseudo-outlet."
+   }
+  ],
+  "curve_shape": "Low and front-loaded, averaging around 2.8-3.0 mana value. One-drops (about 5) are mostly removal plus Sol Ring. Two-drops (about 14) are rocks, Legion Warboss, Goblin Rabblemaster, Mentor of the Meek, Skullclamp, Raid Bombardment, Talismans and protection instants. Three-drops (about 12) include Isshin, Brimaz, Mardu Ascendancy, Hellrider-tier haste threats and Anim Pakal. Four-drops (about 8) include Adeline, Hero of Bladehold, Hellrider, Phyrexian Arena and Lightning Greaves-tier equipment. Five-drops (3-4) include Brutal Hordechief, Torbran and Krenko. Six or more: at most 1-2. The low curve lets the deck cast Isshin on turn 3 and still deploy an engine plus hold protection by turn 5. It also lets the deck redeploy two or three threats in one turn after a wipe.",
+  "bracket_guardrails": [
+   "At most 3 Game Changers. The recommended picks are Teferi's Protection and Smothering Tithe, plus one flex: The One Ring or Jeska's Will.",
+   "No mass land destruction, even though it fits white aggro: no Armageddon, Ravages of War or Sunfall-style land wipes.",
+   "No two-card infinite combos assembled early: no Kiki-Jiki, Mirror Breaker with Zealous Conscripts, Felidar Guardian or Restoration Angel; no Aggravated Assault with Sword of Feast and Famine.",
+   "No infinite or looping extra-combat engines. A single one-shot extra combat is acceptable, but no recursion loops.",
+   "No chained extra turns and no extra-turn spells.",
+   "No fast mana beyond Sol Ring and two-mana rocks: no Mana Vault, Jeweled Lotus or Chrome Mox.",
+   "No tutor packages. At most 1-2 non-Game-Changer tutors, and none that find a combo."
+  ],
+  "candidate_queries": [
+   {
+    "purpose": "Attack-triggered token makers that Isshin doubles",
+    "query": "o:\"tapped and attacking\" o:create (o:\"whenever you attack\" or o:\"whenever ~ attacks\" or o:\"creature you control attacks\")"
+   },
+   {
+    "purpose": "Per-attacker damage and drain payoffs that ignore blockers",
+    "query": "o:\"whenever a creature you control attacks\" (o:damage or o:\"loses 1 life\")"
+   },
+   {
+    "purpose": "Whenever-you-attack engines, which Isshin also doubles",
+    "query": "o:\"whenever you attack\""
+   },
+   {
+    "purpose": "Battle cry and attack-triggered team pumps that stack when doubled",
+    "query": "(kw:\"battle cry\" or (o:attacks o:\"creatures you control get\")) t:creature"
+   },
+   {
+    "purpose": "Team haste that also protects or pumps",
+    "query": "(o:\"creatures you control have haste\" or o:\"creatures you control gain haste\")"
+   },
+   {
+    "purpose": "Token enter-the-battlefield punishers for reach",
+    "query": "o:\"whenever a creature you control enters\" o:\"each opponent\""
+   },
+   {
+    "purpose": "Card draw that uses tokens or attacks",
+    "query": "(o:\"draw a card\" (o:attack or o:\"creature token\" or o:\"dies\")) mv<=4 -t:land"
+   },
+   {
+    "purpose": "Instant-speed team protection against wipes and Settle effects",
+    "query": "t:instant (o:\"creatures you control\" (o:indestructible or o:hexproof or o:\"phase out\"))"
+   },
+   {
+    "purpose": "Cheap flexible removal that also hits enchantments and artifacts like Propaganda",
+    "query": "(t:instant or t:sorcery) mv<=3 (o:\"target nonland permanent\" or o:\"target permanent\")"
+   },
+   {
+    "purpose": "Two-mana or cheaper mana rocks for a turn-3 Isshin",
+    "query": "t:artifact mv<=2 o:\"add {\" -t:creature"
+   }
+  ],
+  "cards_mentioned": [
+   "Isshin, Two Heavens as One",
+   "Adeline, Resplendent Cathar",
+   "Hero of Bladehold",
+   "Brimaz, King of Oreskos",
+   "Anim Pakal, Thousandth Moon",
+   "Krenko, Tin Street Kingpin",
+   "Mardu Ascendancy",
+   "Legion Warboss",
+   "Goblin Rabblemaster",
+   "Caesar, Legion's Emperor",
+   "Hellrider",
+   "Brutal Hordechief",
+   "Raid Bombardment",
+   "Torbran, Thane of Red Iron",
+   "Impact Tremors",
+   "Purphoros, God of the Forge",
+   "Goblin Bombardment",
+   "Intangible Virtue",
+   "Jetmir, Nexus of Revels",
+   "Rally the Ranks",
+   "Lightning Greaves",
+   "Swiftfoot Boots",
+   "Anger",
+   "Fervor",
+   "Skullclamp",
+   "Mentor of the Meek",
+   "Phyrexian Arena",
+   "Bitter Reunion",
+   "Smothering Tithe",
+   "Flawless Maneuver",
+   "Boros Charm",
+   "Teferi's Protection",
+   "Heroic Intervention",
+   "Swords to Plowshares",
+   "Path to Exile",
+   "Terminate",
+   "Lightning Helix",
+   "Anguished Unmaking",
+   "Vindicate",
+   "Despark",
+   "Kolaghan's Command",
+   "Chaos Warp",
+   "Sol Ring",
+   "Arcane Signet",
+   "Talisman of Conviction",
+   "Talisman of Indulgence",
+   "Talisman of Hierarchy",
+   "Fellwar Stone",
+   "Mind Stone",
+   "The One Ring",
+   "Jeska's Will",
+   "Armageddon",
+   "Ravages of War",
+   "Sunfall",
+   "Kiki-Jiki, Mirror Breaker",
+   "Zealous Conscripts",
+   "Felidar Guardian",
+   "Restoration Angel",
+   "Aggravated Assault",
+   "Sword of Feast and Famine",
+   "Mana Vault",
+   "Jeweled Lotus",
+   "Chrome Mox",
+   "Propaganda",
+   "Settle the Wreckage"
+  ],
+  "issues": [
+   {
+    "where": "cards",
+    "claim": "Torbran, Thane of Red Iron",
+    "problem": "no such card on Scryfall",
+    "fix": "drop it"
+   },
+   {
+    "where": "cards",
+    "claim": "Jetmir, Nexus of Revels",
+    "fix": "drop it",
+    "problem": "outside the deck's color identity (G)"
+   },
+   {
+    "where": "cards",
+    "claim": "Heroic Intervention",
+    "fix": "drop it",
+    "problem": "outside the deck's color identity (G)"
+   },
+   {
+    "where": "cards",
+    "claim": "Jeweled Lotus",
+    "problem": "not legal in Commander",
+    "fix": "drop it"
+   },
+   {
+    "where": "cards",
+    "claim": "Propaganda",
+    "fix": "drop it",
+    "problem": "outside the deck's color identity (U)"
+   },
+   {
+    "where": "requirements \u2192 Token engine (rough_count)",
+    "claim": "Legion Warboss and Goblin Rabblemaster count as engines that 'create multiple tokens per attack from triggers that Isshin doubles.'",
+    "problem": "Both make their token with a beginning-of-combat trigger, not an attack trigger. Isshin does not double them, and each makes only one token per turn.",
+    "fix": "Remove them from the doubled-engine count, or list them separately as single-token beginning-of-combat makers. Fill the engine slots with real attack-trigger token makers."
+   },
+   {
+    "where": "curve_shape",
+    "claim": "Two-drops include Legion Warboss, Goblin Rabblemaster, Mentor of the Meek and Raid Bombardment. Three-drops include Hellrider-tier threats. Four-drops include Adeline, Phyrexian Arena and Lightning Greaves. Five-drops include Brutal Hordechief, Torbran and Krenko.",
+    "problem": "The listed mana values are wrong. Warboss, Rabblemaster, Mentor and Raid Bombardment are MV 3. Hellrider is MV 4. Adeline and Phyrexian Arena are MV 3. Lightning Greaves is MV 2. Brutal Hordechief and Torbran are MV 4. Krenko, Tin Street Kingpin is MV 3. The bucket counts and the stated average are built on these errors.",
+    "fix": "Re-bucket each card at its real MV, then recompute the bucket counts and the average."
+   },
+   {
+    "where": "THESIS game_plan, Turns 1-3",
+    "claim": "Cast cheap token makers (Legion Warboss, Mardu Ascendancy) in turns 1-3, then Isshin on turn 3.",
+    "problem": "Both cards cost 3, the same as Isshin. Neither can be cast in turns 1-2 without acceleration, so they compete with Isshin for the turn-3 slot rather than preceding it.",
+    "fix": "Plan turns 1-2 as rocks, removal and cheap setup (Sol Ring, Talismans, Skullclamp, Impact Tremors). Treat Warboss and Ascendancy as alternative or follow-up three-drops."
+   },
+   {
+    "where": "requirements \u2192 Mana / curve and Card advantage",
+    "claim": "Smothering Tithe is listed among the 'two-mana or cheaper rocks' and counts twice, 'toward ramp and draw.'",
+    "problem": "Smothering Tithe is a 4-MV enchantment, not a cheap rock. It only creates Treasure tokens and never draws you cards.",
+    "fix": "Count Tithe as ramp only, outside the cheap-rock list. Replace its card-advantage slot with an actual draw source."
+   },
+   {
+    "where": "winning_lines \u2192 Doubled-token alpha strike",
+    "claim": "Adeline, Brimaz, Anim Pakal or Krenko add a fresh wave of attacking tokens each turn.",
+    "problem": "Krenko, Tin Street Kingpin's Goblin tokens are not created attacking. They can't add damage in the combat that makes them; they only attack next turn.",
+    "fix": "Note that Krenko's doubled tokens arrive untapped and not attacking, so they become blockers or next-turn attackers. Next turn they are declared attackers that do trigger Hellrider and Hordechief."
+   },
+   {
+    "where": "requirements \u2192 Payoff / finisher",
+    "claim": "Impact Tremors, Purphoros and Goblin Bombardment count among payoffs that 'trigger on declaration' and turn the number of attackers into damage, with Isshin doubling them.",
+    "problem": "Impact Tremors and Purphoros trigger on creatures entering, which Isshin does not double. Goblin Bombardment is an activated sacrifice ability. None of them counts attackers or triggers on declaration.",
+    "fix": "Separate the declaration payoffs (Hellrider, Brutal Hordechief, Raid Bombardment, with Torbran as an amplifier) from the ETB/sacrifice reach cards. Size each group on its own terms."
+   }
+  ]
+ },
+ "scores": [
+  {
+   "name": "Adeline, Resplendent Cathar",
+   "jobs": [
+    "Token engine",
+    "Threat/beater",
+    "Pump scaling (power equals creature count)"
+   ],
+   "solves_or_advances": "Advances the core plan: her 'whenever you attack' trigger is caused by creatures attacking, so Isshin doubles it. That makes six 1/1 Humans per combat in a four-player game, all tapped and attacking.",
+   "cost_fit": "MV 3 is ideal. She is a turn-3 alternative to Isshin or a turn-4 follow-up with mana left over, right on the curve target.",
+   "intangibles": "Vigilance lets her attack and still defend. She splits tokens across every opponent, which spreads pressure, and her huge power makes her a must-answer blocker.",
+   "best_case": "Lands turn 3-4, makes 6 tokens on the first swing and 6 more each turn after. Those tokens attack next turn as declared attackers to feed Hellrider or Hordechief for 2 each.",
+   "most_common_case": "Makes 6 tokens once or twice before drawing removal, leaving a wide board that fuels Skullclamp and later drain turns.",
+   "worst_case": "Removed in response to her first attack, or stuck behind a sweeper with only a few tokens made.",
+   "expected_value": 9,
+   "attention": "High. She is a known lightning rod and is fragile to spot removal, but the tokens she leaves behind keep value even if she dies.",
+   "marginal_value": "The deck would lose its best 3-drop token engine, and no replacement matches six bodies per turn for 3 mana.",
+   "verdict": "core",
+   "reasoning": "Isshin doubles her attack trigger for six attacking tokens per combat at MV 3. That is the single most efficient expression of the thesis.",
+   "mana_cost": "{1}{W}{W}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Hero of Bladehold",
+   "jobs": [
+    "Token engine",
+    "Pump (battle cry)"
+   ],
+   "solves_or_advances": "Advances the plan on two axes. Both her token trigger and her battle cry are doubled. That gives four attacking Soldiers and +2/+0 to every other attacker. If the token triggers resolve first, the new tokens get the pump too.",
+   "cost_fit": "MV 4 slots cleanly into the turn-4/5 window.",
+   "intangibles": "She is a must-kill the turn she lands, which can draw removal away from Isshin.",
+   "best_case": "Her first swing adds four 3/1 tokens and turns every other 1/1 into a 3-power attacker, often ending a player outright.",
+   "most_common_case": "One or two attacks that add 4 tokens each and push a large chunk of damage before removal arrives.",
+   "worst_case": "She can't attack the turn she lands without haste and dies to removal before ever swinging.",
+   "expected_value": 9,
+   "attention": "Very high. She is a famous threat, so she often eats removal on sight, which is why haste enablers matter.",
+   "marginal_value": "The deck loses both its premier stacking pump and a top-tier engine, and nothing else covers both jobs.",
+   "verdict": "core",
+   "reasoning": "Doubled battle cry stacks, adding +2/+0 to every other attacker, and doubled tokens make 4 per swing. She fills the pump job and the engine job at once.",
+   "mana_cost": "{2}{W}{W}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ingris Stingerquill",
+   "jobs": [
+    "Payoff / finisher",
+    "Token maker",
+    "Haste enabler"
+   ],
+   "solves_or_advances": "Advances the plan: it is a per-attacker damage payoff, doubled by Isshin to 2 damage per attacker to each opponent.",
+   "cost_fit": "MV 3 (BRR) is the cheapest finisher available. RR is the only strain.",
+   "intangibles": "A 1/4 flier blocks well, and its mana sink makes it useful in every game state.",
+   "best_case": "Eight attackers deal 16 to each opponent before blocks, which is a table kill alongside Hellrider. Its {4} ability adds a body and haste to new engines.",
+   "most_common_case": "Five or six attackers deal 10-12 to everyone, setting up a lethal next turn. Mana left over is spent on Cadets and haste.",
+   "worst_case": "Stuck without RR, or killed on sight.",
+   "expected_value": 9,
+   "attention": "High once the board is wide; at 3 mana it is easy to recast.",
+   "marginal_value": "It is a Hellrider that hits every opponent at one mana less, plus haste and tokens. The deck's kill speed drops noticeably without it.",
+   "verdict": "core",
+   "reasoning": "Each creature's attack trigger is doubled by Isshin to 2 damage per attacker to every opponent. That is the thesis's finisher at 3 mana, and it also grants haste.",
+   "mana_cost": "{B}{R}{R}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Hellrider",
+   "jobs": [
+    "Payoff/finisher",
+    "Haste threat"
+   ],
+   "solves_or_advances": "Advances the finisher job. Each declared attacker triggers it twice under Isshin, so every attacker deals 2 damage before blocks. Tokens created already attacking don't count.",
+   "cost_fit": "MV 4 with native haste, so it contributes damage the turn it lands.",
+   "intangibles": "It makes blockers irrelevant, so opponents can't stabilize by chump-blocking.",
+   "best_case": "Eight declared attackers deal 16 direct damage on declaration, 32 alongside Hordechief, which kills one or two players.",
+   "most_common_case": "Adds 8-12 unblockable damage in the swing it arrives, setting up a lethal follow-up.",
+   "worst_case": "Drawn with no board, it is a 3/3 haste that deals 2 damage to itself.",
+   "expected_value": 8,
+   "attention": "Moderate to high once the board is wide, but haste means it often gets value before it can be answered.",
+   "marginal_value": "It is one of only a few true per-attacker payoffs. Cutting it shrinks the finisher package badly.",
+   "verdict": "core",
+   "reasoning": "Its per-attacker trigger is exactly what Isshin doubles, turning a wide board into lethal damage that ignores blockers, and haste means it closes the turn it is cast.",
+   "mana_cost": "{2}{R}{R}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Brutal Hordechief",
+   "jobs": [
+    "Payoff/finisher",
+    "Lifegain buffer",
+    "Blocker control (activated)"
+   ],
+   "solves_or_advances": "Advances the finisher job. Each attacker drains 2 under Isshin. Its activated ability is not doubled, but it forces bad blocks to push damage through.",
+   "cost_fit": "MV 4 is fine. The 5-mana activation is a late-game mana sink.",
+   "intangibles": "The lifegain keeps the deck out of crack-back range, and the block-control threat makes the table nervous about leaving blockers up.",
+   "best_case": "With Hellrider out, each declared attacker is worth 4 life swing, so a ten-creature attack is game over.",
+   "most_common_case": "It lands without haste, survives a turn, and then drains 10+ on the next declaration.",
+   "worst_case": "It is removed before attacking because it lacks haste.",
+   "expected_value": 8,
+   "attention": "High on a wide board, and it is vulnerable on the turn cycle without haste.",
+   "marginal_value": "It is a redundant copy of the Hellrider effect with lifegain on top. The finisher count is too thin to cut it.",
+   "verdict": "core",
+   "reasoning": "Isshin doubles its drain per attacker, so it is the second true finisher. The gained life keeps the deck alive in a four-player race.",
+   "mana_cost": "{3}{B}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Anim Pakal, Thousandth Moon",
+   "jobs": [
+    "Token engine",
+    "Scaling threat"
+   ],
+   "solves_or_advances": "Advances the engine job. Isshin doubles its trigger, so each attack adds two counters and two rounds of Gnomes: 1+2=3 Gnomes on the first attack, then 3+4=7 on the next.",
+   "cost_fit": "MV 3 in Isshin's colors, fitting the turn-3/4 window.",
+   "intangibles": "It looks like a 1/2, so it is often underestimated until its second attack explodes the board.",
+   "best_case": "Ten or more attacking Gnomes across two turns, which then swing as declared attackers for the drain payoffs.",
+   "most_common_case": "Makes 3 Gnomes on its first attack and roughly 7 on its second, then gets removed.",
+   "worst_case": "No non-Gnome attacker can safely swing, or it dies to incidental damage before it has grown.",
+   "expected_value": 8,
+   "attention": "Low at first, then high once it has counters. It is fragile at 1/2.",
+   "marginal_value": "It has very high token output per mana. Losing it lowers the deck's explosive ceiling.",
+   "verdict": "core",
+   "reasoning": "Each doubled trigger adds a counter before creating tokens, so its output grows quadratically under Isshin. It is one of the deck's most explosive 3-drops.",
+   "mana_cost": "{1}{R}{W}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ainok Strike Leader",
+   "jobs": [
+    "Token engine",
+    "Protection (indestructible tokens)",
+    "Early play"
+   ],
+   "solves_or_advances": "Solves and advances. Isshin attacking alone fires its trigger, and doubled it makes 6 attacking Goblins. Sacrificing it makes tokens indestructible against Wrath effects.",
+   "cost_fit": "MV 2 fills the thin two-drop slot and leaves room for Isshin on turn 3.",
+   "intangibles": "The sacrifice ability works as a held-up answer to destroy-based sweepers.",
+   "best_case": "Turn 2 into Isshin on turn 3, then 6 Goblins on the turn-4 attack, and later it saves the whole token board from a Wrath.",
+   "most_common_case": "Makes 6 Goblins whenever Isshin swings, then serves as sweeper insurance.",
+   "worst_case": "Isshin is removed and Ainok can't attack safely as a 2/2.",
+   "expected_value": 8,
+   "attention": "Low. It looks like a bear.",
+   "marginal_value": "It is a cheap engine with built-in protection. The deck would feel noticeably slower without it.",
+   "verdict": "core",
+   "reasoning": "Its 'you attack with this and/or your commander' trigger is doubled by Isshin for six tokens at MV 2. It also covers the protection job against sweepers.",
+   "mana_cost": "{1}{W}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Caesar, Legion's Emperor",
+   "jobs": [
+    "Token engine",
+    "Card draw",
+    "Finisher (damage)",
+    "Sac outlet"
+   ],
+   "solves_or_advances": "Solves and advances. The doubled attack trigger gives two separate sacrifices, each with its own two-mode reflexive trigger: hasty attacking tokens, cards, or damage equal to the creature-token count.",
+   "cost_fit": "MV 4 in all three colors, which is fine in the turn-4/5 window.",
+   "intangibles": "The damage mode threatens burst damage that ignores blockers, and the modes let it adapt to the game state.",
+   "best_case": "Two sacrifices choosing damage plus tokens deal twice the token count to one opponent, which kills from 30+ life.",
+   "most_common_case": "Sacrifices two 1/1s to draw 2 cards and make 4 attacking tokens each turn.",
+   "worst_case": "It is removed before it can attack, or it is drawn with no fodder.",
+   "expected_value": 8,
+   "attention": "High as a visible Mardu legend, but it generates value the first time it swings.",
+   "marginal_value": "It covers draw, engine and reach at once, and no other card replaces all three.",
+   "verdict": "core",
+   "reasoning": "Isshin doubles its attack trigger, giving two sacrifice-and-choose-two packages per combat. It does three of the deck's jobs at once.",
+   "mana_cost": "{1}{R}{W}{B}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Leonin Warleader",
+   "jobs": [
+    "Token engine",
+    "Lifegain buffer"
+   ],
+   "solves_or_advances": "Advances the plan: its attack trigger is doubled into four lifelink 1/1 cats, created tapped and attacking, every combat.",
+   "cost_fit": "MV 4 with WW is right on the turn-4/5 engine slot.",
+   "intangibles": "A 4/4 body survives small blockers. The lifelink cats keep the deck out of aggro-race range.",
+   "best_case": "Swings with Hero or battle cry, adding 4 pumped lifelink attackers each turn. The cats stay on board, so next turn they are declared attackers that each trigger Hellrider, Ingris or Campaign twice.",
+   "most_common_case": "Adds 4 permanent bodies per attack and gains a few life, snowballing the board within two turns.",
+   "worst_case": "Removed before attacking, or stuck in hand when WW is short on turn 4.",
+   "expected_value": 8,
+   "attention": "High once it connects; it is a must-answer for the table.",
+   "marginal_value": "It is one of the few attack-trigger token makers whose tokens persist. Losing it removes a top-tier engine.",
+   "verdict": "core",
+   "reasoning": "Isshin turns it into four permanent attacking cats per swing. Those cats are exactly the declared attackers that the drain payoffs need on the following turn.",
+   "mana_cost": "{2}{W}{W}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Karlach, Fury of Avernus",
+   "jobs": [
+    "Extra combats",
+    "Finisher multiplier",
+    "Pump via first strike"
+   ],
+   "solves_or_advances": "Advances the core plan. Isshin doubles its 'whenever you attack' trigger, and both copies resolve during the first combat, so you get two additional combat phases. Every attack trigger (Adeline, Hero, Hellrider, Hordechief, the draw engines) fires again in each one.",
+   "cost_fit": "Acceptable. At MV 5 it is a top-end finisher arriving turn 5-7 when the board is set.",
+   "intangibles": "It turns any board into a three-combat threat that the table must answer immediately.",
+   "best_case": "Hellrider plus a wide board attacks three times, each combat doubled, and kills multiple players in one turn.",
+   "most_common_case": "It adds an extra combat or two that doubles the value of the token makers and ends the game a turn early.",
+   "worst_case": "It eats removal on sight without haste, or sits in hand when the board has been swept.",
+   "expected_value": 8,
+   "attention": "Very high. It is a must-kill. Without haste it needs Greaves or Boots to get a swing in.",
+   "marginal_value": "High. No other card in the pool multiplies every attack trigger this way.",
+   "verdict": "core",
+   "reasoning": "Doubling Karlach's trigger yields two extra combats, and every attack-triggered engine and payoff Isshin doubles fires again in each. That makes it the deck's strongest multiplier.",
+   "mana_cost": "{4}{R}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Chivalric Alliance",
+   "jobs": [
+    "Card draw",
+    "Token maker",
+    "Mana sink"
+   ],
+   "solves_or_advances": "Solves card advantage. Isshin doubles its 'attack with two or more' trigger, so it draws 2 per combat for 2 mana. It also turns spare cards into 2/2 vigilance tokens.",
+   "cost_fit": "Excellent. A 2-drop that fills the early curve and scales all game.",
+   "intangibles": "It is an enchantment that is rarely targeted. It also rebuilds board presence after a wipe.",
+   "best_case": "You draw 2-6 cards per turn with Karlach, and dump excess lands into Knights.",
+   "most_common_case": "It draws 2 cards every turn from turn 4 on.",
+   "worst_case": "An early sweeper leaves you without two attackers for a turn.",
+   "expected_value": 8,
+   "attention": "Low.",
+   "marginal_value": "High. It is the cheapest doubled draw engine and the deck feels slower without it.",
+   "verdict": "core",
+   "reasoning": "Going wide guarantees the two-attacker condition, and Isshin turns it into draw-two each turn for just 2 mana. That makes it the most efficient refuel engine in the pool.",
+   "mana_cost": "{1}{W}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Caretaker's Talent",
+   "jobs": [
+    "Card draw",
+    "Pump",
+    "Token engine"
+   ],
+   "solves_or_advances": "Advances the plan on two axes. It draws a card every turn the token makers fire, including on opponents' turns via Smothering Tithe treasures. Level 3 is a +2/+2 anthem for every creature token.",
+   "cost_fit": "MV 3, castable turn 2-3 off a rock. Its levels scale into spare mana later.",
+   "intangibles": "A flexible mana sink after a wipe. Level 2 can copy a token such as a Treasure or a soldier to restart value.",
+   "best_case": "Draws a card each turn from the attack tokens. Level 3 turns every 1/1 Adeline, Hero or Brimaz token into a 3/3, making a wide board lethal on its own.",
+   "most_common_case": "Draws one card on your turn each round, and reaches level 3 by turn 6-7 as a strong anthem.",
+   "worst_case": "Drawn with no token producers on board; it is a 3-mana do-nothing until one arrives.",
+   "expected_value": 8,
+   "attention": "Moderate once level 3 is reached, since enchantment removal targets it. As an enchantment it survives creature sweepers.",
+   "marginal_value": "Losing it costs both a repeatable draw engine and the best token anthem available; nothing else covers both jobs.",
+   "verdict": "core",
+   "reasoning": "Every turn the deck attacks it makes tokens, so the draw is near-guaranteed. The level-3 +2/+2 for tokens is exactly the pump the swarm needs.",
+   "mana_cost": "{2}{W}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Flawless Maneuver",
+   "jobs": [
+    "Protection"
+   ],
+   "solves_or_advances": "Solves board protection. Indestructible for the whole team, at instant speed, blanks a destroy-wrath or protects the alpha strike.",
+   "cost_fit": "Effectively free whenever Isshin is on the battlefield, so it can be held up on the alpha-strike turn with zero mana.",
+   "intangibles": "Free open mana lets you tap out for engines while still protected. Opponents can't read it.",
+   "best_case": "Free in response to Wrath of God, saving 10+ tokens and every engine.",
+   "most_common_case": "Saves the board through one destroy-based wipe or a combat trick, costing nothing.",
+   "worst_case": "Isshin is dead and it costs 3, or the wipe is exile/-X/-X and it does nothing.",
+   "expected_value": 8,
+   "attention": "None until cast.",
+   "marginal_value": "The best mana-efficiency protection available. The deck is clearly weaker without it.",
+   "verdict": "core",
+   "reasoning": "A free instant mass-indestructible while Isshin is out lets the deck tap out for engines yet survive the sweeper that would otherwise reset it.",
+   "mana_cost": "{2}{W}",
+   "mv": 3.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Akroma's Will",
+   "jobs": [
+    "Protection",
+    "Pump / finisher",
+    "Evasion"
+   ],
+   "solves_or_advances": "Both solves and advances. With Isshin out, both modes give the team flying, double strike, indestructible, lifelink and protection from all colors. That makes a wide token board lethal through blockers and protects it from colored removal.",
+   "cost_fit": "MV 4 instant. It is pricier than Maneuver, but it is a finisher held on the alpha-strike turn.",
+   "intangibles": "Instant speed means it can win off a combat that looked survivable or blank a colored sweeper.",
+   "best_case": "Ten pumped tokens gain flying and double strike, killing one or two opponents outright. Indestructible and protection from colors shrug off any response.",
+   "most_common_case": "Cast on the alpha-strike turn as both the evasion and the protection, turning a strong attack into a game-ending one.",
+   "worst_case": "Stuck in hand with an empty board after a wipe, or cast for only one mode without the commander.",
+   "expected_value": 8,
+   "attention": "None until cast.",
+   "marginal_value": "Nothing else gives this deck both evasion and double-damage alongside protection. It would be badly missed.",
+   "verdict": "core",
+   "reasoning": "It turns the wide token board into lethal through blockers while protecting it. The commander requirement for both modes is reliably met with Isshin.",
+   "mana_cost": "{3}{W}",
+   "mv": 4.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Tori D'Avenant, Fury Rider",
+   "jobs": [
+    "pump",
+    "pseudo-vigilance defense",
+    "trample for red attackers"
+   ],
+   "solves_or_advances": "Advances the pump job strongly. Isshin doubles its attack trigger, giving every other attacker +2/+2, trample for red Goblins, and an untap for white tokens from Adeline, Hero and Brimaz.",
+   "cost_fit": "Fine at MV 4 with RRW, castable on turn 4-5 off the deck's fixing.",
+   "intangibles": "The untapped white attackers can block back, which lowers the crack-back risk of an all-in swing. That makes alpha strikes far safer at a table of four.",
+   "best_case": "It swings with ten tokens that each gain +2/+2, leaving the white tokens untapped to defend. That is lethal pressure with no exposure.",
+   "most_common_case": "+2/+2 lets 1/1 tokens survive blocks and hit harder, and it keeps the board defended between turns.",
+   "worst_case": "Removed before attacking, or stuck behind more urgent four-drops.",
+   "expected_value": 8,
+   "attention": "Moderate to high once the board is wide, but it is only one of several threats.",
+   "marginal_value": "Cutting it loses the best doubled pump in the pool, and nothing else offers both offense and defense.",
+   "verdict": "strong",
+   "reasoning": "Doubled +1/+1, rather than +1/+0, plus untapping the white token makers' output makes each swing both lethal and safe, which suits the doubled swarm plan exactly.",
+   "mana_cost": "{1}{R}{R}{W}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Mardu Ascendancy",
+   "jobs": [
+    "Token engine",
+    "Sweeper protection (+0/+3)"
+   ],
+   "solves_or_advances": "Advances the engine job. It makes 2 Goblins per nontoken attacker under Isshin, and it can be sacrificed to save the board from damage-based sweepers.",
+   "cost_fit": "MV 3 in all three colors, and it competes with Isshin for the turn-3 slot.",
+   "intangibles": "As an enchantment it dodges creature removal and wipes, so it survives a Wrath to rebuild.",
+   "best_case": "Three nontoken attackers make 6 attacking Goblins per turn, and it is later sacrificed to blank a Blasphemous Act.",
+   "most_common_case": "Makes 2-4 Goblins per turn off Isshin and one or two other nontoken creatures.",
+   "worst_case": "With few nontoken creatures it makes only 2 tokens a turn.",
+   "expected_value": 7,
+   "attention": "Low. It rarely gets targeted.",
+   "marginal_value": "It is resilient engine redundancy. A creature-based token maker could take its slot, but that would die to wipes.",
+   "verdict": "strong",
+   "reasoning": "Isshin doubles its per-nontoken-attacker trigger, and its enchantment body survives creature wipes. The output is capped by the deck's limited nontoken attackers.",
+   "mana_cost": "{R}{W}{B}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Otharri, Suns' Glory",
+   "jobs": [
+    "Token engine",
+    "Evasive lifelink threat",
+    "Recursion"
+   ],
+   "solves_or_advances": "Advances the engine job. Isshin doubles its trigger, so it gains two experience counters per attack and makes 1+2=3 Rebels, then 3+4=7. Haste means the first batch arrives immediately, and tapping a Rebel lets it return from the graveyard after a wipe.",
+   "cost_fit": "MV 5 is at the top of the curve, but haste offsets the cost.",
+   "intangibles": "Its recursion makes it a sweeper-resilient threat, and experience counters persist even after it dies.",
+   "best_case": "Cast on turn 5, it makes 3 Rebels, then 7, then 11, rebuilding after wipes by itself.",
+   "most_common_case": "Adds 3-7 2/2 Rebels across a couple of swings.",
+   "worst_case": "It is stuck in hand at 5 mana during a slow start.",
+   "expected_value": 7,
+   "attention": "Moderate to high, but its recursion blunts removal.",
+   "marginal_value": "It is strong redundancy plus recovery, but it is the top-heavy option among the engines.",
+   "verdict": "strong",
+   "reasoning": "Its doubled experience gain grows the Rebel count quickly and haste delivers value immediately. MV 5 keeps it just below core.",
+   "mana_cost": "{3}{R}{W}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Redoubled Stormsinger",
+   "jobs": [
+    "Token engine (multiplier)",
+    "Burst damage"
+   ],
+   "solves_or_advances": "Advances the plan: it multiplies tokens that already entered this turn, and Isshin makes it trigger twice.",
+   "cost_fit": "MV 3 in mono-red fits the low curve. It is a fine turn-4 play next to a two-drop, or a turn-3 play that Isshin backs up the following turn.",
+   "intangibles": "First strike 3/3 is a decent attacker. Its explosive turns look less threatening than Hellrider until they happen.",
+   "best_case": "Put Adeline, Hero or Warleader attack triggers on the stack above Stormsinger's two triggers. If Adeline's doubled triggers make 6 tokens, the first Stormsinger trigger copies them to 12. The second trigger then sees all 12 as entered this turn and makes 24 attacking tokens, which with doubled battle cry is lethal to a player.",
+   "most_common_case": "It copies 2-4 freshly made tokens twice, adding 6-12 temporary attackers for one swing. That is enough to kill a player or force chump blocks.",
+   "worst_case": "It sits on board with no fresh tokens made that turn, a vanilla 3/3 first striker. The copies also enter attacking, so they never trigger Hellrider or Ingris.",
+   "expected_value": 7,
+   "attention": "Low until it goes off; dies to any removal but cheap to redeploy.",
+   "marginal_value": "It turns the engine's output from linear to exponential on the alpha-strike turn. Without it, the deck needs one more turn to close.",
+   "verdict": "strong",
+   "reasoning": "The second Isshin-doubled trigger counts the copies made by the first. Stacked under Adeline or Warleader triggers, it quadruples the turn's attacking tokens for 3 mana.",
+   "mana_cost": "{2}{R}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Campaign of Vengeance",
+   "jobs": [
+    "Payoff / finisher",
+    "Life buffer"
+   ],
+   "solves_or_advances": "Advances the plan: every attacker's trigger is doubled to a 2-point drain against the defending player.",
+   "cost_fit": "MV 5 is at the top of the curve, but it is a finisher.",
+   "intangibles": "An enchantment dodges creature wipes, so it survives to punish the rebuild.",
+   "best_case": "Ten attackers drain 20 life split across the defending players and gain you 20, ending the game alongside Ingris or Hellrider.",
+   "most_common_case": "Six attackers drain 12 and gain 12, threatening a kill next turn.",
+   "worst_case": "Stuck at 5 mana early, or the board has already been swept when it lands.",
+   "expected_value": 7,
+   "attention": "Moderate; enchantment removal is rarer than creature removal.",
+   "marginal_value": "It is redundant with Hellrider but more resilient. The deck wants three or four of these payoffs.",
+   "verdict": "strong",
+   "reasoning": "Isshin doubles each attacker's drain trigger. It survives creature wipes, making it a durable per-attacker finisher despite its 5-mana cost.",
+   "mana_cost": "{3}{W}{B}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Firemane Commando",
+   "jobs": [
+    "Card draw",
+    "Evasive body",
+    "Politics"
+   ],
+   "solves_or_advances": "Solves card advantage. Isshin doubles its 'attack with two or more' trigger, so you draw 2 every combat, and 2 per combat again under Karlach.",
+   "cost_fit": "Fine at MV 4, alongside Hero and Hellrider.",
+   "intangibles": "Its second ability lets you steer opponents' attacks away from you by rewarding them for hitting others.",
+   "best_case": "You draw 2-6 cards a turn with extra combats while a 4/3 flyer adds damage.",
+   "most_common_case": "It draws 2 cards per turn, which keeps the deck refueled through wipes.",
+   "worst_case": "It dies to removal before your next attack.",
+   "expected_value": 7,
+   "attention": "Moderate.",
+   "marginal_value": "High. It is the second-best doubled draw engine after Chivalric Alliance.",
+   "verdict": "strong",
+   "reasoning": "A go-wide deck always attacks with two or more creatures, so Isshin makes this a reliable draw-two each turn on a relevant flying body.",
+   "mana_cost": "{3}{W}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Signal Pest",
+   "jobs": [
+    "pump",
+    "early drop that attacks every turn"
+   ],
+   "solves_or_advances": "Advances the pump job. Its battle cry is an attack trigger, so Isshin doubles it to +2/+0 on every other attacker, which turns a board of 1/1 tokens into a lethal swing.",
+   "cost_fit": "Excellent. At MV 1 it slots into turn 1 or into a turn-3 Isshin turn with spare mana, and it is trivial to redeploy after a wipe.",
+   "intangibles": "It is evasive, since only fliers or reach can block it, so it reliably survives declaring attacks. Opponents also tend to dismiss it as a 0/1.",
+   "best_case": "It swings alongside Hero of Bladehold or Adeline tokens. You order the token-making triggers to resolve first, so the doubled battle cry gives every attacker, tokens included, +2/+0 and adds 15+ damage.",
+   "most_common_case": "It comes down early and sits until an engine is online, then adds +2 power to 4-8 attackers each turn.",
+   "worst_case": "A ping or sweeper kills it before the board is wide, or it is drawn late with nothing else attacking.",
+   "expected_value": 7,
+   "attention": "Very low. It rarely draws removal and is cheap to lose.",
+   "marginal_value": "Cutting it loses the cheapest doubled pump in the pool. Wardriver or Evangelist would take the slot at higher cost and without evasion.",
+   "verdict": "strong",
+   "reasoning": "For one mana, Isshin doubles its battle cry into +2/+0 per attacker. That is the most efficient conversion of wide tokens into damage available here.",
+   "mana_cost": "{1}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Nadaar, Selfless Paladin",
+   "jobs": [
+    "anthem",
+    "card draw",
+    "token or treasure"
+   ],
+   "solves_or_advances": "Advances the pump job and adds incidental card advantage. Its attack-venture is doubled, so the venture on entering plus one attack gives 3 ventures, and a second attack completes Lost Mine of Phandelver (scry, Goblin or Treasure, card). After that, a permanent +1/+1 anthem is on.",
+   "cost_fit": "Good at MV 3 in mono-white, a castable early play that starts venturing immediately.",
+   "intangibles": "It has vigilance, so it attacks to venture and still blocks. The dungeon value accrues even if it gets blocked.",
+   "best_case": "Lost Mine is completed by the turn-5 attack, giving a card, a token and a static +1/+1 to the whole token board.",
+   "most_common_case": "It ventures 3-5 times over two attacks, drawing a card and turning on the anthem, which then lasts only as long as Nadaar survives.",
+   "worst_case": "It dies to removal before attacking, leaving a single venture of value.",
+   "expected_value": 7,
+   "attention": "Low to moderate. It looks like a modest 3/3.",
+   "marginal_value": "It is one of the few static anthems that also refunds a card. A generic anthem would take the slot and do less.",
+   "verdict": "strong",
+   "reasoning": "Isshin doubling venture completes a dungeon in two attacks, so this three-drop becomes card flow plus an anthem for every token.",
+   "mana_cost": "{2}{W}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Song of Totentanz",
+   "jobs": [
+    "Token maker",
+    "Haste",
+    "Finisher"
+   ],
+   "solves_or_advances": "Creates X hasty attackers in one cast. Those rats are declared attackers, so each triggers Hellrider and Brutal Hordechief twice.",
+   "cost_fit": "Scales from turn 3 to the late game. Excellent flexibility.",
+   "intangibles": "It also grants haste to the rest of the team that turn, so freshly cast threats attack too.",
+   "best_case": "With Hellrider out, X=6 adds 6 hasty attackers, meaning 12 extra doubled triggers plus the team's, for a lethal swing.",
+   "most_common_case": "Rebuilds a board after a wipe or makes 3-5 hasty bodies to push damage.",
+   "worst_case": "A small-X sorcery cast with no payoff out.",
+   "expected_value": 7,
+   "attention": "Low until cast, then it immediately converts into damage.",
+   "marginal_value": "Few cards both rebuild and enable an immediate doubled-trigger kill. A sorcery-speed token spell without haste is much worse.",
+   "verdict": "strong",
+   "reasoning": "Its hasty rats are declared attackers, so it feeds Isshin-doubled per-attacker drain the turn it resolves and doubles as wipe recovery.",
+   "mana_cost": "{X}{R}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Bitter Reunion",
+   "jobs": [
+    "Card selection/draw",
+    "Haste"
+   ],
+   "solves_or_advances": "Turns a dead card into two fresh ones early, then sacrifices for team haste on the alpha turn.",
+   "cost_fit": "Excellent at MV 2. It fills the early curve before Isshin.",
+   "intangibles": "A flexible haste trigger for a post-wipe rebuild, and it can discard Anger.",
+   "best_case": "Loots away excess land on turn 2, then gives haste to a freshly cast Hellrider and new token makers for the kill.",
+   "most_common_case": "An early rummage for gas, later cashed in for one hasty swing.",
+   "worst_case": "A small filter effect with no good discard.",
+   "expected_value": 7,
+   "attention": "Low.",
+   "marginal_value": "It covers both draw and haste cheaply. A replacement would cover only one.",
+   "verdict": "strong",
+   "reasoning": "A 2-mana card that smooths draws early and grants haste on demand. Both jobs fit the low-curve, rebuild-after-wipe plan.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Warleader's Call",
+   "jobs": [
+    "Pump / anthem",
+    "Reach / burn"
+   ],
+   "solves_or_advances": "Does two jobs at once: it makes the 1/1 army bigger, and it pings each opponent for every token created by Isshin-doubled attack triggers.",
+   "cost_fit": "Good at MV 3 in Boros colors, castable on turn 3-4 without straining the mana.",
+   "intangibles": "The anthem makes tokens survive pingers and block profitably. The ETB damage still lands if combat gets fogged.",
+   "best_case": "Doubled Brimaz or Adeline triggers make 6+ tokens, dealing 6+ to each opponent while the swarm hits harder.",
+   "most_common_case": "Every token gets +1/+1, plus about 4 damage to each opponent per attack turn.",
+   "worst_case": "Drawn on an empty board after a wipe, where it is just an anthem waiting for creatures.",
+   "expected_value": 7,
+   "attention": "Moderate. It is an obvious aggro piece, but enchantment removal is scarce.",
+   "marginal_value": "The pump slots are thin. It is one of the best cards for two jobs at once.",
+   "verdict": "strong",
+   "reasoning": "Static anthems aren't doubled, but token creation is. That makes this card both pump and per-token burn that scales with Isshin.",
+   "mana_cost": "{1}{R}{W}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Black Market Connections",
+   "jobs": [
+    "Card advantage",
+    "Ramp",
+    "Token maker"
+   ],
+   "solves_or_advances": "A repeatable engine that draws, makes Treasure for color fixing, and makes a 3/2 body to attack or Skullclamp each turn.",
+   "cost_fit": "Good at MV 3, and it pays off every turn after.",
+   "intangibles": "You choose modes flexibly each turn. It refills well after a wipe.",
+   "best_case": "Draw plus Treasure plus Mercenary every turn, fueling redeployment and the drain finish.",
+   "most_common_case": "An extra card and Treasure most turns for 3 life.",
+   "worst_case": "Its life cost bites under heavy aggression, though modes can be skipped.",
+   "expected_value": 7,
+   "attention": "Moderate. It is a visible value engine.",
+   "marginal_value": "The deck is thin on repeatable draw, so losing it hurts.",
+   "verdict": "strong",
+   "reasoning": "This aggressive deck can afford the life. It supplies steady cards, mana and bodies that keep the swarm going through removal.",
+   "mana_cost": "{2}{B}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Enduring Innocence",
+   "jobs": [
+    "Card draw",
+    "Recursion resilience"
+   ],
+   "solves_or_advances": "Solves draw. Every 1/1 or 2/2 token wave from Adeline, Hero, Brimaz or Krenko draws a card once per turn.",
+   "cost_fit": "MV 3 with WW, a clean turn-2/3 play off a rock.",
+   "intangibles": "Returns as an enchantment when it dies, so a board wipe doesn't remove the draw engine. Lifelink is minor.",
+   "best_case": "Draws a card on your turn and on opponents' turns whenever tokens enter, and survives every sweeper.",
+   "most_common_case": "Draws about one card per round off the attack tokens and is still there after the inevitable wrath.",
+   "worst_case": "No small creatures entering, so it is a 2/1 lifelinker.",
+   "expected_value": 7,
+   "attention": "Low. It looks like a small sheep, and its death trigger makes removal on it inefficient.",
+   "marginal_value": "It overlaps with Caretaker's Talent, but redundant token-keyed draw is what the plan wants. It would be missed.",
+   "verdict": "strong",
+   "reasoning": "Nearly every token this deck makes has power 2 or less, so it reliably draws each turn. Its wipe-proof return directly serves the requirement to recover from a board wipe.",
+   "mana_cost": "{1}{W}{W}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel",
+   "jobs": [
+    "Card draw",
+    "Drain finisher",
+    "Sac outlet / reach"
+   ],
+   "solves_or_advances": "Advances the plan. Isshin doubles its attack trigger, so each attack can sacrifice two spare tokens for two cards. Every creature death drains 1, and four deaths in a turn transform it into a death-drain emblem plus an attack trigger that sacrifices any number of creatures for that many cards (also doubled).",
+   "cost_fit": "MV 3 in black, a good turn-3/4 play. It doesn't need haste because its value comes from attacking later turns.",
+   "intangibles": "The emblem is permanent, so the drain survives Sephiroth's removal. It turns opposing wraths and chump blocks into drain.",
+   "best_case": "Transforms in one turn of sacrifices, refilling the hand with 5+ cards. Every later token death, yours or theirs, drains, adding blocker-proof reach alongside Hellrider.",
+   "most_common_case": "Draws two cards per attack by sacrificing spare tokens and drains a few points per turn from combat and chump-block deaths.",
+   "worst_case": "Removed before attacking with only Skullclamp-level fodder around; it is a 3-mana 1-for-1 body.",
+   "expected_value": 7,
+   "attention": "Moderate to high once transformed. The flier and emblem are visible threats, but the emblem cannot be removed.",
+   "marginal_value": "It covers draw, drain and a partial sac outlet together. It would be noticeably missed.",
+   "verdict": "strong",
+   "reasoning": "Its attack trigger is doubled by Isshin and the deck produces disposable tokens every turn, so it reliably converts surplus tokens into cards and life drain.",
+   "mana_cost": "",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Unbreakable Formation",
+   "jobs": [
+    "Protection (instant-speed team indestructible vs. destroy sweepers)",
+    "Pump (main-phase addendum: permanent +1/+1 counter on every creature plus vigilance)"
+   ],
+   "solves_or_advances": "Solves the protection gap: at instant speed it blanks Wrath-style destroy sweepers and lets the team survive bad combat. Cast precombat on the alpha turn, it puts a permanent +1/+1 counter on every token, which roughly doubles a 1/1 swarm's damage.",
+   "cost_fit": "3 mana at instant speed is a fair rate. It sits in the crowded three-drop slot, but it is held up rather than tapped out for, which fits the turn-6+ plan of holding protection after deploying.",
+   "intangibles": "Open white mana with cards in hand makes opponents hesitate to sweep or block. The main-phase mode also gives it a proactive use when no wipe is coming, so it is rarely dead.",
+   "best_case": "An opponent casts Wrath into a board of 10 tokens plus Hellrider. Formation saves everything, then the next declaration drains for 20+ and kills the table.",
+   "most_common_case": "It is held as a sweeper hedge, or fired main phase on the big swing for +1/+1 counters and vigilance. That adds 8-12 damage and leaves blockers back.",
+   "worst_case": "It does nothing against exile or -X/-X wipes such as Farewell, Toxic Deluge or Blasphemous Act damage... (Blasphemous Act is stopped). It can also sit uncast if the deck taps out every turn to rebuild.",
+   "expected_value": 7,
+   "attention": "Low. It is a reactive instant and draws no hate until it resolves, and by then it has done its job.",
+   "marginal_value": "Losing it leaves one fewer answer to destroy-based sweepers, a real gap for a deck whose value lives on a wide board. The replacement would be a weaker Boros Charm-style effect.",
+   "verdict": "strong",
+   "reasoning": "Team indestructible at instant speed directly protects the token board the whole thesis depends on. The main-phase counter mode turns it into a permanent anthem on the alpha turn, so it covers both the protection and pump jobs.",
+   "mana_cost": "{2}{W}",
+   "mv": 3.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Grand Crescendo",
+   "jobs": [
+    "Protection (instant-speed team indestructible)",
+    "Token generation (X Citizens at instant speed)",
+    "Rebuild after an exile wipe (the tokens survive if cast in response)"
+   ],
+   "solves_or_advances": "Solves protection like Formation and also adds bodies. Cast in response to an exile wipe or at end of turn, the new tokens become declared attackers next turn, which feeds Hellrider and Hordechief triggers.",
+   "cost_fit": "Flexible: 2 mana for bare indestructible, scaling with X. WW is the harder requirement in three colors, but castable on curve with untapped plains-type sources and rocks.",
+   "intangibles": "Scaling instant speed makes it a strong end-of-turn play when no wipe arrives, so it is never wasted holding mana up. That keeps opponents guessing.",
+   "best_case": "In response to a sweeper for X=5, the board survives and five more tokens join it. The next swing has 15 attackers through Hellrider for 30 damage.",
+   "most_common_case": "Held as protection, it saves the board from a destroy wipe for 2-4 mana. Alternatively it is cast at end of turn for X=3-4 bodies that swing next turn.",
+   "worst_case": "WW can be awkward early in Mardu. Against Farewell or Deluge only the Citizens made in response survive, though those still rebuild something.",
+   "expected_value": 7,
+   "attention": "Low until cast, and it resolves before anyone can react meaningfully.",
+   "marginal_value": "It is among the best protection pieces available to a go-wide white deck. The alternative would be a weaker one-mode effect.",
+   "verdict": "strong",
+   "reasoning": "It doubles as protection and instant-speed token generation. Even against wipes that ignore indestructible, the Citizens survive and become declared attackers that trigger the doubled per-attacker drains, so it advances the plan whenever it is cast.",
+   "mana_cost": "{X}{W}{W}",
+   "mv": 2.0,
+   "instant_speed": true,
+   "game_changer": false
+  },
+  {
+   "name": "Goro-Goro, Disciple of Ryusei",
+   "jobs": [
+    "Haste enabler",
+    "Occasional finisher body"
+   ],
+   "solves_or_advances": "Advances the plan by giving the whole team haste for {R}, so a freshly cast Hero of Bladehold, Brimaz or Adeline attacks the turn it lands and its attack trigger is doubled immediately.",
+   "cost_fit": "Excellent. At MV 2 it fits the turn-2 slot before Isshin, and the activation costs only one red, so it rarely strains the turn you deploy an engine.",
+   "intangibles": "It is a repeatable activated ability, so it plays around sorcery-speed removal of enchantment haste. You can hold up {R} and decide after you see the board. The Dragon ability turns on when an attacker carries Skullclamp, Lightning Greaves, Swiftfoot Boots or +1/+1 counters.",
+   "best_case": "Played on turn 2, it gives a turn-4 Hero of Bladehold and a turn-5 Brutal Hordechief haste for one red each. Later a clamped attacker lets it make a 5/5 flyer every turn.",
+   "most_common_case": "A cheap haste switch that lets one new token maker attack the turn it is cast, worth an extra doubled trigger or two over the game.",
+   "worst_case": "A 2/2 that dies to any ping or sweeper before you have a haste-worthy creature to cast.",
+   "expected_value": 6,
+   "attention": "Low. It looks like a small goblin, and opponents rarely spend removal on it.",
+   "marginal_value": "The deck has only 3-4 haste sources, and this is the cheapest. Cutting it means slower engines or a pricier Fervor-type card in its place.",
+   "verdict": "strong",
+   "reasoning": "Isshin turns every attack trigger into two, so one extra attack from a freshly cast engine is worth a lot. Goro-Goro delivers that for 2 mana plus {R} without taking an equipment slot.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Idol of Oblivion",
+   "jobs": [
+    "Card advantage",
+    "Late-game threat"
+   ],
+   "solves_or_advances": "Draws a card every turn the deck makes tokens, which is nearly every turn once an attack engine is online.",
+   "cost_fit": "Cheap at MV 2, castable on turn 2 before Isshin.",
+   "intangibles": "Activate it after combat, once attack triggers have made tokens. Late game it sacrifices into a 10/10.",
+   "best_case": "A card per turn from turn 4 onward, then a 10/10 to close.",
+   "most_common_case": "2-4 extra cards across a game.",
+   "worst_case": "A dead rock when no token maker sticks.",
+   "expected_value": 6,
+   "attention": "Very low.",
+   "marginal_value": "It is cheap, steady draw. Its slot competes with Skullclamp-tier cards but it complements them.",
+   "verdict": "strong",
+   "reasoning": "Doubled attack tokens satisfy its condition almost every turn. That makes it a 2-mana draw engine that costs nothing extra.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Guide of Souls",
+   "jobs": [
+    "Evasion pump",
+    "Lifegain buffer",
+    "Early drop"
+   ],
+   "solves_or_advances": "Advances the plan. The token makers flood it with energy. Isshin doubles its attack trigger, so two attackers each get +2/+2 and flying.",
+   "cost_fit": "Excellent. A 1-drop that fills the thin early curve.",
+   "intangibles": "The lifegain offsets Anthem-style or combat life loss. It can be overlooked early.",
+   "best_case": "After a doubled Adeline turn it has a dozen energy and makes two big flying Angels every combat.",
+   "most_common_case": "It gains a few life and gives one or two attackers evasion per turn once tokens start entering.",
+   "worst_case": "A 1/2 that dies to any sweeper before energy builds up.",
+   "expected_value": 6,
+   "attention": "Low.",
+   "marginal_value": "Moderate. It is a cheap, synergistic body the deck would miss in the 1-drop slot.",
+   "verdict": "playable",
+   "reasoning": "The token engine fuels its energy cheaply, and Isshin makes it two evasive pumps per combat. It is weaker than the draw and finisher pieces but fits the low curve well.",
+   "mana_cost": "{W}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Ria Ivor, Bane of Bladehold",
+   "jobs": [
+    "pump",
+    "token generation",
+    "toxic pressure"
+   ],
+   "solves_or_advances": "Advances both the pump and token jobs. Its battle cry is doubled to +2/+0. The beginning-of-combat trigger, which is not doubled, turns one pumped attacker's combat damage into that many Mite tokens. Those Mites attack the next turn as declared attackers and trigger Hellrider and Hordechief.",
+   "cost_fit": "Reasonable at MV 4 with WB, which fits the four-slot.",
+   "intangibles": "Choosing which attacker's damage to convert gives flexibility. Mites add toxic counters, which is a minor second axis of pressure.",
+   "best_case": "A 7-power unblocked attacker becomes 7 Mites, setting up a doubled-Hellrider kill the next turn.",
+   "most_common_case": "+2/+0 to attackers plus 2-5 extra Mites per turn.",
+   "worst_case": "Removed before combat, or the converted damage was needed for lethal that turn. The prevention is optional by target choice, so this is rarely an issue.",
+   "expected_value": 6,
+   "attention": "Moderate once the Mite count grows.",
+   "marginal_value": "It is a solid hybrid of pump and token engine. Its slot could go to Wardriver at lower impact.",
+   "verdict": "playable",
+   "reasoning": "It turns doubled-battle-cry damage into future declared attackers for the drain payoffs, a decent dual role at 4 mana.",
+   "mana_cost": "{2}{W}{B}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Rosnakht, Heir of Rohgahh",
+   "jobs": [
+    "Pump (doubled battle cry)"
+   ],
+   "solves_or_advances": "Advances the pump job: its battle cry is an attack trigger, so with Isshin out every other attacker gets +2/+0 for a single red mana.",
+   "cost_fit": "Excellent at MV 1. It can be cast turn 1 or tucked into any later turn alongside a bigger play.",
+   "intangibles": "Looks harmless, so it rarely draws removal before the big swing. Heroic almost never triggers, because the deck runs few spells that target its own creatures.",
+   "best_case": "Swings alongside 8+ tokens with Isshin out, adds 16+ damage across the board and makes a wide alpha lethal.",
+   "most_common_case": "Attacks with the team for a doubled +2/+0 once or twice, then dies to the first blocker or wipe.",
+   "worst_case": "A 0/1 drawn late with no board to pump, dying to any incidental ping or blocker.",
+   "expected_value": 6,
+   "attention": "Low. It is fragile but cheap enough that losing it costs little.",
+   "marginal_value": "The deck is short on stackable pump, and Hero of Bladehold is its only other doubled battle cry. A static anthem would replace it but isn't doubled.",
+   "verdict": "playable",
+   "reasoning": "Doubled battle cry for one mana is real pump on a token board. Its 0/1 body and its need for Isshin plus a wide board keep it below strong.",
+   "mana_cost": "{R}",
+   "mv": 1.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Rising of the Day",
+   "jobs": [
+    "Haste",
+    "Minor pump for Isshin and legendary token makers"
+   ],
+   "solves_or_advances": "Solves haste: every freshly cast token maker or Hellrider swings the turn it lands.",
+   "cost_fit": "Fine at MV 3, though it competes with Isshin and the 3-drop engines.",
+   "intangibles": "Gives +1/+0 to Isshin, Adeline, Brimaz and Anim Pakal. As an enchantment it dodges creature sweepers.",
+   "best_case": "Lets a post-wipe redeploy of Hellrider plus token makers attack immediately for a lethal doubled swing.",
+   "most_common_case": "Turns each new creature into an immediate attacker, adding a turn of doubled triggers.",
+   "worst_case": "A 3-mana do-nothing with an empty board.",
+   "expected_value": 6,
+   "attention": "Low.",
+   "marginal_value": "It is a clean static haste source. Hammer of Purphoros is its closest substitute.",
+   "verdict": "playable",
+   "reasoning": "Permanent team haste survives creature wipes and speeds the post-wipe rebuild, but the deck only needs 3-4 haste sources.",
+   "mana_cost": "{2}{R}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Hammer of Purphoros",
+   "jobs": [
+    "Haste",
+    "Late-game token maker"
+   ],
+   "solves_or_advances": "Gives static team haste and turns surplus lands into 3/3 Golems late.",
+   "cost_fit": "Good at MV 3, though RR is slightly demanding in three colors.",
+   "intangibles": "An enchantment artifact that survives creature wipes, and its Golems refuel attackers after a sweep.",
+   "best_case": "Every new token maker swings immediately, and spare lands become extra attackers for Hellrider triggers.",
+   "most_common_case": "Permanent haste for the team, plus one or two Golems in a long game.",
+   "worst_case": "A 3-mana haste source on an empty board.",
+   "expected_value": 6,
+   "attention": "Low to moderate.",
+   "marginal_value": "It is comparable to Rising of the Day. The Golem activation makes it slightly better for recovery.",
+   "verdict": "playable",
+   "reasoning": "Cheap static haste that survives sweepers, with a land-to-attacker mana sink that helps rebuild.",
+   "mana_cost": "{1}{R}{R}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Trouble in Pairs",
+   "jobs": [
+    "Card draw",
+    "Extra-turn hoser"
+   ],
+   "solves_or_advances": "Solves card flow by drawing off opponents' second spells, second draws and multi-creature attacks against you. Isshin doubles the attack clause, because it applies to any creature attacking, including an opponent's creatures.",
+   "cost_fit": "MV 4 white-heavy enchantment that does nothing for the board. It competes with Hero, Hellrider and Hordechief in a crowded 4-slot.",
+   "intangibles": "Discourages opponents from swinging wide at you, since each such attack draws you two cards with Isshin out. Also shuts off extra-turn decks.",
+   "best_case": "Lands on turn 4 at a busy table and draws 3-5 cards per turn cycle from opponents' second spells, second draws and doubled attack triggers.",
+   "most_common_case": "Draws 1-3 cards per round, mostly from opponents' second spells, while making you a less attractive attack target.",
+   "worst_case": "Stuck in hand on turn 4-5 while the deck needs to deploy engines. It is slow against a table of low-spell, value-creature decks.",
+   "expected_value": 6,
+   "attention": "Low-to-moderate. Opponents notice it but rarely spend removal on it.",
+   "marginal_value": "A replaceable draw source. A token-keyed draw engine fits the plan better, but this is a fine 10th draw card.",
+   "verdict": "playable",
+   "reasoning": "Isshin doubling its attack clause and passive draw in a four-player game make it real card advantage. It doesn't advance the token board, though, and costs 4 in the deck's most contested slot.",
+   "mana_cost": "{2}{W}{W}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Team Avatar",
+   "jobs": [
+    "Removal"
+   ],
+   "solves_or_advances": "Solves a problem: its discard ability is instant-speed removal that scales with the token count.",
+   "cost_fit": "3 mana from hand at any time. Cheap enough to hold up alongside development.",
+   "intangibles": "Hidden instant-speed removal surprises a blocker or a combo creature.",
+   "best_case": "Discard for 3 to deal 10+ damage to any creature at instant speed, clearing the main blocker before the alpha strike.",
+   "most_common_case": "Kills a mid-size creature for 3 mana once the board has 4-6 bodies.",
+   "worst_case": "After a wipe, it deals too little damage to matter. The enchantment side is useless here.",
+   "expected_value": 5,
+   "attention": "None.",
+   "marginal_value": "It fills the interaction gap, though Swords or Terminate are more reliable.",
+   "verdict": "playable",
+   "reasoning": "The 'attacks alone' half is irrelevant. The discard ability, however, is flexible instant-speed creature removal that scales with this deck's wide board.",
+   "mana_cost": "{2}{W}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Indulge // Excess",
+   "jobs": [
+    "One-shot token burst",
+    "Ramp (Treasure)"
+   ],
+   "solves_or_advances": "Advances the plan: for one combat, every attacker makes a permanent attacking Citizen.",
+   "cost_fit": "3 to cast, plus 2 more for Excess later. Fine, but it is a sorcery used on the attack turn.",
+   "intangibles": "The Excess half turns connected hits into Treasure for redeploying after a wipe.",
+   "best_case": "Eight attackers make eight more permanent bodies, then Excess makes a pile of Treasures.",
+   "most_common_case": "Adds 4-5 tokens for one turn's mana and pays back 2-4 Treasures.",
+   "worst_case": "Its trigger comes from a spell, not a permanent, so Isshin does not double it. It does little on a small board.",
+   "expected_value": 5,
+   "attention": "None until cast.",
+   "marginal_value": "It is replaceable by a permanent engine, but it is good for rebuilding.",
+   "verdict": "playable",
+   "reasoning": "Isshin can't double it because the trigger isn't from a permanent. Still, one Citizen per attacker doubles the board for one turn, and Excess refunds the mana.",
+   "mana_cost": "{2}{R} // {1}{R}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Inti, Seneschal of the Sun",
+   "jobs": [
+    "Card filtering/impulse draw",
+    "Pump",
+    "Early drop"
+   ],
+   "solves_or_advances": "Advances the plan. Isshin doubles its attack trigger, giving two discards, two +1/+1 counters with trample, and two impulse exiles.",
+   "cost_fit": "Good. A 2-drop that fits before Isshin.",
+   "intangibles": "It turns dead lands into fresh cards.",
+   "best_case": "It loots away excess lands into two impulse draws and two pumped trampling attackers every turn.",
+   "most_common_case": "A 1-for-1 swap of a weak card for an impulse card, plus a counter, most turns.",
+   "worst_case": "A 2/2 with an empty hand and nothing to discard.",
+   "expected_value": 5,
+   "attention": "Low.",
+   "marginal_value": "Moderate. Firemane or Alliance draw more cleanly.",
+   "verdict": "playable",
+   "reasoning": "The doubled trigger gives real filtering and counters at 2 mana. It depends on having cards to pitch, which caps its value next to raw draw engines.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Rev, Tithe Extractor",
+   "jobs": [
+    "Ramp",
+    "Card advantage",
+    "Combat trick"
+   ],
+   "solves_or_advances": "Solves ramp and card advantage. Its combat-damage trigger is not doubled, but the doubled deathtouch hits two attackers.",
+   "cost_fit": "Acceptable at MV 4.",
+   "intangibles": "Stealing opponents' cards is a fun political lever.",
+   "best_case": "Two deathtouch attackers deter blocks, and you take a Treasure and an opponent's card each turn.",
+   "most_common_case": "One Treasure and one stolen card per turn after combat damage connects.",
+   "worst_case": "Opponents block well or kill it, and it is a 3/3 for 4.",
+   "expected_value": 5,
+   "attention": "Moderate.",
+   "marginal_value": "Moderate-low. Firemane draws more reliably at the same cost.",
+   "verdict": "playable",
+   "reasoning": "It generates steady mana and cards when the wide board connects, but only its deathtouch benefits from Isshin. That makes it filler rather than a synergy piece.",
+   "mana_cost": "{3}{B}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Iraxxa, Empress of Mars",
+   "jobs": [
+    "pump",
+    "beater"
+   ],
+   "solves_or_advances": "Advances the pump job. Isshin doubles its battle cry to +2/+0, and it brings a 5/4 trampler. Paradox only fires off the occasional impulse-draw card.",
+   "cost_fit": "Acceptable at MV 4 with RR, which competes with Hero, Hellrider and Tori in a crowded four-slot.",
+   "intangibles": "It reads as a beater, which draws spot removal away from the token engines.",
+   "best_case": "It attacks with a token swarm for +2 each, and impulse draws add a few 2/2 Aliens.",
+   "most_common_case": "It is a 5/4 trampler that hands out a doubled +2/+0. Paradox is mostly blank.",
+   "worst_case": "Stuck in hand on a turn when four mana must go to an engine or a payoff, or it gets killed before attacking.",
+   "expected_value": 5,
+   "attention": "Moderate as a large legend. It can take removal meant for engines.",
+   "marginal_value": "It is a replaceable pump body. Tori or Ria do more for the same cost.",
+   "verdict": "playable",
+   "reasoning": "The doubled battle cry is real value, but half its text does nothing in this deck, so it is a filler pump body in a contested slot.",
+   "mana_cost": "{2}{R}{R}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Goblin Wardriver",
+   "jobs": [
+    "pump",
+    "two-drop body"
+   ],
+   "solves_or_advances": "Advances the pump job. Isshin doubles its battle cry to +2/+0 for every other attacker.",
+   "cost_fit": "Good on the curve at MV 2, though RR is awkward in three colors on turn 2.",
+   "intangibles": "It is a Goblin, which matters slightly for trample from Tori.",
+   "best_case": "It attacks with 8 tokens and adds 16 damage.",
+   "most_common_case": "It adds +2 to a handful of attackers, but it is a ground 2/2 that can die when it attacks.",
+   "worst_case": "RR is unavailable early, or it gets blocked and killed on its first attack.",
+   "expected_value": 5,
+   "attention": "Very low.",
+   "marginal_value": "It is redundancy for Signal Pest. It is replaceable, but cheap pump density matters.",
+   "verdict": "playable",
+   "reasoning": "A cheap doubled battle cry is efficient here, but it is worse than Signal Pest because it can be blocked and needs RR.",
+   "mana_cost": "{R}{R}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Sanguine Evangelist",
+   "jobs": [
+    "pump",
+    "token on enter and death",
+    "Skullclamp fodder"
+   ],
+   "solves_or_advances": "Advances the pump job. Its battle cry is doubled to +2/+0, and it leaves a flying Bat on entering and on dying, so it is resilient to wipes.",
+   "cost_fit": "Fine at MV 3 in mono-white, though the three-slot competes with Isshin and the token engines.",
+   "intangibles": "It is sweeper-resilient. Equipped with Skullclamp, it draws 2 and leaves a Bat behind.",
+   "best_case": "It attacks with the swarm for +2 each, then dies into a Bat that keeps attacking.",
+   "most_common_case": "Moderate pump plus two 1/1 fliers over its life.",
+   "worst_case": "It competes for turn-3 mana and gets traded off early.",
+   "expected_value": 5,
+   "attention": "Low.",
+   "marginal_value": "It is redundant pump with a resilience bonus. It is replaceable.",
+   "verdict": "playable",
+   "reasoning": "The doubled battle cry plus death-proof Bat bodies give it a better floor than Wardriver, but the three-drop slot is crowded.",
+   "mana_cost": "{2}{W}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "The Fire Crystal",
+   "jobs": [
+    "Haste",
+    "Ramp (cost reduction)",
+    "Late-game engine copy"
+   ],
+   "solves_or_advances": "Gives team haste and discounts the many red token makers and payoffs. Late, it makes a hasty copy of Hellrider or Hero of Bladehold to double up attack triggers.",
+   "cost_fit": "Heavy at MV 4 with RR. The 6-mana activation is a late-game sink.",
+   "intangibles": "The copy ability is flexible but can't usefully copy Isshin, since the copy dies to the legend rule.",
+   "best_case": "A copied Hellrider or Brutal Hordechief attacks with haste, doubling per-attacker drain for a lethal swing.",
+   "most_common_case": "A haste enabler that saves a mana or two on red spells for a turn or two.",
+   "worst_case": "A 4-drop artifact cast late that only grants haste.",
+   "expected_value": 5,
+   "attention": "Moderate. It is an artifact that can be removed.",
+   "marginal_value": "Cheaper haste sources cover the core job. Its upside is the copy effect.",
+   "verdict": "playable",
+   "reasoning": "Three useful functions, but the cost and the expensive activation make it slower than the turn-6-7 kill plan wants.",
+   "mana_cost": "{2}{R}{R}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Crashing Drawbridge",
+   "jobs": [
+    "Haste",
+    "Early blocker"
+   ],
+   "solves_or_advances": "Gives repeatable team haste for 2 colorless mana.",
+   "cost_fit": "Cheap and colorless. It is summoning sick, so it can't grant haste the turn it lands.",
+   "intangibles": "A 0/4 wall deters early aggression while Isshin sets up.",
+   "best_case": "Played turn 2, it gives haste to every token maker and payoff for the rest of the game.",
+   "most_common_case": "Grants haste to one or two key drops and blocks an early attacker.",
+   "worst_case": "Drawn late or swept with the board, so it lags a turn behind a rebuild.",
+   "expected_value": 5,
+   "attention": "Low.",
+   "marginal_value": "It is the cheapest repeatable haste, but it dies in creature wipes, unlike the enchantment options.",
+   "verdict": "playable",
+   "reasoning": "Efficient haste that fits the low curve. Its vulnerability to sweepers and its summoning-sick turn cap it.",
+   "mana_cost": "{2}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Impact Tremors",
+   "jobs": [
+    "Reach / burn"
+   ],
+   "solves_or_advances": "Advances the plan. Isshin doesn't double its trigger, but it does double the attack triggers that create tokens, so each doubled Adeline or Brimaz attack sends many entering tokens into Tremors.",
+   "cost_fit": "Cheap at MV 2. It can come down early or alongside an engine.",
+   "intangibles": "Damage arrives before blockers and through fogs. It also chips planeswalker-less opponents steadily.",
+   "best_case": "A doubled Adeline attack makes 6 tokens, so Tremors deals 6 to each opponent on top of combat. Over two turns that is a large share of the table's life.",
+   "most_common_case": "3-6 damage to each opponent per attack turn, as a secondary clock.",
+   "worst_case": "No engine survives, so it pings for 1-2 a turn and does little.",
+   "expected_value": 5,
+   "attention": "Moderate once it starts dealing damage. It is an enchantment few decks remove promptly.",
+   "marginal_value": "It adds real reach. Warleader's Call does the same job better, so Tremors is the second copy of this effect.",
+   "verdict": "playable",
+   "reasoning": "Doubled token creation feeds it many entering creatures per combat, giving reach that ignores blockers. It only counts creatures entering, not attackers, so it is a supplement rather than a finisher.",
+   "mana_cost": "{1}{R}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Thunder of Unity",
+   "jobs": [
+    "Card advantage",
+    "Drain / reach"
+   ],
+   "solves_or_advances": "Draws two immediately. Chapters II and III then drain each opponent for every creature that enters on your next two turns, and Isshin-doubled attack tokens feed that drain.",
+   "cost_fit": "MV 3 with all three colors pipped, which is demanding early but fine on turns 3-5.",
+   "intangibles": "The lifegain offsets life loss from Black Market Connections. The drain arrives before blockers.",
+   "best_case": "Draw two, then two attack turns each making 6+ tokens, draining about 12 per opponent overall.",
+   "most_common_case": "Draw two plus a few points of drain on one attack turn.",
+   "worst_case": "A 3-mana draw-two if the board is empty during chapters II-III.",
+   "expected_value": 5,
+   "attention": "Low. A saga reads as temporary.",
+   "marginal_value": "It is a decent hybrid of draw and reach, but less reliable than repeatable draw engines.",
+   "verdict": "playable",
+   "reasoning": "Its floor is still a draw-two. Its drain chapters line up with the turns the deck is already making doubled attack tokens.",
+   "mana_cost": "{R}{W}{B}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Dawnsire, Sunstar Dreadnought",
+   "jobs": [
+    "Repeatable removal"
+   ],
+   "solves_or_advances": "Solves blocker walls. Isshin doubles its attack trigger, so it kills two creatures or planeswalkers every attack.",
+   "cost_fit": "Poor. It costs 5 mana plus tapping 10 power of creatures at sorcery speed, and attacking-created tokens are already tapped.",
+   "intangibles": "Once stationed it is a scary removal engine.",
+   "best_case": "Stationed on turn 6, it clears two blockers every combat for the rest of the game.",
+   "most_common_case": "It takes a full turn of not attacking to station, which slows the clock.",
+   "worst_case": "A 5-mana artifact that does nothing the turn it lands, or never reaches 10 counters.",
+   "expected_value": 4,
+   "attention": "High once stationed, and artifact removal kills it.",
+   "marginal_value": "Low. Cheap instant removal does the job faster.",
+   "verdict": "fringe",
+   "reasoning": "The doubled 100-damage trigger is powerful, but stationing taxes the same tokens that need to attack. That makes it slow for a deck meant to win turn 7.",
+   "mana_cost": "{5}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Kolaghan, the Storm's Fury",
+   "jobs": [
+    "pump",
+    "evasive beater",
+    "haste via dash"
+   ],
+   "solves_or_advances": "Advances the pump job. Its own attack fires the Dragon trigger twice, so all your creatures get +2/+0. Dash lets it dodge sorcery-speed removal.",
+   "cost_fit": "Poor. MV 5 is heavy against a low curve that wants the 5-slot for finishers.",
+   "intangibles": "Dash keeps it safe from sweepers between turns.",
+   "best_case": "It is dashed into a wide board for a surprise +2/+0 alpha strike with a 6-power flier.",
+   "most_common_case": "It is a 5-mana pump spell repeated each turn, competing with payoffs for mana.",
+   "worst_case": "It sits in hand while cheaper engines and finishers take priority.",
+   "expected_value": 4,
+   "attention": "Moderate as a flying dragon, though dash limits its exposure.",
+   "marginal_value": "Cheaper battle-cry bodies do nearly the same job at 1-3 mana. Cutting it costs little.",
+   "verdict": "fringe",
+   "reasoning": "The doubled +2/+0 is good, but paying 5 mana every turn for it is too slow beside Signal Pest and Tori.",
+   "mana_cost": "{3}{B}{R}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Syr Vondam, the Lucent",
+   "jobs": [
+    "pump",
+    "blocker deterrence",
+    "lifegain"
+   ],
+   "solves_or_advances": "Advances the pump job. Its attack trigger is doubled, giving +2/+0 and deathtouch to other creatures, which makes blocking the token swarm a losing trade.",
+   "cost_fit": "Poor. MV 5 with WBB strains the mana and collides with the 5-slot finishers.",
+   "intangibles": "The deathtouch on entering and attacking discourages blocks and can break a blocker wall.",
+   "best_case": "Deathtouch swarm attacks clear the blockers while tokens deal +2 each.",
+   "most_common_case": "A late 5-drop that pumps for one or two swings.",
+   "worst_case": "Stranded in hand by WBB or by its cost on turns that need a payoff.",
+   "expected_value": 4,
+   "attention": "Moderate.",
+   "marginal_value": "Cheaper pump does most of this. Cutting it barely hurts.",
+   "verdict": "fringe",
+   "reasoning": "The deathtouch-granting pump is good when doubled, but the 5-mana, double-black cost is too heavy for this curve.",
+   "mana_cost": "{2}{W}{B}{B}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Urabrask the Hidden",
+   "jobs": [
+    "Haste",
+    "Anti-blocker disruption"
+   ],
+   "solves_or_advances": "Grants team haste, and makes opponents' freshly cast creatures enter tapped, so they can't block on our turn.",
+   "cost_fit": "Expensive at MV 5 for a support piece in a deck aiming for a low curve.",
+   "intangibles": "Shuts off flash blockers and hasty opposing threats, and slows the table's blocker walls.",
+   "best_case": "Lands before an alpha strike so new opposing blockers enter tapped and the team swings with haste.",
+   "most_common_case": "A 5-mana 4/4 that gives haste, one turn later than cheaper options.",
+   "worst_case": "Uncastable on curve while 3-4 drops compete for mana.",
+   "expected_value": 4,
+   "attention": "Moderate. It is a visible creature that soaks removal.",
+   "marginal_value": "Cheaper haste covers the job. The tapped-entry clause is a bonus, not a necessity.",
+   "verdict": "fringe",
+   "reasoning": "Five mana is too much for a haste effect when 2-3 mana versions exist. The anti-blocker text is nice but secondary.",
+   "mana_cost": "{3}{R}{R}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Fervor",
+   "jobs": [
+    "Haste enabler"
+   ],
+   "solves_or_advances": "Advances the plan by giving every new token maker and payoff haste with no upkeep cost.",
+   "cost_fit": "Acceptable at MV 3, but it competes with Isshin and the three-drop engines for the same turns.",
+   "intangibles": "None. It is a do-nothing-alone enchantment.",
+   "best_case": "Lets you cast Hellrider and Hero in the same turn and attack with both.",
+   "most_common_case": "Grants haste to one or two key creatures across the game.",
+   "worst_case": "A dead draw when no creatures are in hand, or after a wipe leaves nothing to cast.",
+   "expected_value": 4,
+   "attention": "Very low.",
+   "marginal_value": "It is replaceable by Goro-Goro, Lightning Greaves or Swiftfoot Boots, which do haste plus other jobs.",
+   "verdict": "fringe",
+   "reasoning": "Haste matters, but Fervor does only that job at 3 mana, while Greaves adds protection and Goro-Goro is cheaper. It is the fourth-best haste option at best.",
+   "mana_cost": "{2}{R}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Solemn Simulacrum",
+   "jobs": [
+    "Ramp",
+    "Fixing",
+    "Card advantage"
+   ],
+   "solves_or_advances": "Solves fixing with a basic land and replaces itself on death. Skullclamp or a sac outlet makes that death a two-for-one.",
+   "cost_fit": "Mediocre. At MV 4 it arrives after Isshin, when the deck would rather cast Hero or Hellrider.",
+   "intangibles": "It survives sweepers as value, since a wipe still draws you a card.",
+   "best_case": "Ramp into a turn-5 double play. Later it is clamped or chump-blocks to draw two.",
+   "most_common_case": "A land and a card, slowly.",
+   "worst_case": "A turn-4 play that does nothing for the board plan.",
+   "expected_value": 4,
+   "attention": "None.",
+   "marginal_value": "Rocks at MV 2 accelerate Isshin better. Its slot could go to an engine or interaction.",
+   "verdict": "fringe",
+   "reasoning": "It is fine value, but 4-mana ramp comes too late to help a turn-3 Isshin. In a low-curve, front-loaded deck it costs tempo.",
+   "mana_cost": "{4}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Echoing Assault",
+   "jobs": [
+    "Evasion for tokens",
+    "Temporary attackers"
+   ],
+   "solves_or_advances": "Mildly advances the plan: it gives tokens menace, and its 'whenever you attack a player' trigger is doubled by Isshin.",
+   "cost_fit": "MV 5 is expensive for a do-little enchantment on a curve that wants payoffs at 4.",
+   "intangibles": "Menace on a wide token board makes blocking awkward for the table.",
+   "best_case": "Makes two 1/1 copies of Warleader or Brimaz, though the copies enter attacking and so make nothing themselves. Its real value is menace pushing many tokens through.",
+   "most_common_case": "It is mostly a 5-mana menace anthem plus two disposable 1/1s that rarely carry useful text.",
+   "worst_case": "It rots in hand at 5 mana while the deck needs engines. Copying a legendary creature forces the legend rule.",
+   "expected_value": 3,
+   "attention": "Low.",
+   "marginal_value": "Most cheap engines or payoffs would take this slot without loss.",
+   "verdict": "fringe",
+   "reasoning": "Its copies enter attacking, so the attack-trigger creatures it copies never fire. That leaves a 5-mana menace effect the deck can do better without.",
+   "mana_cost": "{4}{R}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Akiri, Fearless Voyager",
+   "jobs": [
+    "Card draw",
+    "Protection"
+   ],
+   "solves_or_advances": "Weakly solves draw, and only if a creature is equipped. Isshin doubles the draw.",
+   "cost_fit": "Fine at MV 3, but it competes with Isshin and stronger 3-drops.",
+   "intangibles": "Its indestructible trick can save an equipped creature from destruction.",
+   "best_case": "Skullclamp or Greaves is equipped, so you draw 2 per attack and protect a key creature.",
+   "most_common_case": "With only 2-3 equipment in the deck, it is often a vanilla 3/3.",
+   "worst_case": "A vanilla 3/3 with no equipment on the board.",
+   "expected_value": 3,
+   "attention": "Low.",
+   "marginal_value": "Low. Chivalric Alliance draws under the conditions the deck naturally meets.",
+   "verdict": "fringe",
+   "reasoning": "Its draw requires an equipped attacker in a deck with little equipment, while other doubled draw engines key off simply attacking wide.",
+   "mana_cost": "{1}{R}{W}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Anger",
+   "jobs": [
+    "Haste"
+   ],
+   "solves_or_advances": "Grants team haste only once it is in the graveyard. Hard-cast, it is a 2/2 haste for 4.",
+   "cost_fit": "Poor. Four mana for a vanilla-ish body, and the deck has almost no discard outlets beyond Bitter Reunion and a sac outlet like Goblin Bombardment.",
+   "intangibles": "Resilient once binned, though graveyard hate turns it off.",
+   "best_case": "Discarded to Bitter Reunion early, giving permanent team haste for free.",
+   "most_common_case": "Stuck in hand as a weak 4-drop, or cast as a 2/2 that waits to die.",
+   "worst_case": "A dead card in hand with no way to get it into the graveyard.",
+   "expected_value": 3,
+   "attention": "Low.",
+   "marginal_value": "Rising of the Day, Hammer of Purphoros or Crashing Drawbridge give haste immediately and more reliably.",
+   "verdict": "fringe",
+   "reasoning": "Without a discard or self-mill package it rarely reaches the graveyard where it works. Cheaper static haste does the job better.",
+   "mana_cost": "{3}{R}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Delina, Wild Mage",
+   "jobs": [
+    "Temporary token copies"
+   ],
+   "solves_or_advances": "Barely advances the plan. Her doubled trigger makes two copies, but they enter already attacking. Attack triggers on Hero, Adeline or Hellrider never fire for those copies, and the copies are exiled at end of combat.",
+   "cost_fit": "MV 4 for a 3/2 that must attack to matter, which is poor for the slot.",
+   "intangibles": "None significant.",
+   "best_case": "She copies Adeline (whose copy has high power) or another big body for a few extra combat damage.",
+   "most_common_case": "Two temporary 1/1-ish bodies that chump into blockers and vanish.",
+   "worst_case": "She dies attacking as a 3/2 or is stuck in hand at 4 mana.",
+   "expected_value": 3,
+   "attention": "Low, but she is easily killed.",
+   "marginal_value": "Not missed. Any real token engine or interaction spell is better.",
+   "verdict": "cut",
+   "reasoning": "Copies entering tapped and attacking never trigger attack abilities, and the deck has few ETB payoffs. Her doubled trigger produces only temporary bodies.",
+   "mana_cost": "{3}{R}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Anthem of Rakdos",
+   "jobs": [
+    "Pump",
+    "Damage amplifier"
+   ],
+   "solves_or_advances": "Advances the pump job. Isshin doubles its per-attacker trigger, so each attacker gets +4/+0. Hellbent doubles Hellrider and Hordechief damage.",
+   "cost_fit": "Poor. At MV 5 with RR it sits at the top of a curve that wants 3-4 drops.",
+   "intangibles": "It reads as a lethal threat, but the self-damage also puts a clock on you.",
+   "best_case": "You are hellbent with 8 attackers and Hellrider out. Each attacker swings for +4, and the doubled Hellrider pings become doubled again, for a table-ending turn.",
+   "most_common_case": "The deck holds cards and is rarely hellbent. The doubled self-damage costs 2 life per attacker, so a 10-wide swing deals 20 damage to you.",
+   "worst_case": "It sits in hand as a 5-drop, or it resolves and the life cost makes your own alpha strike suicidal.",
+   "expected_value": 3,
+   "attention": "Moderate. Opponents can let the self-damage do the work for them.",
+   "marginal_value": "Low. A cheaper per-attacker payoff or interaction spell is better.",
+   "verdict": "cut",
+   "reasoning": "Isshin doubles the 1 damage to you along with the +2/+0, so the wide boards this deck builds make the card a liability. Hellbent rarely turns on in a token deck that keeps a hand.",
+   "mana_cost": "{2}{B}{R}{R}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Qala, Ajani's Pridemate",
+   "jobs": [
+    "pump (conditional)"
+   ],
+   "solves_or_advances": "Barely advances anything. The deck gains little life, mostly Brutal Hordechief and Lightning Helix, so X stays tiny. The doubled +X/+0 is often +0 to +2.",
+   "cost_fit": "Poor value at MV 4, and its lifegain activation costs another 4 mana for 1 counter.",
+   "intangibles": "None of note.",
+   "best_case": "After a Hordechief drain swing it has many counters, but by then the game is already won.",
+   "most_common_case": "It is a 3/3 for 4 that gives a negligible bonus.",
+   "worst_case": "A vanilla 3/3 that dies in combat.",
+   "expected_value": 3,
+   "attention": "Low, and it is not worth answering.",
+   "marginal_value": "Any battle-cry card is better. Leaving it out makes the deck stronger.",
+   "verdict": "cut",
+   "reasoning": "It needs a lifegain subtheme this deck lacks, so the doubled trigger multiplies near zero.",
+   "mana_cost": "{3}{W}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Mangara, the Diplomat",
+   "jobs": [
+    "Card advantage",
+    "Deterrent"
+   ],
+   "solves_or_advances": "Its draw triggers on opponents' actions, not on the deck's own attack plan.",
+   "cost_fit": "MV 4 for a 2/4 that doesn't help the swarm.",
+   "intangibles": "It mildly discourages opponents from swinging wide at you.",
+   "best_case": "Draws several cards off spellslingers and wide attackers.",
+   "most_common_case": "A card or two, then dies.",
+   "worst_case": "A 4-mana body that does nothing for the clock.",
+   "expected_value": 3,
+   "attention": "Moderate. Draw creatures get removed.",
+   "marginal_value": "Any token engine or interaction is better.",
+   "verdict": "cut",
+   "reasoning": "None of its triggers are attack triggers from your creatures, so Isshin adds nothing. It doesn't advance the doubled-swarm plan.",
+   "mana_cost": "{3}{W}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Midnight Reaper",
+   "jobs": [
+    "Card draw"
+   ],
+   "solves_or_advances": "Draws only when nontoken creatures die. This deck's deaths are overwhelmingly tokens, so it rarely fires.",
+   "cost_fit": "MV 3, cheap, but competes with Isshin and the real engines.",
+   "intangibles": "Some value after a sweeper that kills your named creatures.",
+   "best_case": "After a wrath kills Isshin plus 3-4 token makers, it draws 4-5 cards.",
+   "most_common_case": "A 3/2 that draws 0-1 cards per game outside of sweepers.",
+   "worst_case": "A vanilla 3/2 with no nontoken deaths.",
+   "expected_value": 3,
+   "attention": "Low.",
+   "marginal_value": "Not missed. Any token-keyed draw piece or Skullclamp does the job far better.",
+   "verdict": "cut",
+   "reasoning": "Its trigger explicitly excludes tokens, the deck's main death source, so it is only a wrath-insurance card that dies in the same wrath.",
+   "mana_cost": "{2}{B}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Squall, SeeD Mercenary",
+   "jobs": [
+    "Recursion (only when it connects)"
+   ],
+   "solves_or_advances": "Neither solves nor advances: its double strike only rewards attacking alone, the opposite of the thesis.",
+   "cost_fit": "MV 4 in two colors is a slot competing with Hellrider and Warleader.",
+   "intangibles": "None relevant here.",
+   "best_case": "It connects and returns a 3-drop engine such as Adeline from the graveyard.",
+   "most_common_case": "A 3/4 that is blocked or not worth swinging alone with, so it does nothing.",
+   "worst_case": "Dead card in a go-wide deck.",
+   "expected_value": 2,
+   "attention": "Low.",
+   "marginal_value": "Any token maker is better.",
+   "verdict": "cut",
+   "reasoning": "'Attacks alone' never happens in a deck declaring eight attackers. Its recursion needs Squall itself to connect, which is unreliable.",
+   "mana_cost": "{2}{W}{B}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Gaze of Pain",
+   "jobs": [
+    "Situational removal"
+   ],
+   "solves_or_advances": "Barely does either. It trades unblocked combat damage, the deck's win condition, for creature removal.",
+   "cost_fit": "Cheap at 2 mana, but it is a sorcery that only works on your own combat.",
+   "intangibles": "None. It is a one-shot effect.",
+   "best_case": "Several unblocked attackers kill a few key blockers or utility creatures on one turn.",
+   "most_common_case": "You would rather deal player damage. It ends up a weak removal spell that slows your clock.",
+   "worst_case": "Dead in hand, or you cast it and opponents block the creatures you wanted to convert.",
+   "expected_value": 2,
+   "attention": "Low.",
+   "marginal_value": "None. Any Swords or Terminate is better.",
+   "verdict": "cut",
+   "reasoning": "It only converts creatures that went unblocked, and it costs their combat damage. That runs directly against a plan that wins by pushing damage through.",
+   "mana_cost": "{1}{B}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Alibou, Ancient Witness",
+   "jobs": [],
+   "solves_or_advances": "Nothing in this deck. It needs artifact creatures, and the token army is goblins, soldiers and humans.",
+   "cost_fit": "Poor at MV 5 for no synergy.",
+   "intangibles": "None here.",
+   "best_case": "Attacks itself and pings for a point or two from tapped mana rocks.",
+   "most_common_case": "A 4/5 for 5 with blank text.",
+   "worst_case": "A dead 5-drop.",
+   "expected_value": 2,
+   "attention": "Low.",
+   "marginal_value": "Any on-plan card is better.",
+   "verdict": "cut",
+   "reasoning": "Its haste and damage key off artifact creatures the deck doesn't make, so its doubled trigger has nothing to count.",
+   "mana_cost": "{3}{R}{W}",
+   "mv": 5.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Firion, Wild Rose Warrior",
+   "jobs": [
+    "Haste for equipped creatures"
+   ],
+   "solves_or_advances": "Barely advances the plan. The deck runs only about three equipment (Skullclamp, Lightning Greaves, Swiftfoot Boots), so the copy trigger rarely fires.",
+   "cost_fit": "MV 3 in the crowded three-slot, and it needs equipment to already be in play or in hand.",
+   "intangibles": "A temporary Skullclamp copy for a turn is cute.",
+   "best_case": "Skullclamp enters, the token copy equips cheaply, and you draw an extra pile of cards that turn.",
+   "most_common_case": "A 3/3 with no equipment to copy.",
+   "worst_case": "Stuck in hand competing with real engines for the turn-3 slot.",
+   "expected_value": 2,
+   "attention": "Low.",
+   "marginal_value": "The deck loses nothing without it. Any token maker is better here.",
+   "verdict": "cut",
+   "reasoning": "Its value scales with nontoken equipment count, and this token deck runs about three. The copy and haste text almost never matter.",
+   "mana_cost": "{2}{R}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Grim Haruspex",
+   "jobs": [
+    "Card draw"
+   ],
+   "solves_or_advances": "Draws on nontoken creature deaths, which this token deck rarely produces.",
+   "cost_fit": "MV 3, or a clunky 3-mana morph. Neither fits the curve well.",
+   "intangibles": "None meaningful.",
+   "best_case": "It survives a wrath and draws for the token makers that die.",
+   "most_common_case": "A 3/2 that draws nothing.",
+   "worst_case": "A vanilla body with no trigger.",
+   "expected_value": 2,
+   "attention": "Low.",
+   "marginal_value": "Not missed at all.",
+   "verdict": "cut",
+   "reasoning": "Like Midnight Reaper, it ignores token deaths. It is worse than Reaper because it doesn't even trigger on its own death.",
+   "mana_cost": "{2}{B}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Seifer Almasy",
+   "jobs": [
+    "Recursion (only when it connects)"
+   ],
+   "solves_or_advances": "Neither: its double strike rewards attacking alone, and its spell recasting needs Seifer to connect.",
+   "cost_fit": "MV 4 for little impact.",
+   "intangibles": "None.",
+   "best_case": "It connects and recasts a removal spell or Bitter Reunion from the graveyard.",
+   "most_common_case": "A 3/4 that does nothing.",
+   "worst_case": "Dead card.",
+   "expected_value": 1,
+   "attention": "Low.",
+   "marginal_value": "Nothing is lost by cutting it.",
+   "verdict": "cut",
+   "reasoning": "The 'attacks alone' clause is anti-synergistic with going wide, and the recast clause depends on an unremarkable 3/4 dealing combat damage.",
+   "mana_cost": "{3}{R}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "HYDRA Infiltration",
+   "jobs": [
+    "Discard"
+   ],
+   "solves_or_advances": "Barely: its drain only works when a creature attacks alone, and two-card discard is weak in multiplayer.",
+   "cost_fit": "MV 4 for low impact.",
+   "intangibles": "None.",
+   "best_case": "Strips two cards from one opponent.",
+   "most_common_case": "Minor discard and no drain.",
+   "worst_case": "Dead.",
+   "expected_value": 1,
+   "attention": "Low.",
+   "marginal_value": "Any payoff or engine is better.",
+   "verdict": "cut",
+   "reasoning": "The deck never attacks alone, so the repeatable half is blank, and its one-shot discard hits only one opponent of three.",
+   "mana_cost": "{3}{B}",
+   "mv": 4.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Waste Not",
+   "jobs": [],
+   "solves_or_advances": "Neither. The deck contains no discard effects to trigger it.",
+   "cost_fit": "MV 2, cheap but empty.",
+   "intangibles": "None.",
+   "best_case": "An opponent's wheel or self-discard deck gives incidental value.",
+   "most_common_case": "A blank enchantment.",
+   "worst_case": "A blank enchantment.",
+   "expected_value": 1,
+   "attention": "None.",
+   "marginal_value": "Not missed.",
+   "verdict": "cut",
+   "reasoning": "It requires opponents to discard, and this deck has no discard outlets, so it does nothing.",
+   "mana_cost": "{1}{B}",
+   "mv": 2.0,
+   "instant_speed": false,
+   "game_changer": false
+  },
+  {
+   "name": "Losheel, Clockwork Scholar",
+   "jobs": [],
+   "solves_or_advances": "Barely. Both abilities key off artifact creatures, and the deck's tokens are soldiers, cats and goblins, not artifacts.",
+   "cost_fit": "MV 3, but competes with real engines.",
+   "intangibles": "A 2/4 blocker.",
+   "best_case": "An occasional Thopter or construct triggers one draw.",
+   "most_common_case": "A 2/4 with no relevant text.",
+   "worst_case": "A 2/4 with no relevant text.",
+   "expected_value": 1,
+   "attention": "None.",
+   "marginal_value": "Not missed.",
+   "verdict": "cut",
+   "reasoning": "The deck makes no artifact creature tokens, so neither the draw nor the damage prevention ever applies.",
+   "mana_cost": "{2}{W}",
+   "mv": 3.0,
+   "instant_speed": false,
+   "game_changer": false
+  }
+ ]
+}
