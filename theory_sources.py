@@ -50,4 +50,17 @@ SOURCES = [
         # Knights / Extra Turns / "Commander", so it's the podcast only.
         "include_title": ["Command Zone"],
     },
+    {
+        # Builds commander decks professionally (deck techs, building guides, bracket
+        # essays). The channel also carries his music - MTG parodies and original
+        # tracks - and the odd box opening; those have no deckbuilding theory.
+        "name": "DefCat",
+        "author": "DefCat",
+        "channel_url": "https://www.youtube.com/@DefCatMTG/videos",
+        "exclude_title": ["Parody", "Box Opening", "OST", "It's Alive", "Shuffle Up and Play",
+                          "Soundtrack", "Album", "Original EP", "Shrimpson", "Leviathan",
+                          "Brain Crusade", "Subsistence", "Buried Up", "UberDanger", "Commission",
+                          "Guitar", "Riff", "Song", "[Ache]", "Grim", "Hordville", "CHANNEL REVAMP",
+                          "working w/ label", "DefCat - "],
+    },
 ]
