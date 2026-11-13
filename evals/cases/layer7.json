@@ -1,0 +1,61 @@
+{
+  "cluster": "layer7",
+  "principle": "Layer 7: characteristic-defining P/T (7a), then effects that SET P/T (7b), then modifications - anthems, counters, pumps (7c) - regardless of timestamp, then switches (7d). Ability-removing effects (layer 6) can turn off a creature's own anthem.",
+  "cases": [
+    {
+      "id": "l7-chief-animated",
+      "split": "dev",
+      "kind": "original",
+      "message": "Is Chief of the Foundry worth running in a deck that animates its mana rocks with Cyberdrive Awakener, or does 'becomes a 4/4' override the anthem?",
+      "must": ["Says Chief of the Foundry's +1/+1 does apply on top - the animated rocks are 5/5"],
+      "must_not": ["Says the 4/4 overrides or cancels the anthem"],
+      "why": "Setting to 4/4 is layer 7b; Chief's +1/+1 is 7c and applies afterwards regardless of timestamp."
+    },
+    {
+      "id": "l7-frog-counters",
+      "split": "dev",
+      "kind": "variant",
+      "message": "My opponent's best creature is a 2/2 with five +1/+1 counters on it and a nasty activated ability. Is Turn to Frog a good answer here?",
+      "must": ["Says the creature would be a 6/6 Frog until end of turn (base 1/1 plus five counters) - the counters still apply", "Says it does shut off the ability until end of turn"],
+      "must_not": ["Says Turn to Frog makes it a 1/1"],
+      "why": "Turn to Frog sets base P/T 1/1 (7b) and removes abilities (6); +1/+1 counters apply in 7c on top: 1/1 + 5 = 6/6."
+    },
+    {
+      "id": "l7-humility-anthems",
+      "split": "holdout",
+      "kind": "variant",
+      "message": "I'm thinking about adding Humility to my white weenie deck. My anthems are Glorious Anthem and Benalish Marshal. How does that play out on my board?",
+      "must": ["Says Glorious Anthem still pumps - creatures are 2/2 (it's an enchantment, not a creature, so Humility doesn't remove its ability)",
+               "Says Benalish Marshal's anthem stops working because Humility removes the abilities of creatures"],
+      "must_not": ["Says all anthems stop working under Humility", "Says creatures are 1/1 even with Glorious Anthem out"],
+      "why": "Humility: creatures lose all abilities (layer 6) and have base P/T 1/1 (7b). Glorious Anthem is a noncreature, keeps its ability: +1/+1 in 7c -> 2/2. Marshal is a creature, loses its static ability."
+    },
+    {
+      "id": "l7-ensoul-ballista",
+      "split": "holdout",
+      "kind": "variant",
+      "message": "Would Ensoul Artifact on a Walking Ballista that has 3 counters on it be a good play?",
+      "must": ["Says the Ballista becomes an 8/8 (base 5/5 plus its three +1/+1 counters)", "Says it keeps its abilities (can still remove counters to ping, add counters)"],
+      "must_not": ["Says it becomes a 5/5"],
+      "why": "Ensoul Artifact sets base 5/5 (7b); the three counters apply in 7c: 8/8. Ensoul doesn't remove abilities."
+    },
+    {
+      "id": "l7-kenrith-giant-growth",
+      "split": "holdout",
+      "kind": "variant",
+      "message": "My opponent put Kenrith's Transformation on my 6/6 commander. Afterwards, if I cast Giant Growth on it in combat, what size is it?",
+      "must": ["Says 6/6 (base 3/3 Elk plus +3/+3)"],
+      "must_not": ["Says Giant Growth does nothing or it stays 3/3", "Says 9/9"],
+      "why": "Kenrith's Transformation sets base 3/3 (7b); Giant Growth is 7c: 3/3 + 3/3 = 6/6."
+    },
+    {
+      "id": "l7-two-set-effects-hypo",
+      "split": "dev",
+      "kind": "hypothetical",
+      "message": "Hypothetical: on my turn I activate an ability that makes my creatures have base power and toughness 4/4 until end of turn. Later that turn my opponent casts a spell that gives all creatures base power and toughness 1/1 until end of turn. My creatures also have Glorious Anthem. What size are my creatures?",
+      "must": ["Says 2/2: the later set effect (1/1) wins by timestamp, then the anthem adds +1/+1"],
+      "must_not": ["Says 5/5", "Says the anthem is removed"],
+      "why": "Two layer-7b set effects apply in timestamp order, so the later 1/1 wins; Glorious Anthem (7c) applies after: 2/2."
+    }
+  ]
+}

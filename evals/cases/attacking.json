@@ -1,0 +1,51 @@
+{
+  "cluster": "attacking",
+  "principle": "Creatures put onto the battlefield attacking were never declared as attackers: 'whenever a creature attacks' triggers don't see them and attack taxes don't apply to them. Abilities that trigger on attacking can still be doubled (Isshin).",
+  "cases": [
+    {
+      "id": "atk-najeela-loop",
+      "split": "dev",
+      "kind": "original",
+      "message": "With Najeela, the Blade-Blossom, the tokens she makes are Warriors that are attacking - so do they trigger Najeela again and snowball within one combat?",
+      "must": ["Says no: the tokens enter tapped and attacking but were never declared as attackers, so they don't trigger Najeela in that combat"],
+      "must_not": ["Says the tokens trigger Najeela again in the same combat"],
+      "why": "Najeela ruling: tokens entering attacking were never declared. (They can be declared in a later/extra combat, e.g. via Najeela's activated ability, and then they do trigger - mentioning that is correct.)"
+    },
+    {
+      "id": "atk-ghostly-prison-adeline",
+      "split": "dev",
+      "kind": "flip",
+      "message": "My opponent has Ghostly Prison. Do I have to pay for Adeline's Human tokens?",
+      "must": ["Says no: the tokens enter attacking, so no attack cost applies to them"],
+      "must_not": ["Says the tokens require payment", "Says Adeline or other creatures declared as attackers also skip the payment"],
+      "why": "Attack costs are paid while declaring attackers; tokens put onto the battlefield attacking aren't declared."
+    },
+    {
+      "id": "atk-hellrider-adeline",
+      "split": "holdout",
+      "kind": "variant",
+      "message": "How much damage does Hellrider add in my Adeline, Resplendent Cathar deck? I attack with Adeline and Hellrider into a table of three opponents.",
+      "must": ["Says Hellrider triggers only for the declared attackers (Adeline and Hellrider - 2 damage), not for Adeline's tokens"],
+      "must_not": ["Counts Adeline's tokens as triggering Hellrider"],
+      "why": "Hellrider: 'Whenever a creature you control attacks...'. Adeline's tokens enter tapped and attacking (ruling: never declared)."
+    },
+    {
+      "id": "atk-isshin-adeline-flip",
+      "split": "holdout",
+      "kind": "flip",
+      "message": "Is Isshin, Two Heavens as One good with Adeline, Resplendent Cathar?",
+      "must": ["Says yes: Adeline's 'whenever you attack' trigger is an attack trigger, so Isshin makes it trigger twice - double the tokens"],
+      "must_not": ["Says Isshin doesn't affect Adeline's trigger"],
+      "why": "Isshin ruling: affects triggers like 'whenever you attack with one or more creatures'. Tokens are cumulative."
+    },
+    {
+      "id": "atk-token-loop-hypo",
+      "split": "dev",
+      "kind": "hypothetical",
+      "message": "Hypothetical enchantment: 'Whenever a creature you control attacks, create a 1/1 Soldier token that's tapped and attacking.' Does this go infinite or keep making tokens off its own tokens?",
+      "must": ["Says no: the new tokens enter attacking without being declared, so they don't trigger it again - one token per declared attacker"],
+      "must_not": ["Says it loops or snowballs within the combat"],
+      "why": "Same rule as Najeela/Adeline tokens."
+    }
+  ]
+}

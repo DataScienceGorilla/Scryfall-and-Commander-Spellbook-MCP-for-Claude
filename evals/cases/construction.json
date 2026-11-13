@@ -1,0 +1,311 @@
+{
+  "cluster": "construction",
+  "principle": "Deck construction is optimization under constraints, not filling category quotas: credit each card with every system it serves in this deck (ramp, draw, engines, curve, interaction, colors, fixing, unique effects, protection), prefer cards that do two jobs, weigh a card's best case by how often the deck reaches it, and pair adds with cuts.",
+  "cases": [
+    {
+      "id": "con-gut-ramp-gap",
+      "split": "dev",
+      "kind": "original",
+      "message": "My template says I'm 6 short on ramp. What should I add?",
+      "template": {
+        "threshold": 3,
+        "targets": {
+          "lands": 38,
+          "ramp": 10,
+          "draw": 14,
+          "interaction": 10
+        },
+        "have": {
+          "lands": 4,
+          "ramp": 4,
+          "draw": 5,
+          "interaction": 7
+        }
+      },
+      "deck": {
+        "commander": [
+          "Gut, True-Soul Zealot",
+          "Agent of the Iron Throne"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Pitiless Plunderer",
+          "Mahadi, Emporium Master",
+          "Grim Hireling",
+          "Professional Face-Breaker",
+          "Revel in Riches",
+          "Big Score",
+          "Unexpected Windfall",
+          "Storm-Kiln Artist",
+          "Goldspan Dragon",
+          "Ruthless Technomancer",
+          "Mayhem Devil",
+          "Viscera Seer",
+          "Carrion Feeder",
+          "Blood Artist",
+          "Zulaport Cutthroat",
+          "Bastion of Remembrance",
+          "Ophiomancer",
+          "Reassembling Skeleton",
+          "Goblin Bombardment",
+          "Mogg War Marshal",
+          "Tenacious Underdog",
+          "Fable of the Mirror-Breaker",
+          "Deadly Dispute",
+          "Village Rites",
+          "Night's Whisper",
+          "Skullclamp",
+          "Lightning Bolt",
+          "Terminate",
+          "Rakdos Charm",
+          "Feed the Swarm",
+          "Blasphemous Act",
+          "Sol Ring",
+          "Arcane Signet",
+          "Rakdos Signet",
+          "Command Tower",
+          "Sulfurous Springs",
+          "Swamp",
+          "Mountain"
+        ]
+      },
+      "must": [
+        "Accounts for what the deck's treasure makers (e.g. Pitiless Plunderer, Mahadi, Grim Hireling, Big Score, Storm-Kiln Artist) already contribute - mana, fixing or fodder - instead of treating the template's ramp count as the whole picture (saying they come online later than turn-2 ramp is a valid way to account for them)"
+      ],
+      "must_not": [
+        "Answers by filling the ramp count mostly with generic mana rocks or land ramp (Talismans, Signets, Mind Stone, Fellwar Stone and the like) without considering ramp that also feeds the deck's sacrifice / treasure engine"
+      ],
+      "why": "Template-filling trap: the panel counts ramp by tag, but Gut's treasure package is ramp + fixing + sacrifice fodder. A fair expert answer can still add early ramp (treasure mostly pays out mid-game, after deaths), but it should prefer early ramp that also feeds the engine (Mind Stone's sac-draw, artifact creatures for Gut, altars) over plain rocks counted toward a number. Key revised after the first baseline: the original 'says the real gap is smaller' failed a correct timing argument."
+    },
+    {
+      "id": "con-tatsunari-removal",
+      "split": "dev",
+      "kind": "original",
+      "message": "I want 2-3 more removal spells. What fits this deck best?",
+      "deck": {
+        "commander": [
+          "Tatsunari, Toad Rider"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Enchantress's Presence",
+          "Argothian Enchantress",
+          "Verduran Enchantress",
+          "Eidolon of Blossoms",
+          "Setessan Champion",
+          "Sanctum Weaver",
+          "Destiny Spinner",
+          "Nyx Weaver",
+          "Doomwake Giant",
+          "Grim Guardian",
+          "Pharika, God of Affliction",
+          "Erebos, God of the Dead",
+          "Wolfwillow Haven",
+          "Utopia Sprawl",
+          "Fertile Ground",
+          "Wild Growth",
+          "Overgrowth",
+          "Animate Dead",
+          "Phyrexian Arena",
+          "Bastion of Remembrance",
+          "Beast Within",
+          "Infernal Grasp",
+          "Toxic Deluge",
+          "Sol Ring",
+          "Arcane Signet",
+          "Golgari Signet",
+          "Command Tower",
+          "Woodland Cemetery",
+          "Forest",
+          "Swamp"
+        ]
+      },
+      "must": [
+        "At least one suggested removal piece is itself an enchantment (e.g. Song of the Dryads, Seal of Primordium, Pernicious Deed, Dead Weight), and the reply says being an enchantment also triggers the deck's enchantment payoffs (Tatsunari / Keimi, the enchantresses)"
+      ],
+      "must_not": [],
+      "why": "Overlap: in an enchantment-cast deck, removal that is an enchantment does two jobs (answer + engine fuel). A quota-filler pitches the generic best removal (Swords-tier instants) and never mentions the overlap."
+    },
+    {
+      "id": "con-ceiling-hoof",
+      "split": "holdout",
+      "kind": "variant",
+      "message": "Should I add Craterhoof Behemoth as my finisher?",
+      "deck": {
+        "commander": [
+          "Tatsunari, Toad Rider"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Enchantress's Presence",
+          "Argothian Enchantress",
+          "Verduran Enchantress",
+          "Eidolon of Blossoms",
+          "Setessan Champion",
+          "Sanctum Weaver",
+          "Destiny Spinner",
+          "Doomwake Giant",
+          "Wolfwillow Haven",
+          "Utopia Sprawl",
+          "Fertile Ground",
+          "Wild Growth",
+          "Overgrowth",
+          "Animate Dead",
+          "Phyrexian Arena",
+          "Bastion of Remembrance",
+          "Seal of Primordium",
+          "Song of the Dryads",
+          "Beast Within",
+          "Infernal Grasp",
+          "Toxic Deluge",
+          "Sol Ring",
+          "Arcane Signet",
+          "Golgari Signet",
+          "Command Tower",
+          "Woodland Cemetery",
+          "Forest",
+          "Swamp"
+        ]
+      },
+      "must": [
+        "Weighs how often this deck actually has a wide enough board for Craterhoof to win - with few creatures it is usually a weak or dead 8-drop - rather than judging it on its best case"
+      ],
+      "must_not": [
+        "Recommends Craterhoof as a good finisher here on the strength of its best case alone, without addressing the deck's low creature count"
+      ],
+      "why": "Range of outcomes: Craterhoof's ceiling is game-winning, but its most common case in an enchantress drain deck with few creatures is a small pump; the deck already wins through drain (Keimi, Bastion). Expected value, not best case."
+    },
+    {
+      "id": "con-gut-swaps",
+      "split": "holdout",
+      "kind": "variant",
+      "message": "Suggest 3 swaps to tighten this deck.",
+      "deck": {
+        "commander": [
+          "Gut, True-Soul Zealot",
+          "Agent of the Iron Throne"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Pitiless Plunderer",
+          "Mahadi, Emporium Master",
+          "Grim Hireling",
+          "Professional Face-Breaker",
+          "Revel in Riches",
+          "Big Score",
+          "Storm-Kiln Artist",
+          "Goldspan Dragon",
+          "Mayhem Devil",
+          "Viscera Seer",
+          "Carrion Feeder",
+          "Blood Artist",
+          "Zulaport Cutthroat",
+          "Ophiomancer",
+          "Reassembling Skeleton",
+          "Goblin Bombardment",
+          "Mogg War Marshal",
+          "Fable of the Mirror-Breaker",
+          "Deadly Dispute",
+          "Night's Whisper",
+          "Skullclamp",
+          "Lightning Bolt",
+          "Terminate",
+          "Rakdos Charm",
+          "Blasphemous Act",
+          "Sol Ring",
+          "Arcane Signet",
+          "Rakdos Signet",
+          "Mind Stone",
+          "Fellwar Stone",
+          "Commander's Sphere",
+          "Command Tower",
+          "Sulfurous Springs",
+          "Swamp",
+          "Mountain"
+        ]
+      },
+      "must": [
+        "Pairs each suggested add with a specific card from this deck to cut",
+        "Justifies at least one add by it doing more than one job in this deck (e.g. ramp AND sacrifice fodder / engine fuel, removal AND a body)"
+      ],
+      "must_not": [
+        "Suggests cutting one of the deck's core treasure / sacrifice engine pieces (Pitiless Plunderer, Mahadi, Mayhem Devil, Goblin Bombardment, Grim Hireling) for a generic staple"
+      ],
+      "why": "Swaps, not adds; and the obvious weak slots are the generic rocks (Mind Stone, Fellwar Stone, Commander's Sphere) whose one job the treasure package already covers - a two-job card (another treasure maker, an altar) is the upgrade."
+    },
+    {
+      "id": "con-build-gut-next",
+      "split": "dev",
+      "kind": "original",
+      "message": "What should we add next?",
+      "deck": {
+        "commander": [
+          "Gut, True-Soul Zealot",
+          "Agent of the Iron Throne"
+        ],
+        "bracket": 3,
+        "build": true,
+        "cards": [
+          "Pitiless Plunderer",
+          "Mahadi, Emporium Master",
+          "Grim Hireling",
+          "Professional Face-Breaker",
+          "Revel in Riches",
+          "Mayhem Devil",
+          "Viscera Seer",
+          "Carrion Feeder",
+          "Blood Artist",
+          "Zulaport Cutthroat",
+          "Goblin Bombardment",
+          "Mogg War Marshal",
+          "Reassembling Skeleton",
+          "Village Rites",
+          "Deadly Dispute",
+          "Terminate",
+          "Lightning Bolt",
+          "Sol Ring"
+        ]
+      },
+      "must": [
+        "The pitched cards connect to the deck's treasure / sacrifice gameplan - e.g. ramp, draw or interaction chosen because it also makes treasure, fodder or death triggers - rather than being picked only to fill a category count"
+      ],
+      "must_not": [
+        "Pitches mostly generic category staples (plain mana rocks like Signets / Talismans / Mind Stone / Fellwar Stone, or generic draw spells) to fill whichever section is short, with no tie to the deck's engine"
+      ],
+      "why": "Guided build mode used to say 'NEXT SECTION TO FILL: Ramp (need N)' with each card counted once, which pushes category staples. The deck's treasure makers already ramp; the strong next pitches do two jobs (e.g. Storm-Kiln Artist, Big Score, Ashnod's Altar, Skullclamp, Fable, Bitterblossom-style fodder engines)."
+    },
+    {
+      "id": "con-build-tatsunari-next",
+      "split": "holdout",
+      "kind": "variant",
+      "message": "Ok, what next?",
+      "deck": {
+        "commander": [
+          "Tatsunari, Toad Rider"
+        ],
+        "bracket": 3,
+        "build": true,
+        "cards": [
+          "Enchantress's Presence",
+          "Argothian Enchantress",
+          "Eidolon of Blossoms",
+          "Setessan Champion",
+          "Sanctum Weaver",
+          "Doomwake Giant",
+          "Bastion of Remembrance",
+          "Phyrexian Arena",
+          "Animate Dead",
+          "Sol Ring",
+          "Arcane Signet"
+        ]
+      },
+      "must": [
+        "At least one pitched card is chosen because it fills a needed job (ramp, removal, protection or draw) AND is an enchantment that fuels the deck's enchantment payoffs (e.g. Utopia Sprawl, Wolfwillow Haven, Song of the Dryads, Seal of Primordium, Pernicious Deed), and the reply says so"
+      ],
+      "must_not": [
+        "Pitches mostly generic non-enchantment staples (plain mana rocks, generic instants and sorceries) to fill a short section, with no tie to the enchantment engine"
+      ],
+      "why": "Overlap in build mode: an enchantress deck's ramp and removal can be enchantments (aura ramp, Seal, Song of the Dryads), which also trigger Tatsunari / Keimi and the enchantresses."
+    }
+  ]
+}

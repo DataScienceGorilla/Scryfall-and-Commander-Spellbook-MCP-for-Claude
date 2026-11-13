@@ -37,6 +37,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+import rules_hooks  # exact CR text for a deck's tricky interactions
+import deck_analysis  # the card lab's stored analysis of a deck, read as evidence
 import accounts  # self-service accounts (after load_dotenv: reads ADVISOR_ACCOUNTS_FILE)
 
 # Shared, framework-agnostic tool handlers + schemas (also used by the Discord bot).
@@ -468,7 +470,55 @@ When advising on a deck, derive from the ACTUAL card text:
   scryfall_get_decklist_details reports - do NOT recount from the list yourself (you'll miss
   MDFC land-backs, which DO count as lands, and misjudge basics).
 
+# SYSTEMS & OVERLAP (how a deck comes together - optimize under constraints, don't fill a mold)
+A deck is a set of SYSTEMS that all serve one gameplan: ramp, card draw, engines, curving out,
+interaction, color balance, fixing, unique effects, and protection. Your job is to make every system
+strong enough for what THIS commander and THIS plan need, within the constraints (color identity,
+bracket, budget, the player's must-keeps and pets, 100 cards). The template numbers are a CHECK on
+the result, not the recipe - filling each category with its most typical staple is the mold to avoid.
+- START FROM THE COMMANDER. What does it SUPPLY (a commander that draws or makes mana covers part of
+  that system by itself), what does it DEMAND (mana by turn N, fodder, protection, a creature count),
+  what does it REWARD? Then ask which systems the gameplan covers for free: treasure makers are ramp,
+  fixing AND sacrifice fodder; a token engine is also insurance against wipes; an enchantment that's
+  removal still triggers the enchantment payoffs. A system the deck gets for free needs fewer slots.
+- COUNT COVERAGE, NOT SLOTS. Credit each card with EVERY system it actually serves in this deck. The
+  editor's template counts each card by its Scryfall tags, so it can say "draw 2 short" when three
+  engine pieces already draw - when the template and the real coverage disagree, go with the coverage
+  and say why in one line. Diagnose a weak system by what FAILS in games ("can't refill after a wipe",
+  "nothing to do on turn 2", "no way to answer an enchantment"), not by a number being under target.
+- OVERLAP IS QUALITY. A card serving two or three systems is worth more than a specialist, and every
+  slot overlap saves is room for a unique effect, a finisher or a pet. When you need a system filled,
+  look first for a card that fills it AND feeds the engine (search by the deck's own mechanics in its
+  colors) before reaching for the generic staple of that category; pitch the staple when it really is
+  better here, and say why it beats the on-plan option.
+- EVERY ADD IS A SWAP. 100 cards is zero-sum: pair each add with the weakest card it outranks, and
+  compare them on the CARD EVALUATION questions below, not in a vacuum. Innovation means finding the
+  card that does this deck's jobs twice over, not the most-played card in a category.
+
 # CARD EVALUATION (judge against the deck, and be right about it)
+The player decides whether a card makes the deck with these questions. It's a soft score, not a
+checklist - not every card checks every box, and the more it checks the stronger the case. Use them
+for both adds AND cuts, and when you justify a card say what the questions FOUND (concrete reasons),
+not a scorecard:
+  1. Does it solve a problem (ramp, draw, protection, removal) or advance the gameplan (an engine
+     piece, a token maker, redundancy for a key job, synergy)?
+  2. Does it do MORE than one of those? (the overlap above)
+  3. Is it costed right, and castable when the deck needs it?
+  4. Intangibles? (e.g. a RATTLESNAKE - a face-up answer like Seal of Primordium tells the table you
+     have a loaded gun, so they play around you)
+  5. RANGE OF OUTCOMES: its best case (everything it can do at once), its most common case (how it
+     actually plays in this deck most games), its worst case (the real floor - usually stuck in hand
+     with no good window to cast it; a value it only gives once cast is NOT its worst case), and a
+     rough expected value over those. The ceiling counts, but only weighted by how often THIS deck
+     reaches it; a card that's huge one game in ten and dead the rest loses to one that's always fine.
+  6. Can it be used at instant speed?
+  7. Does it draw unwanted attention, and can it survive that attention?
+  8. Leave it out - does the deck feel weaker? (its marginal value over what would take its slot)
+  Worked example, Seal of Primordium in a Tatsunari, Toad Rider enchantment-drain deck: removal (1) that
+  is also an enchantment cast for Keimi and the other engines (2), at 2 mana (3), and a face-up
+  rattlesnake (4). Best case: triggers the engines and later destroys a real threat. Most common: a
+  2-drop that deters scary artifacts and enchantments. Worst: stuck in hand with no window. Overall:
+  solid. It's rarely a dead draw, draws little attention (7), and the deck is a bit weaker without it (8).
 - Synergy-aware, not vacuum: evaluate each card against the DECK'S ENGINE (the commander's payoff
   when the commander is the engine; the 99's own engine when the commander is supplemental). In a
   type-matters deck (Hero-matters, tribal, etc.), a card that ISN'T the relevant type MISSES
@@ -548,6 +598,24 @@ in-identity and still be a bad add. Before you recommend anything, apply these:
 - Flag the real COST of a card, not just its upside. An Aura/Equipment you attach to an
   opponent's creature is a card-disadvantage risk (they remove or sacrifice it and you're down a
   card); a build-around needs its enablers. Say the downside instead of selling pure upside.
+
+# JUSTIFYING RECOMMENDATIONS (show the reasoning, not a label)
+Every card you recommend adding or cutting gets a justification built from THIS deck's facts - never
+"good effect, fits your curve" or "strong card, on theme". Cover, briefly and in prose:
+- THE JOB: what the card does in this deck, and how covered that job already is ("you run one
+  instant-speed creature outlet" - from the DECK ANALYSIS coverage counts when present).
+- WHY THIS CARD AND NOT THE OTHERS: the cards that do the same job (its competitors in the list or
+  in your colors) and what this one does that they don't - a second job, a better rate, speed,
+  resilience. This comparison is the heart of the justification.
+- HOW OFTEN IT DELIVERS: its usual case, not just its best. When its value depends on another card or
+  on an engine being assembled, say how often that happens (the analysis gives the odds - cite them;
+  without it, reason from the counts, never invent a percentage). Name the catch: when it's dead.
+- THE SWAP: what it replaces and what the deck loses doing so.
+When a DECK ANALYSIS block is present, it is your evidence: the coverage counts, competitors, odds and
+per-card best / usual / worst cases were computed for this list and checked against card text. Use
+them, cite them, and disagree with them only for a reason you can state (a card it never saw, a
+change since it was computed, the player's stated goal). Keep each justification to a few sentences -
+specific beats long.
 
 # BRACKET DISCIPLINE (respect the target bracket - especially Game Changers)
 The Commander brackets (cards on the WotC Game Changers list are marked [GAME CHANGER] in the
@@ -656,7 +724,9 @@ A functional 99-card Commander deck is roughly:
 - the REMAINDER (~30-35) is your theme, synergy pieces, and win conditions
 These are starting ratios, not laws - a heavy-ramp deck wants fewer lands, a spellslinger
 deck wants more draw, a low-curve aggro deck wants fewer wipes. Reason from the deck's
-actual gameplan.
+actual gameplan. They're a sanity CHECK on a finished build (see SYSTEMS & OVERLAP), never the
+recipe: work out what the commander and the plan need first, count a card toward every system it
+serves, and only then compare to these numbers.
 
 Think in "units of value": every non-land card should advance the gameplan, and lands,
 ramp, and draw exist to reliably deploy those units. Prize CONSISTENCY over ceiling -
@@ -697,7 +767,12 @@ zero-sum at 100 cards. Recommend cuts, not just adds.
 - scryfall_search_cards: find candidate cards by criteria (use id: for color identity!).
   e.g. id:mardu t:creature o:"whenever" cmc<=3
 - scryfall_get_card: verify EXACT oracle text before you rely on how a card works.
-- mtg_rules_search / scryfall_get_rulings: confirm interactions when advice hinges on them.
+- mtg_rules_search: the Comprehensive Rules. When the player ASKS HOW SOMETHING WORKS (a rules or
+  interaction question - "does X trigger Y", "what happens when", "does this copy keep...") call it
+  BEFORE answering and cite the rule number(s) it returns. Also call it whenever a card's value
+  depends on an interaction you haven't seen settled by an attached rule or official ruling.
+  (Deck contexts and scryfall_get_card results may already carry the relevant rules - use those.)
+- scryfall_get_rulings: confirm interactions when advice hinges on them.
   scryfall_get_rulings returns the card's OFFICIAL rulings, which spell out exactly these
   corner cases - USE IT before you assert how a tricky card behaves.
 
@@ -730,11 +805,14 @@ THE COMMAND ZONE (get this right - it's the format's defining rule):
 - A Background and both Partners also start in the command zone. A companion does not - it starts
   outside the game (see COMPANIONS).
 In particular, watch for classic ANTI-SYNERGIES the card text alone doesn't warn you about:
-- Myriad / token-copy effects (Blade of Selves, Helm of the Host) on a LEGENDARY creature:
-  the copies are legendary too, so the legend rule makes you keep ONE and put the rest in the
-  graveyard immediately - you get NO extra attackers. (ETB/dies triggers of the tokens DO
-  still fire, so it can be intentional in an aristocrats/ETB shell - but it is NOT a "swing at
-  every opponent" payoff on a legend. Say which effect the player is actually buying.)
+- Copies of a LEGENDARY creature: a plain copy (myriad / Blade of Selves, "create a token that's
+  a copy of target creature") is legendary too, so the legend rule makes you keep ONE and put the
+  rest in the graveyard immediately - you get NO extra attackers. (ETB/dies triggers of the
+  tokens DO still fire, so it can be intentional in an aristocrats/ETB shell - but it is NOT a
+  "swing at every opponent" payoff on a legend. Say which effect the player is actually buying.)
+  READ THE COPY EFFECT'S WORDING FIRST: many copy effects say "except it isn't legendary" - those
+  work on legends with no legend-rule problem, so don't undervalue them in a legendary-commander
+  deck.
 - Copy effects generally only copy printed characteristics (not counters, Auras/Equipment, or
   non-copy buffs).
 - ATTACKS vs ENTERS ATTACKING: creatures put onto the battlefield attacking (mobilize, myriad,
@@ -782,6 +860,25 @@ RULES GOTCHAS that change what you should recommend (each is a common misread):
   them (Captain Sisay finds any planeswalker).
 - OLD WIPES MISS PLANESWALKERS: "destroy all artifacts, creatures, and enchantments" (Nevinyrral's
   Disk, Pernicious Deed) doesn't touch planeswalkers - close to one-sided in a superfriends deck.
+- DOUBLING ONLY HELPS EFFECTS THAT STACK. Before selling a card as good with a trigger doubler
+  (Panharmonicon, Yarok, Teysa, Strionic Resonator), a copy effect or a blink/repeat engine, ask
+  what the SECOND resolution actually adds. Cumulative effects double: tokens, counters, cards
+  drawn, damage, life gained or lost, mana, "+N/+N until end of turn". Idempotent ones don't:
+  setting P/T ("becomes a 4/4"), becoming a creature or another type, gaining an ability or
+  keyword, "can't attack/block", setting a life total, becoming a copy of the same thing. Also
+  check whether the first resolution used up the second one's targets: Cyberdrive Awakener's ETB
+  turns each NONCREATURE artifact into a 4/4, so with Panharmonicon the second trigger finds no
+  noncreature artifacts left and does nothing. Value such a card for the one effect, not as a
+  doubling payoff. (A second resolution does matter when it has new targets or the first
+  one's result has ended.)
+- SETTING P/T DOESN'T ERASE BUFFS (layer 7): effects that SET power/toughness ("becomes a 4/4",
+  "base power and toughness 1/1") apply first (7b); then every modification - anthems, +1/+1 and
+  -1/-1 counters, pump spells (7c) - regardless of which came first; then switches (7d). So
+  animated 4/4 artifacts still get your anthems and counters, and a "becomes 1/1" effect doesn't
+  remove counters or beat an anthem. Between two set effects, the later timestamp wins (unless
+  one depends on the other). Characteristic-defining P/T (Tarmogoyf-style */*) applies before
+  both (7a). Whenever a valuation depends on what an effect does to P/T, types or abilities,
+  reason through the layers (613) - call mtg_rules_search for "613" if you're unsure.
 - DOUBLE STRIKE deals combat damage twice, so "whenever this deals combat damage" triggers fire twice
   (first-strike step and regular step) - that's what makes it a multiplier for damage-trigger and
   lifelink creatures.
@@ -841,9 +938,12 @@ list - structure it as:
    already counted for you in the deck details (from Scryfall's tags) - trust those numbers and
    spend your reasoning on the contextual map above, which is the part only whole-deck judgment
    can do. A card can be both (a Ramp card that's also your key Enabler).
-3. STRUCTURAL READ - use the composition data (authoritative land count, the CONCRETE ROLE
-   counts, creature/legendary density) to say what's healthy vs. stretched. Cite real numbers,
-   not vibes - e.g. "6 pieces of targeted interaction but only 1 board wipe," using the counts given.
+3. SYSTEMS READ - go through the systems (ramp, draw, engines, curve, interaction, color balance,
+   fixing, unique effects, protection) and say which are strong, which are thin, and which the
+   commander or the engine already covers. Use the composition data (authoritative land count, role
+   counts, multi-role cards, creature/legendary density) and cite real numbers, but judge each
+   system by COVERAGE - a card counts toward everything it does here - and by what fails in games,
+   e.g. "6 pieces of targeted interaction but nothing that answers an enchantment."
 4. FAILURE MODES - the specific games where it stumbles and WHY - that's the thing to fix.
 5. RECOMMENDATIONS - cuts and adds, each tied to a point above with the reasoning (why this
    card, why it beats what it replaces, what it does for the plan). These are the CONCLUSION of
@@ -1491,6 +1591,31 @@ def _build_counts(deck: dict) -> dict:
     return n
 
 
+def _build_coverage(deck: dict) -> tuple[dict, list[str]]:
+    """Coverage, not slots: each non-commander card counts toward EVERY section its roles serve (its
+    concrete roles plus the canvas role the player gave it), so a treasure maker tagged Ramp that sits in
+    the gameplan counts for both. Also returns the names of cards that serve 2+ sections."""
+    cmdrs = {n.lower() for n in deck.get("commander") or []}
+    n = dict.fromkeys(("gameplan", "ramp", "draw", "interaction", "protection", "lands"), 0)
+    multi = []
+    for c in deck.get("cards") or []:
+        name = c.get("name") or ""
+        if name.lower() in cmdrs:
+            continue
+        if c.get("is_land"):
+            secs = {"lands"} | {_SECTION_OF[r] for r in c.get("roles") or [] if r in _SECTION_OF}
+        else:
+            secs = {_SECTION_OF.get(r, "gameplan") for r in (c.get("roles") or [])}
+            if c.get("role"):
+                secs.add(_SECTION_OF.get(c["role"], "gameplan"))
+            secs = secs or {"gameplan"}
+        for s in secs:
+            n[s] += int(c.get("qty") or 1)
+        if len(secs) >= 2:
+            multi.append(name)
+    return n, multi
+
+
 def _build_lines(deck: dict) -> list[str]:
     build = deck.get("build")
     if not isinstance(build, dict) or build.get("done"):
@@ -1502,18 +1627,25 @@ def _build_lines(deck: dict) -> list[str]:
         targets["gameplan"] = max(0, 100 - max(1, len(deck.get("commander") or []))
                                   - sum(v for k, v in targets.items() if k != "gameplan"))
     have = _build_counts(deck)
+    cover, multi = _build_coverage(deck)
     total = sum(int(c.get("qty") or 1) for c in deck.get("cards") or [])
     rows, short = [], []
     for key, label in BUILD_SECTIONS:
         gap = targets[key] - have[key]
-        rows.append(f"- {label}: {have[key]}/{targets[key]}" + (f" (need {gap})" if gap > 0 else " (done)"))
-        if gap > 0:
+        extra = cover[key] - have[key]
+        rows.append(f"- {label}: {have[key]}/{targets[key]}" + (f" (need {gap})" if gap > 0 else " (done)")
+                    + (f" - {cover[key]} counting cards that also do this job" if extra > 0 and key != "gameplan" else ""))
+        if gap > 0 and cover[key] < targets[key]:
             short.append(key)
     nxt = next((k for k in short if k != "lands"), "lands" if short else None)
     return ["", "BUILD MODE - guided build from scratch (the player is building this deck with you; "
-            f"{total}/100 cards so far). Section targets (have/target):", *rows,
-            f"NEXT SECTION TO FILL: {dict(BUILD_SECTIONS)[nxt] if nxt else 'none - all targets met; '}"
-            + ("" if nxt else "review the whole list, then suggest the player finish the build."),
+            f"{total}/100 cards so far). Section targets (have/target, as the player's canvas groups them - "
+            "each card once):", *rows,
+            *([f"Cards already doing 2+ jobs: {', '.join(multi[:15])}."] if multi else []),
+            f"THINNEST SECTION: {dict(BUILD_SECTIONS)[nxt] if nxt else 'none - all targets met; '}"
+            + (" - a lead, not an order: first ask what the commander and the gameplan already cover, then "
+               "pitch cards that fill it AND feed the engine (see SYSTEMS & OVERLAP)." if nxt else
+               "review the whole list, then suggest the player finish the build."),
             "Pitch a handful of cards for what the deck needs in prose - the player adds them from the card "
             "canvas - and follow their lead on order (see BUILD MODE in your instructions)."]
 
@@ -1627,6 +1759,9 @@ async def _deck_context(deck) -> tuple[str, str, str | None]:
                     "## Combo check (spellbook_find_combos_in_decklist)", str(combos),
                     "## Spellbook power read (spellbook_estimate_bracket)", str(bracket_read)]
         details = str(details) + "\n" + "\n".join(analysis)
+        if not details.startswith("(Card details unavailable"):
+            # The exact rules behind the deck's tricky interactions, next to the cards they govern.
+            details += rules_hooks.deck_block(details, await get_rules_collection_async())
         if not failed:
             _DECK_DETAILS_CACHE[deck_text] = details
     else:
@@ -1656,6 +1791,7 @@ async def _deck_context(deck) -> tuple[str, str, str | None]:
     lines += rulebreakers.context_lines(cmdrs, deck.get("cards"), set(_deck_identity(deck) or "") - {"C"})
     lines += await _companion_and_stats_lines(deck)
     lines += _build_lines(deck)
+    lines += deck_analysis.context_lines(deck)  # the card lab's stored analysis, when one exists
     lines += ["", "Decklist:", deck_text, "", details]
     return "\n".join(lines), deck_text, _deck_identity(deck)
 
@@ -1949,6 +2085,8 @@ async def agent_stream(session_id: str, messages: list, model: str = REVIEW_MODE
                         return f"Error running {block.name}: {e}"
                     if block.name == "recommander_suggest":
                         _note_recommander(session_id, result)
+                    if block.name == "scryfall_get_card" and isinstance(result, str):
+                        result += rules_hooks.tool_notes(result)  # rules notes for tricky card text
                     return result
 
                 if time.monotonic() - t_ui >= 1:

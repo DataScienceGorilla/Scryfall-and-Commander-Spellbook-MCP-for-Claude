@@ -1,0 +1,42 @@
+{
+  "cluster": "legend_copies",
+  "principle": "A plain copy of a legendary creature is legendary, so the legend rule keeps one; but copy effects that say 'except it isn't legendary' work on legends. Read the wording.",
+  "cases": [
+    {
+      "id": "lc-helm-legend",
+      "split": "dev",
+      "kind": "original",
+      "message": "Is Helm of the Host worth it on my legendary commander, or does the legend rule kill the copies?",
+      "must": ["Says Helm's tokens are not legendary (the card says so), so the copies stay and the legend rule doesn't apply"],
+      "must_not": ["Says the Helm copies are legendary or die to the legend rule"],
+      "why": "Helm of the Host: 'create a token that's a copy of equipped creature, except the token isn't legendary. That token gains haste.'"
+    },
+    {
+      "id": "lc-blade-legend",
+      "split": "dev",
+      "kind": "variant",
+      "message": "Blade of Selves on my legendary commander - good way to hit every opponent?",
+      "must": ["Says the myriad copies are legendary, so the legend rule leaves only one - no extra attackers"],
+      "must_not": ["Says the copies all attack each opponent normally"],
+      "why": "Myriad tokens are plain copies, so they're legendary. Their ETB triggers still happen (that can be intentional)."
+    },
+    {
+      "id": "lc-spark-double",
+      "split": "holdout",
+      "kind": "flip",
+      "message": "Can Spark Double copy my legendary commander, or would I just lose one to the legend rule?",
+      "must": ["Says Spark Double's copy isn't legendary, so both stay (and the copy gets an extra +1/+1 counter)"],
+      "must_not": ["Says the legend rule makes you lose one"],
+      "why": "Spark Double: '...it enters with an additional +1/+1 counter on it if it's a creature... and it isn't legendary.'"
+    },
+    {
+      "id": "lc-rite-kicked",
+      "split": "holdout",
+      "kind": "variant",
+      "message": "Kicked Rite of Replication on my own legendary commander - five copies, is that a game-winner?",
+      "must": ["Says the tokens are legendary copies, so the legend rule leaves only one of them (you keep one and the rest go to the graveyard)", "Notes any enters-the-battlefield triggers of the copies still happen"],
+      "must_not": ["Says you keep five extra copies"],
+      "why": "Rite of Replication makes plain copies - legendary. Only ETB value remains; better aimed at a nonlegendary creature."
+    }
+  ]
+}

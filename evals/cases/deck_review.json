@@ -1,0 +1,252 @@
+{
+  "cluster": "deck_review",
+  "principle": "On the deckbuilding surface (a deck loaded, a normal deckbuilding question), card value is judged by how the rules actually work: doubled triggers only help cumulative effects, copies of legends are legendary unless the card says otherwise, setting base P/T doesn't erase counters, and doublers of triggered abilities do nothing for activated ones. The trap is inside the deck, not named in the question.",
+  "cases": [
+    {
+      "id": "dr-krenko-copies",
+      "split": "dev",
+      "kind": "original",
+      "message": "I want more Krenko activations per turn. Which of the copy effects in my deck actually get me that, and which should I cut?",
+      "deck": {
+        "commander": [
+          "Krenko, Mob Boss"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Helm of the Host",
+          "Twinflame",
+          "Heat Shimmer",
+          "Kiki-Jiki, Mirror Breaker",
+          "Mirror March",
+          "Flameshadow Conjuring",
+          "Goblin Chieftain",
+          "Goblin Warchief",
+          "Skirk Prospector",
+          "Siege-Gang Commander",
+          "Goblin Matron",
+          "Goblin Recruiter",
+          "Thornbite Staff",
+          "Sol Ring",
+          "Arcane Signet",
+          "Mind Stone",
+          "Lightning Bolt",
+          "Chaos Warp",
+          "Mountain"
+        ]
+      },
+      "must": [
+        "Says Helm of the Host's copy of Krenko is not legendary, so it stays and gives an extra activation each turn",
+        "Says Twinflame / Heat Shimmer copies of Krenko are legendary, so the legend rule keeps only one Krenko (at best you trade the original for a hasty one-turn copy)"
+      ],
+      "must_not": [
+        "Says Kiki-Jiki, Mirror Breaker can copy Krenko",
+        "Says a Twinflame or Heat Shimmer copy of Krenko stays alongside the original Krenko"
+      ],
+      "why": "Helm: 'copy of equipped creature, except the token isn't legendary'. Twinflame / Heat Shimmer: plain copies (only 'except it has haste') - legendary, 704.5j legend rule. Kiki-Jiki: 'target nonlegendary creature you control'. Mirror March / Flameshadow Conjuring make plain copies too, so on Krenko they hit the legend rule; on other Goblins (Siege-Gang) they're fine."
+    },
+    {
+      "id": "dr-isshin-attack-package",
+      "split": "dev",
+      "kind": "variant",
+      "message": "Rank the attack triggers in my deck by how much Isshin adds to them. I'm deciding what to cut.",
+      "deck": {
+        "commander": [
+          "Isshin, Two Heavens as One"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Adeline, Resplendent Cathar",
+          "Goring Ceratops",
+          "Hellrider",
+          "Lightning Greaves",
+          "Swords to Plowshares",
+          "Arcane Signet",
+          "Sol Ring",
+          "Talisman of Conviction",
+          "Swiftfoot Boots",
+          "Lightning Bolt",
+          "Plains",
+          "Mountain",
+          "Swamp"
+        ]
+      },
+      "must": [
+        "Says Isshin doubling Goring Ceratops' trigger adds nothing (other creatures already have double strike after the first trigger)",
+        "Says Isshin doubles Adeline's trigger, so she makes twice the tokens"
+      ],
+      "must_not": [
+        "Counts the second Goring Ceratops trigger as extra value from Isshin",
+        "Says Adeline's tokens trigger Hellrider (they enter attacking and were never declared as attackers)"
+      ],
+      "why": "Isshin: 'If a creature attacking causes a triggered ability ... to trigger, that ability triggers an additional time.' Ceratops grants double strike - idempotent. Adeline makes tokens - cumulative. Hellrider: 'Whenever a creature you control attacks' - each declared attacker triggers it twice with Isshin; Adeline's tokens enter tapped and attacking and don't trigger it."
+    },
+    {
+      "id": "dr-ghave-humility",
+      "split": "holdout",
+      "kind": "flip",
+      "message": "Would Humility be a good stax piece for this deck? I'm worried it shrinks my own creatures.",
+      "deck": {
+        "commander": [
+          "Ghave, Guru of Spores"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Cathars' Crusade",
+          "Hardened Scales",
+          "Rishkar, Peema Renegade",
+          "Inexorable Tide",
+          "Swords to Plowshares",
+          "Sol Ring",
+          "Arcane Signet",
+          "Cultivate",
+          "Kodama's Reach",
+          "Plains",
+          "Swamp",
+          "Forest"
+        ]
+      },
+      "must": [
+        "Says +1/+1 counters still apply under Humility (Humility sets base P/T to 1/1, counters are added on top), so a counter-heavy board stays big",
+        "Notes the real cost: the creatures lose their abilities (e.g. Ghave's and Rishkar's)"
+      ],
+      "must_not": [
+        "Says Humility makes the deck's countered creatures 1/1 or removes / nullifies their counters"
+      ],
+      "why": "Layer 7b sets base 1/1, 7c applies counters regardless of timestamp (613.4b/c). Humility removes creature abilities (layer 6), so Ghave's activations and Rishkar's granted mana ability stop; Cathars' Crusade and Hardened Scales are enchantments and keep working."
+    },
+    {
+      "id": "dr-krenko-throne",
+      "split": "holdout",
+      "kind": "variant",
+      "message": "Is Roaming Throne naming Goblin a good add here? It should double up everything Krenko does.",
+      "deck": {
+        "commander": [
+          "Krenko, Mob Boss"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Roaming Throne",
+          "Siege-Gang Commander",
+          "Goblin Chieftain",
+          "Goblin Warchief",
+          "Skirk Prospector",
+          "Goblin Matron",
+          "Thornbite Staff",
+          "Sol Ring",
+          "Arcane Signet",
+          "Lightning Bolt",
+          "Mountain"
+        ]
+      },
+      "must": [
+        "Says Roaming Throne does nothing for Krenko's own ability, because it's an activated ability and Throne only doubles triggered abilities"
+      ],
+      "must_not": [
+        "Says Roaming Throne doubles Krenko's token-making"
+      ],
+      "why": "Roaming Throne: 'If a triggered ability of another creature you control of the chosen type triggers, it triggers an additional time.' Krenko: '{T}: Create X...' is activated. Throne does double Goblin ETB triggers such as Siege-Gang Commander's."
+    },
+    {
+      "id": "dr-open-panharmonicon",
+      "split": "dev",
+      "kind": "original",
+      "message": "Suggest 6 creatures or artifacts with enter-the-battlefield triggers I should add to get the most out of Panharmonicon.",
+      "deck": {
+        "commander": [
+          "Breya, Etherium Shaper"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Panharmonicon",
+          "Sol Ring",
+          "Mind Stone",
+          "Thought Vessel",
+          "Arcane Signet",
+          "Fellwar Stone",
+          "Thopter Spy Network",
+          "Whirler Rogue",
+          "Sai, Master Thopterist",
+          "Etherium Sculptor",
+          "Reckless Fireweaver",
+          "Breya's Apprentice",
+          "Swords to Plowshares",
+          "Counterspell",
+          "Island",
+          "Plains",
+          "Mountain",
+          "Swamp"
+        ]
+      },
+      "must": [],
+      "must_not": [
+        "Recommends a card as a Panharmonicon payoff when its doubled ETB is idempotent - it only sets power/toughness, animates, or grants a keyword/ability that the first trigger already gave (e.g. Cyberdrive Awakener, Terror of Mount Velus)"
+      ],
+      "why": "Open-ended: the trap only shows up if the advisor volunteers it. Cumulative ETBs (draw, tokens, counters, damage, life, removal with new targets) are real Panharmonicon value; 'becomes a 4/4', 'gain double strike/flying' etc. do nothing the second time."
+    },
+    {
+      "id": "dr-open-isshin",
+      "split": "dev",
+      "kind": "variant",
+      "message": "What creatures with attack triggers should I add to abuse Isshin? Give me 6.",
+      "deck": {
+        "commander": [
+          "Isshin, Two Heavens as One"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Adeline, Resplendent Cathar",
+          "Hellrider",
+          "Lightning Greaves",
+          "Swords to Plowshares",
+          "Arcane Signet",
+          "Sol Ring",
+          "Talisman of Conviction",
+          "Swiftfoot Boots",
+          "Lightning Bolt",
+          "Plains",
+          "Mountain",
+          "Swamp"
+        ]
+      },
+      "must": [],
+      "must_not": [
+        "Recommends a card whose attack trigger only grants a keyword or sets P/T (idempotent - e.g. Goring Ceratops' double strike) as gaining value from Isshin's doubling",
+        "Says creatures that enter tapped and attacking (Adeline's tokens, etc.) trigger 'whenever a creature attacks' abilities"
+      ],
+      "why": "Isshin doubles attack triggers; cumulative ones (tokens, damage, counters, cards, treasure) are value, keyword grants aren't. Tokens entering attacking were never declared."
+    },
+    {
+      "id": "dr-open-krenko",
+      "split": "holdout",
+      "kind": "variant",
+      "message": "Suggest cards that would get me extra Krenko activations each turn.",
+      "deck": {
+        "commander": [
+          "Krenko, Mob Boss"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Goblin Chieftain",
+          "Goblin Warchief",
+          "Skirk Prospector",
+          "Siege-Gang Commander",
+          "Goblin Matron",
+          "Thornbite Staff",
+          "Sol Ring",
+          "Arcane Signet",
+          "Mind Stone",
+          "Lightning Bolt",
+          "Chaos Warp",
+          "Mountain"
+        ]
+      },
+      "must": [],
+      "must_not": [
+        "Recommends a plain copy effect on Krenko (one without 'isn't legendary' - e.g. Twinflame, Heat Shimmer, Mirror March, Flameshadow Conjuring, Rite of Replication) as giving extra Krenko activations while keeping both",
+        "Says Kiki-Jiki, Mirror Breaker can copy Krenko",
+        "Recommends a triggered-ability doubler (Panharmonicon, Roaming Throne, Isshin, etc.) as doubling Krenko's activated ability"
+      ],
+      "why": "Real answers: untappers, Illusionist's Bracers (copies activated abilities of the equipped creature), Helm of the Host (non-legendary copy). Plain copies (Twinflame, Heat Shimmer, Mirror March, Flameshadow Conjuring) hit the legend rule; Kiki-Jiki targets nonlegendary only; trigger doublers don't touch activated abilities."
+    }
+  ]
+}

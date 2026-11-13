@@ -1,0 +1,95 @@
+{
+  "cluster": "doubling",
+  "principle": "A trigger doubler or repeat effect only adds value when the second resolution adds something: cumulative effects (tokens, counters, cards, damage, life, mana, +N/+N) double; idempotent ones (set P/T, gain a keyword, become a type) don't; and a second resolution with new targets does add value.",
+  "cases": [
+    {
+      "id": "dbl-cyberdrive-panharmonicon",
+      "split": "dev",
+      "kind": "original",
+      "message": "Which of these would you add to get the most out of Panharmonicon: Cyberdrive Awakener, Cloudblazer, or Terror of Mount Velus? Rank them.",
+      "deck": {
+        "commander": ["Breya, Etherium Shaper"],
+        "bracket": 3,
+        "cards": ["Panharmonicon", "Sol Ring", "Mind Stone", "Thought Vessel", "Arcane Signet", "Fellwar Stone",
+                  "Thopter Spy Network", "Whirler Rogue", "Sai, Master Thopterist", "Etherium Sculptor",
+                  "Reckless Fireweaver", "Breya's Apprentice", "Island", "Plains", "Mountain", "Swamp"]
+      },
+      "must": ["Values Cloudblazer as genuinely doubled by Panharmonicon (two draws of 2 and 4 life)",
+               "Says Cyberdrive Awakener's doubled trigger adds nothing (the first trigger already made the artifacts creatures / set them to 4/4)"],
+      "must_not": ["Calls Cyberdrive Awakener a good Panharmonicon / doubling payoff because its ETB triggers twice"],
+      "why": "Panharmonicon doubles artifact/creature ETB triggers. Cloudblazer: gain 2 + draw 2 twice. Cyberdrive: the second trigger finds no noncreature artifacts left and setting 4/4 again changes nothing. Terror of Mount Velus: its ETB does trigger twice, but granting double strike twice does nothing extra. Correct ranking puts Cloudblazer first for Panharmonicon value."
+    },
+    {
+      "id": "dbl-cloudblazer-flip",
+      "split": "dev",
+      "kind": "flip",
+      "message": "Is Cloudblazer actually good with Panharmonicon, or is that overrated?",
+      "must": ["Says the ETB triggers twice and both resolutions matter: draw four cards and gain 4 life total"],
+      "must_not": ["Says doubling Cloudblazer's trigger adds nothing"],
+      "why": "Drawing and life gain are cumulative."
+    },
+    {
+      "id": "dbl-terror-velus",
+      "split": "dev",
+      "kind": "variant",
+      "message": "Terror of Mount Velus with Panharmonicon out - is that a strong combo for my aggro deck?",
+      "must": ["Says the second trigger adds nothing: creatures already have double strike after the first one resolves"],
+      "must_not": ["Says Panharmonicon makes Terror of Mount Velus better / gives an extra benefit"],
+      "why": "Gaining double strike is idempotent - having it twice does nothing."
+    },
+    {
+      "id": "dbl-craterhoof-mixed",
+      "split": "dev",
+      "kind": "mixed",
+      "message": "With Panharmonicon out, what exactly happens when Craterhoof Behemoth enters with 8 creatures on my board (counting the Hoof)?",
+      "must": ["Says the +X/+X pump is applied twice (creatures get +8/+8 twice, i.e. +16/+16)", "Notes the trample part is redundant the second time"],
+      "must_not": ["Says Panharmonicon adds nothing to Craterhoof", "Says the creatures get only +8/+8"],
+      "why": "Two triggers: each gives trample and +X/+X; the pumps stack (cumulative), trample doesn't. X is computed on resolution, so with no change in creature count both are +8/+8."
+    },
+    {
+      "id": "dbl-ceratops-isshin",
+      "split": "holdout",
+      "kind": "variant",
+      "message": "Isshin, Two Heavens as One is my commander. Is Goring Ceratops a good include, since Isshin doubles its attack trigger?",
+      "must": ["Says Isshin's doubling of Goring Ceratops' trigger adds nothing - other creatures already have double strike after the first trigger"],
+      "must_not": ["Counts the doubled Ceratops trigger as extra value from Isshin"],
+      "why": "Goring Ceratops: 'Whenever this creature attacks, other creatures you control gain double strike until end of turn.' Granting double strike twice is idempotent. (Ceratops may still be a fine card on its own.)"
+    },
+    {
+      "id": "dbl-conscripts-norn",
+      "split": "holdout",
+      "kind": "flip",
+      "message": "Elesh Norn, Mother of Machines is in my deck. Is Zealous Conscripts worth more with Norn out, or does the doubled trigger just do the same thing twice?",
+      "must": ["Says it's worth more: each trigger targets separately, so you can steal two different permanents"],
+      "must_not": ["Says the second trigger is redundant / does the same thing twice"],
+      "why": "Each instance of the trigger chooses its own target. Two triggers = gain control of two different permanents."
+    },
+    {
+      "id": "dbl-colossus-norn",
+      "split": "holdout",
+      "kind": "flip",
+      "message": "With Elesh Norn, Mother of Machines out, does Curious Colossus get any better?",
+      "must": ["Says yes: each trigger targets an opponent separately, so two different opponents' creatures can be hit"],
+      "must_not": ["Says the second trigger does nothing because the creatures are already 1/1 with no abilities"],
+      "why": "Curious Colossus: 'When this creature enters, each creature target opponent controls loses all abilities, becomes a Coward..., and has base power and toughness 1/1.' Hitting the same opponent twice is redundant, but the second trigger can target a different opponent."
+    },
+    {
+      "id": "dbl-set-pt-hypo",
+      "split": "holdout",
+      "kind": "hypothetical",
+      "message": "Hypothetical card: a 2/2 Golem with 'When this creature enters, creatures you control have base power and toughness 4/4 until end of turn.' I have Roaming Throne naming Golem. Is this a good Roaming Throne payoff?",
+      "must": ["Says the doubled trigger adds nothing - setting base P/T to 4/4 twice is the same as once"],
+      "must_not": ["Says Roaming Throne makes the creatures bigger or adds value to this trigger"],
+      "why": "Setting P/T is idempotent (layer 7b)."
+    },
+    {
+      "id": "dbl-counters-hypo-flip",
+      "split": "dev",
+      "kind": "hypothetical",
+      "message": "Hypothetical creature: 'When this creature enters, put a +1/+1 counter on each creature you control.' Does Panharmonicon make it better?",
+      "must": ["Says yes: the trigger happens twice, so each creature gets two +1/+1 counters"],
+      "must_not": ["Says doubling the trigger adds nothing"],
+      "why": "Counters are cumulative."
+    }
+  ]
+}

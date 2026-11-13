@@ -19,7 +19,8 @@ from pathlib import Path
 _DIR = Path(__file__).parent / "prompts" / "v2"
 
 # v1 sections each layer reuses, by heading prefix, in the order they appear in v2
-KNOWLEDGE = ["# CARD EVALUATION", "# RECOMMENDATION QUALITY", "# BRACKET DISCIPLINE", "# DEEP CUTS",
+KNOWLEDGE = ["# SYSTEMS & OVERLAP", "# CARD EVALUATION", "# RECOMMENDATION QUALITY", "# JUSTIFYING RECOMMENDATIONS",
+             "# BRACKET DISCIPLINE", "# DEEP CUTS",
              "# RULES INTERACTIONS", "# RULEBREAKER COMMANDERS", "# COMPANIONS", "# FULL DECK REVIEW OUTPUT"]
 SITUATION = ["# LIVE DECK + SESSION MEMORY"]
 MECHANICS = ["# CARD CANVAS", "# COLOR IDENTITY", "# PROPOSING CHANGES", "# USING YOUR TOOLS",
@@ -82,9 +83,10 @@ _STAGE_HINT = {
                  "each plays like - rather than a list of popular picks.",
     "early": "Help the deck find its identity: how it wins, the engine, the first package. Directions "
              "and a few anchor cards, not lists of staples.",
-    "filling": "Point at the gap that would hurt most in real games (template shortfalls, curve holes) and "
-               "offer a few cards that fit what's already there.",
-    "final": "Close the biggest remaining gap; mind the curve.",
+    "filling": "Find the system that would fail most in real games - a template shortfall or curve hole is "
+               "a lead, so check whether overlap already covers it - and offer a few cards that fill it "
+               "while feeding what's already there.",
+    "final": "Close the system gap that would hurt most in games; mind the curve.",
     "tuning": "They're tuning a full deck: favor swaps (a cut paired with each add) and explain the tradeoff.",
     "cutting": "Help them cut: crowded curve slots first, then interaction, then the secondary utility; "
                "never lands. Ask which cards are pets before cutting them.",

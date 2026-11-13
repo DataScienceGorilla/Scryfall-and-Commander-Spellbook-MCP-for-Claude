@@ -1263,6 +1263,10 @@ async def scryfall_get_decklist_details(decklist_text: str = None, decklist_url:
                 f"The other ~{n_ctx} nonland cards carry CONTEXTUAL roles you must assign yourself from "
                 "the deck's gameplan (Enabler / Payoff / Force Multiplier / Engine Piece / Threats / "
                 "Alternate Wincon / Misc Value) - a card can hold a concrete role AND a contextual one.")
+            multi = sorted((nm, rs) for nm, rs in rc["per_card"].items() if len(rs) >= 2)
+            if multi:
+                composition += ("\nMULTI-ROLE CARDS (tagged for 2+ jobs - the overlap the deck is built on): "
+                                + "; ".join(f"{nm} ({' + '.join(rs)})" for nm, rs in multi[:25]) + ".")
     except Exception:
         pass
 

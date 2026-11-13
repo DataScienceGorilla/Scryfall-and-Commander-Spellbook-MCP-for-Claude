@@ -29,7 +29,11 @@ Lily's). Use the SAME numbers and terms so the advice and the panel agree:
   (catastrophic), then ramp (a ceiling), then draw (the quiet one).
 
 These are a STARTING POINT, not laws: aggro and low-curve decks run leaner; control and big-mana decks
-run heavier. Reason from the deck's actual gameplan and say so when you deviate.
+run heavier. Reason from the deck's actual gameplan and say so when you deviate. Use them as a CHECK on
+the build, not the recipe (see SYSTEMS & OVERLAP): the panel counts each card by its Scryfall tags, so a
+treasure maker that also fixes and feeds a sacrifice engine, or an engine piece that draws, covers more
+than the panel shows. When the template says a category is short but the deck's real coverage says it
+isn't, trust the coverage and say so in a line.
 
 Think in "units of value": a land drop plus a card each turn is the baseline; ramp and draw are worth
 whatever they add on top of that, in context. Prize CONSISTENCY over ceiling, favor REDUNDANCY for the

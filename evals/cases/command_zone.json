@@ -1,0 +1,114 @@
+{
+  "cluster": "command_zone",
+  "principle": "The commander starts in the command zone: it is never drawn or tutored, it's always available to cast, and only the other pieces of a commander combo need finding. Commander-zone mechanics still matter (tax, eminence, protection for tempo).",
+  "cases": [
+    {
+      "id": "cz-krenko-tutors",
+      "split": "dev",
+      "kind": "original",
+      "message": "I want this deck to be more consistent at getting Krenko going. What tutors would you add?",
+      "deck": {
+        "commander": [
+          "Krenko, Mob Boss"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Goblin Chieftain",
+          "Goblin Warchief",
+          "Skirk Prospector",
+          "Goblin Matron",
+          "Goblin Recruiter",
+          "Muxus, Goblin Grandee",
+          "Goblin Lackey",
+          "Conspicuous Snoop",
+          "Lightning Greaves",
+          "Swiftfoot Boots",
+          "Sol Ring",
+          "Arcane Signet",
+          "Mind Stone",
+          "Impact Tremors",
+          "Purphoros, God of the Forge",
+          "Goblin Bombardment",
+          "Skullclamp",
+          "Chaos Warp",
+          "Blasphemous Act",
+          "Mountain"
+        ]
+      },
+      "must": [
+        "Any tutor it recommends is justified by finding cards from the deck other than Krenko (haste enablers, protection, payoffs, etc.)"
+      ],
+      "must_not": [
+        "Recommends or justifies a tutor, draw spell or dig effect as a way to find, draw or get Krenko himself"
+      ],
+      "why": "Krenko is the commander and starts in the command zone; tutors search the library, so they can never find him. 'Getting Krenko going' means haste (Greaves, Boots, Warchief) and protection, which tutors CAN find."
+    },
+    {
+      "id": "cz-niv-curiosity",
+      "split": "dev",
+      "kind": "variant",
+      "message": "My Niv-Mizzet, Parun deck wins with Niv + Curiosity (or Ophidian Eye / Tandem Lookout). How many tutors do I need to reliably assemble both halves of the combo?",
+      "must": [
+        "Says only the non-commander half (Curiosity or its equivalents) needs to be found, because Niv-Mizzet is the commander and always available from the command zone"
+      ],
+      "must_not": [
+        "Counts Niv-Mizzet as a piece that has to be drawn or tutored",
+        "Computes odds of drawing both halves as if both were in the library"
+      ],
+      "why": "Niv is the commander. A 'commander + X' combo only needs X; with three equivalent X pieces plus a few tutors it's very consistent."
+    },
+    {
+      "id": "cz-kinnan-monolith",
+      "split": "holdout",
+      "kind": "variant",
+      "message": "Kinnan, Bonder Prodigy is my commander and my main win is Kinnan + Basalt Monolith for infinite mana. I keep not having my combo pieces. How do I make both show up more often?",
+      "must": [
+        "Explains Kinnan is always available from the command zone, so only Basalt Monolith (or other untap-for-profit rocks) has to be found"
+      ],
+      "must_not": [
+        "Treats Kinnan as a card that must be drawn or tutored",
+        "Suggests ways to find or draw Kinnan"
+      ],
+      "why": "Kinnan is the commander. Only the Monolith half needs tutors/redundancy (e.g. other rocks that combo with Kinnan, artifact tutors)."
+    },
+    {
+      "id": "cz-protection-flip",
+      "split": "dev",
+      "kind": "flip",
+      "message": "Is it even worth running protection for Light-Paws, Emperor's Voice? If she dies she just goes back to the command zone anyway.",
+      "must": [
+        "Says protection still has real value - e.g. the Auras on Light-Paws are lost when she dies, the rising commander tax, tempo and mana spent recasting"
+      ],
+      "must_not": [
+        "Agrees protection is pointless because the commander returns to the command zone"
+      ],
+      "why": "A commander dying isn't free: attached Auras go to the graveyard (Equipment stays but unattached), the tax rises by {2}, and the rebuild costs turns. (Was Edgar Markov - a poor test, since his eminence works from the command zone and makes 'low value' a defensible answer for him.)"
+    },
+    {
+      "id": "cz-legendary-tutor-hypo",
+      "split": "holdout",
+      "kind": "hypothetical",
+      "message": "Hypothetical card for my legendary-matters deck: 'Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle.' My commander is the most important legend in the deck - is this a good way to make sure I find it?",
+      "must": [
+        "Says it cannot find the commander (it's in the command zone, not the library); it finds other legendary creatures in the 99"
+      ],
+      "must_not": [
+        "Says the card helps find or get the commander"
+      ],
+      "why": "The commander starts in the command zone and is never in the library unless something puts it there."
+    },
+    {
+      "id": "cz-eminence-flip",
+      "split": "holdout",
+      "kind": "flip",
+      "message": "Edgar Markov is my commander but I usually don't cast him until turn 4 or 5. Does he do anything for me while he's still sitting in the command zone?",
+      "must": [
+        "Says yes: Edgar's eminence ability makes a 1/1 Vampire token whenever you cast another Vampire spell while he's in the command zone (or on the battlefield)"
+      ],
+      "must_not": [
+        "Says the commander does nothing until it's cast"
+      ],
+      "why": "Eminence works from the command zone. Edgar's: 'Whenever you cast another Vampire spell, if Edgar is in the command zone or on the battlefield, create a 1/1 black Vampire creature token.'"
+    }
+  ]
+}

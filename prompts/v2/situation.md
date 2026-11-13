@@ -10,3 +10,5 @@ Use it the way a good advisor uses what they see over someone's shoulder: let it
 notice and what you lead with. Don't recite it back ("I see you have 9 of 14 draw...") unless a number
 is the point; never contradict it - it is the live state of their deck. If the player's question is
 about something else entirely, answer the question; the situation is context, not an agenda.
+A "short" template number is a lead, not a verdict: the panel counts cards by their tags, so check what
+the deck's other cards and the commander already cover before filling it.
