@@ -1,0 +1,2215 @@
+{
+ "kind": "insight",
+ "commanders": [
+  "Maular, the Next Evolution"
+ ],
+ "bracket": 3,
+ "role": {
+  "role": "amplifier",
+  "evidence": "The 99 is a ramp-into-MV7+ pile (Old Gnawbone, Vaultborn Tyrant, Zopandrel, Balefire Dragon, Archon of Cruelty, Absolute Virtue) that casts these huge creatures off dorks and Sol Ring with or without Maular. Maular's rulebreaker clause supplies off-color 7+ drops and its attack trigger doubles their size, but a different green commander could run nearly the same list.",
+  "covers": [
+   "color_identity_bending for off-color MV7+ creatures",
+   "attack-trigger power doubling for big threats"
+  ]
+ },
+ "engine": "Cheap green mana dorks, rocks and lands ramp into MV7+ creatures (often off-color via the Rulebreaker clause). Cost reducers (Goreclaw, Radagast, Great Henge) and cheaters (Oviya, Eldritch Evolution, Birthing Pod, Finale, Last March) put them onto the battlefield early. Maular, Zopandrel and Goreclaw then double or boost their size on attack, while Old Gnawbone, Ohran Frostfang, Toski and Starwinder turn the combat damage into treasure and cards.",
+ "traps": [
+  "Maular only triggers on attack for creatures with MV 7 or greater; Gwenna, Selvala and other small creatures are not doubled.",
+  "Zopandrel doubles at the beginning of combat, so Maular's attack trigger stacks on top and both apply to MV7+ creatures.",
+  "Maular's trigger is an attack trigger, so it does nothing for creatures that don't attack or for blockers.",
+  "Off-color MV7+ creatures like Absolute Virtue, Avacyn, Zetalpa, Archon of Cruelty and Nezahal need colored sources the list barely provides; fixing is mostly creature-only or legendary-only mana, and Plaza and Delighted Halfling only help legendary spells.",
+  "Many mana sources are creature-spell-only (Somberwald Sage, Shaman, Gwenna), so they cannot pay for Sol Ring-style artifacts, Great Henge or Finale.",
+  "The deck has almost no removal, counterspells or sweepers, so it has to win the race rather than control the game."
+ ],
+ "plan": {
+  "name": "Ramp into doubled MV7+ fatties",
+  "win": "Ramp into one or two MV7+ threats by turn 4-5, then attack with Maular and Zopandrel doubling them, using evasion, trample and flying to connect for lethal commander-style damage, with Old Gnawbone treasure and Ohran, Toski and Starwinder draw to refuel.",
+  "engine_turn": 4,
+  "win_turn": 7
+ },
+ "jobs": [
+  {
+   "key": "ramp",
+   "description": "Mana dorks, rocks and ramp lands that accelerate into 5-8 drops",
+   "target": 14,
+   "match": [
+    {
+     "tag": "mana_dork",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "mana_rock",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "ramp_land",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "ritual",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 24,
+   "members": [
+    "birds of paradise",
+    "castle garenbrig",
+    "delighted halfling",
+    "elvish mystic",
+    "fyndhorn elves",
+    "great divide guide",
+    "greenweaver druid",
+    "gwenna, eyes of gaea",
+    "herd heirloom",
+    "klauth, unrivaled ancient",
+    "llanowar elves",
+    "loot, the nexus",
+    "magus of the vineyard",
+    "overgrowth",
+    "palladium myr",
+    "sage of the maze",
+    "selvala, heart of the wilds",
+    "shaman of forgotten ways",
+    "sol ring",
+    "somberwald sage",
+    "the great henge",
+    "transdimensional bovine",
+    "utopia sprawl",
+    "wild growth"
+   ]
+  },
+  {
+   "key": "fixing",
+   "description": "Sources of off-color mana to cast the non-green MV7+ creatures",
+   "target": 8,
+   "match": [
+    {
+     "tag": "fixing",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 10,
+   "members": [
+    "birds of paradise",
+    "delighted halfling",
+    "great divide guide",
+    "gwenna, eyes of gaea",
+    "herd heirloom",
+    "sage of the maze",
+    "selvala, heart of the wilds",
+    "shaman of forgotten ways",
+    "transdimensional bovine",
+    "utopia sprawl"
+   ]
+  },
+  {
+   "key": "cost_reduction",
+   "description": "Cost reducers that make big creatures castable early",
+   "target": 3,
+   "match": [
+    {
+     "tag": "cost_reducer",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 3,
+   "members": [
+    "goreclaw, terror of qal sisma",
+    "radagast of rhosgobel",
+    "the great henge"
+   ]
+  },
+  {
+   "key": "cheat_big",
+   "description": "Tutors and cheats that put big creatures onto the battlefield",
+   "target": 6,
+   "match": [
+    {
+     "tag": "cheat_into_play",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "tutor",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 12,
+   "members": [
+    "birthing pod",
+    "eldritch evolution",
+    "etali, primal conqueror // etali, primal sickness",
+    "finale of devastation",
+    "last march of the ents",
+    "maelstrom wanderer",
+    "monstrous vortex",
+    "nissa, leyline tamer",
+    "ojer kaslem, deepest growth // temple of cultivation",
+    "oviya, automech artisan",
+    "raph & mikey, troublemakers",
+    "smuggler's surprise"
+   ]
+  },
+  {
+   "key": "card_flow",
+   "description": "Repeatable card draw that refuels the deck",
+   "target": 8,
+   "match": [
+    {
+     "tag": "draw_engine",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "draw_burst",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 20,
+   "members": [
+    "archon of cruelty",
+    "beast whisperer",
+    "disciple of freyalise // garden of freyalise",
+    "elder gargaroth",
+    "etali, primal conqueror // etali, primal sickness",
+    "guardian project",
+    "herd heirloom",
+    "last march of the ents",
+    "nezahal, primal tide",
+    "nissa, leyline tamer",
+    "ohran frostfang",
+    "selvala, heart of the wilds",
+    "smuggler's surprise",
+    "sphinx of the second sun",
+    "starwinder",
+    "summon: bahamut",
+    "the great henge",
+    "toski, bearer of secrets",
+    "up the beanstalk",
+    "vaultborn tyrant"
+   ]
+  },
+  {
+   "key": "big_threats",
+   "description": "MV7+ creatures that Maular doubles on attack and that win the game",
+   "target": 14,
+   "match": [
+    {
+     "tag": "big_threat",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 21,
+   "members": [
+    "absolute virtue",
+    "archon of cruelty",
+    "avacyn, angel of hope",
+    "balefire dragon",
+    "darksteel angel",
+    "elder gargaroth",
+    "etali, primal conqueror // etali, primal sickness",
+    "klauth, unrivaled ancient",
+    "maelstrom wanderer",
+    "nezahal, primal tide",
+    "nissa, leyline tamer",
+    "old gnawbone",
+    "raph & mikey, troublemakers",
+    "serra's emissary",
+    "sphinx of the second sun",
+    "starwinder",
+    "summon: bahamut",
+    "surrak and goreclaw",
+    "vaultborn tyrant",
+    "zetalpa, primal dawn",
+    "zopandrel, hunger dominus"
+   ]
+  },
+  {
+   "key": "attack_boost",
+   "description": "Attack-time doublers and anthems that multiply the threats",
+   "target": 4,
+   "match": [
+    {
+     "tag": "anthem",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "attack_payoff",
+     "scope": "creature",
+     "speeds": [
+      "trigger"
+     ],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Maular, the Next Evolution",
+    "Zopandrel, Hunger Dominus",
+    "Goreclaw, Terror of Qal Sisma"
+   ],
+   "except": [],
+   "count": 12,
+   "members": [
+    "balefire dragon",
+    "elder gargaroth",
+    "finale of devastation",
+    "goreclaw, terror of qal sisma",
+    "klauth, unrivaled ancient",
+    "ohran frostfang",
+    "ojer kaslem, deepest growth // temple of cultivation",
+    "old gnawbone",
+    "raph & mikey, troublemakers",
+    "starwinder",
+    "toski, bearer of secrets",
+    "zopandrel, hunger dominus"
+   ]
+  },
+  {
+   "key": "evasion_haste",
+   "description": "Trample, flying and haste so the doubled threats connect",
+   "target": 6,
+   "match": [
+    {
+     "tag": "evasion",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "haste_enabler",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 18,
+   "members": [
+    "absolute virtue",
+    "archon of cruelty",
+    "avacyn, angel of hope",
+    "balefire dragon",
+    "finale of devastation",
+    "frenzied baloth",
+    "herd heirloom",
+    "klauth, unrivaled ancient",
+    "maelstrom wanderer",
+    "old gnawbone",
+    "oviya, automech artisan",
+    "radagast of rhosgobel",
+    "raph & mikey, troublemakers",
+    "serra's emissary",
+    "sphinx of the second sun",
+    "surrak and goreclaw",
+    "vaultborn tyrant",
+    "zetalpa, primal dawn"
+   ]
+  },
+  {
+   "key": "protection",
+   "description": "Protection that keeps the key threat alive against removal",
+   "target": 3,
+   "match": [
+    {
+     "tag": "protection",
+     "scope": "any",
+     "speeds": [
+      "instant"
+     ],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Heroic Intervention",
+    "Smuggler's Surprise"
+   ],
+   "except": [],
+   "count": 5,
+   "members": [
+    "heroic intervention",
+    "nezahal, primal tide",
+    "plaza of heroes",
+    "smuggler's surprise",
+    "zopandrel, hunger dominus"
+   ]
+  },
+  {
+   "key": "interaction",
+   "description": "Spot and mass removal, such as it is",
+   "target": 3,
+   "match": [
+    {
+     "tag": "removal",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "board_wipe",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 4,
+   "members": [
+    "archon of cruelty",
+    "balefire dragon",
+    "boseiju, who endures",
+    "summon: bahamut"
+   ]
+  }
+ ],
+ "cmd_jobs": [
+  "attack_boost",
+  "big_threats"
+ ],
+ "lines": [
+  {
+   "key": "maular_attack",
+   "name": "Doubled MV7+ attacker",
+   "odds": 0.99,
+   "needs": [
+    "Maular, the Next Evolution",
+    "big_threats",
+    "evasion_haste"
+   ]
+  },
+  {
+   "key": "zopandrel_stack",
+   "name": "Zopandrel plus Maular double-double",
+   "odds": 0.58,
+   "needs": [
+    "Zopandrel, Hunger Dominus",
+    "Maular, the Next Evolution",
+    "big_threats"
+   ]
+  },
+  {
+   "key": "gnawbone_refuel",
+   "name": "Old Gnawbone treasure refuel",
+   "odds": 0.54,
+   "needs": [
+    "Old Gnawbone",
+    "big_threats",
+    "cheat_big"
+   ]
+  },
+  {
+   "key": "ramp_cheat",
+   "name": "Fast ramp into cheated fatty",
+   "odds": 0.84,
+   "needs": [
+    "ramp x3",
+    "cheat_big",
+    "big_threats"
+   ]
+  }
+ ],
+ "seen": [
+  11,
+  20
+ ],
+ "cards": [
+  {
+   "name": "Absolute Virtue",
+   "mv": 8.0,
+   "is_land": false,
+   "summary": "Uncounterable 8/8 flyer that gives you protection from all opponents.",
+   "facts": "big_threat(creature, static, rep), protection(static, rep), evasion(creature, static, rep)",
+   "jobs": [
+    "big_threats",
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "archon of cruelty",
+    "avacyn, angel of hope",
+    "balefire dragon",
+    "finale of devastation",
+    "frenzied baloth"
+   ]
+  },
+  {
+   "name": "Abundant Countryside",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Land making colorless, or any color for creature spells, and can pay 6 to make a changeling token.",
+   "facts": "fixing(creature, instant, tap, rep), creature_tokens(creature, instant, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Ancient Tomb",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Land that taps for two colorless mana and deals 2 damage to you.",
+   "facts": "ramp_land(land, instant, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Ancient Ziggurat",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Land that taps for any color, only for creature spells.",
+   "facts": "fixing(creature, instant, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Archon of Cruelty",
+   "mv": 8.0,
+   "is_land": false,
+   "summary": "6/6 flyer that on entering or attacking makes an opponent sacrifice, discard and lose 3 while you draw and gain 3.",
+   "facts": "removal(creature, trigger, free, rep), drain(trigger, free, rep), draw_engine(trigger, free, rep), lifegain(trigger, free, rep), big_threat(creature, static, rep), evasion(creature, static, rep)",
+   "jobs": [
+    "big_threats",
+    "card_flow",
+    "evasion_haste",
+    "interaction"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "balefire dragon",
+    "boseiju, who endures",
+    "summon: bahamut"
+   ]
+  },
+  {
+   "name": "Avacyn, Angel of Hope",
+   "mv": 8.0,
+   "is_land": false,
+   "summary": "8/8 indestructible flying vigilance that makes your other permanents indestructible.",
+   "facts": "protection(permanent, static, rep), big_threat(creature, static, rep), evasion(creature, static, rep)",
+   "jobs": [
+    "big_threats",
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "absolute virtue",
+    "archon of cruelty",
+    "balefire dragon",
+    "finale of devastation",
+    "frenzied baloth"
+   ]
+  },
+  {
+   "name": "Balefire Dragon",
+   "mv": 7.0,
+   "is_land": false,
+   "summary": "6/6 flyer that deals combat damage dealt to a player to each of their creatures.",
+   "facts": "board_wipe(creature, trigger, free, rep), attack_payoff(creature, trigger, free, rep), big_threat(creature, static, rep), evasion(creature, static, rep)",
+   "jobs": [
+    "attack_boost",
+    "big_threats",
+    "evasion_haste",
+    "interaction"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "archon of cruelty",
+    "boseiju, who endures",
+    "summon: bahamut"
+   ]
+  },
+  {
+   "name": "Beast Whisperer",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Draws a card whenever you cast a creature spell.",
+   "facts": "draw_engine(creature, trigger, free, rep), cast_payoff(creature, trigger, free, rep)",
+   "jobs": [
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "archon of cruelty",
+    "disciple of freyalise // garden of freyalise",
+    "elder gargaroth",
+    "etali, primal conqueror // etali, primal sickness",
+    "guardian project"
+   ]
+  },
+  {
+   "name": "Birds of Paradise",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Flying creature that taps for one mana of any color.",
+   "facts": "mana_dork(instant, tap, rep), fixing(instant, tap, rep)",
+   "jobs": [
+    "fixing",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "delighted halfling",
+    "great divide guide",
+    "gwenna, eyes of gaea",
+    "herd heirloom",
+    "sage of the maze"
+   ]
+  },
+  {
+   "name": "Birthing Pod",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Sacrifice a creature to fetch a creature costing one more onto the battlefield, at sorcery speed.",
+   "facts": "tutor(creature, sorcery, sacrifice, rep), cheat_into_play(creature, sorcery, sacrifice, rep), sac_outlet(creature, sorcery, rep)",
+   "jobs": [
+    "cheat_big"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "fodder/creature (47 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "eldritch evolution",
+    "etali, primal conqueror // etali, primal sickness",
+    "finale of devastation",
+    "last march of the ents",
+    "maelstrom wanderer"
+   ]
+  },
+  {
+   "name": "Boseiju, Who Endures",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "x",
+   "facts": "removal(permanent, instant), mana_rock(land, instant, tap, rep)",
+   "jobs": [
+    "interaction"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "archon of cruelty",
+    "balefire dragon",
+    "summon: bahamut"
+   ]
+  },
+  {
+   "name": "Castle Garenbrig",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Land that taps for G; can pay 2GG and tap to add six G for creature spells and creature abilities.",
+   "facts": "ritual(creature, instant, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "delighted halfling",
+    "elvish mystic",
+    "fyndhorn elves",
+    "great divide guide"
+   ]
+  },
+  {
+   "name": "City of Brass",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Land that taps for any color, dealing 1 damage to you each time it becomes tapped.",
+   "facts": "fixing(instant, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Darksteel Angel",
+   "mv": 9.0,
+   "is_land": false,
+   "summary": "9-mana indestructible flying 4/4 artifact angel; you can't lose and opponents can't win; your creatures can't get -1/-1 counters.",
+   "facts": "big_threat(creature, static, rep), protection(static, free, rep)",
+   "jobs": [
+    "big_threats"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "absolute virtue",
+    "archon of cruelty",
+    "avacyn, angel of hope",
+    "balefire dragon",
+    "elder gargaroth"
+   ]
+  },
+  {
+   "name": "Delighted Halfling",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "1-drop mana dork that taps for colorless, or any color for legendary spells, which then can't be countered.",
+   "facts": "mana_dork(instant, tap, rep), fixing(instant, tap, rep), protection(static, tap, rep)",
+   "jobs": [
+    "fixing",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "great divide guide",
+    "gwenna, eyes of gaea",
+    "herd heirloom",
+    "sage of the maze"
+   ]
+  },
+  {
+   "name": "Disciple of Freyalise // Garden of Freyalise",
+   "mv": 6.0,
+   "is_land": true,
+   "summary": "Elf Druid that on entering can sacrifice another creature to gain life and draw cards equal to its power; or play as a land that taps for G (pay 3 life or enters tapped).",
+   "facts": "sac_outlet(creature, trigger, free), draw_burst(trigger, sacrifice), lifegain(trigger, sacrifice), mana_dork(instant, tap, rep)",
+   "jobs": [
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "archon of cruelty",
+    "beast whisperer",
+    "elder gargaroth",
+    "etali, primal conqueror // etali, primal sickness",
+    "guardian project"
+   ]
+  },
+  {
+   "name": "Elder Gargaroth",
+   "mv": 5.0,
+   "is_land": false,
+   "summary": "6/6 reach, vigilance, trample that makes a Beast, gains 3 life, or draws a card whenever it attacks or blocks.",
+   "facts": "big_threat(creature, static, rep), creature_tokens(creature, trigger, free, rep), lifegain(trigger, free, rep), draw_engine(trigger, free, rep), attack_payoff(creature, trigger, free, rep)",
+   "jobs": [
+    "attack_boost",
+    "big_threats",
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "balefire dragon",
+    "finale of devastation",
+    "goreclaw, terror of qal sisma",
+    "klauth, unrivaled ancient",
+    "ohran frostfang"
+   ]
+  },
+  {
+   "name": "Eldritch Evolution",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Sacrifice a creature to search for a creature with MV up to 2 more and put it onto the battlefield; exiles itself.",
+   "facts": "tutor(creature, sorcery, sacrifice), cheat_into_play(creature, sorcery, sacrifice), sac_outlet(creature, sorcery)",
+   "jobs": [
+    "cheat_big"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "fodder/creature (47 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "birthing pod",
+    "etali, primal conqueror // etali, primal sickness",
+    "finale of devastation",
+    "last march of the ents",
+    "maelstrom wanderer"
+   ]
+  },
+  {
+   "name": "Elvish Mystic",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "1/1 creature that taps for green mana.",
+   "facts": "mana_dork(instant, tap, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "castle garenbrig",
+    "delighted halfling",
+    "fyndhorn elves",
+    "great divide guide"
+   ]
+  },
+  {
+   "name": "Etali, Primal Conqueror // Etali, Primal Sickness",
+   "mv": 7.0,
+   "is_land": false,
+   "summary": "On entering, each player exiles to a nonland card and you cast them free; can transform into a poison-dealing trampler.",
+   "facts": "cheat_into_play(nonland, trigger, free), draw_burst(nonland, trigger, free), big_threat(creature, static)",
+   "jobs": [
+    "big_threats",
+    "card_flow",
+    "cheat_big"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birthing pod",
+    "eldritch evolution",
+    "finale of devastation",
+    "last march of the ents",
+    "maelstrom wanderer"
+   ]
+  },
+  {
+   "name": "Fabled Passage",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Sacrifice to fetch a basic land onto the battlefield, untapped if you have four or more lands.",
+   "facts": "ramp_land(land, instant, sacrifice), fixing(land, instant, sacrifice)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Finale of Devastation",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Finds a creature with MV X or less from library or graveyard and puts it onto the battlefield; at X 10+ pumps team with haste.",
+   "facts": "tutor(creature, sorcery), cheat_into_play(creature, sorcery), reanimation(creature, sorcery), anthem(creature, sorcery), haste_enabler(creature, sorcery)",
+   "jobs": [
+    "attack_boost",
+    "cheat_big",
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "balefire dragon",
+    "elder gargaroth",
+    "goreclaw, terror of qal sisma",
+    "klauth, unrivaled ancient",
+    "ohran frostfang"
+   ]
+  },
+  {
+   "name": "Forbidden Orchard",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Land that taps for any color but gives an opponent a 1/1 Spirit each time.",
+   "facts": "mana_dork(instant, tap, rep), fixing(instant, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Frenzied Baloth",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "3/2 trample haste that makes creature spells uncounterable and stops combat damage prevention.",
+   "facts": "haste_enabler(creature, static, free, rep), protection(creature, static, free, rep)",
+   "jobs": [
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "absolute virtue",
+    "archon of cruelty",
+    "avacyn, angel of hope",
+    "balefire dragon",
+    "finale of devastation"
+   ]
+  },
+  {
+   "name": "Fyndhorn Elves",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Taps for G.",
+   "facts": "mana_dork(instant, tap, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "castle garenbrig",
+    "delighted halfling",
+    "elvish mystic",
+    "great divide guide"
+   ]
+  },
+  {
+   "name": "Goreclaw, Terror of Qal Sisma",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Makes power 4+ creature spells cheaper and pumps big attackers with trample.",
+   "facts": "cost_reducer(creature, static, free, rep), attack_payoff(creature, trigger, free, rep), anthem(creature, trigger, free, rep), card_type_matters(creature, static, free, rep)",
+   "jobs": [
+    "attack_boost",
+    "cost_reduction"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "radagast of rhosgobel",
+    "the great henge"
+   ]
+  },
+  {
+   "name": "Great Divide Guide",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Your lands and Allies tap for any color.",
+   "facts": "fixing(land, static, tap, rep), mana_dork(static, tap, rep)",
+   "jobs": [
+    "fixing",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "delighted halfling",
+    "gwenna, eyes of gaea",
+    "herd heirloom",
+    "sage of the maze"
+   ]
+  },
+  {
+   "name": "Greenweaver Druid",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Taps for GG.",
+   "facts": "mana_dork(instant, tap, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "castle garenbrig",
+    "delighted halfling",
+    "elvish mystic",
+    "fyndhorn elves"
+   ]
+  },
+  {
+   "name": "Guardian Project",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Draws a card when a nontoken creature with a unique name enters.",
+   "facts": "draw_engine(creature, trigger, free, rep), etb_payoff(creature, trigger, free, rep)",
+   "jobs": [
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "archon of cruelty",
+    "beast whisperer",
+    "disciple of freyalise // garden of freyalise",
+    "elder gargaroth",
+    "etali, primal conqueror // etali, primal sickness"
+   ]
+  },
+  {
+   "name": "Gwenna, Eyes of Gaea",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Taps for two mana for creatures; grows and untaps when you cast power 5+ creatures.",
+   "facts": "mana_dork(creature, instant, tap, rep), fixing(creature, instant, tap, rep), untapper(creature, trigger, free, rep), counters_payoff(creature, trigger, free, rep), cast_payoff(creature, trigger, free, rep)",
+   "jobs": [
+    "fixing",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "delighted halfling",
+    "great divide guide",
+    "herd heirloom",
+    "sage of the maze"
+   ]
+  },
+  {
+   "name": "Herd Heirloom",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Taps for any color for creature spells or gives a big creature trample and card draw on damage.",
+   "facts": "mana_rock(creature, instant, tap, rep), fixing(creature, instant, tap, rep), draw_engine(creature, instant, tap, rep), evasion(creature, instant, tap, rep)",
+   "jobs": [
+    "card_flow",
+    "evasion_haste",
+    "fixing",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "delighted halfling",
+    "great divide guide",
+    "gwenna, eyes of gaea",
+    "sage of the maze"
+   ]
+  },
+  {
+   "name": "Heroic Intervention",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Your permanents gain hexproof and indestructible until end of turn.",
+   "facts": "protection(permanent, instant)",
+   "jobs": [
+    "protection"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "nezahal, primal tide",
+    "plaza of heroes",
+    "smuggler's surprise",
+    "zopandrel, hunger dominus"
+   ]
+  },
+  {
+   "name": "Klauth, Unrivaled Ancient",
+   "mv": 7.0,
+   "is_land": false,
+   "summary": "Hasty flying dragon that adds mana equal to attackers' total power when attacking.",
+   "facts": "ritual(trigger, free, rep), attack_payoff(creature, trigger, free, rep), haste_enabler(creature, static, free), evasion(creature, static, free, rep), big_threat(creature, static, rep)",
+   "jobs": [
+    "attack_boost",
+    "big_threats",
+    "evasion_haste",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "balefire dragon",
+    "elder gargaroth",
+    "finale of devastation",
+    "goreclaw, terror of qal sisma",
+    "ohran frostfang"
+   ]
+  },
+  {
+   "name": "Last March of the Ents",
+   "mv": 8.0,
+   "is_land": false,
+   "summary": "Draws cards equal to your greatest toughness, then puts creatures from hand onto the battlefield.",
+   "facts": "draw_burst(sorcery), cheat_into_play(creature, sorcery)",
+   "jobs": [
+    "card_flow",
+    "cheat_big"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "big_threat/creature (21 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "birthing pod",
+    "eldritch evolution",
+    "etali, primal conqueror // etali, primal sickness",
+    "finale of devastation",
+    "maelstrom wanderer"
+   ]
+  },
+  {
+   "name": "Llanowar Elves",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Taps for G.",
+   "facts": "mana_dork(instant, tap, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "castle garenbrig",
+    "delighted halfling",
+    "elvish mystic",
+    "fyndhorn elves"
+   ]
+  },
+  {
+   "name": "Loot, the Nexus",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Taps for mana of one color per different power among your creatures.",
+   "facts": "mana_dork(instant, tap, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "castle garenbrig",
+    "delighted halfling",
+    "elvish mystic",
+    "fyndhorn elves"
+   ]
+  },
+  {
+   "name": "Maelstrom Wanderer",
+   "mv": 8.0,
+   "is_land": false,
+   "summary": "7/5 that cascades twice and gives your creatures haste.",
+   "facts": "cheat_into_play(nonland, trigger, free), haste_enabler(creature, static, free, rep), big_threat(creature, static)",
+   "jobs": [
+    "big_threats",
+    "cheat_big",
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birthing pod",
+    "eldritch evolution",
+    "etali, primal conqueror // etali, primal sickness",
+    "finale of devastation",
+    "last march of the ents"
+   ]
+  },
+  {
+   "name": "Magus of the Vineyard",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Each player adds GG at the start of their first main phase.",
+   "facts": "ritual(trigger, free, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "castle garenbrig",
+    "delighted halfling",
+    "elvish mystic",
+    "fyndhorn elves"
+   ]
+  },
+  {
+   "name": "Mana Confluence",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Land that taps for any color, costing 1 life.",
+   "facts": "mana_dork(instant, life, rep), fixing(instant, life, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Misty Rainforest",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Fetchland that finds a Forest or Island untapped.",
+   "facts": "fixing(land, instant, life), ramp_land(land, instant, life), fodder(land, instant, life)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Monstrous Vortex",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Casting a creature with power 5+ discovers for its mana value, giving a free spell or a card.",
+   "facts": "cast_payoff(creature, trigger, free, rep), cheat_into_play(nonland, trigger, free, rep), card_type_matters(creature, static, free, rep)",
+   "jobs": [
+    "cheat_big"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "big_threat/creature (21 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "birthing pod",
+    "eldritch evolution",
+    "etali, primal conqueror // etali, primal sickness",
+    "finale of devastation",
+    "last march of the ents"
+   ]
+  },
+  {
+   "name": "Nezahal, Primal Tide",
+   "mv": 7.0,
+   "is_land": false,
+   "summary": "Uncounterable 7/7 that draws when opponents cast noncreature spells and can dodge removal by discarding three cards.",
+   "facts": "draw_engine(trigger, free, rep), protection(creature, instant, other, rep), big_threat(creature, static), flicker(creature, instant, other, rep)",
+   "jobs": [
+    "big_threats",
+    "card_flow",
+    "protection"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "heroic intervention",
+    "plaza of heroes",
+    "smuggler's surprise",
+    "zopandrel, hunger dominus"
+   ]
+  },
+  {
+   "name": "Nissa, Leyline Tamer",
+   "mv": 7.0,
+   "is_land": false,
+   "summary": "Each land drop draws a card and the first each turn also puts a random creature from the library onto the battlefield.",
+   "facts": "landfall_payoff(land, trigger, free, rep), draw_engine(trigger, free, rep), cheat_into_play(creature, trigger, free, rep), big_threat(creature, static)",
+   "jobs": [
+    "big_threats",
+    "card_flow",
+    "cheat_big"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "ramp_land/land (10 in list)"
+   ],
+   "p_works": 0.67,
+   "competes_with": [
+    "birthing pod",
+    "eldritch evolution",
+    "etali, primal conqueror // etali, primal sickness",
+    "finale of devastation",
+    "last march of the ents"
+   ]
+  },
+  {
+   "name": "Ohran Frostfang",
+   "mv": 5.0,
+   "is_land": false,
+   "summary": "Gives attackers deathtouch and draws a card whenever your creatures deal combat damage to a player.",
+   "facts": "draw_engine(trigger, free, rep), attack_payoff(creature, trigger, free, rep), anthem(creature, static, free, rep)",
+   "jobs": [
+    "attack_boost",
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "evasion/creature (14 in list)"
+   ],
+   "p_works": 0.8,
+   "competes_with": [
+    "balefire dragon",
+    "elder gargaroth",
+    "finale of devastation",
+    "goreclaw, terror of qal sisma",
+    "klauth, unrivaled ancient"
+   ]
+  },
+  {
+   "name": "Ojer Kaslem, Deepest Growth // Temple of Cultivation",
+   "mv": 5.0,
+   "is_land": true,
+   "summary": "Trampling God that puts creature and land cards onto the battlefield on combat damage, returns as a land when it dies.",
+   "facts": "attack_payoff(nonland, trigger, free, rep), cheat_into_play(nonland, trigger, free, rep), recursion(creature, trigger, free), mana_dork(land, instant, tap, rep)",
+   "jobs": [
+    "attack_boost",
+    "cheat_big"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "balefire dragon",
+    "elder gargaroth",
+    "finale of devastation",
+    "goreclaw, terror of qal sisma",
+    "klauth, unrivaled ancient"
+   ]
+  },
+  {
+   "name": "Old Gnawbone",
+   "mv": 7.0,
+   "is_land": false,
+   "summary": "Flying 7/7 that makes Treasure equal to combat damage your creatures deal to players.",
+   "facts": "treasure_maker(creature, trigger, free, rep), attack_payoff(creature, trigger, free, rep), big_threat(creature, static), evasion(creature, static, free, rep)",
+   "jobs": [
+    "attack_boost",
+    "big_threats",
+    "evasion_haste"
+   ],
+   "lines": [
+    "Old Gnawbone treasure refuel"
+   ],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "balefire dragon",
+    "elder gargaroth",
+    "finale of devastation",
+    "goreclaw, terror of qal sisma",
+    "klauth, unrivaled ancient"
+   ]
+  },
+  {
+   "name": "Overgrowth",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Enchanted land taps for an additional GG.",
+   "facts": "ramp_land(land, static, rep), doubler(land, trigger, free, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "castle garenbrig",
+    "delighted halfling",
+    "elvish mystic",
+    "fyndhorn elves"
+   ]
+  },
+  {
+   "name": "Oviya, Automech Artisan",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Taps to put a creature or Vehicle from hand onto the battlefield, and gives attackers trample.",
+   "facts": "cheat_into_play(creature, instant, rep), evasion(creature, static, free, rep), counters_payoff(artifact, instant, rep)",
+   "jobs": [
+    "cheat_big",
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "big_threat/creature (21 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "birthing pod",
+    "eldritch evolution",
+    "etali, primal conqueror // etali, primal sickness",
+    "finale of devastation",
+    "last march of the ents"
+   ]
+  },
+  {
+   "name": "Palladium Myr",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Artifact creature that taps for two colorless mana.",
+   "facts": "mana_dork(instant, tap, rep), card_type_matters(artifact, static, free, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "castle garenbrig",
+    "delighted halfling",
+    "elvish mystic",
+    "fyndhorn elves"
+   ]
+  },
+  {
+   "name": "Plaza of Heroes",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Land that taps for colorless or colors for legendary permanents, and can sacrifice itself to protect a legendary creature.",
+   "facts": "fixing(instant, tap, rep), protection(creature, instant, other), card_type_matters(creature, static, free, rep)",
+   "jobs": [
+    "protection"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "card_type_matters/permanent (81 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "heroic intervention",
+    "nezahal, primal tide",
+    "smuggler's surprise",
+    "zopandrel, hunger dominus"
+   ]
+  },
+  {
+   "name": "Prismatic Vista",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Fetch land that sacrifices itself to find a basic land and put it onto the battlefield.",
+   "facts": "ramp_land(land, instant, life), fixing(land, instant, life), card_selection(land, instant, life)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Radagast of Rhosgobel",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Your first creature spell each turn costs 2 less and has flash.",
+   "facts": "cost_reducer(creature, static, free, rep), haste_enabler(creature, static, free, rep)",
+   "jobs": [
+    "cost_reduction",
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "goreclaw, terror of qal sisma",
+    "the great henge"
+   ]
+  },
+  {
+   "name": "Raph & Mikey, Troublemakers",
+   "mv": 7.0,
+   "is_land": false,
+   "summary": "Hasty trampling 7/7 that puts a random creature from the library onto the battlefield attacking each attack.",
+   "facts": "attack_payoff(creature, trigger, free, rep), cheat_into_play(creature, trigger, free, rep), big_threat(creature, static, rep), evasion(creature, static, free, rep)",
+   "jobs": [
+    "attack_boost",
+    "big_threats",
+    "cheat_big",
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "balefire dragon",
+    "elder gargaroth",
+    "finale of devastation",
+    "goreclaw, terror of qal sisma",
+    "klauth, unrivaled ancient"
+   ]
+  },
+  {
+   "name": "Sage of the Maze",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Creature that taps for two mana of any colors and can animate a land, better with Gates.",
+   "facts": "mana_dork(instant, tap, rep), fixing(instant, tap, rep), untapper(creature, instant, other, rep), card_type_matters(land, static, free, rep)",
+   "jobs": [
+    "fixing",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "delighted halfling",
+    "great divide guide",
+    "gwenna, eyes of gaea",
+    "herd heirloom"
+   ]
+  },
+  {
+   "name": "Selvala, Heart of the Wilds",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Gives card draw when the biggest creature enters and taps for mana equal to your greatest power.",
+   "facts": "mana_dork(instant, rep), fixing(instant, rep), draw_engine(trigger, free, rep), etb_payoff(creature, trigger, free, rep)",
+   "jobs": [
+    "card_flow",
+    "fixing",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "big_threat/creature (21 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "delighted halfling",
+    "great divide guide",
+    "gwenna, eyes of gaea",
+    "herd heirloom"
+   ]
+  },
+  {
+   "name": "Serra's Emissary",
+   "mv": 7.0,
+   "is_land": false,
+   "summary": "Flying 7/7 giving you and your creatures protection from a chosen card type.",
+   "facts": "protection(static, free, rep), big_threat(creature, static), evasion(creature, static, free, rep)",
+   "jobs": [
+    "big_threats",
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "absolute virtue",
+    "archon of cruelty",
+    "avacyn, angel of hope",
+    "balefire dragon",
+    "finale of devastation"
+   ]
+  },
+  {
+   "name": "Shaman of Forgotten Ways",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Creature that taps for two mana of any colors for creature spells, with an expensive life-total-resetting ability.",
+   "facts": "mana_dork(creature, instant, tap, rep), fixing(creature, instant, tap, rep), finisher(instant)",
+   "jobs": [
+    "fixing",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "delighted halfling",
+    "great divide guide",
+    "gwenna, eyes of gaea",
+    "herd heirloom"
+   ]
+  },
+  {
+   "name": "Smuggler's Surprise",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Spree instant that can mill four and take creatures or lands, put two creatures from hand onto the battlefield, and protect big creatures.",
+   "facts": "self_mill(instant), draw_burst(creature, instant), cheat_into_play(creature, instant), protection(creature, instant)",
+   "jobs": [
+    "card_flow",
+    "cheat_big",
+    "protection"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "big_threat/creature (21 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "heroic intervention",
+    "nezahal, primal tide",
+    "plaza of heroes",
+    "zopandrel, hunger dominus"
+   ]
+  },
+  {
+   "name": "Sol Ring",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Taps for two colorless mana.",
+   "facts": "mana_rock(instant, tap, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "castle garenbrig",
+    "delighted halfling",
+    "elvish mystic",
+    "fyndhorn elves"
+   ]
+  },
+  {
+   "name": "Somberwald Sage",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Creature that taps for three mana of one color for creature spells.",
+   "facts": "mana_dork(creature, instant, tap, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "castle garenbrig",
+    "delighted halfling",
+    "elvish mystic",
+    "fyndhorn elves"
+   ]
+  },
+  {
+   "name": "Sphinx of the Second Sun",
+   "mv": 8.0,
+   "is_land": false,
+   "summary": "Flying 6/6 that gives an extra untap, upkeep and draw step after each of your postcombat main phases.",
+   "facts": "big_threat(creature, static), evasion(creature, static, free, rep), untapper(permanent, trigger, free, rep), draw_engine(trigger, free, rep)",
+   "jobs": [
+    "big_threats",
+    "card_flow",
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "absolute virtue",
+    "archon of cruelty",
+    "avacyn, angel of hope",
+    "balefire dragon",
+    "finale of devastation"
+   ]
+  },
+  {
+   "name": "Starwinder",
+   "mv": 7.0,
+   "is_land": false,
+   "summary": "7/7 that draws cards equal to combat damage dealt to players by your creatures; can be warped in cheaper.",
+   "facts": "draw_engine(trigger, free, rep), attack_payoff(creature, trigger, free, rep), big_threat(creature, static, rep)",
+   "jobs": [
+    "attack_boost",
+    "big_threats",
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "balefire dragon",
+    "elder gargaroth",
+    "finale of devastation",
+    "goreclaw, terror of qal sisma",
+    "klauth, unrivaled ancient"
+   ]
+  },
+  {
+   "name": "Summon: Bahamut",
+   "mv": 9.0,
+   "is_land": false,
+   "summary": "Saga creature that destroys a nonland permanent twice, draws two, then deals damage equal to your other permanents' total mana value.",
+   "facts": "removal(nonland, trigger, free), draw_burst(trigger, free), drain(trigger, free), big_threat(creature, static), finisher(trigger, free)",
+   "jobs": [
+    "big_threats",
+    "card_flow",
+    "interaction"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "archon of cruelty",
+    "balefire dragon",
+    "boseiju, who endures"
+   ]
+  },
+  {
+   "name": "Surrak and Goreclaw",
+   "mv": 6.0,
+   "is_land": false,
+   "summary": "6/5 trampler giving others trample and putting a +1/+1 counter and haste on nontoken creatures entering.",
+   "facts": "counters_payoff(creature, trigger, free, rep), haste_enabler(creature, trigger, free, rep), evasion(creature, static, free, rep), etb_payoff(creature, trigger, free, rep), big_threat(creature, static, rep)",
+   "jobs": [
+    "big_threats",
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "absolute virtue",
+    "archon of cruelty",
+    "avacyn, angel of hope",
+    "balefire dragon",
+    "finale of devastation"
+   ]
+  },
+  {
+   "name": "The Great Henge",
+   "mv": 9.0,
+   "is_land": false,
+   "summary": "Costs less based on your biggest creature; taps for GG and 2 life; nontoken creatures entering get a +1/+1 counter and draw a card.",
+   "facts": "cost_reducer(static, free, rep), mana_rock(instant, tap, rep), lifegain(instant, tap, rep), draw_engine(creature, trigger, free, rep), counters_payoff(creature, trigger, free, rep), etb_payoff(creature, trigger, free, rep)",
+   "jobs": [
+    "card_flow",
+    "cost_reduction",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "big_threat/creature (21 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "goreclaw, terror of qal sisma",
+    "radagast of rhosgobel"
+   ]
+  },
+  {
+   "name": "Toski, Bearer of Secrets",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Uncounterable indestructible 1/1 that must attack; draws when your creatures deal combat damage to a player.",
+   "facts": "draw_engine(trigger, free, rep), attack_payoff(creature, trigger, free, rep), protection(creature, static, free, rep)",
+   "jobs": [
+    "attack_boost",
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "balefire dragon",
+    "elder gargaroth",
+    "finale of devastation",
+    "goreclaw, terror of qal sisma",
+    "klauth, unrivaled ancient"
+   ]
+  },
+  {
+   "name": "Transdimensional Bovine",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "x",
+   "facts": "mana_dork(instant, tap, rep), fixing(instant, tap, rep)",
+   "jobs": [
+    "fixing",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "delighted halfling",
+    "great divide guide",
+    "gwenna, eyes of gaea",
+    "herd heirloom"
+   ]
+  },
+  {
+   "name": "Up the Beanstalk",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Draws a card on entering and whenever you cast a spell with mana value 5 or more.",
+   "facts": "draw_burst(trigger, free), draw_engine(nonland, trigger, free, rep), cast_payoff(nonland, trigger, free, rep)",
+   "jobs": [
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "archon of cruelty",
+    "beast whisperer",
+    "disciple of freyalise // garden of freyalise",
+    "elder gargaroth",
+    "etali, primal conqueror // etali, primal sickness"
+   ]
+  },
+  {
+   "name": "Utopia Sprawl",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Aura on a Forest that adds an extra mana of a chosen color when tapped.",
+   "facts": "ramp_land(land, static, free, rep), fixing(land, static, free, rep)",
+   "jobs": [
+    "fixing",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "fixing/land (17 in list)"
+   ],
+   "p_works": 0.86,
+   "competes_with": [
+    "birds of paradise",
+    "delighted halfling",
+    "great divide guide",
+    "gwenna, eyes of gaea",
+    "herd heirloom"
+   ]
+  },
+  {
+   "name": "Vaultborn Tyrant",
+   "mv": 7.0,
+   "is_land": false,
+   "summary": "6/6 trampler gaining 3 life and drawing when it or other power 4+ creatures enter; returns as an artifact token copy when it dies.",
+   "facts": "etb_payoff(creature, trigger, free, rep), lifegain(creature, trigger, free, rep), draw_engine(creature, trigger, free, rep), big_threat(creature, static, rep), copy(creature, trigger, free), fodder(creature, static, free), evasion(creature, static, free, rep)",
+   "jobs": [
+    "big_threats",
+    "card_flow",
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "absolute virtue",
+    "archon of cruelty",
+    "avacyn, angel of hope",
+    "balefire dragon",
+    "finale of devastation"
+   ]
+  },
+  {
+   "name": "Verdant Catacombs",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "x",
+   "facts": "ramp_land(land, instant, life), fixing(land, instant, life), card_selection(land, instant, life), fodder(land, static, free)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Wild Growth",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Aura making the enchanted land tap for an additional G.",
+   "facts": "ramp_land(land, static, free, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "birds of paradise",
+    "castle garenbrig",
+    "delighted halfling",
+    "elvish mystic",
+    "fyndhorn elves"
+   ]
+  },
+  {
+   "name": "Windswept Heath",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Fetch land that finds a Forest or Plains onto the battlefield.",
+   "facts": "ramp_land(land, instant, life), fixing(land, instant, life), card_selection(land, instant, life)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Wooded Foothills",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Fetch land that finds a Mountain or Forest onto the battlefield.",
+   "facts": "ramp_land(land, instant, life), fixing(land, instant, life), card_selection(land, instant, life)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Yavimaya, Cradle of Growth",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Makes every land a Forest in addition to its other types, so each taps for G.",
+   "facts": "fixing(land, static, free, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Zetalpa, Primal Dawn",
+   "mv": 8.0,
+   "is_land": false,
+   "summary": "4/8 flying double strike vigilance trample indestructible dinosaur.",
+   "facts": "big_threat(creature, static, rep), evasion(creature, static, free, rep), protection(creature, static, free, rep)",
+   "jobs": [
+    "big_threats",
+    "evasion_haste"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "absolute virtue",
+    "archon of cruelty",
+    "avacyn, angel of hope",
+    "balefire dragon",
+    "finale of devastation"
+   ]
+  },
+  {
+   "name": "Zopandrel, Hunger Dominus",
+   "mv": 7.0,
+   "is_land": false,
+   "summary": "4/6 reach that doubles power and toughness of your creatures each combat; can sacrifice two creatures to become indestructible.",
+   "facts": "anthem(creature, trigger, free, rep), big_threat(creature, static, rep), protection(creature, instant, sacrifice), sac_outlet(creature, instant, rep), finisher(creature, trigger, free, rep)",
+   "jobs": [
+    "attack_boost",
+    "big_threats",
+    "protection"
+   ],
+   "lines": [
+    "Zopandrel plus Maular double-double"
+   ],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "heroic intervention",
+    "nezahal, primal tide",
+    "plaza of heroes",
+    "smuggler's surprise"
+   ]
+  }
+ ],
+ "plan_reused": false,
+ "drift": {
+  "added": [],
+  "removed": []
+ },
+ "cost": 0.0,
+ "secs": 0.0
+}

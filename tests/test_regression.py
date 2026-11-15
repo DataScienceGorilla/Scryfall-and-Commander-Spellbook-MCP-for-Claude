@@ -207,5 +207,51 @@ class DeckAnalysisBlock(unittest.TestCase):
         self.assertIn("earlier version", "\n".join(self.da.context_lines(deck)))
 
 
+class DeckInsight(unittest.TestCase):
+    """The computed analysis: jobs counted from card facts with speed / scope limits, odds, the block."""
+    def test_counting(self):
+        import deck_insight as di
+        F = lambda tag, scope="any", speed="instant", cost="free", rep=True: {  # noqa: E731
+            "tag": tag, "scope": scope, "speed": speed, "cost": cost, "repeatable": rep}
+        facts = {
+            "krark-clan ironworks": {"facts": [F("sac_outlet", "artifact")], "needs": [
+                {"tag": "fodder", "scope": "artifact", "count": 1}], "summary": "s"},
+            "ashnod's altar": {"facts": [F("sac_outlet", "creature")], "needs": [], "summary": "s"},
+            "evereth": {"facts": [F("sac_outlet", "any", speed="sorcery")], "needs": [], "summary": "s"},
+            "ichor wellspring": {"facts": [F("fodder", "artifact", "trigger", "mana", False)], "needs": [],
+                                 "summary": "s"},
+            "gut": {"facts": [F("sac_outlet", "any", "trigger")], "needs": [], "summary": "s"},
+            "giant growth": {"facts": [], "needs": [], "summary": "s"},
+        }
+        card = lambda n, t="Artifact": {"name": n, "type_line": t, "cmc": 2}  # noqa: E731
+        deck = [card(n) for n in ("Krark-Clan Ironworks", "Ashnod's Altar", "Evereth", "Ichor Wellspring")] \
+            + [card("Giant Growth", "Instant")]
+        plan = {"role": {"role": "amplifier", "evidence": "e", "covers": []}, "engine": "loop", "traps": [],
+                "plan": {"name": "P", "win": "w", "engine_turn": 4, "win_turn": 7},
+                "jobs": [{"key": "instant_artifact_outlets", "description": "d", "target": 3, "also": [], "except": [],
+                          "match": [{"tag": "sac_outlet", "scope": "artifact", "speeds": ["instant"],
+                                     "repeatable_only": False, "free_only": True}]},
+                         {"key": "artifact_fodder", "description": "d", "target": 10, "also": [], "except": [],
+                          "match": [{"tag": "fodder", "scope": "artifact", "speeds": [], "repeatable_only": False,
+                                     "free_only": False}]}],
+                "lines": [{"key": "line_0", "name": "KCI loop", "needs": [
+                    {"kind": "card", "name": "Krark-Clan Ironworks", "count": 1},
+                    {"kind": "job", "name": "artifact_fodder", "count": 1}]}]}
+        out = di.compute(plan, [card("Gut", "Legendary Creature")], deck, facts)
+        # Ashnod's (creature-only) and Evereth (sorcery speed) don't count as instant artifact outlets
+        self.assertEqual(out["members"]["instant_artifact_outlets"], ["krark-clan ironworks"])
+        rows = {c["name"]: c for c in out["cards"]}
+        self.assertEqual(rows["Giant Growth"]["jobs"], [])
+        self.assertIn("KCI loop", rows["Krark-Clan Ironworks"]["lines"])
+        self.assertLess(rows["Krark-Clan Ironworks"]["p_works"], 1.0)  # 1 artifact fodder in the list
+        self.assertTrue(0 < out["lines"][0]["odds"] < 1)
+        a = {"role": plan["role"], "engine": "loop", "traps": [], "plan": plan["plan"], "lines": out["lines"],
+             "seen": out["seen"], "cmd_jobs": out["cmd_jobs"], "cards": out["cards"],
+             "jobs": [{**j, "count": out["counts"][j["key"]], "members": out["members"][j["key"]]} for j in plan["jobs"]]}
+        block = "\n".join(di.context_lines(a))
+        self.assertIn("instant_artifact_outlets 1/3 THIN", block)
+        self.assertIn("Giant Growth", block.split("LIGHTEST CARDS")[1])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

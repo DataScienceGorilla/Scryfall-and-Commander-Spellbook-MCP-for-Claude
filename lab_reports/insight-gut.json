@@ -1,0 +1,2530 @@
+{
+ "kind": "insight",
+ "commanders": [
+  "Gut, True Soul Zealot",
+  "Agent of the Iron Throne"
+ ],
+ "bracket": 3,
+ "role": {
+  "role": "amplifier",
+  "evidence": "The 88-card list is an artifact-sacrifice shell (KCI, Myr Retriever, Scrap Trawler, Welder, Ravager) that functions without Gut; only a few cards (Crime Novelist, Mayhem Devil, sacrifice outlets) overlap with its attack trigger. Gut turns spare artifacts and creatures into 4/1 menace attackers and, with Agent of the Iron Throne, drains on every artifact or creature that dies, but a different red-black commander could run nearly the same 99.",
+  "covers": [
+   "sac_outlet",
+   "creature_tokens",
+   "evasion",
+   "drain"
+  ]
+ },
+ "engine": "Cheap artifacts (baubles, Treasures, Spellbombs) are sacrificed to outlets (KCI, Ravager, Gut, Daretti, Goblin Engineer), and each sacrifice triggers value: draw from the artifact itself, mana from Crime Novelist and KCI, damage from Mayhem Devil, drain from Ultron and the Background. Recursion (Myr Retriever, Scrap Trawler, Junk Diver, Welder, Salvaging Station) returns the artifacts so the loop repeats, and Gut converts fodder into hasty 4/1 menace attackers.",
+ "traps": [
+  "Gut's trigger needs an attack; it does nothing on an opponent's turn and cannot answer spells on the stack.",
+  "Gut's sacrifice is only on attack, so it does not count as an instant-speed outlet; KCI and Ravager are the free instant outlets.",
+  "Agent of the Iron Throne only works if the Background is attached to a commander you own; it does nothing from the 99, and it triggers only on the commander's controller's permanents.",
+  "The Spellbook loops (KCI, Retriever, Trawler) produce mana and triggers but do not win alone without a payoff such as Mayhem Devil, Ultron, Bolas's Citadel or Crime Novelist.",
+  "Scrap Trawler only returns an artifact with lesser mana value and Welder only hits targets with the right mana value, so loops are sequenced by MV.",
+  "Every loop piece is vulnerable to removal in response, so do not rely on any single loop."
+ ],
+ "plan": {
+  "name": "Artifact sacrifice aristocrats",
+  "win": "Loop KCI with Retriever and Trawler, then drain or ping with Mayhem Devil, Ultron and Crime Novelist triggers, or attack with Gut-made 4/1 menace Skeletons.",
+  "engine_turn": 4,
+  "win_turn": 7
+ },
+ "jobs": [
+  {
+   "key": "ramp",
+   "description": "Mana rocks, rituals and land ramp to accelerate artifacts",
+   "target": 9,
+   "match": [
+    {
+     "tag": "mana_rock",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "ramp_land",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "ritual",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "treasure_maker",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Lotus Petal"
+   ],
+   "except": [],
+   "count": 16,
+   "members": [
+    "arcane signet",
+    "big score",
+    "cabal coffers",
+    "chromatic star",
+    "crime novelist",
+    "deadly dispute",
+    "descent into avernus",
+    "krark-clan ironworks",
+    "lotus petal",
+    "pitiless plunderer",
+    "prized statue",
+    "ragavan, nimble pilferer",
+    "sol ring",
+    "treasure vault",
+    "warren soultrader",
+    "wayfarer's bauble"
+   ]
+  },
+  {
+   "key": "card_flow",
+   "description": "Draw and selection that refill the hand",
+   "target": 10,
+   "match": [
+    {
+     "tag": "draw_burst",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "draw_engine",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "card_selection",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 25,
+   "members": [
+    "big score",
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "chromatic star",
+    "conjurer's bauble",
+    "daretti, scrap savant",
+    "deadly dispute",
+    "dross skullbomb",
+    "ichor wellspring",
+    "implement of combustion",
+    "mephitic draught",
+    "mishra's bauble",
+    "mystic forge",
+    "obsessive pursuit",
+    "pyrite spellbomb",
+    "ragavan, nimble pilferer",
+    "raucous theater",
+    "ripples of undeath",
+    "roadside reliquary",
+    "sensei's divining top",
+    "spymaster's vault",
+    "urza's bauble",
+    "valakut awakening // valakut stoneforge",
+    "vision of love"
+   ]
+  },
+  {
+   "key": "tutors",
+   "description": "Find KCI or loop pieces",
+   "target": 3,
+   "match": [
+    {
+     "tag": "tutor",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [
+    "Opposition Agent"
+   ],
+   "count": 3,
+   "members": [
+    "inventors' fair",
+    "urza's saga",
+    "wishclaw talisman"
+   ]
+  },
+  {
+   "key": "spot_removal",
+   "description": "Targeted removal",
+   "target": 8,
+   "match": [
+    {
+     "tag": "removal",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 12,
+   "members": [
+    "bedevil",
+    "chaos warp",
+    "deadly rollick",
+    "executioner's capsule",
+    "fell the profane // fell mire",
+    "infernal grasp",
+    "mayhem devil",
+    "mouser foundry",
+    "pyrite spellbomb",
+    "red elemental blast",
+    "terminate",
+    "withering torment"
+   ]
+  },
+  {
+   "key": "board_wipe",
+   "description": "Mass interaction",
+   "target": 2,
+   "match": [
+    {
+     "tag": "board_wipe",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 2,
+   "members": [
+    "blasphemous act",
+    "toxic deluge"
+   ]
+  },
+  {
+   "key": "artifact_outlet",
+   "description": "Instant-speed artifact sacrifice outlets for loops and responses",
+   "target": 5,
+   "match": [
+    {
+     "tag": "sac_outlet",
+     "scope": "artifact",
+     "speeds": [
+      "instant"
+     ],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "sac_outlet",
+     "scope": "permanent",
+     "speeds": [
+      "instant"
+     ],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Krark-Clan Ironworks",
+    "Arcbound Ravager"
+   ],
+   "except": [],
+   "count": 7,
+   "members": [
+    "arcbound ravager",
+    "bolas's citadel",
+    "deadly dispute",
+    "goblin engineer",
+    "grinding station",
+    "krark-clan ironworks",
+    "vision of love"
+   ]
+  },
+  {
+   "key": "creature_outlet",
+   "description": "Outlets that can sacrifice creatures",
+   "target": 4,
+   "match": [
+    {
+     "tag": "sac_outlet",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "sac_outlet",
+     "scope": "permanent",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 5,
+   "members": [
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "deadly dispute",
+    "evereth, viceroy of plunder",
+    "warren soultrader"
+   ]
+  },
+  {
+   "key": "fodder",
+   "description": "Cheap artifacts and creatures that replace themselves when sacrificed",
+   "target": 16,
+   "match": [
+    {
+     "tag": "fodder",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 21,
+   "members": [
+    "arcbound ravager",
+    "chromatic star",
+    "conjurer's bauble",
+    "dross skullbomb",
+    "executioner's capsule",
+    "ichor wellspring",
+    "implement of combustion",
+    "junk diver",
+    "lotus petal",
+    "mephitic draught",
+    "mirrex",
+    "mishra's bauble",
+    "mouser foundry",
+    "myr retriever",
+    "nimblewright schematic",
+    "prized statue",
+    "pyrite spellbomb",
+    "scrap trawler",
+    "treasure vault",
+    "urza's bauble",
+    "wayfarer's bauble"
+   ]
+  },
+  {
+   "key": "recursion",
+   "description": "Return artifacts to hand or battlefield for loops",
+   "target": 8,
+   "match": [
+    {
+     "tag": "recursion",
+     "scope": "artifact",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "reanimation",
+     "scope": "artifact",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 9,
+   "members": [
+    "buried ruin",
+    "conjurer's bauble",
+    "daretti, scrap savant",
+    "goblin engineer",
+    "goblin welder",
+    "junk diver",
+    "myr retriever",
+    "salvaging station",
+    "scrap trawler"
+   ]
+  },
+  {
+   "key": "sac_payoff",
+   "description": "Triggers that punish or reward sacrifices and deaths",
+   "target": 7,
+   "match": [
+    {
+     "tag": "death_payoff",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "drain",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "artifact_gy_payoff",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 16,
+   "members": [
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "crime novelist",
+    "descent into avernus",
+    "evereth, viceroy of plunder",
+    "ichor wellspring",
+    "imotekh the stormlord",
+    "implement of combustion",
+    "mayhem devil",
+    "obsessive pursuit",
+    "pitiless plunderer",
+    "pyrite spellbomb",
+    "scrap trawler",
+    "ultron the annihilator",
+    "weapons manufacturing"
+   ]
+  },
+  {
+   "key": "cost_reduction",
+   "description": "Make artifacts cheaper",
+   "target": 2,
+   "match": [
+    {
+     "tag": "cost_reducer",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 1,
+   "members": [
+    "foundry inspector"
+   ]
+  },
+  {
+   "key": "threats",
+   "description": "Token makers and finishers that close the game",
+   "target": 6,
+   "match": [
+    {
+     "tag": "creature_tokens",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "finisher",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "big_threat",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [],
+   "count": 9,
+   "members": [
+    "bolas's citadel",
+    "chandra, spark hunter",
+    "imotekh the stormlord",
+    "mirrex",
+    "mouser foundry",
+    "nimblewright schematic",
+    "stridehangar automaton",
+    "ultron the annihilator",
+    "urza's saga"
+   ]
+  }
+ ],
+ "cmd_jobs": [
+  "creature_outlet",
+  "sac_payoff",
+  "threats"
+ ],
+ "lines": [
+  {
+   "key": "kci_loop_drain",
+   "name": "KCI loop with a drain payoff",
+   "odds": 0.21,
+   "needs": [
+    "Krark-Clan Ironworks",
+    "Myr Retriever",
+    "Scrap Trawler",
+    "sac_payoff"
+   ]
+  },
+  {
+   "key": "imotekh_loop",
+   "name": "Imotekh KCI loop for infinite mana and tokens",
+   "odds": 0.12,
+   "needs": [
+    "Imotekh the Stormlord",
+    "Krark-Clan Ironworks",
+    "Myr Retriever",
+    "Scrap Trawler"
+   ]
+  },
+  {
+   "key": "top_forge",
+   "name": "Top, Foundry Inspector and Mystic Forge infinite draw into Citadel",
+   "odds": 0.12,
+   "needs": [
+    "Sensei's Divining Top",
+    "Foundry Inspector",
+    "Mystic Forge",
+    "Bolas's Citadel"
+   ]
+  },
+  {
+   "key": "gut_aggro",
+   "name": "Gut attack with sacrificed fodder",
+   "odds": 0.9,
+   "needs": [
+    "fodder x2",
+    "sac_payoff",
+    "threats"
+   ]
+  }
+ ],
+ "seen": [
+  11,
+  17
+ ],
+ "cards": [
+  {
+   "name": "Arcane Signet",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Taps for one mana of your commander's colors.",
+   "facts": "mana_rock(instant, tap, rep), fixing(instant, tap, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "big score",
+    "cabal coffers",
+    "chromatic star",
+    "crime novelist",
+    "deadly dispute"
+   ]
+  },
+  {
+   "name": "Arcbound Ravager",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Sacrifice artifacts to grow; modular passes counters to an artifact creature on death.",
+   "facts": "sac_outlet(artifact, instant, free, rep), counters_payoff(artifact, instant, sacrifice, rep), fodder(creature, static, free)",
+   "jobs": [
+    "artifact_outlet",
+    "fodder"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "fodder/artifact (43 in list)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "deadly dispute",
+    "goblin engineer",
+    "grinding station",
+    "krark-clan ironworks"
+   ]
+  },
+  {
+   "name": "Bedevil",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Instant that destroys target artifact, creature, or planeswalker.",
+   "facts": "removal(permanent, instant)",
+   "jobs": [
+    "spot_removal"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "chaos warp",
+    "deadly rollick",
+    "executioner's capsule",
+    "fell the profane // fell mire",
+    "infernal grasp"
+   ]
+  },
+  {
+   "name": "Big Score",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Discard a card as additional cost; draw two and make two Treasures.",
+   "facts": "draw_burst(instant, other), treasure_maker(instant, other), discard_outlet(instant, other)",
+   "jobs": [
+    "card_flow",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcane signet",
+    "cabal coffers",
+    "chromatic star",
+    "crime novelist",
+    "deadly dispute"
+   ]
+  },
+  {
+   "name": "Blasphemous Act",
+   "mv": 9.0,
+   "is_land": false,
+   "summary": "Deals 13 damage to each creature; cheaper per creature on the battlefield.",
+   "facts": "board_wipe(creature, sorcery)",
+   "jobs": [
+    "board_wipe"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [
+    "board_wipe"
+   ],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "toxic deluge"
+   ]
+  },
+  {
+   "name": "Blood Crypt",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Swamp Mountain dual that can enter untapped for 2 life.",
+   "facts": "fixing(land, instant, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Bloodstained Mire",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Fetch land that finds a Swamp or Mountain.",
+   "facts": "fixing(land, instant, life), self_mill(land, instant, sacrifice)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Bolas's Citadel",
+   "mv": 6.0,
+   "is_land": false,
+   "summary": "Play cards from library top paying life; sacrifice ten nonland permanents to drain 10.",
+   "facts": "draw_engine(static, life, rep), sac_outlet(nonland, instant, tap), drain(instant, sacrifice), finisher(nonland, instant, sacrifice)",
+   "jobs": [
+    "artifact_outlet",
+    "card_flow",
+    "creature_outlet",
+    "sac_payoff",
+    "threats"
+   ],
+   "lines": [
+    "Top, Foundry Inspector and Mystic Forge infinite draw into Citadel"
+   ],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "lifegain/any (3 in list)"
+   ],
+   "p_works": 0.28,
+   "competes_with": [
+    "braids, arisen nightmare",
+    "deadly dispute",
+    "evereth, viceroy of plunder",
+    "warren soultrader"
+   ]
+  },
+  {
+   "name": "Bolt Bend",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Redirects a single-target spell or ability; cheaper with a power 4+ creature.",
+   "facts": "counterspell(instant)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Braids, Arisen Nightmare",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "At end step sacrifice a permanent; opponents sacrifice a matching permanent or lose 2 and you draw.",
+   "facts": "sac_outlet(permanent, trigger, free, rep), drain(trigger, sacrifice, rep), draw_engine(trigger, sacrifice, rep), stax(permanent, trigger, sacrifice, rep)",
+   "jobs": [
+    "card_flow",
+    "creature_outlet",
+    "sac_payoff"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "fodder/permanent (51 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "deadly dispute",
+    "evereth, viceroy of plunder",
+    "warren soultrader"
+   ]
+  },
+  {
+   "name": "Buried Ruin",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Colorless land that can sacrifice itself to return an artifact card to hand.",
+   "facts": "recursion(artifact, instant, sacrifice)",
+   "jobs": [
+    "recursion"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "conjurer's bauble",
+    "daretti, scrap savant",
+    "goblin engineer",
+    "goblin welder",
+    "junk diver"
+   ]
+  },
+  {
+   "name": "Cabal Coffers",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Pay 2 and tap for black mana per Swamp you control.",
+   "facts": "ritual(instant, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "fixing/land (19 in list)"
+   ],
+   "p_works": 0.1,
+   "competes_with": [
+    "arcane signet",
+    "big score",
+    "chromatic star",
+    "crime novelist",
+    "deadly dispute"
+   ]
+  },
+  {
+   "name": "Chandra, Spark Hunter",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Makes Vehicle tokens, loots by sacrificing or discarding, and ultimate pings on artifact entry.",
+   "facts": "haste_enabler(trigger, free, rep), card_selection(sorcery, other, rep), creature_tokens(artifact, sorcery, free, rep), artifact_tokens(artifact, sorcery, free, rep), sac_outlet(artifact, sorcery, free, rep), drain(static, free, rep)",
+   "jobs": [
+    "card_flow",
+    "sac_payoff",
+    "threats"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "imotekh the stormlord",
+    "mirrex",
+    "mouser foundry",
+    "nimblewright schematic"
+   ]
+  },
+  {
+   "name": "Chaos Warp",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Shuffles target permanent into its owner's library, who may then put the top permanent card onto the battlefield.",
+   "facts": "removal(permanent, instant)",
+   "jobs": [
+    "spot_removal"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bedevil",
+    "deadly rollick",
+    "executioner's capsule",
+    "fell the profane // fell mire",
+    "infernal grasp"
+   ]
+  },
+  {
+   "name": "Chromatic Star",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Sacrifice for one mana of any color and draw a card when it hits the graveyard.",
+   "facts": "ritual(instant, sacrifice), fixing(instant), fodder(artifact, static, free), draw_burst(trigger, free)",
+   "jobs": [
+    "card_flow",
+    "fodder",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcane signet",
+    "big score",
+    "cabal coffers",
+    "crime novelist",
+    "deadly dispute"
+   ]
+  },
+  {
+   "name": "Command Tower",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Taps for any color in your commander's identity.",
+   "facts": "fixing(land, instant, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Conjurer's Bauble",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Sacrifice to put a graveyard card on library bottom and draw a card.",
+   "facts": "draw_burst(instant, sacrifice), fodder(artifact, static, free), recursion(instant, sacrifice)",
+   "jobs": [
+    "card_flow",
+    "fodder",
+    "recursion"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "buried ruin",
+    "daretti, scrap savant",
+    "goblin engineer",
+    "goblin welder",
+    "junk diver"
+   ]
+  },
+  {
+   "name": "Crime Novelist",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Whenever you sacrifice an artifact, it grows and adds R.",
+   "facts": "death_payoff(artifact, trigger, free, rep), counters_payoff(artifact, trigger, free, rep), ritual(artifact, trigger, free, rep)",
+   "jobs": [
+    "ramp",
+    "sac_payoff"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "sac_outlet/artifact (11 in list)"
+   ],
+   "p_works": 0.71,
+   "competes_with": [
+    "arcane signet",
+    "big score",
+    "cabal coffers",
+    "chromatic star",
+    "deadly dispute"
+   ]
+  },
+  {
+   "name": "Daretti, Scrap Savant",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Planeswalker that loots, sacrifices an artifact to reanimate another artifact, and has an ultimate that returns artifacts.",
+   "facts": "discard_outlet(sorcery, free, rep), card_selection(sorcery, free, rep), reanimation(artifact, sorcery, sacrifice, rep), sac_outlet(artifact, sorcery, free, rep)",
+   "jobs": [
+    "card_flow",
+    "recursion"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "fodder/artifact (44 in list)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "buried ruin",
+    "conjurer's bauble",
+    "goblin engineer",
+    "goblin welder",
+    "junk diver"
+   ]
+  },
+  {
+   "name": "Deadly Dispute",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Sacrifice an artifact or creature to draw two cards and make a Treasure.",
+   "facts": "draw_burst(instant, sacrifice), treasure_maker(instant, sacrifice), sac_outlet(permanent, instant)",
+   "jobs": [
+    "artifact_outlet",
+    "card_flow",
+    "creature_outlet",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "fodder/permanent (51 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "evereth, viceroy of plunder",
+    "warren soultrader"
+   ]
+  },
+  {
+   "name": "Deadly Rollick",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Exile target creature; free if you control a commander.",
+   "facts": "removal(creature, instant)",
+   "jobs": [
+    "spot_removal"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bedevil",
+    "chaos warp",
+    "executioner's capsule",
+    "fell the profane // fell mire",
+    "infernal grasp"
+   ]
+  },
+  {
+   "name": "Descent into Avernus",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Each upkeep adds counters, giving every player growing Treasure and damage to each player.",
+   "facts": "treasure_maker(trigger, free, rep), drain(trigger, free, rep)",
+   "jobs": [
+    "ramp",
+    "sac_payoff"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcane signet",
+    "big score",
+    "cabal coffers",
+    "chromatic star",
+    "crime novelist"
+   ]
+  },
+  {
+   "name": "Dragonskull Summit",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Dual land for black and red; enters tapped unless you control a Swamp or Mountain.",
+   "facts": "fixing(land, instant, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Dross Skullbomb",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Sacrifice this to draw a card, or pay more to return a creature card to hand and draw.",
+   "facts": "draw_burst(instant), recursion(creature, sorcery), fodder(artifact, instant, free)",
+   "jobs": [
+    "card_flow",
+    "fodder"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcbound ravager",
+    "chromatic star",
+    "conjurer's bauble",
+    "executioner's capsule",
+    "ichor wellspring"
+   ]
+  },
+  {
+   "name": "Evereth, Viceroy of Plunder",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Flying creature that sacrifices creatures or artifacts at sorcery speed to grow, and deals damage on death.",
+   "facts": "sac_outlet(permanent, sorcery, free, rep), counters_payoff(creature, sorcery, sacrifice, rep), evasion(creature, static, free), drain(trigger), lifegain(sorcery, sacrifice, rep)",
+   "jobs": [
+    "creature_outlet",
+    "sac_payoff"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "fodder/permanent (51 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "deadly dispute",
+    "warren soultrader"
+   ]
+  },
+  {
+   "name": "Executioner's Capsule",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Pay, tap and sacrifice to destroy target nonblack creature.",
+   "facts": "removal(creature, instant), fodder(artifact, instant, free)",
+   "jobs": [
+    "fodder",
+    "spot_removal"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bedevil",
+    "chaos warp",
+    "deadly rollick",
+    "fell the profane // fell mire",
+    "infernal grasp"
+   ]
+  },
+  {
+   "name": "Exotic Orchard",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Land that taps for colors opponents' lands could make.",
+   "facts": "fixing(land, instant, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Fabled Passage",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Sacrifice to fetch a basic land onto the battlefield, untapped if you have four or more lands.",
+   "facts": "ramp_land(land, instant, sacrifice), fixing(land, instant, sacrifice)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Fell the Profane // Fell Mire",
+   "mv": 4.0,
+   "is_land": true,
+   "summary": "Instant that destroys a creature or planeswalker, or can be played as a black-producing land.",
+   "facts": "removal(creature, instant), removal(planeswalker, instant)",
+   "jobs": [
+    "spot_removal"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bedevil",
+    "chaos warp",
+    "deadly rollick",
+    "executioner's capsule",
+    "infernal grasp"
+   ]
+  },
+  {
+   "name": "Foreboding Ruins",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Dual land for black and red; enters tapped unless you reveal a Swamp or Mountain.",
+   "facts": "fixing(land, instant, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Foundry Inspector",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "3/2 artifact creature that makes artifact spells cheaper by one.",
+   "facts": "cost_reducer(artifact, static, free, rep), card_type_matters(artifact, static, free, rep)",
+   "jobs": [
+    "cost_reduction"
+   ],
+   "lines": [
+    "Top, Foundry Inspector and Mystic Forge infinite draw into Citadel"
+   ],
+   "thin_jobs": [
+    "cost_reduction"
+   ],
+   "sole_jobs": [
+    "cost_reduction"
+   ],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Gemstone Caverns",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Land that taps for colorless, or any color if started on the battlefield with a luck counter.",
+   "facts": "fixing(land, instant, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Goblin Engineer",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Puts an artifact into your graveyard on enter, then sacrifices artifacts to reanimate cheap ones.",
+   "facts": "self_mill(artifact, trigger, free), reanimation(artifact, sorcery, sacrifice, rep), sac_outlet(artifact, instant, rep), card_type_matters(artifact, static, free)",
+   "jobs": [
+    "artifact_outlet",
+    "recursion"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "fodder/artifact (44 in list)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcbound ravager",
+    "bolas's citadel",
+    "deadly dispute",
+    "grinding station",
+    "krark-clan ironworks"
+   ]
+  },
+  {
+   "name": "Goblin Welder",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Taps to swap an artifact on the battlefield with one in a graveyard.",
+   "facts": "reanimation(artifact, instant, tap, rep), cheat_into_play(artifact, instant, tap, rep)",
+   "jobs": [
+    "recursion"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "buried ruin",
+    "conjurer's bauble",
+    "daretti, scrap savant",
+    "goblin engineer",
+    "junk diver"
+   ]
+  },
+  {
+   "name": "Grinding Station",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Sacrifice an artifact to mill three; untaps when an artifact enters.",
+   "facts": "sac_outlet(artifact, instant, tap, rep), self_mill(instant, sacrifice, rep), untapper(artifact, trigger, free, rep)",
+   "jobs": [
+    "artifact_outlet"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "fodder/artifact (43 in list)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcbound ravager",
+    "bolas's citadel",
+    "deadly dispute",
+    "goblin engineer",
+    "krark-clan ironworks"
+   ]
+  },
+  {
+   "name": "Ichor Wellspring",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Draws a card when it enters and when it goes to the graveyard.",
+   "facts": "draw_burst(trigger, free), fodder(artifact, trigger, free), artifact_gy_payoff(artifact, trigger, free)",
+   "jobs": [
+    "card_flow",
+    "fodder",
+    "sac_payoff"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "crime novelist",
+    "descent into avernus"
+   ]
+  },
+  {
+   "name": "Imotekh the Stormlord",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Makes two Necron Warrior tokens when artifact cards leave your graveyard and pumps an artifact creature each combat.",
+   "facts": "artifact_gy_payoff(artifact, trigger, free, rep), creature_tokens(artifact, trigger, free, rep), artifact_tokens(artifact, trigger, free, rep), anthem(creature, trigger, free, rep), evasion(creature, trigger, free, rep), card_type_matters(artifact, static, free, rep)",
+   "jobs": [
+    "sac_payoff",
+    "threats"
+   ],
+   "lines": [
+    "Imotekh KCI loop for infinite mana and tokens"
+   ],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "recursion/artifact (5 in list)"
+   ],
+   "p_works": 0.42,
+   "competes_with": [
+    "bolas's citadel",
+    "chandra, spark hunter",
+    "mirrex",
+    "mouser foundry",
+    "nimblewright schematic"
+   ]
+  },
+  {
+   "name": "Implement of Combustion",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Sacrifice to ping a player or planeswalker for 1; draws a card when it hits the graveyard.",
+   "facts": "drain(instant), draw_burst(trigger, free), fodder(artifact, instant, free)",
+   "jobs": [
+    "card_flow",
+    "fodder",
+    "sac_payoff"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "crime novelist",
+    "descent into avernus"
+   ]
+  },
+  {
+   "name": "Infernal Grasp",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Destroy target creature at instant speed, you lose 2 life.",
+   "facts": "removal(creature, instant)",
+   "jobs": [
+    "spot_removal"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bedevil",
+    "chaos warp",
+    "deadly rollick",
+    "executioner's capsule",
+    "fell the profane // fell mire"
+   ]
+  },
+  {
+   "name": "Inventors' Fair",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Land that taps for colorless, gains life with three artifacts, and can be sacrificed to tutor an artifact.",
+   "facts": "tutor(artifact, instant, sacrifice), lifegain(trigger, free, rep)",
+   "jobs": [
+    "tutors"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "card_type_matters/artifact (34 in list)"
+   ],
+   "p_works": 0.74,
+   "competes_with": [
+    "urza's saga",
+    "wishclaw talisman"
+   ]
+  },
+  {
+   "name": "Junk Diver",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Flying artifact creature that returns another artifact card from graveyard to hand when it dies.",
+   "facts": "evasion(creature, static, free, rep), recursion(artifact, trigger, free), fodder(creature, trigger, free)",
+   "jobs": [
+    "fodder",
+    "recursion"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "buried ruin",
+    "conjurer's bauble",
+    "daretti, scrap savant",
+    "goblin engineer",
+    "goblin welder"
+   ]
+  },
+  {
+   "name": "Krark-Clan Ironworks",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Sacrifice an artifact to add two colorless mana.",
+   "facts": "sac_outlet(artifact, instant, free, rep), ritual(artifact, instant, sacrifice, rep)",
+   "jobs": [
+    "artifact_outlet",
+    "ramp"
+   ],
+   "lines": [
+    "KCI loop with a drain payoff",
+    "Imotekh KCI loop for infinite mana and tokens"
+   ],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "fodder/artifact (43 in list)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcbound ravager",
+    "bolas's citadel",
+    "deadly dispute",
+    "goblin engineer",
+    "grinding station"
+   ]
+  },
+  {
+   "name": "Lotus Petal",
+   "mv": 0.0,
+   "is_land": false,
+   "summary": "Sacrifice for one mana of any color.",
+   "facts": "ritual(instant, tap), fixing(instant, tap), fodder(artifact, instant, free)",
+   "jobs": [
+    "fodder",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcane signet",
+    "big score",
+    "cabal coffers",
+    "chromatic star",
+    "crime novelist"
+   ]
+  },
+  {
+   "name": "Luxury Suite",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Land tapping for black or red, enters tapped unless you have two or more opponents.",
+   "facts": "fixing(instant, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Mayhem Devil",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Pings any target whenever a player sacrifices a permanent.",
+   "facts": "death_payoff(permanent, trigger, free, rep), drain(trigger, free, rep), removal(creature, trigger, free, rep)",
+   "jobs": [
+    "sac_payoff",
+    "spot_removal"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "sac_outlet/permanent (11 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "bedevil",
+    "chaos warp",
+    "deadly rollick",
+    "executioner's capsule",
+    "fell the profane // fell mire"
+   ]
+  },
+  {
+   "name": "Mephitic Draught",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Draws a card and loses 1 life when it enters and again when it goes to the graveyard.",
+   "facts": "draw_burst(trigger), fodder(artifact, trigger, free)",
+   "jobs": [
+    "card_flow",
+    "fodder"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcbound ravager",
+    "chromatic star",
+    "conjurer's bauble",
+    "dross skullbomb",
+    "executioner's capsule"
+   ]
+  },
+  {
+   "name": "Mirrex",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Colorless land that can make any color the turn it enters and makes Mite artifact creature tokens for mana.",
+   "facts": "fixing(instant, tap), creature_tokens(creature, instant, rep), fodder(creature, instant, rep)",
+   "jobs": [
+    "fodder",
+    "threats"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "chandra, spark hunter",
+    "imotekh the stormlord",
+    "mouser foundry",
+    "nimblewright schematic"
+   ]
+  },
+  {
+   "name": "Mishra's Bauble",
+   "mv": 0.0,
+   "is_land": false,
+   "summary": "Free sacrifice to peek at a top card and draw a card next upkeep.",
+   "facts": "card_selection(instant, tap), draw_burst(instant, sacrifice), fodder(artifact, instant, free)",
+   "jobs": [
+    "card_flow",
+    "fodder"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcbound ravager",
+    "chromatic star",
+    "conjurer's bauble",
+    "dross skullbomb",
+    "executioner's capsule"
+   ]
+  },
+  {
+   "name": "Mouser Foundry",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Makes a Robot token on entering and leaving, and can be sacrificed for 3 damage to a creature.",
+   "facts": "creature_tokens(creature, trigger, rep), artifact_tokens(artifact, trigger, rep), removal(creature, instant), fodder(artifact, trigger, free)",
+   "jobs": [
+    "fodder",
+    "spot_removal",
+    "threats"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "chandra, spark hunter",
+    "imotekh the stormlord",
+    "mirrex",
+    "nimblewright schematic"
+   ]
+  },
+  {
+   "name": "Myr Retriever",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Artifact creature that returns another artifact card from graveyard to hand when it dies.",
+   "facts": "recursion(artifact, trigger, free), fodder(creature, trigger, free)",
+   "jobs": [
+    "fodder",
+    "recursion"
+   ],
+   "lines": [
+    "KCI loop with a drain payoff",
+    "Imotekh KCI loop for infinite mana and tokens"
+   ],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "buried ruin",
+    "conjurer's bauble",
+    "daretti, scrap savant",
+    "goblin engineer",
+    "goblin welder"
+   ]
+  },
+  {
+   "name": "Mystic Forge",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Look at top card anytime, cast artifacts and colorless spells from the top, and tap to exile the top card.",
+   "facts": "draw_engine(artifact, static, rep), card_selection(static, free, rep), card_selection(instant, tap, rep), card_type_matters(artifact, static, free, rep)",
+   "jobs": [
+    "card_flow"
+   ],
+   "lines": [
+    "Top, Foundry Inspector and Mystic Forge infinite draw into Citadel"
+   ],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "big score",
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "chromatic star"
+   ]
+  },
+  {
+   "name": "Nimblewright Schematic",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Creates a Construct artifact creature token when it enters and when it goes to the graveyard.",
+   "facts": "creature_tokens(creature, trigger), artifact_tokens(artifact, trigger), fodder(artifact, trigger, free)",
+   "jobs": [
+    "fodder",
+    "threats"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "chandra, spark hunter",
+    "imotekh the stormlord",
+    "mirrex",
+    "mouser foundry"
+   ]
+  },
+  {
+   "name": "Obsessive Pursuit",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Makes a Clue each upkeep at a life cost and puts counters on an attacker based on permanents sacrificed.",
+   "facts": "artifact_tokens(artifact, trigger, life, rep), draw_engine(trigger, life, rep), counters_payoff(creature, trigger, free, rep), death_payoff(permanent, trigger, free, rep), lifegain(creature, trigger, free, rep)",
+   "jobs": [
+    "card_flow",
+    "sac_payoff"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "sac_outlet/permanent (11 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "crime novelist",
+    "descent into avernus"
+   ]
+  },
+  {
+   "name": "Opposition Agent",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Flash creature that takes over opponents' library searches, exiling found cards for you to play.",
+   "facts": "stax(static, free, rep), tutor(static, free, rep), graveyard_hate(static, free, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Pitiless Plunderer",
+   "mv": 4.0,
+   "is_land": false,
+   "summary": "Makes a Treasure whenever another creature you control dies.",
+   "facts": "treasure_maker(creature, trigger, free, rep), death_payoff(creature, trigger, free, rep)",
+   "jobs": [
+    "ramp",
+    "sac_payoff"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "fodder/creature (22 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcane signet",
+    "big score",
+    "cabal coffers",
+    "chromatic star",
+    "crime novelist"
+   ]
+  },
+  {
+   "name": "Prized Statue",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Creates a Treasure when it enters and when it goes to the graveyard.",
+   "facts": "treasure_maker(trigger), fodder(artifact, trigger, free)",
+   "jobs": [
+    "fodder",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcane signet",
+    "big score",
+    "cabal coffers",
+    "chromatic star",
+    "crime novelist"
+   ]
+  },
+  {
+   "name": "Pyrite Spellbomb",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Sacrifice to deal 2 damage to any target or to draw a card.",
+   "facts": "removal(instant), drain(instant), draw_burst(instant), fodder(artifact, instant)",
+   "jobs": [
+    "card_flow",
+    "fodder",
+    "sac_payoff",
+    "spot_removal"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bedevil",
+    "chaos warp",
+    "deadly rollick",
+    "executioner's capsule",
+    "fell the profane // fell mire"
+   ]
+  },
+  {
+   "name": "Ragavan, Nimble Pilferer",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Cheap 2/1 that makes Treasure and steals a card on combat damage to a player; can dash for haste.",
+   "facts": "treasure_maker(trigger, free, rep), attack_payoff(trigger, free, rep), draw_engine(trigger, free, rep), haste_enabler(creature, sorcery, rep)",
+   "jobs": [
+    "card_flow",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcane signet",
+    "big score",
+    "cabal coffers",
+    "chromatic star",
+    "crime novelist"
+   ]
+  },
+  {
+   "name": "Raucous Theater",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Tapped B/R dual land that surveils 1 when it enters.",
+   "facts": "fixing(land, static, tap, rep), card_selection(trigger, free), self_mill(trigger, free)",
+   "jobs": [
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "big score",
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "chromatic star"
+   ]
+  },
+  {
+   "name": "Red Elemental Blast",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Counters a blue spell or destroys a blue permanent.",
+   "facts": "counterspell(instant), removal(permanent, instant)",
+   "jobs": [
+    "spot_removal"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bedevil",
+    "chaos warp",
+    "deadly rollick",
+    "executioner's capsule",
+    "fell the profane // fell mire"
+   ]
+  },
+  {
+   "name": "Ripples of Undeath",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Each turn mill three, then pay 1 and 3 life to take one of them into hand.",
+   "facts": "self_mill(trigger, free, rep), draw_engine(trigger, life, rep), card_selection(trigger, life, rep)",
+   "jobs": [
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "big score",
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "chromatic star"
+   ]
+  },
+  {
+   "name": "Roadside Reliquary",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Colorless land that can be sacrificed to draw a card for an artifact and one for an enchantment.",
+   "facts": "draw_burst(instant)",
+   "jobs": [
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "card_type_matters/artifact (34 in list)"
+   ],
+   "p_works": 0.99,
+   "competes_with": [
+    "big score",
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "chromatic star"
+   ]
+  },
+  {
+   "name": "Salvaging Station",
+   "mv": 6.0,
+   "is_land": false,
+   "summary": "Taps to return a cheap noncreature artifact from graveyard to battlefield; untaps when a creature dies.",
+   "facts": "reanimation(artifact, instant, tap, rep), untapper(artifact, trigger, free, rep)",
+   "jobs": [
+    "recursion"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "fodder/creature (23 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "buried ruin",
+    "conjurer's bauble",
+    "daretti, scrap savant",
+    "goblin engineer",
+    "goblin welder"
+   ]
+  },
+  {
+   "name": "Scrap Trawler",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Artifact creature that returns a cheaper artifact card from graveyard when it or another artifact dies.",
+   "facts": "recursion(artifact, trigger, free, rep), artifact_gy_payoff(artifact, trigger, free, rep), fodder(artifact, static, free)",
+   "jobs": [
+    "fodder",
+    "recursion",
+    "sac_payoff"
+   ],
+   "lines": [
+    "KCI loop with a drain payoff",
+    "Imotekh KCI loop for infinite mana and tokens"
+   ],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "buried ruin",
+    "conjurer's bauble",
+    "daretti, scrap savant",
+    "goblin engineer",
+    "goblin welder"
+   ]
+  },
+  {
+   "name": "Sensei's Divining Top",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Rearranges the top three cards, or draws a card and goes back on top of the library.",
+   "facts": "card_selection(instant, rep), draw_engine(instant, tap, rep)",
+   "jobs": [
+    "card_flow"
+   ],
+   "lines": [
+    "Top, Foundry Inspector and Mystic Forge infinite draw into Citadel"
+   ],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "big score",
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "chromatic star"
+   ]
+  },
+  {
+   "name": "Shadowblood Ridge",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Pay 1 and tap to add B and R.",
+   "facts": "fixing(land, instant, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Smoldering Marsh",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "B/R dual land that often enters untapped.",
+   "facts": "fixing(land, static, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Sol Ring",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Taps for two colorless mana.",
+   "facts": "mana_rock(instant, tap, rep)",
+   "jobs": [
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcane signet",
+    "big score",
+    "cabal coffers",
+    "chromatic star",
+    "crime novelist"
+   ]
+  },
+  {
+   "name": "Spire of Industry",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Colorless land that makes any color for 1 life if you control an artifact.",
+   "facts": "fixing(land, instant, life, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "card_type_matters/artifact (34 in list)"
+   ],
+   "p_works": 0.99,
+   "competes_with": []
+  },
+  {
+   "name": "Spymaster's Vault",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Black land whose ability makes a creature connive based on creatures that died this turn.",
+   "facts": "card_selection(creature, instant, rep), counters_payoff(creature, instant, rep)",
+   "jobs": [
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "fodder/creature (23 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "big score",
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "chromatic star"
+   ]
+  },
+  {
+   "name": "Stridehangar Automaton",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Makes an extra Thopter whenever you create artifact tokens and pumps Thopters.",
+   "facts": "doubler(artifact, static, free, rep), creature_tokens(artifact, static, free, rep), anthem(creature, static, free, rep), token_payoff(artifact, static, free, rep)",
+   "jobs": [
+    "threats"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "artifact_tokens/artifact (7 in list)"
+   ],
+   "p_works": 0.54,
+   "competes_with": [
+    "bolas's citadel",
+    "chandra, spark hunter",
+    "imotekh the stormlord",
+    "mirrex",
+    "mouser foundry"
+   ]
+  },
+  {
+   "name": "Sulfurous Springs",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Painland tapping for colorless or B/R with 1 damage.",
+   "facts": "fixing(land, instant, tap, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Terminate",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Destroys target creature.",
+   "facts": "removal(creature, instant)",
+   "jobs": [
+    "spot_removal"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bedevil",
+    "chaos warp",
+    "deadly rollick",
+    "executioner's capsule",
+    "fell the profane // fell mire"
+   ]
+  },
+  {
+   "name": "Thespian's Stage",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Colorless land that can become a copy of another land.",
+   "facts": "copy(land, sorcery)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Toxic Deluge",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Pay X life to give all creatures -X/-X.",
+   "facts": "board_wipe(creature, sorcery, life)",
+   "jobs": [
+    "board_wipe"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [
+    "board_wipe"
+   ],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "blasphemous act"
+   ]
+  },
+  {
+   "name": "Treasure Vault",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Artifact land that can be sacrificed for X Treasures.",
+   "facts": "treasure_maker(instant, sacrifice), fodder(artifact, static, free)",
+   "jobs": [
+    "fodder",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcane signet",
+    "big score",
+    "cabal coffers",
+    "chromatic star",
+    "crime novelist"
+   ]
+  },
+  {
+   "name": "Ultron the Annihilator",
+   "mv": 5.0,
+   "is_land": false,
+   "summary": "Flying artifact creature that makes 2/2 Robots on entering and attacking and drains when artifacts hit the graveyard.",
+   "facts": "creature_tokens(creature, trigger, free, rep), artifact_gy_payoff(artifact, trigger, free, rep), drain(artifact, trigger, free, rep), evasion(creature, static, free, rep), big_threat(creature, static, free, rep)",
+   "jobs": [
+    "sac_payoff",
+    "threats"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "chandra, spark hunter",
+    "imotekh the stormlord",
+    "mirrex",
+    "mouser foundry"
+   ]
+  },
+  {
+   "name": "Urborg, Tomb of Yawgmoth",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Makes every land a Swamp so they tap for black.",
+   "facts": "fixing(land, static, free, rep)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Urza's Bauble",
+   "mv": 0.0,
+   "is_land": false,
+   "summary": "Tap and sacrifice to look at a random card in a hand and draw a card next upkeep.",
+   "facts": "draw_burst(instant, sacrifice), fodder(artifact, instant, free)",
+   "jobs": [
+    "card_flow",
+    "fodder"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcbound ravager",
+    "chromatic star",
+    "conjurer's bauble",
+    "dross skullbomb",
+    "executioner's capsule"
+   ]
+  },
+  {
+   "name": "Urza's Saga",
+   "mv": 0.0,
+   "is_land": true,
+   "summary": "Saga land that taps for colorless, makes artifact Constructs, then tutors a 0 or 1 cost artifact onto the battlefield.",
+   "facts": "artifact_tokens(artifact, sorcery, rep), creature_tokens(artifact, instant, rep), tutor(artifact, trigger, free)",
+   "jobs": [
+    "threats",
+    "tutors"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "card_type_matters/artifact (34 in list)"
+   ],
+   "p_works": 0.74,
+   "competes_with": [
+    "inventors' fair",
+    "wishclaw talisman"
+   ]
+  },
+  {
+   "name": "Valakut Awakening // Valakut Stoneforge",
+   "mv": 3.0,
+   "is_land": true,
+   "summary": "Instant that bottoms any number of cards from hand and draws that many plus one; or play it as a red-producing land that enters tapped.",
+   "facts": "draw_burst(instant), card_selection(instant)",
+   "jobs": [
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "big score",
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "chromatic star"
+   ]
+  },
+  {
+   "name": "Vision of Love",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Instant: optionally sacrifice an artifact or discard a card to draw two cards.",
+   "facts": "draw_burst(instant), discard_outlet(instant), sac_outlet(artifact, instant)",
+   "jobs": [
+    "artifact_outlet",
+    "card_flow"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcbound ravager",
+    "bolas's citadel",
+    "deadly dispute",
+    "goblin engineer",
+    "grinding station"
+   ]
+  },
+  {
+   "name": "Warren Soultrader",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "3/3 that pays 1 life and sacrifices another creature to make a Treasure.",
+   "facts": "sac_outlet(creature, instant, life, rep), treasure_maker(instant, sacrifice, rep)",
+   "jobs": [
+    "creature_outlet",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [
+    "fodder/creature (22 in list + the command zone)"
+   ],
+   "p_works": 1.0,
+   "competes_with": [
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "deadly dispute",
+    "evereth, viceroy of plunder"
+   ]
+  },
+  {
+   "name": "Wayfarer's Bauble",
+   "mv": 1.0,
+   "is_land": false,
+   "summary": "Pay 2, tap and sacrifice to fetch a basic land onto the battlefield tapped.",
+   "facts": "ramp_land(land, instant), fodder(artifact, instant, free)",
+   "jobs": [
+    "fodder",
+    "ramp"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "arcane signet",
+    "big score",
+    "cabal coffers",
+    "chromatic star",
+    "crime novelist"
+   ]
+  },
+  {
+   "name": "Weapons Manufacturing",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Whenever a nontoken artifact enters, make a Munitions token that deals 2 damage to any target when it leaves.",
+   "facts": "artifact_tokens(artifact, trigger, free, rep), etb_payoff(artifact, trigger, free, rep), drain(trigger, free, rep), card_type_matters(artifact, static, free, rep)",
+   "jobs": [
+    "sac_payoff"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": true,
+   "needs": [
+    "card_type_matters/artifact (34 in list)"
+   ],
+   "p_works": 0.99,
+   "competes_with": [
+    "bolas's citadel",
+    "braids, arisen nightmare",
+    "chandra, spark hunter",
+    "crime novelist",
+    "descent into avernus"
+   ]
+  },
+  {
+   "name": "Welding Jar",
+   "mv": 0.0,
+   "is_land": false,
+   "summary": "Sacrifice to regenerate target artifact.",
+   "facts": "protection(artifact, instant, sacrifice)",
+   "jobs": [],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": []
+  },
+  {
+   "name": "Wishclaw Talisman",
+   "mv": 2.0,
+   "is_land": false,
+   "summary": "Tutor any card to hand up to three times, but an opponent gains control of it each time; only on your turn.",
+   "facts": "tutor(instant, rep)",
+   "jobs": [
+    "tutors"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "inventors' fair",
+    "urza's saga"
+   ]
+  },
+  {
+   "name": "Withering Torment",
+   "mv": 3.0,
+   "is_land": false,
+   "summary": "Instant that destroys a creature or enchantment and costs you 2 life.",
+   "facts": "removal(creature, instant), removal(enchantment, instant)",
+   "jobs": [
+    "spot_removal"
+   ],
+   "lines": [],
+   "thin_jobs": [],
+   "sole_jobs": [],
+   "surplus": false,
+   "needs": [],
+   "p_works": 1.0,
+   "competes_with": [
+    "bedevil",
+    "chaos warp",
+    "deadly rollick",
+    "executioner's capsule",
+    "fell the profane // fell mire"
+   ]
+  }
+ ],
+ "plan_reused": false,
+ "drift": {
+  "added": [],
+  "removed": []
+ },
+ "cost": 0.0,
+ "secs": 0.0
+}

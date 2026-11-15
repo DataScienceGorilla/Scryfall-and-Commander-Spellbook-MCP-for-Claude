@@ -38,7 +38,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import rules_hooks  # exact CR text for a deck's tricky interactions
-import deck_analysis  # the card lab's stored analysis of a deck, read as evidence
+import deck_insight  # computed deck analysis (card facts + one plan call + counting)
 import accounts  # self-service accounts (after load_dotenv: reads ADVISOR_ACCOUNTS_FILE)
 
 # Shared, framework-agnostic tool handlers + schemas (also used by the Discord bot).
@@ -611,11 +611,13 @@ Every card you recommend adding or cutting gets a justification built from THIS 
   on an engine being assembled, say how often that happens (the analysis gives the odds - cite them;
   without it, reason from the counts, never invent a percentage). Name the catch: when it's dead.
 - THE SWAP: what it replaces and what the deck loses doing so.
-When a DECK ANALYSIS block is present, it is your evidence: the coverage counts, competitors, odds and
-per-card best / usual / worst cases were computed for this list and checked against card text. Use
-them, cite them, and disagree with them only for a reason you can state (a card it never saw, a
-change since it was computed, the player's stated goal). Keep each justification to a few sentences -
-specific beats long.
+When a DECK ANALYSIS block is present, it is your evidence: the jobs, coverage counts, competitors,
+line pieces and odds were computed for this list from each card's text-derived facts (speed, cost,
+what it takes, what it needs). Use them, cite them, and disagree with them only for a reason you can
+state (a job the plan doesn't name, a card's text it misread, the player's stated goal). For a card
+you're adding, find its job in the coverage list and name the members it competes with. The best /
+usual / worst case is yours to argue from that evidence and the card text. Keep each justification to
+a few sentences - specific beats long.
 
 # BRACKET DISCIPLINE (respect the target bracket - especially Game Changers)
 The Commander brackets (cards on the WotC Game Changers list are marked [GAME CHANGER] in the
@@ -1739,6 +1741,60 @@ async def _companion_and_stats_lines(deck: dict) -> list[str]:
     return lines
 
 
+def _combo_section(details: str) -> str | None:
+    """The Commander Spellbook combo check out of the precomputed deck details, for the insight's plan."""
+    m = re.search(r"## Combo check[^\n]*\n(.*?)\n## Spellbook power read", details or "", re.S)
+    return m.group(1) if m else None
+
+
+# --- Deck insight: the computed DECK ANALYSIS block -------------------------------------------
+# Card facts are judged once per card (shared cache), the deck's plan is one Sonnet call per list
+# (reused while the list stays close), and coverage / odds are counted in code. The first message
+# on a new list waits up to INSIGHT_WAIT seconds; if it isn't done, that turn goes without and the
+# next one picks it up.
+INSIGHT_WAIT = float(os.getenv("ADVISOR_INSIGHT_WAIT", "75"))
+_INSIGHT: dict[str, dict] = {}
+_INSIGHT_TASKS: dict[str, asyncio.Task] = {}
+
+
+async def _insight_lines(deck: dict, deck_text: str, details: str = "") -> list[str]:
+    cmdrs = deck.get("commander") or []
+    if not cmdrs or os.getenv("ADVISOR_INSIGHT", "1") == "0":
+        return []
+    theme = " ".join(str((deck.get("intake") or {}).get("plan") or "").split())[:400] \
+        if isinstance(deck.get("intake"), dict) else ""
+    key = f"{deck_text}#b{deck.get('bracket')}#{theme}"
+    if key in _INSIGHT:
+        return deck_insight.context_lines(_INSIGHT[key])
+    task = _INSIGHT_TASKS.get(key)
+    if task is None:
+        entries = [(c["name"], 1) for c in deck.get("cards") or [] if c.get("name")]
+        full_cmdr = [c for c, _ in await _full_cards([(n, 1) for n in cmdrs])]
+        full_deck = [c for c, _ in await _full_cards(entries)]
+        if not full_cmdr:
+            return []
+        bracket = deck.get("bracket") if str(deck.get("bracket") or "").isdigit() else None
+        task = asyncio.create_task(asyncio.to_thread(
+            deck_insight.analyze, full_cmdr, full_deck, int(bracket) if bracket else None, theme or None,
+            lambda m: None, False, _combo_section(details)))
+        _INSIGHT_TASKS[key] = task
+    try:
+        a = await asyncio.wait_for(asyncio.shield(task), timeout=INSIGHT_WAIT)
+    except asyncio.TimeoutError:
+        return ["", "# DECK ANALYSIS - still being computed for this list; it will be in the context from the "
+                    "next message. Until then, reason from the card text and the counts above."]
+    except Exception as e:  # noqa: BLE001 - analysis is an extra; never break the turn
+        _INSIGHT_TASKS.pop(key, None)
+        log_activity(f"INSIGHT failed for {' + '.join(cmdrs)}: {str(e)[:200]}")
+        return []
+    if key not in _INSIGHT:
+        _INSIGHT[key] = a
+        _INSIGHT_TASKS.pop(key, None)
+        log_activity(f"INSIGHT {' + '.join(cmdrs)} b{deck.get('bracket')} ~${a['cost']:.3f} {a['secs']}s"
+                     f"{' (plan reused)' if a.get('plan_reused') else ''}")
+    return deck_insight.context_lines(a)
+
+
 async def _deck_context(deck) -> tuple[str, str, str | None]:
     """(CURRENT DECK block, canonical deck text, commander identity) - empty when no deck."""
     if not isinstance(deck, dict) or not deck.get("cards"):
@@ -1791,7 +1847,7 @@ async def _deck_context(deck) -> tuple[str, str, str | None]:
     lines += rulebreakers.context_lines(cmdrs, deck.get("cards"), set(_deck_identity(deck) or "") - {"C"})
     lines += await _companion_and_stats_lines(deck)
     lines += _build_lines(deck)
-    lines += deck_analysis.context_lines(deck)  # the card lab's stored analysis, when one exists
+    lines += await _insight_lines(deck, deck_text, details)  # computed deck analysis (coverage, lines, odds)
     lines += ["", "Decklist:", deck_text, "", details]
     return "\n".join(lines), deck_text, _deck_identity(deck)
 
