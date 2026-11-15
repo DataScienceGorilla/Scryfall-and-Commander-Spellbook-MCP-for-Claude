@@ -4481,11 +4481,15 @@ async function send(force) {
   // moving on: a pending question takes this message as its answer; undecided proposals
   // are marked skipped (the advisor is told), and the tray clears
   const live = activeDecisionEntry();
-  if (live) {
-    skipPending(live, force === true ? null : text);
+  if (live) skipPending(live, force === true ? null : text);
+  // An answer button already settled the question before calling send(), so nothing is
+  // "live" any more - but the tray still holds it. Clear it either way and file the record
+  // back under its reply, or it sits there as "Waiting on you" through every later turn.
+  const held = live || trayEntry;
+  if (held) {
     hideTray();
     const lb = [...messagesEl.querySelectorAll('.msg.assistant .bubble')].pop();
-    if (lb) renderTurnExtras(live, lb);
+    if (lb) renderTurnExtras(held, lb);
   }
   setStreamingUI(true);
   const abort = streamAbort = new AbortController(); streamChat = originId;
