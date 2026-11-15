@@ -74,54 +74,107 @@
   button:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink-strong); }
 
   /* What Brew Bot is / isn't / can be, beside the form (stacked above it on narrow screens) */
-  body { align-items: flex-start; }
-  .wrap { display: flex; gap: 28px; align-items: flex-start; width: 100%; max-width: 960px; margin: auto; }
-  .wrap .card { flex: 0 0 360px; }
-  .about { flex: 1; min-width: 0; padding: 4px 4px 0; }
+  body { padding: 32px 24px; }
+  .wrap { display: flex; gap: 64px; align-items: center; justify-content: center; width: 100%; max-width: 1180px; margin: auto; }
+  .wrap .card { flex: 0 0 380px; }
+  .about { flex: 1 1 0; max-width: 640px; min-width: 0; color: var(--muted); }
   .about h2 { font-family: 'IM Fell English', 'Cormorant Garamond', Georgia, serif; font-weight: 400;
-    font-size: 30px; line-height: 1.15; margin: 0 0 6px; }
-  .about .lede { color: var(--muted); margin: 0 0 18px; }
-  .about h3 { font-family: 'IM Fell English', 'Cormorant Garamond', Georgia, serif; font-weight: 400;
-    font-size: 21px; margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
-  .about ul { margin: 0; padding-left: 20px; }
-  .about li { margin: 5px 0; font-size: 14px; line-height: 1.5; }
-  .about li b { font-weight: 700; }
-  .jump { display: none; color: var(--accent); font-weight: 600; text-decoration: none; font-size: 14px; }
-  @media (max-width: 760px) {
-    .wrap { flex-direction: column; gap: 22px; }
-    .wrap .card { flex: none; max-width: 420px; margin: 0 auto; }
+    font-size: 32px; line-height: 1.2; margin: 0 0 12px; color: var(--text); }
+  .about p { margin: 0 0 24px; font-size: 16px; line-height: 1.65; max-width: 560px; }
+
+  /* A static copy of the deck panel's Template + Advanced stats (sample numbers), styled like advisor_ui.html. Decorative only. */
+  .sketch { --success: #3f7a4c; --danger-text: #8f2a21; --accent-2: #2d5f74; --tint: rgba(74, 29, 135, .10);
+    font-size: 13px; color: var(--text); pointer-events: none; }
+  .sk-sum { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 6px; }
+  .sk-sum::before { content: "▾"; margin-right: 6px; }
+  .tpl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 6px; }
+  .tpl-sel { font-size: 13px; padding: 1px 8px; background: var(--panel); border: 1px solid var(--border); border-radius: 3px; }
+  .tpl-sub { color: var(--muted); font-size: 12px; }
+  .tpl-row { display: grid; grid-template-columns: 84px 1fr 48px 62px 52px; align-items: center; gap: 8px; padding: 3px 0; }
+  .tpl-bar { height: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .tpl-bar i { display: block; height: 100%; background: var(--accent); }
+  .tpl-row.ok .tpl-bar i { background: var(--success); }
+  .tpl-n { font-variant-numeric: tabular-nums; text-align: right; }
+  .tpl-row.short .tpl-n { color: var(--danger-text); }
+  .tpl-odds, .tpl-note { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tpl-note { text-align: right; }
+  .tpl-curve { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 12px; }
+  .tpl-cc { display: flex; flex-direction: column; align-items: center; font-size: 11.5px; }
+  .tpl-ccb { position: relative; width: 100%; height: 56px; display: flex; align-items: flex-end; }
+  .tpl-ccb i { display: block; width: 100%; background: var(--accent); border-radius: 3px 3px 0 0; }
+  .tpl-ccb b { position: absolute; left: -2px; right: -2px; border-top: 2px dashed var(--ink-strong); opacity: .55; }
+  .tpl-chip { margin-top: 3px; font-size: 10.5px; font-weight: 700; padding: 0 5px; border-radius: 999px; min-height: 15px; }
+  .tpl-chip.add { background: var(--tint); color: var(--accent); }
+  .tpl-chip.cut { background: rgba(217, 86, 79, .15); color: var(--danger-text); }
+  .sk-gap { height: 18px; }
+  .ax-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px 12px; margin: 4px 0 12px; }
+  .ax { display: flex; flex-direction: column; }
+  .ax b { font-size: 17px; font-weight: 600; color: var(--ink-strong); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .ax span { font-size: 11.5px; color: var(--muted); }
+  .adv-h { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+  .adv-h span { text-transform: none; letter-spacing: 0; }
+  .cb { display: flex; flex-direction: column; gap: 5px; }
+  .cb-row { display: grid; grid-template-columns: 22px 1fr 50px 62px; gap: 8px; align-items: center; font-size: 12.5px; }
+  .cb-sym { width: 20px; height: 20px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .cb-bars { display: flex; flex-direction: column; gap: 2px; }
+  .cb-bar { height: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; overflow: hidden; display: block; }
+  .cb-bar i { display: block; height: 100%; }
+  .cb-bar.src i { opacity: .5; }
+  .cb-k { display: inline-block; width: 14px; height: 6px; border-radius: 2px; background: var(--muted); vertical-align: 1px; }
+  .cb-k.src { opacity: .45; }
+  .cb-n { text-align: right; font-variant-numeric: tabular-nums; }
+  .cb-n small { color: var(--muted); font-size: 10.5px; margin-left: 2px; }
+  .m-W { background: #c9a94a; } .m-B { background: #3b302a; } .m-R { background: #b0402c; }
+
+  @media (max-width: 900px) {
+    body { align-items: flex-start; padding: 16px; }
+    .wrap { flex-direction: column-reverse; gap: 28px; }
+    .wrap .card { flex: none; max-width: 420px; width: 100%; margin: 0 auto; }
+    .about { flex: none; width: 100%; max-width: 560px; margin: 0 auto; }
     .about h2 { font-size: 26px; }
-    .jump { display: inline-block; margin: -8px 0 4px; }
+    .about p { font-size: 15px; }
+  }
+  @media (max-width: 480px) {
+    .tpl-row { grid-template-columns: 70px 1fr 42px 52px; }
+    .tpl-row .tpl-note { display: none; }
+    .ax-grid { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
 <body>
   <div class="wrap">
   <section class="about" aria-labelledby="aboutTitle">
-    <h2 id="aboutTitle">A deckbuilding partner for Commander</h2>
-    <a class="jump" href="#signup">Skip to creating your account ↓</a>
-
-    <h3>What it is</h3>
-    <ul>
-      <li>A sounding board for your brewing process</li>
-      <li>A way to find cards you may not have considered</li>
-      <li>A diagnostic for potential issues in your list</li>
-      <li>A method for refinement</li>
-    </ul>
-
-    <h3>What it isn't</h3>
-    <ul>
-      <li>A shortcut for thinking through a strategy</li>
-      <li>Always correct</li>
-      <li>A one-button deck generator</li>
-    </ul>
-
-    <h3>What it can be</h3>
-    <ul>
-      <li>A deckbuilding assistant that knows your habits and shortcomings while deckbuilding</li>
-      <li>A means of evaluating the strength of a list and the bracket it belongs in</li>
-      <li>A coach for better deckbuilding</li>
-    </ul>
+    <h2 id="aboutTitle">A workbench and more for Commander decks</h2>
+    <p>Paste a plaintext list or a deck link, or start from a commander and add cards as you go.
+      Brew Bot groups the deck by what each card does, shows your curve, and helps you visualize
+      your deck so you can see where the list is thin and where it's crowded.</p>
+    <div class="sketch" aria-hidden="true">
+      <div class="sk-sum">Template</div>
+      <div class="tpl-head">Operational threshold <span class="tpl-sel">auto (3) &#9662;</span><span class="tpl-sub">avg MV 2.68 &middot; odds = seen by turn 3 (10 cards)</span></div>
+        <div class="tpl-row short"><span>Lands</span><span class="tpl-bar"><i style="width:97%"></i></span><span class="tpl-n">37/38</span><span class="tpl-odds">79% 3+</span><span class="tpl-note">1 short</span></div>
+        <div class="tpl-row ok"><span>Ramp</span><span class="tpl-bar"><i style="width:100%"></i></span><span class="tpl-n">10/10</span><span class="tpl-odds">67%</span><span class="tpl-note"></span></div>
+        <div class="tpl-row ok"><span>Draw</span><span class="tpl-bar"><i style="width:100%"></i></span><span class="tpl-n">14/14</span><span class="tpl-odds">79%</span><span class="tpl-note"></span></div>
+        <div class="tpl-row ok"><span>Interaction</span><span class="tpl-bar"><i style="width:100%"></i></span><span class="tpl-n">13/12</span><span class="tpl-odds">77%</span><span class="tpl-note"></span></div>
+      <div class="tpl-curve">
+          <div class="tpl-cc"><div class="tpl-ccb"><i style="height:0%"></i><b style="bottom:0%"></b></div><span>0</span><span class="tpl-chip"></span></div>
+          <div class="tpl-cc"><div class="tpl-ccb"><i style="height:27%"></i><b style="bottom:32%"></b></div><span>1</span><span class="tpl-chip"></span></div>
+          <div class="tpl-cc"><div class="tpl-ccb"><i style="height:100%"></i><b style="bottom:64%"></b></div><span>2</span><span class="tpl-chip cut">&minus;8</span></div>
+          <div class="tpl-cc"><div class="tpl-ccb"><i style="height:68%"></i><b style="bottom:59%"></b></div><span>3&#9733;</span><span class="tpl-chip cut">&minus;2</span></div>
+          <div class="tpl-cc"><div class="tpl-ccb"><i style="height:36%"></i><b style="bottom:50%"></b></div><span>4</span><span class="tpl-chip add">+3</span></div>
+          <div class="tpl-cc"><div class="tpl-ccb"><i style="height:23%"></i><b style="bottom:32%"></b></div><span>5</span><span class="tpl-chip add">+2</span></div>
+          <div class="tpl-cc"><div class="tpl-ccb"><i style="height:18%"></i><b style="bottom:18%"></b></div><span>6</span><span class="tpl-chip"></span></div>
+          <div class="tpl-cc"><div class="tpl-ccb"><i style="height:9%"></i><b style="bottom:9%"></b></div><span>7+</span><span class="tpl-chip"></span></div>
+      </div>
+      <div class="sk-gap"></div>
+      <div class="sk-sum">Advanced stats</div>
+      <div class="ax-grid"><div class="ax"><b>27</b><span>creatures</span></div><div class="ax"><b>35</b><span>noncreature spells</span></div><div class="ax"><b>37</b><span>lands</span></div><div class="ax"><b>8</b><span>rocks &amp; dorks</span></div><div class="ax"><b>15</b><span>legendary</span></div><div class="ax"><b>2.68</b><span>avg MV, spells</span></div></div>
+      <div class="cb">
+        <div class="adv-h">Color balance <span>cost <i class="cb-k pip"></i> vs production <i class="cb-k src"></i></span></div>
+          <div class="cb-row"><span class="cb-sym m-W">W</span><div class="cb-bars"><span class="cb-bar pip"><i class="m-W" style="width:46%"></i></span><span class="cb-bar src"><i class="m-W" style="width:30%"></i></span></div><span class="cb-n">35<small>pips</small></span><span class="cb-n">22<small>+5</small><small>srcs</small></span></div>
+          <div class="cb-row"><span class="cb-sym m-B">B</span><div class="cb-bars"><span class="cb-bar pip"><i class="m-B" style="width:22%"></i></span><span class="cb-bar src"><i class="m-B" style="width:27%"></i></span></div><span class="cb-n">18<small>pips</small></span><span class="cb-n">19<small>+3</small><small>srcs</small></span></div>
+          <div class="cb-row"><span class="cb-sym m-R">R</span><div class="cb-bars"><span class="cb-bar pip"><i class="m-R" style="width:40%"></i></span><span class="cb-bar src"><i class="m-R" style="width:32%"></i></span></div><span class="cb-n">30<small>pips</small></span><span class="cb-n">18<small>+4</small><small>srcs</small></span></div>
+      </div>
+    </div>
   </section>
   <form class="card" id="signup" method="post" action="/signup">
     <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M25 9h14M28 9v15L15 46a6 6 0 0 0 5 9h24a6 6 0 0 0 5-9L36 24V9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 41h25L49 48.5A4 4 0 0 1 45.5 54h-27A4 4 0 0 1 15 48.5z" fill="currentColor"/><circle cx="29" cy="35" r="2.4" fill="currentColor"/><circle cx="35" cy="30" r="1.8" fill="currentColor"/></svg><h1>Brew Bot</h1></div>
@@ -140,7 +193,7 @@
     <button type="submit">Create account</button>
     <div class="err" id="err"></div>
     <div class="alt">Already have an account? <a href="/login">Sign in</a></div>
-    <div class="alt" style="font-size:12px">Your chats are saved on the server and can be read by the site admin.</div>
+    <div class="alt" style="font-size:12px">Your decks are saved on the server and can be read by the site admin.</div>
   </form>
   </div>
 <script>

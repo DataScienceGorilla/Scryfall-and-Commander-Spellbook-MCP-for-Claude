@@ -4949,7 +4949,7 @@ function openBuilderLock() {
   const { el, close } = modalShell('bl-modal', `<form class="in-inner" style="max-width:420px" role="dialog" aria-modal="true" aria-labelledby="blTitle">
     <h2 class="in-title" id="blTitle">Builder mode</h2>
     <p class="in-sub">${BUILDER
-      ? 'Enter the password to unlock the AI advisor on this account: the chat, Build from scratch and Memory.'
+      ? 'Enter the password to unlock the AI advisor on this account: the chat, Build from scratch and Memory. Your chats are saved on the server and can be read by the site admin.'
       : 'Switch this account back to the plain deck builder: the chat, Build from scratch and Memory are hidden. Unlocking the advisor again takes the password.'}</p>
     ${BUILDER ? '<input type="password" class="bl-input" autocomplete="off" placeholder="Password" aria-label="AI mode password">' : ''}
     <div class="bl-err"></div>
