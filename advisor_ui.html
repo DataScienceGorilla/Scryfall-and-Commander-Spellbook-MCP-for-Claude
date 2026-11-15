@@ -263,11 +263,17 @@
     font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: var(--radius); pointer-events: none; }
   body.has-deck #canvas .canvas-head { display: none; }   /* the deck title replaces it */
   .deck-title { margin-bottom: var(--s3); }
-  .dt-name { background: none; border: none; padding: 0; cursor: pointer; text-align: left; font-family: var(--font-head);
-    font-size: 28px; font-weight: 600; line-height: 1.15; color: var(--ink-strong); }
-  .dt-name:hover { color: var(--accent); }
-  .dt-name.empty { color: var(--muted); font-style: italic; }
+  .dt-name { display: block; width: 100%; box-sizing: border-box; background: none; border: 1px solid transparent;
+    border-radius: var(--radius); padding: 0 4px; margin-left: -5px; text-align: left; font-family: var(--font-head);
+    font-size: 28px; font-weight: 600; line-height: 1.15; color: var(--ink-strong); text-overflow: ellipsis;
+    font-variant-numeric: lining-nums; }
+  .dt-name:hover { border-color: var(--border); }
+  .dt-name:focus { outline: none; border-color: var(--accent); background: var(--panel-2); }
+  .dt-name::placeholder { color: var(--muted); font-style: italic; }
   .dt-sub { margin-top: var(--s1); font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+  .dt-cmdr { background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: var(--text); font-weight: 650; }
+  .dt-cmdr:hover { color: var(--accent); text-decoration: underline; }
+  .dt-cmdr.empty { color: var(--accent); font-style: italic; }
   .deck-head { padding: var(--s3) 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: var(--s4); }
   .deck-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
   .ds { display: flex; flex-direction: column; }
@@ -696,7 +702,10 @@
     cursor: pointer; color: var(--muted); font-size: 13px; }
   .chat-row:hover { background: var(--panel-2); color: var(--text); }
   .chat-row.active { background: var(--panel-2); color: var(--text); }
-  .chat-row .ct-title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chat-row .ct-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .chat-row .ct-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+  .chat-row .ct-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; opacity: .8; }
+  .chat-row.active { box-shadow: inset 3px 0 0 var(--accent); }
   .chat-row .ct-del { opacity: 0; background: none; border: none; color: var(--muted); font-size: 16px;
     line-height: 1; cursor: pointer; padding: 0 2px; }
   .chat-row:hover .ct-del { opacity: .55; }
@@ -793,7 +802,7 @@
   .card-tile { border-color: var(--ink-line); }
 </style>
 </head>
-<body>
+<body data-builder="__BUILDER__">
   <header>
     <button id="sidebarToggle" title="Toggle chat list">☰</button>
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M25 9h14M28 9v15L15 46a6 6 0 0 0 5 9h24a6 6 0 0 0 5-9L36 24V9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 41h25L49 48.5A4 4 0 0 1 45.5 54h-27A4 4 0 0 1 15 48.5z" fill="currentColor"/><circle cx="29" cy="35" r="2.4" fill="currentColor"/><circle cx="35" cy="30" r="1.8" fill="currentColor"/></svg>
@@ -885,9 +894,10 @@ let deck = null;         // active chat's deck object { commander:[], bracket, c
 let activeId = null;
 let chats = {};          // id -> {id, title, sessionId, conversation, deck, updatedAt, rev, dirty}
 let editSeq = 0;
-// builder-only mode (see setBuilder near the end); cached so the page paints in the right mode
-// builder is the default until /me says this account unlocked the advisor
-let BUILDER = (() => { try { return localStorage.getItem('brewbot_builder_v2') !== '0'; } catch (e) { return true; } })();
+// builder-only mode (see setBuilder near the end). The server stamps this account's mode into
+// <body data-builder>, so the page paints right the first time; builder is the safe default
+// (a page served without the stamp stays builder until /me says the advisor is unlocked).
+let BUILDER = document.body.dataset.builder !== '0';
 if (BUILDER) document.body.classList.add('builder');
 
 function newId() {
@@ -924,6 +934,7 @@ function saveState(touchId) {  // fold the active chat back into the store, pers
     ch.sessionId = SESSION_ID;
     ch.updatedAt = Date.now();
     ch.dirty = ++editSeq;
+    nameUnnamedDecks(); assignDeckName(ch);
     if (!ch.title || ch.title === 'New chat') {
       const firstUser = conversation.find(m => m.role === 'user');
       if (firstUser) ch.title = firstUser.text.replace(/\s+/g, ' ').slice(0, 42);
@@ -1032,18 +1043,86 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') syncChats();
   else { clearTimeout(pushTimer); pushDirty(true); }  // best effort; anything missed stays dirty
 });
+// Deck names: each chat's deck has a name the player can set (the deck title in the builder).
+// Until they do, it's named after the commander plus a number - "Gut & Agent of the Iron Throne 2" -
+// given once and kept (so it doesn't shift when other decks come and go), and re-given if the
+// commander changes. ch.name / ch.nameAuto (true = ours, not the player's) / ch.nameFor (the
+// commanders it was given for) ride along with the chat to the server.
+const cmdrShort = (n) => String(n).split(' // ')[0].split(',')[0].trim();
+function cmdrKey(d) { return ((d && d.commander) || []).join(' + '); }
+function assignDeckName(ch) {
+  if (ch.name && !ch.nameAuto) return false;
+  const key = cmdrKey(ch.deck);
+  if (!key) {
+    if (!ch.nameAuto) return false;
+    delete ch.name; delete ch.nameAuto; delete ch.nameFor; return true;
+  }
+  if (ch.name && ch.nameFor === key) return false;
+  const base = ch.deck.commander.map(cmdrShort).join(' & ');
+  const taken = new Set(Object.values(chats).filter(o => o !== ch && o.name).map(o => o.name.toLowerCase()));
+  let n = 1;
+  while (taken.has(`${base} ${n}`.toLowerCase())) n++;
+  ch.name = `${base} ${n}`; ch.nameAuto = true; ch.nameFor = key;
+  return true;
+}
+// name every deck that doesn't have one yet, oldest first so the older deck gets the lower number
+function nameUnnamedDecks() {
+  let named = false;
+  for (const ch of Object.values(chats).sort((a, b) => (a.updatedAt || 0) - (b.updatedAt || 0))) {
+    if (!ch.name && cmdrKey(ch.deck) && assignDeckName(ch)) { ch.dirty = ++editSeq; named = true; }
+  }
+  return named;
+}
+function setDeckName(text) {
+  const ch = chats[activeId];
+  if (!ch) return;
+  const v = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  if (v && v === ch.name) return;
+  if (v) { ch.name = v; ch.nameAuto = false; delete ch.nameFor; }
+  else { delete ch.name; delete ch.nameAuto; delete ch.nameFor; }  // cleared: back to the default
+  saveState();
+  renderDeck();
+}
+function chatLabel(ch) {
+  if (ch.name) return ch.name;
+  if (ch.deck && BUILDER) return 'Untitled deck';
+  if (BUILDER) return 'Empty';
+  return ch.deck && (!ch.title || ch.title === 'New chat') ? 'Untitled deck' : (ch.title || 'New chat');
+}
+function relTime(t) {
+  const s = (Date.now() - (t || 0)) / 1000;
+  if (!t || s < 60) return 'just now';
+  if (s < 3600) return Math.floor(s / 60) + 'm ago';
+  if (s < 86400) return Math.floor(s / 3600) + 'h ago';
+  if (s < 86400 * 30) return Math.floor(s / 86400) + 'd ago';
+  return new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+function chatMeta(ch) {
+  const d = ch.deck, bits = [];
+  if (d) {
+    if (d.bracket) bits.push('B' + d.bracket);
+    bits.push(((d.cards || []).reduce((s, c) => s + (c.qty || 1), 0)) + ' cards');
+  } else if (!BUILDER && (ch.conversation || []).length) bits.push('Chat');
+  bits.push(relTime(ch.updatedAt));
+  return bits.join(' · ');
+}
 function renderSidebar() {
   const list = document.getElementById('chatlist');
   if (!list) return;
+  // name the decks that don't have one yet, oldest first so the older deck gets the lower number
+  if (nameUnnamedDecks()) { persistLocal(); schedulePush(); }
   const rows = Object.values(chats).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
   list.innerHTML = '';
   for (const ch of rows) {
     const row = document.createElement('div');
     row.className = 'chat-row' + (ch.id === activeId ? ' active' : '');
-    row.innerHTML = '<span class="ct-title"></span><button class="ct-del" title="Delete chat">×</button>';
-    row.querySelector('.ct-title').textContent = BUILDER && (!ch.title || ch.title === 'New chat')
-      ? (((ch.deck && ch.deck.commander) || []).join(' + ') || (ch.deck ? 'Untitled deck' : 'Empty'))
-      : (ch.title || 'New chat');
+    row.innerHTML = '<span class="ct-text"><span class="ct-title"></span><span class="ct-meta"></span></span>'
+      + `<button class="ct-del" title="Delete ${BUILDER ? 'deck' : 'chat'}">×</button>`;
+    const label = chatLabel(ch);
+    row.querySelector('.ct-title').textContent = label;
+    row.querySelector('.ct-meta').textContent = chatMeta(ch);
+    row.title = label + (ch.deck && ch.deck.commander && ch.deck.commander.length
+      ? '\n' + ch.deck.commander.join(' + ') : '');
     row.addEventListener('click', (e) => { if (!e.target.classList.contains('ct-del')) switchChat(ch.id); });
     row.querySelector('.ct-del').addEventListener('click', (e) => { e.stopPropagation(); deleteChat(ch.id); });
     list.appendChild(row);
@@ -2482,19 +2561,33 @@ function syncToolbar() {
   toolbarEl.querySelector('#undoBtn').disabled = !undoStack.length;
   toolbarEl.querySelectorAll('.view-seg button').forEach(b => b.classList.toggle('on', b.dataset.view === (prefs.deckView || 'stacks')));
 }
-// Deck title: the commander is the deck's name. Clicking it opens the Brief, where the
+// Deck title: the deck's name (the player's, or commander + number - see assignDeckName), edited
+// in place; it's what the sidebar lists. Below it the commander, which opens the Brief where the
 // commander, bracket and goals are set.
 function deckTitleBlock(comp) {
   const t = document.createElement('div'); t.className = 'deck-title';
   const cmdrs = deck.commander || [];
-  const name = document.createElement('button'); name.type = 'button';
-  name.className = 'dt-name' + (cmdrs.length ? '' : ' empty');
-  name.textContent = cmdrs.length ? cmdrs.join(' + ') : 'Choose a commander';
-  name.title = 'Open the deck brief';
-  name.onclick = () => openIntake();
+  const ch = chats[activeId] || {};
+  if (ch.id) { nameUnnamedDecks(); ch.deck = deck; assignDeckName(ch); }  // a commander just picked gets its name now
+  const name = document.createElement('input'); name.type = 'text';
+  name.className = 'dt-name'; name.maxLength = 80; name.spellcheck = false;
+  name.setAttribute('autocomplete', 'off'); name.setAttribute('aria-label', 'Deck name');
+  name.value = ch.name || '';
+  name.placeholder = 'Name this deck';
+  name.title = 'Rename this deck - clear it to go back to the commander name';
+  name.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') name.blur();
+    else if (e.key === 'Escape') { name.value = ch.name || ''; name.blur(); }
+  });
+  name.addEventListener('change', () => setDeckName(name.value));
   const sub = document.createElement('div'); sub.className = 'dt-sub';
-  sub.textContent = [deck.bracket ? `Bracket ${deck.bracket} · ${BRACKETS[deck.bracket]}` : 'No bracket set',
-                     comp.colors.join('') || 'Colorless'].join('  ·  ');
+  const cmd = document.createElement('button'); cmd.type = 'button';
+  cmd.className = 'dt-cmdr' + (cmdrs.length ? '' : ' empty');
+  cmd.textContent = cmdrs.length ? cmdrs.join(' + ') : 'Choose a commander';
+  cmd.title = 'Open the deck brief';
+  cmd.onclick = () => openIntake();
+  sub.append(cmd, document.createTextNode('  ·  ' + [deck.bracket ? `Bracket ${deck.bracket} · ${BRACKETS[deck.bracket]}` : 'No bracket set',
+                                                       comp.colors.join('') || 'Colorless'].join('  ·  ')));
   t.append(name, sub);
   return t;
 }
@@ -2520,8 +2613,15 @@ function renderDeck() {
   syncToolbar();
   // the title sits above the (persistent) toolbar; everything below it is rebuilt on each change
   const oldTitle = deckView.querySelector('.deck-title');
+  const typing = oldTitle && document.activeElement === oldTitle.querySelector('.dt-name') ? document.activeElement : null;
   if (oldTitle) oldTitle.remove();
-  toolbarEl.parentNode.insertBefore(deckTitleBlock(comp), toolbarEl);
+  const newTitle = deckTitleBlock(comp);
+  toolbarEl.parentNode.insertBefore(newTitle, toolbarEl);
+  if (typing) {  // a re-render mid-rename keeps what's being typed
+    const inp = newTitle.querySelector('.dt-name');
+    inp.value = typing.value; inp.focus();
+    try { inp.setSelectionRange(typing.selectionStart, typing.selectionEnd); } catch (e) {}
+  }
   while (deckView.lastChild !== toolbarEl.parentNode) deckView.removeChild(deckView.lastChild);
 
   const head = document.createElement('div');
@@ -4923,7 +5023,6 @@ mePromise.then(me => {
 // the right mode before /me answers.
 function setBuilder(on) {
   BUILDER = !!on;
-  try { localStorage.setItem('brewbot_builder_v2', BUILDER ? '1' : '0'); } catch (e) {}
   document.body.classList.toggle('builder', BUILDER);
   newChatBtn.textContent = BUILDER ? '+ New deck' : '+ New chat';
   if (BUILDER) { stopAnswer(); document.querySelectorAll('.onb').forEach(x => x.remove()); }

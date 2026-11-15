@@ -2993,8 +2993,11 @@ STALE_NOTE = ("_(This page is out of date - the app was updated. Refresh the pag
 
 
 @app.get("/")
-async def index(_: None = Depends(require_auth)):
-    return HTMLResponse(_ui_page()[0])
+async def index(request: Request, _: None = Depends(require_auth)):
+    # the account's mode is stamped into the page so it paints right the first time (a browser
+    # cache can't know which account is about to load - another account may have unlocked the AI)
+    page = _ui_page()[0].replace("__BUILDER__", "1" if _builder_only(request) else "0", 1)
+    return HTMLResponse(page)
 
 
 @app.get("/version")
