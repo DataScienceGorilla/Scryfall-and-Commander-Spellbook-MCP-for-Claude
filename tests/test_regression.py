@@ -25,6 +25,7 @@ os.environ.setdefault("ADVISOR_USERS", "regtest:regtest-pass")
 os.environ.setdefault("ADVISOR_PASSWORD", "")
 os.environ.setdefault("ADVISOR_SITE_CODE", "regtest-code")
 os.environ.setdefault("ADVISOR_SESSION_SECRET", "regtest-secret")
+os.environ["ADVISOR_AI_PASSWORD"] = "regtest-ai"
 os.environ["ADVISOR_ACCOUNTS_FILE"] = str(_tmp / "accounts.json")
 os.environ["ADVISOR_USER_PREFS_FILE"] = str(_tmp / "user_prefs.json")
 os.environ["ADVISOR_USER_CHATS_DIR"] = str(_tmp / "user_chats")
@@ -253,5 +254,28 @@ class DeckInsight(unittest.TestCase):
         self.assertIn("Giant Growth", block.split("LIGHTEST CARDS")[1])
 
 
+class BuilderMode(unittest.TestCase):
+    """Builder mode is the default; the AI password unlocks the advisor per account, and going
+    back to builder is free."""
+
+    def test_switch(self):
+        from starlette.testclient import TestClient
+        c = TestClient(advisor_app.app, base_url="https://testserver")  # the session cookie is Secure
+        r = c.post("/login", data={"username": "regtest", "password": "regtest-pass"}, follow_redirects=False)
+        self.assertEqual(r.status_code, 303)
+        advisor_app._login_fails.clear()
+        self.assertTrue(c.get("/me").json()["builder"])
+        self.assertEqual(c.post("/chat", json={"message": "hi"}).status_code, 403)
+        self.assertEqual(c.post("/me/profile/learn").status_code, 403)
+        self.assertEqual(c.post("/me/builder", json={"on": False, "password": "nope"}).status_code, 403)
+        self.assertTrue(c.get("/me").json()["builder"])
+        self.assertFalse(c.post("/me/builder", json={"on": False, "password": "regtest-ai"}).json()["builder"])
+        self.assertFalse(c.get("/me").json()["builder"])
+        self.assertNotEqual(c.post("/me/profile/learn").status_code, 403)
+        self.assertTrue(c.post("/me/builder", json={"on": True}).json()["builder"])
+        self.assertTrue(c.get("/me").json()["builder"])
+        advisor_app._login_fails.clear()
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+

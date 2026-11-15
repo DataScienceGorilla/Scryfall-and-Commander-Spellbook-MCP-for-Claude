@@ -516,9 +516,9 @@
   body.has-deck #cards .card-tile[draggable=true] { cursor: grab; }
   .maybe-hint { font-size: 12.5px; color: var(--muted); font-style: italic; padding: 6px 2px; }
   .maybe-group .role-grid:empty { min-height: 56px; border: 1px dashed var(--border); border-radius: var(--radius); }
-  #newDeckBtn, #buildBtn { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius);
+  #newDeckBtn, #buildBtn, #importBtn { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 4px 10px; cursor: pointer; font-size: 12px; }
-  #newDeckBtn:hover, #buildBtn:hover { color: var(--text); border-color: var(--accent); }
+  #newDeckBtn:hover, #buildBtn:hover, #importBtn:hover { color: var(--text); border-color: var(--accent); }
   body.has-deck #newDeckBtn, body.has-deck #buildBtn { display: none; }
   #buildBtn { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
   #buildBtn:hover { color: var(--on-accent); filter: brightness(1.1); }
@@ -724,6 +724,15 @@
   .settings-pop .seg button.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .settings-pop .hint { font-size: 12px; color: var(--muted); }
   .settings-pop .reset { background: none; border: none; color: var(--accent); cursor: pointer; padding: 0; font: inherit; font-size: 13px; }
+  /* Builder-only mode (hidden, password-locked - see openBuilderLock): no chat, no advisor */
+  #importBtn, .builder-only { display: none !important; }
+  body.builder #chat, body.builder #splitter, body.builder #buildBtn, body.builder .set-ai { display: none !important; }
+  body.builder #canvas { flex: 1 1 auto; }
+  body.builder #importBtn, body.builder .builder-only { display: inline-block !important; }
+  .bl-input { width: 100%; box-sizing: border-box; margin-top: 10px; padding: 8px 10px; font: inherit; font-size: 14px;
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); }
+  textarea.bl-input { min-height: 220px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .bl-err { color: var(--danger-text); font-size: 13px; margin-top: 8px; min-height: 1em; }
   /* chat text in Cormorant Garamond (a small-x-height face, so set larger) */
   body.prose-serif .msg .bubble { font-family: var(--font-head); font-size: 17.5px; font-weight: 500; line-height: 1.45; }
   body.prose-serif .msg .bubble .chip { font-family: var(--font-head); font-weight: 600; }
@@ -733,6 +742,7 @@
     main { flex-direction: column; }
     #chat { border-right: none; border-bottom: 1px solid var(--border); min-height: 0; }
     #canvas { flex: 1 1 auto; min-height: 240px; max-height: 45vh; }
+    body.builder #canvas { max-height: none; }
     #sidebar { position: fixed; top: 49px; left: 0; bottom: 0; z-index: 40;
       box-shadow: 3px 0 18px var(--shadow); }
   }
@@ -818,7 +828,8 @@
     <section id="canvas">
       <div class="canvas-head">🃏 <span id="canvasTitle">Card canvas</span> <span class="spacer" style="flex:1"></span>
         <button id="buildBtn" title="Pick a commander and build the deck with the advisor, section by section">Build from scratch</button>
-        <button id="newDeckBtn" title="Start an empty deck and build it by hand">＋ New deck</button></div>
+        <button id="newDeckBtn" title="Start an empty deck and build it by hand">＋ New deck</button>
+        <button id="importBtn" title="Paste a decklist or a deck link (Archidekt, Moxfield...)">Import list</button></div>
       <div id="cards"></div>
     </section>
   </main>
@@ -874,6 +885,10 @@ let deck = null;         // active chat's deck object { commander:[], bracket, c
 let activeId = null;
 let chats = {};          // id -> {id, title, sessionId, conversation, deck, updatedAt, rev, dirty}
 let editSeq = 0;
+// builder-only mode (see setBuilder near the end); cached so the page paints in the right mode
+// builder is the default until /me says this account unlocked the advisor
+let BUILDER = (() => { try { return localStorage.getItem('brewbot_builder_v2') !== '0'; } catch (e) { return true; } })();
+if (BUILDER) document.body.classList.add('builder');
 
 function newId() {
   return (crypto.randomUUID && crypto.randomUUID()) || (Date.now() + '-' + Math.random().toString(16).slice(2));
@@ -1026,7 +1041,9 @@ function renderSidebar() {
     const row = document.createElement('div');
     row.className = 'chat-row' + (ch.id === activeId ? ' active' : '');
     row.innerHTML = '<span class="ct-title"></span><button class="ct-del" title="Delete chat">×</button>';
-    row.querySelector('.ct-title').textContent = ch.title || 'New chat';
+    row.querySelector('.ct-title').textContent = BUILDER && (!ch.title || ch.title === 'New chat')
+      ? (((ch.deck && ch.deck.commander) || []).join(' + ') || (ch.deck ? 'Untitled deck' : 'Empty'))
+      : (ch.title || 'New chat');
     row.addEventListener('click', (e) => { if (!e.target.classList.contains('ct-del')) switchChat(ch.id); });
     row.querySelector('.ct-del').addEventListener('click', (e) => { e.stopPropagation(); deleteChat(ch.id); });
     list.appendChild(row);
@@ -2438,6 +2455,7 @@ function buildToolbar() {
     '<div class="add-wrap"><input type="search" id="addCardInput" placeholder="Add a card to the deck" ' + NO_AUTOFILL + '>'
     + '<ul class="ac-list" hidden></ul></div>'
     + '<button class="tb-btn" id="briefBtn" title="Commander, bracket, goals and limits for the advisor">Brief</button>'
+    + '<button class="tb-btn builder-only" id="importTbBtn" title="Paste a decklist or a deck link - replaces the cards (Undo brings them back)">Import</button>'
     + '<button class="tb-btn" id="copyDeckBtn" title="Copy the decklist in a format your deckbuilder imports">Export ▾</button>'
     + '<button class="tb-btn" id="goldfishBtn" title="Open this list in the Archidekt playtester to goldfish it - no account needed">Goldfish ↗</button>'
     + '<div class="seg view-seg" role="group" aria-label="Card layout">'
@@ -2453,6 +2471,7 @@ function buildToolbar() {
   tb.querySelector('#copyDeckBtn').addEventListener('click', (e) => toggleExportMenu(e.currentTarget));
   tb.querySelector('#briefBtn').addEventListener('click', () => openIntake());
   tb.querySelector('#goldfishBtn').addEventListener('click', goldfishInArchidekt);
+  tb.querySelector('#importTbBtn').addEventListener('click', () => openImport());
   tb.querySelectorAll('.view-seg button').forEach(b => b.addEventListener('click', () => {
     if (prefs.deckView === b.dataset.view) return;
     prefs.deckView = b.dataset.view; savePrefs(); renderDeck();
@@ -3897,6 +3916,7 @@ document.addEventListener('keydown', (e) => {
 });
 document.getElementById('newDeckBtn').addEventListener('click', startNewDeck);
 document.getElementById('buildBtn').addEventListener('click', startBuild);
+document.getElementById('importBtn').addEventListener('click', () => openImport());
 
 // Floating hover-preview tooltip
 const tooltip = document.createElement('div');
@@ -4002,7 +4022,7 @@ inputEl.addEventListener('keydown', (e) => {
 // while an answer streams the button is Stop - or "Send" (interject) once something's typed
 sendBtn.addEventListener('click', () => streaming && !inputEl.value.trim() ? stopAnswer() : send());
 inputEl.addEventListener('input', () => { if (streaming) sendBtn.textContent = inputEl.value.trim() ? 'Send' : 'Stop'; });
-newChatBtn.addEventListener('click', newChat);
+newChatBtn.addEventListener('click', () => { newChat(); if (BUILDER) startNewDeck(); });
 sidebarToggle.addEventListener('click', () => { document.body.classList.toggle('nosidebar'); if (typeof applyPrefs === 'function') applyPrefs(); });
 
 // ---- tiny markdown renderer (escape-first) ----
@@ -4331,6 +4351,7 @@ function offerBuild(text) {
 }
 
 async function send(force) {
+  if (BUILDER) return;  // builder-only mode: no advisor
   const text = inputEl.value.trim();
   if (streaming) {
     // the app's own follow-ups (auto-continue, build steps) never cut an answer off
@@ -4583,16 +4604,16 @@ applyPrefs();
   pop.innerHTML = `
     <div class="row"><h4>Card size</h4>
       <input type="range" id="setCard" min="90" max="340" step="5" aria-label="Card size"></div>
-    <div class="row"><h4>Chat text</h4>
+    <div class="row set-ai"><h4>Chat text</h4>
       <div class="seg"><button type="button" data-serif="1">Cormorant</button><button type="button" data-serif="0">Karla</button></div></div>
-    <div class="row"><h4>Advisor style</h4>
+    <div class="row set-ai"><h4>Advisor style</h4>
       <div class="seg seg-prompt"><button type="button" data-prompt="v2">Coach</button><button type="button" data-prompt="v1">Classic</button></div>
       <div class="hint">Coach is the advisor at your side: it reads the deck, then asks where you want it to go. Classic is the earlier, more review-style advisor.</div></div>
-    <div class="row"><div class="hint">Drag the line between the chat and the deck to resize them.</div>
+    <div class="row"><div class="hint set-ai">Drag the line between the chat and the deck to resize them.</div>
       <button type="button" class="reset" id="setReset">Reset layout</button></div>
-    <div class="row" id="setProfileRow" hidden><h4>Memory</h4>
+    <div class="row set-ai" id="setProfileRow" hidden><h4>Memory</h4>
       <button type="button" class="reset" id="setProfile">What Brew Bot remembers about you</button></div>
-    <div class="row" style="margin-bottom:0"><h4>New here?</h4>
+    <div class="row set-ai" style="margin-bottom:0"><h4>New here?</h4>
       <button type="button" class="reset" id="setTour">Replay the welcome tour</button></div>`;
   document.body.appendChild(pop);
   const card = pop.querySelector('#setCard');
@@ -4892,8 +4913,101 @@ mePromise.then(me => {
   onbOnServer = !!(me && me.auth && typeof me.onboarded === 'boolean');
   let seen = onbOnServer && me.onboarded;
   if (!onbOnServer) { try { seen = !!localStorage.getItem(ONB_KEY); } catch (e) { seen = true; } }
-  if (!seen && !streaming && !document.querySelector('.intake:not([hidden])')) openWelcome();
+  if (!seen && !BUILDER && !streaming && !document.querySelector('.intake:not([hidden])')) openWelcome();
 });
+
+// ---- Builder mode (the default): a plain deck builder - no chat, no Build from scratch, no Memory.
+// A hidden switch (tap the "Brew Bot" title 5 times, or Shift+click the gear) unlocks the advisor
+// for this account with the AI password (/me/builder); going back to builder needs none. The
+// server refuses the AI endpoints in builder mode. Cached in localStorage so the page paints in
+// the right mode before /me answers.
+function setBuilder(on) {
+  BUILDER = !!on;
+  try { localStorage.setItem('brewbot_builder_v2', BUILDER ? '1' : '0'); } catch (e) {}
+  document.body.classList.toggle('builder', BUILDER);
+  newChatBtn.textContent = BUILDER ? '+ New deck' : '+ New chat';
+  if (BUILDER) { stopAnswer(); document.querySelectorAll('.onb').forEach(x => x.remove()); }
+  applyPrefs(); renderSidebar();
+}
+setBuilder(BUILDER);
+mePromise.then(me => { if (me && typeof me.builder === 'boolean' && me.builder !== BUILDER) setBuilder(me.builder); });
+
+function modalShell(cls, html) {
+  const el = document.createElement('div');
+  el.className = 'intake ' + cls;
+  el.innerHTML = html;
+  document.body.appendChild(el);
+  const close = () => { el.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  el.addEventListener('click', (e) => { if (e.target === el) close(); });
+  el.querySelector('.bl-cancel').onclick = close;
+  return { el, close };
+}
+function openBuilderLock() {
+  if (document.querySelector('.bl-modal')) return;
+  const { el, close } = modalShell('bl-modal', `<form class="in-inner" style="max-width:420px" role="dialog" aria-modal="true" aria-labelledby="blTitle">
+    <h2 class="in-title" id="blTitle">Builder mode</h2>
+    <p class="in-sub">${BUILDER
+      ? 'Enter the password to unlock the AI advisor on this account: the chat, Build from scratch and Memory.'
+      : 'Switch this account back to the plain deck builder: the chat, Build from scratch and Memory are hidden. Unlocking the advisor again takes the password.'}</p>
+    ${BUILDER ? '<input type="password" class="bl-input" autocomplete="off" placeholder="Password" aria-label="AI mode password">' : ''}
+    <div class="bl-err"></div>
+    <div class="in-actions"><button type="button" class="bl-cancel">Cancel</button>
+      <button type="submit" class="primary">${BUILDER ? 'Unlock the advisor' : 'Switch to builder only'}</button></div></form>`);
+  const pw = el.querySelector('input'), err = el.querySelector('.bl-err');
+  el.querySelector('form').onsubmit = async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    try {
+      const r = await fetch('/me/builder', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ on: !BUILDER, password: pw ? pw.value : '' }) });
+      const data = await r.json().catch(() => ({}));
+      if (r.status === 404) { err.textContent = "Builder mode isn't set up on this server."; return; }
+      if (!r.ok) { err.textContent = data.error || "That didn't work."; if (pw) pw.select(); return; }
+      close();
+      setBuilder(data.builder);
+      showToast(data.builder ? 'Builder mode on - the advisor is off' : 'AI advisor unlocked');
+    } catch (e2) { err.textContent = "Couldn't reach the server."; }
+  };
+  (pw || el.querySelector(".primary")).focus();
+}
+(function initBuilderTrigger() {
+  const title = document.querySelector('header h1');
+  let taps = [];
+  title.addEventListener('click', () => {
+    const now = Date.now();
+    taps = taps.filter(t => now - t < 2000).concat(now);
+    if (taps.length >= 5) { taps = []; openBuilderLock(); }
+  });
+  document.getElementById('settingsBtn').addEventListener('click', (e) => {
+    if (e.shiftKey) { e.stopImmediatePropagation(); openBuilderLock(); }
+  }, true);
+})();
+
+// Import a pasted list or deck link without the chat (the only way in while in builder mode).
+function openImport() {
+  if (document.querySelector('.imp-modal')) return;
+  const { el, close } = modalShell('imp-modal', `<form class="in-inner" role="dialog" aria-modal="true" aria-labelledby="impTitle">
+    <h2 class="in-title" id="impTitle">Import a deck</h2>
+    <p class="in-sub">Paste a decklist ("1 Sol Ring" per line) or a deck link. It replaces the cards in this deck - Undo brings them back.</p>
+    <textarea class="bl-input" placeholder="1 Sol Ring&#10;1 Arcane Signet&#10;...  or  https://archidekt.com/decks/..."></textarea>
+    <div class="bl-err"></div>
+    <div class="in-actions"><button type="button" class="bl-cancel">Cancel</button><button type="submit" class="primary">Import</button></div></form>`);
+  const ta = el.querySelector('textarea'), err = el.querySelector('.bl-err'), go = el.querySelector('.primary');
+  el.querySelector('form').onsubmit = async (e) => {
+    e.preventDefault();
+    const text = ta.value.trim();
+    if (!text) return;
+    go.disabled = true; go.textContent = 'Importing…'; err.textContent = '';
+    const ok = await loadDeckFromText(text);
+    go.disabled = false; go.textContent = 'Import';
+    if (!ok) { err.textContent = "Couldn't read that as a deck - check the list or link."; return; }
+    close();
+    saveState();
+  };
+  ta.focus();
+}
 </script>
 </body>
 </html>

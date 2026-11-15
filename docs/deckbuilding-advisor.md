@@ -246,6 +246,13 @@ python -m uvicorn advisor_app:app --host 127.0.0.1 --port 8000
   Admin CLI: `python accounts.py list | remove <user> | reset <user> <new-password>`.
   The shared `.env` login (`ADVISOR_USER`/`ADVISOR_PASSWORD`) still works; remove it from `.env`
   once everyone has their own account (then set `ADVISOR_SITE_CODE` explicitly).
+- **Builder mode is the default** (2026-11-13): Brew Bot is a plain deck builder - chat, Build from
+  scratch, Memory and the welcome tour are hidden, the deck panel goes full width, and an **Import**
+  button takes pasted lists / deck links. `/chat` and `/me/profile/learn` return 403. The advisor is
+  unlocked **per account** with `ADVISOR_AI_PASSWORD` via a hidden switch: tap the "Brew Bot" title
+  5 times or Shift+click ⚙. Going back to builder needs no password. Wrong passwords count toward
+  the login lockout. Stored as `"ai": true` in `user_prefs.json` (an admin can set it there too).
+  With no password set, everyone gets the advisor (the old behaviour).
 
 ### Public sharing (Cloudflare tunnel)
 The supervisor runs `cloudflared.exe` (portable binary, gitignored).

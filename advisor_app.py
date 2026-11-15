@@ -2465,7 +2465,8 @@ def _load_user_prefs() -> dict:
 async def me(request: Request, _: None = Depends(require_auth)):
     user = request.session.get("user")
     onboarded = bool(_load_user_prefs().get(user.lower(), {}).get("onboarded")) if user else None
-    return {"user": user, "auth": AUTH_ENABLED, "admin": _is_admin(request), "onboarded": onboarded}
+    return {"user": user, "auth": AUTH_ENABLED, "admin": _is_admin(request), "onboarded": onboarded,
+            "builder": _builder_only(request)}
 
 
 @app.post("/me/onboarded")
@@ -2487,6 +2488,69 @@ async def me_onboarded(request: Request, _: None = Depends(require_auth)):
         tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
         tmp.replace(USER_PREFS_FILE)
     return {"ok": True, "onboarded": done}
+
+
+# Builder mode is the default: Brew Bot is a plain deck builder - no chat, Build from scratch or
+# Memory on the page, and the AI endpoints (/chat, profile learning) refuse. A hidden switch
+# unlocks the advisor for one account with ADVISOR_AI_PASSWORD; going back to builder needs no
+# password. With no password set there is nothing to unlock and every account gets the advisor
+# (the old behaviour). Stored in user_prefs.json ("ai": true); the login-free dev server has no
+# user, so it keys the whole server under "".
+AI_PASSWORD = os.getenv("ADVISOR_AI_PASSWORD") or os.getenv("ADVISOR_BUILDER_PASSWORD") or ""
+
+
+def _prefs_key(request: Request) -> str:
+    return _session_user(request).lower()
+
+
+def _builder_only(request: Request) -> bool:
+    return bool(AI_PASSWORD) and not _load_user_prefs().get(_prefs_key(request), {}).get("ai")
+
+
+async def _save_user_pref(key: str, field: str, value) -> None:
+    async with _user_prefs_lock:
+        data = _load_user_prefs()
+        rec = data.setdefault(key, {})
+        if value is None:
+            rec.pop(field, None)
+        else:
+            rec[field] = value
+        tmp = USER_PREFS_FILE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        tmp.replace(USER_PREFS_FILE)
+
+
+async def require_ai(request: Request) -> None:
+    """The AI features: only for accounts that unlocked the advisor (or when no password is set)."""
+    await require_auth(request)
+    if _builder_only(request):
+        raise HTTPException(status_code=403, detail="builder-only mode")
+
+
+@app.post("/me/builder")
+async def me_builder(request: Request, _: None = Depends(require_auth)):
+    """Switch builder mode. Body: {"on": bool, "password": str}. Going back to builder ("on": true)
+    is free; unlocking the advisor takes the password and shares the login brake."""
+    if not AI_PASSWORD:
+        raise HTTPException(status_code=404)
+    body = await request.json()
+    body = body if isinstance(body, dict) else {}
+    if body.get("on"):
+        await _save_user_pref(_prefs_key(request), "ai", None)
+        log_activity(f"builder-mode ON (advisor off) user={_session_user(request)!r}")
+        return {"ok": True, "builder": True}
+    client, fails, first, blocked = _login_attempts_blocked(request)
+    if blocked:
+        return JSONResponse({"error": "Too many tries - wait a few minutes."}, status_code=429)
+    if not secrets.compare_digest(str(body.get("password") or "").encode(), AI_PASSWORD.encode()):
+        _login_fails[client] = (fails + 1, first or time.time())
+        log_activity(f"builder-mode switch FAILED user={_session_user(request)!r} client={client}")
+        await asyncio.sleep(1)
+        return JSONResponse({"error": "Wrong password."}, status_code=403)
+    _login_fails.pop(client, None)
+    await _save_user_pref(_prefs_key(request), "ai", True)
+    log_activity(f"builder-mode OFF (advisor unlocked) user={_session_user(request)!r}")
+    return {"ok": True, "builder": False}
 
 
 # Chats per account: the page's chat objects (conversation, deck, memory, ...) stored server-side
@@ -2897,7 +2961,7 @@ async def me_profile_forget(request: Request, _: None = Depends(require_auth)):
 
 
 @app.post("/me/profile/learn")
-async def me_profile_learn(request: Request, _: None = Depends(require_auth)):
+async def me_profile_learn(request: Request, _: None = Depends(require_ai)):
     """Learn from the player's saved chats that haven't been read yet (oldest first, so newer
     habits win), in the background. Poll GET /me/profile for `learning`."""
     user = _profile_user(request)
@@ -2939,7 +3003,7 @@ async def version(_: None = Depends(require_auth)):
 
 
 @app.post("/chat")
-async def chat(request: Request, _: None = Depends(require_auth)):
+async def chat(request: Request, _: None = Depends(require_ai)):
     body = await request.json()
     user_message = (body.get("message") or "").strip()
     session_id = body.get("session_id") or str(uuid.uuid4())
