@@ -580,6 +580,8 @@
   .ed-flag { font-size: 11.5px; padding: 2px 8px; border-radius: var(--radius); border: 1px solid var(--accent); color: var(--accent); }
   .ed-flag.bad { border-color: var(--danger); color: var(--danger-text); }
   .ed-flag.tag { border-style: dashed; opacity: .8; }
+  .ed-flag-x { background: none; border: 0; color: inherit; font: inherit; padding: 0 0 0 5px; cursor: pointer; opacity: .6; }
+  .ed-flag-x:hover { opacity: 1; }
   .ed-row label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin-bottom: 5px; }
   .ed-row select, .ed-row input { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 7px 9px; font: inherit; font-size: 13px; }
@@ -768,7 +770,6 @@
   .settings-pop .reset { background: none; border: none; color: var(--accent); cursor: pointer; padding: 0; font: inherit; font-size: 13px; }
   /* Builder-only mode (hidden, password-locked - see openBuilderLock): no chat, no advisor */
   #importBtn, .builder-only { display: none !important; }
-  body.builder .ai-only { display: none !important; }
   body.builder #chat, body.builder #splitter, body.builder #buildBtn, body.builder .set-ai { display: none !important; }
   body.builder #canvas { flex: 1 1 auto; }
   body.builder #importBtn, body.builder .builder-only { display: inline-block !important; }
@@ -1288,14 +1289,12 @@ let cardBatch = new Map(), cardBatchTimer = null;  // names waiting for one /car
 // "Mentioned in chat" group with a quick "+ Add" button.
 const deckView = document.createElement('div');
 const mentionView = document.createElement('div');
-const emptyCanvasNote = () => BUILDER ? 'No deck yet - start one with ＋ New deck, or bring one in with Import list.'
-  : 'Cards the advisor mentions will show up here.';
 function resetCanvas() {
   cardsEl.innerHTML = '';
   deckView.innerHTML = ''; mentionView.innerHTML = '';
   cardsEl.appendChild(deckView); cardsEl.appendChild(mentionView);
   toolbarEl = null;
-  mentionView.innerHTML = `<div class="empty-note">${emptyCanvasNote()}</div>`;
+  mentionView.innerHTML = '<div class="empty-note">Cards the advisor mentions will show up here.</div>';
 }
 
 // ---- mention grouping by concrete role (from the otag index, sent by /card) ----
@@ -1690,7 +1689,20 @@ function templateTargets(comp) {
   // are a floor-ish 38: one fewer only for a very low curve, more for a heavy one.
   const [ramp, draw] = T >= 5 ? [14, 10] : T >= 4 ? [12, 12] : T >= 3 ? [10, 14] : [8, 16];
   const lands = avg < 2.6 ? 37 : avg >= 4.3 ? 40 : avg >= 3.8 ? 39 : 38;
-  return { T, ramp, draw, lands, interaction: deck.bracket >= 3 ? 12 : 10 };
+  const out = { T, ramp, draw, lands, interaction: deck.bracket >= 3 ? 12 : 10 };
+  // With a plan, its targets win for the sections it counts: the plan read this deck (treasure from
+  // tokens, a cheap curve) while Lily's numbers are the generic starting point. Counts and targets
+  // then come from the same place, so the Template, the Plan panel and the advisor agree.
+  const pt = planSectionTargets();
+  if (pt) for (const k of ['ramp', 'draw', 'interaction']) if (pt[k]) { out.generic = out.generic || {}; out.generic[k] = out[k]; out[k] = pt[k]; }
+  return out;
+}
+// the plan's targets summed per Template section (spot + mass interaction), or null without a plan
+function planSectionTargets() {
+  const jg = jobGroups(); if (!jg) return null;
+  const t = {};
+  for (const j of jg.jobs) { const s = planSectionOf(j.key); if (s) t[s] = (t[s] || 0) + (j.target || 0); }
+  return t;
 }
 // Suggested nonland count per mana value (0..6, 7+), after Lily's mana-curve video: the 2-3 slots
 // are the spine where a deck curves out, with a tail above for payoffs and finishers. The
@@ -1725,7 +1737,7 @@ function templateSnapshot() {
   const comp = deckComposition(), t = templateTargets(comp), have = buildCounts();
   const keys = ['lands', 'ramp', 'draw', 'interaction'];
   return { threshold: t.T, targets: Object.fromEntries(keys.map(k => [k, t[k]])),
-           have: Object.fromEntries(keys.map(k => [k, have[k]])), curve: templateCurve(t),
+           have: Object.fromEntries(keys.map(k => [k, have[k]])), curve: templateCurve(t), from_plan: !!t.generic,
            also: have.also ? Object.fromEntries(keys.filter(k => (have.also[k] || []).length).map(k => [k, have.also[k].slice(0, 12)])) : undefined };
 }
 let fillTray = null;  // { section, items: [suggestion], skipped: [names], loading, error } - not saved
@@ -1757,6 +1769,7 @@ function templatePanel(comp) {
     const row = document.createElement('div');
     row.className = 'tpl-row ' + (gap > 0 ? 'short' : gap < -2 ? 'over' : 'ok');
     const odds = k === 'lands' ? hyperAtLeast(N, Math.min(n, N), 10, 3) : hyperAtLeast(N, Math.min(n, N), 10, 1);
+    if (t.generic && t.generic[k] != null) row.title = `Target from this deck's plan (${target}); Lily's generic template says ${t.generic[k]}`;
     row.innerHTML = `<span>${label}</span><span class="tpl-bar"><i style="width:${Math.min(100, Math.round(100 * n / Math.max(1, target)))}%"></i></span>
       <span class="tpl-n">${n}/${target}${(have.also && (have.also[k] || []).length)
         ? ` <small class="tpl-also" title="Also ${label.toLowerCase()} in a pinch - Scryfall tags them, the plan doesn't count them: ${escapeHtml(have.also[k].join(', '))}">+${have.also[k].length}</small>` : ''}</span><span class="tpl-odds" title="${k === 'lands' ? 'Chance of 3+ lands' : 'Chance of at least one'} in your first 10 cards (opening hand + 3 draws)">${pct(odds)}${k === 'lands' ? ' 3+' : ''}</span>
@@ -2561,8 +2574,21 @@ function deckGrouping() { return prefs.deckGroup === 'type' ? 'type' : 'jobs'; }
 const TYPE_GROUP = { Land: 'Lands', Creature: 'Creatures', Planeswalker: 'Planeswalkers', Battle: 'Battles',
                      Instant: 'Instants', Sorcery: 'Sorceries', Artifact: 'Artifacts', Enchantment: 'Enchantments', Other: 'Other' };
 const jobLabel = k => { const t = String(k).replace(/_/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
-// c.job = the player's override: a job key, or '__none' (no job). It moves the card between job
-// groups and replaces the plan's jobs for that card in the counts; the advisor hears it too.
+// c.job = the player's override: the list of plan jobs the card does in this deck ([] = none; the
+// first is the group it shows under). Older saves hold one key or '__none'. It replaces the plan's
+// jobs for that card in the groups and the counts; the advisor hears it too.
+function overrideJobs(c, keys) {
+  if (Array.isArray(c.job)) return c.job.filter(k => keys.has(k));
+  if (c.job === '__none') return [];
+  if (c.job && keys.has(c.job)) return [c.job];
+  return keys.has(BASIC_CORE[c.role]) ? [BASIC_CORE[c.role]] : null;
+}
+// the plan's own jobs for a card, its group (auto pick) first
+function naturalJobs(name, d, auto) {
+  const all = (d.jobs || []).filter(j => (j.members || []).some(m => lc(m) === lc(name))).map(j => j.key);
+  const first = auto && auto.get(lc(name));
+  return first ? [first, ...all.filter(k => k !== first)] : all;
+}
 function jobGroups() {
   const d = planState.data;
   if (!d || !d.ready || d.skipped || !(d.jobs || []).length) return null;
@@ -2572,34 +2598,50 @@ function jobGroups() {
   const auto = new Map();
   const byScarce = d.jobs.map((j, i) => [j, i]).sort((a, b) => (a[0].count - b[0].count) || (a[1] - b[1]));
   for (const [j] of byScarce) for (const m of j.members || []) if (!auto.has(lc(m))) auto.set(lc(m), j.key);
-  const of = new Map(auto), over = new Map();
+  const of = new Map(auto), over = new Map();  // lower(name) -> [job keys]
   for (const c of deck.cards) {
-    const want = c.job && (c.job === '__none' || keys.has(c.job)) ? c.job : keys.has(BASIC_CORE[c.role]) ? BASIC_CORE[c.role] : null;
+    const want = overrideJobs(c, keys);
     if (!want) continue;
     over.set(lc(c.name), want);
-    if (want === '__none') of.delete(lc(c.name)); else of.set(lc(c.name), want);
+    if (!want.length) of.delete(lc(c.name)); else of.set(lc(c.name), want[0]);
   }
   const jobs = d.jobs.map(j => {
     const kept = (j.members || []).filter(m => !over.has(lc(m)));
-    const added = [...over].filter(([n, k]) => k === j.key).map(([n]) => (deckFind(n) || {}).name || n)
+    const added = [...over].filter(([n, ks]) => ks.includes(j.key)).map(([n]) => (deckFind(n) || {}).name || n)
       .filter(n => !kept.some(m => lc(m) === lc(n)));
     const members = kept.concat(added);
     const qty = n => { const c = deckFind(n); return (c && c.qty) || 1; };
     return over.size ? Object.assign({}, j, { members, count: members.reduce((a, n) => a + qty(n), 0) }) : j;
   });
-  return { of, auto, jobs };
+  return { of, auto, jobs, over };
 }
-function setCardJob(name, job) {
-  const c = deckFind(name), g = jobGroups(); if (!c) return;
-  // the job the card has without a plan-job override: the basic job you set (when the plan has it), else the plan's pick
-  const keys = new Set(((planState.data || {}).jobs || []).map(j => j.key));
-  const natural = keys.has(BASIC_CORE[c.role]) ? BASIC_CORE[c.role] : g && g.auto.get(lc(c.name));
-  const want = !job || job === natural || (job === '__none' && !natural) ? null : job;
-  if ((c.job || null) === want) return;
+// the jobs a card does now (your override, else the plan's), its group first
+function cardJobs(c, g) {
+  const d = planState.data; g = g || jobGroups(); if (!g || !c) return [];
+  return g.over.get(lc(c.name)) || naturalJobs(c.name, d, g.auto);
+}
+// save a card's job list; back to Auto (null) when it matches what the plan says on its own
+function setCardJobs(name, list) {
+  const c = deckFind(name), g = jobGroups(); if (!c || !g) return;
+  const d = planState.data, keys = new Set(d.jobs.map(j => j.key));
+  list = [...new Set((list || []).filter(k => keys.has(k)))];
+  const nat = keys.has(BASIC_CORE[c.role]) ? [BASIC_CORE[c.role]] : naturalJobs(c.name, d, g.auto);
+  const same = list.length === nat.length && list[0] === nat[0] && list.every(k => nat.includes(k));
+  const want = same ? null : list;
+  if (JSON.stringify(c.job || null) === JSON.stringify(want)) return;
   pushUndo();
   c.job = want;
   deckChanged();
   if (editorName) renderEditor(c);
+}
+// make a job the card's main one (the group it shows under), keeping its other jobs;
+// from = the group it was dragged out of, which it leaves; '__none' = no job; null = Auto
+function setCardJob(name, job, from) {
+  const c = deckFind(name), g = jobGroups(); if (!c || !g) return;
+  if (!job) { if (c.job != null) { pushUndo(); c.job = null; deckChanged(); if (editorName) renderEditor(c); } return; }
+  if (job === '__none') return setCardJobs(name, []);
+  const now = cardJobs(c, g).filter(k => k !== job && k !== from);
+  setCardJobs(name, [job, ...now]);
 }
 // Work out a plan now (advisor accounts; one model call, ~$0.05-0.10) instead of waiting for a chat
 async function computePlan(btn) {
@@ -2619,7 +2661,6 @@ function planPanel() {
   const el = planEl = document.createElement('details'); el.className = 'deck-statspanel odds plan';
   el.open = !!prefs.planOpen;
   el.innerHTML = '<summary>Plan</summary><div class="plan-body"></div>';
-  if (BUILDER && !(planState.data && planState.data.ready)) el.style.display = 'none';
   el.addEventListener('toggle', () => {
     prefs.planOpen = el.open; savePrefs();
     // the plan is often loaded already (the Jobs grouping fetches it), so paint what's there first
@@ -2673,10 +2714,10 @@ function paintPlan() {
   const lines = (d.lines || []).map(ln => `<div class="plan-line"><span>${escapeHtml(String(ln.name || ''))}<small>${escapeHtml((ln.needs || []).join(' + '))}</small></span>
       <span class="pl-o">${ln.odds === null || ln.odds === undefined ? '-' : Math.round(100 * ln.odds) + '%'}</span></div>`).join('');
   body.innerHTML = head
-    + (d.stale ? `<div class="gf-after">From an earlier version of this list${BUILDER ? '' : ' - the advisor refreshes it on its next answer'}.</div>` : '')
+    + (d.stale ? '<div class="gf-after">From an earlier version of this list - the advisor refreshes it on its next answer.</div>' : '')
     + `<div class="adv-h">Jobs <span>count / target - click one to highlight its cards${cmd.size ? ' · ★ the commander does it too' : ''}</span></div>${jobs || '<div class="adv-note">No jobs.</div>'}`
     + (lines ? `<div class="adv-h" style="margin-top:var(--s3)">Winning lines <span>odds all pieces are drawn by ~turn ${escapeHtml(String(p.win_turn || '?'))}</span></div>${lines}` : '')
-    + `<div class="adv-note">From ${BUILDER ? 'the' : "the advisor's"} deck analysis: counted from each card's text, not judged. Odds are a simple draw model (it only counts tutors that can find a named piece) - how often a line comes together naturally, not exact.</div>`;
+    + `<div class="adv-note">From the advisor's deck analysis: counted from each card's text, not judged. Odds are a simple draw model (it only counts tutors that can find a named piece) - how often a line comes together naturally, not exact.</div>`;
   body.querySelectorAll('.plan-job').forEach(row => row.addEventListener('click', () => {
     planFilter = planFilter === row.dataset.job ? null : row.dataset.job;
     body.querySelectorAll('.plan-job').forEach(r => r.classList.toggle('on', r.dataset.job === planFilter));
@@ -2806,7 +2847,7 @@ function buildToolbar() {
   tb.innerHTML =
     '<div class="add-wrap"><input type="search" id="addCardInput" placeholder="Add a card to the deck" ' + NO_AUTOFILL + '>'
     + '<ul class="ac-list" hidden></ul></div>'
-    + '<button class="tb-btn" id="briefBtn" title="Commander, bracket and goals for this deck"><span class="ai-only">Brief</span><span class="builder-only">Setup</span></button>'
+    + '<button class="tb-btn" id="briefBtn" title="Commander, bracket, goals and limits for the advisor">Brief</button>'
     + '<button class="tb-btn builder-only" id="importTbBtn" title="Paste a decklist or a deck link - replaces the cards (Undo brings them back)">Import</button>'
     + '<button class="tb-btn" id="copyDeckBtn" title="Copy the decklist in a format your deckbuilder imports">Export ▾</button>'
     + '<button class="tb-btn" id="goldfishBtn" title="Open this list in the Archidekt playtester to goldfish it - no account needed">Goldfish ↗</button>'
@@ -2917,7 +2958,6 @@ function renderDeck() {
   const warns = document.createElement('ul'); warns.className = 'deck-warns';
   const warn = (text, hint) => { const w = document.createElement('li'); w.className = 'deck-warn' + (hint ? ' hint' : ''); w.textContent = text; warns.appendChild(w); };
   if (!deck.cards.length) warn(building() ? 'No commander yet - ask the advisor for ideas, or click the title to pick one'
-                                          : BUILDER ? 'Empty deck - add cards with the search box, or Import a list'
                                           : 'Empty deck - add cards with the search box, or paste a list in chat', true);
   else {
     if (!(deck.commander || []).length) warn('No commander yet - click the title to choose one', true);
@@ -2961,8 +3001,7 @@ function renderDeck() {
     const gn = document.createElement('div'); gn.className = 'group-note';
     const nonCmd = deck.cards.reduce((a, c) => a + (isCommander(c) ? 0 : (c.qty || 1)), 0);
     const basic = 'Basic jobs, from Scryfall\'s card tags';
-    gn.textContent = BUILDER ? `${basic}.`
-      : !(deck.commander || []).length ? `${basic} - set a commander to get this deck's own jobs.`
+    gn.textContent = !(deck.commander || []).length ? `${basic} - set a commander to get this deck's own jobs.`
       : d.skipped || nonCmd < 40 ? `${basic} - this deck's own jobs show once the list has 40 cards besides the commander (${nonCmd} now).`
       : planState.loading && !planState.data ? 'Loading the plan…'
       : d.computing ? `${basic} - the advisor is working out this deck's own jobs…`
@@ -3095,7 +3134,7 @@ function bindDropZone(section) {
     } else if (section.dataset.job || section.dataset.group === 'No job in the plan') {
       // job groups: a deck card dropped here takes that job (your override); a new card is added first
       const job = section.dataset.job || '__none';
-      if (d.from === 'deck' || (d.from === 'text' && deckFind(d.name))) { setCardJob(d.name, job); return; }
+      if (d.from === 'deck' || (d.from === 'text' && deckFind(d.name))) { const g0 = jobGroups(); setCardJob(d.name, job, g0 && g0.of.get(lc(d.name))); return; }
       dropOnDeckGroup(d, null).then(() => { if (deckFind(d.name)) setCardJob(d.name, job); });
     } else dropOnDeckGroup(d, section.dataset.group);
   });
@@ -3297,31 +3336,31 @@ function renderIntake(opts) {
   const esc = s => escapeHtml(String(s || '')).replace(/"/g, '&quot;');
   intakeEl.innerHTML = `<form class="in-inner in-brief" autocomplete="off">
     <button type="button" class="ed-close in-x" title="Close">×</button>
-    <h2 class="in-title">${opts.build ? 'New build' : BUILDER ? 'Deck setup' : 'Deck brief'}</h2>
-    <p class="in-sub">${BUILDER && !opts.build ? "Who leads the deck, its bracket and its companion." : opts.build ? "Pick your commander and tell the advisor what you're going for - it'll brew the deck with you." : (opts.fromSend ? 'Before the advisor reads your deck - ' : '') + "tell it who leads the deck and what you're going for."}
-      ${BUILDER && !opts.build ? '' : opts.build ? "Everything is optional - no commander yet? Leave it blank and the advisor will help you pick one." : 'Everything but the commander is optional.'}</p>
+    <h2 class="in-title">${opts.build ? 'New build' : 'Deck brief'}</h2>
+    <p class="in-sub">${opts.build ? "Pick your commander and tell the advisor what you're going for - it'll brew the deck with you." : (opts.fromSend ? 'Before the advisor reads your deck - ' : '') + "tell it who leads the deck and what you're going for."}
+      ${opts.build ? "Everything is optional - no commander yet? Leave it blank and the advisor will help you pick one." : 'Everything but the commander is optional.'}</p>
     <section><h3>Commander <span class="in-hint">pick up to 2 (partners / Background)</span></h3>
       <div class="in-cmdrs"></div>
       <div class="in-row"><div class="ac-wrap"><input type="search" class="in-cmdr-search" ${NO_AUTOFILL} placeholder="${opts.build ? 'Search for your commander…' : 'Not listed? Add your commander by name…'}"><ul class="ac-list in-cmdr-list" hidden></ul></div><button type="button" class="in-small in-cmdr-add">Add</button></div></section>
     <div class="in-cols"><div class="in-col">
     <section><h3>Target bracket</h3><div class="in-pills in-bracket"></div></section>
-    <section class="ai-only"><h3>Gameplan <span class="in-hint">how do you want to win?</span></h3>
+    <section><h3>Gameplan <span class="in-hint">how do you want to win?</span></h3>
       <textarea class="in-plan" rows="3" ${NO_AUTOFILL} placeholder="e.g. Drain everyone out with sacrifice triggers; Gut is a payoff, the treasure engine is the deck.">${esc(brief.plan)}</textarea>
       <div class="in-chips in-styles"></div></section>
-    <section class="ai-only"><h3>Avoid <span class="in-hint">things you don't want recommended</span></h3>
+    <section><h3>Avoid <span class="in-hint">things you don't want recommended</span></h3>
       <div class="in-chips in-avoid"></div>
       <input type="search" class="in-avoid-note" ${NO_AUTOFILL} placeholder="Anything else to avoid?" value="${esc(brief.avoidNote)}"></section>
     </div><div class="in-col">
     <section><h3>Companion <span class="in-hint">optional - an Ikoria companion outside the 100, in your commander's colors</span></h3>
       <div class="in-comps"><div class="in-hint">Pick a commander to see which companions fit.</div></div></section>
-    <section class="ai-only"><h3>Must keep <span class="in-hint">pet cards the advisor should never suggest cutting</span></h3>
+    <section><h3>Must keep <span class="in-hint">pet cards the advisor should never suggest cutting</span></h3>
       <div class="in-row"><div class="ac-wrap"><input type="search" class="in-keep-input" ${NO_AUTOFILL} placeholder="Type a card from your deck…"><ul class="ac-list in-keep-list" hidden></ul></div><button type="button" class="in-small in-keep-add">Add</button></div>
       <div class="in-chips in-keep"></div></section>
-    <section class="in-two ai-only"><div><h3>Budget</h3><input type="search" class="in-budget" ${NO_AUTOFILL} placeholder="e.g. under $10 a card" value="${esc(brief.budget)}"></div>
+    <section class="in-two"><div><h3>Budget</h3><input type="search" class="in-budget" ${NO_AUTOFILL} placeholder="e.g. under $10 a card" value="${esc(brief.budget)}"></div>
       <div><h3>Playgroup notes</h3><input type="search" class="in-notes" ${NO_AUTOFILL} placeholder="e.g. lots of flyers, no stax at our table" value="${esc(brief.notes)}"></div></section>
     </div></div>
     <div class="in-actions"><button type="button" class="in-skip">Skip</button>
-      <button type="submit" class="primary">${opts.build ? 'Start building' : opts.fromSend ? 'Save & ask' : BUILDER ? 'Save' : 'Save brief'}</button></div>
+      <button type="submit" class="primary">${opts.build ? 'Start building' : opts.fromSend ? 'Save & ask' : 'Save brief'}</button></div>
   </form>`;
   const $ = s => intakeEl.querySelector(s);
 
@@ -4134,8 +4173,7 @@ function maybeSection() {
   });
   if (!deck.maybe.length) {
     const hint = document.createElement('div'); hint.className = 'maybe-hint';
-    hint.textContent = BUILDER ? 'Drag cards here, or press Maybe on an Auto fill pick, to keep them in mind without adding them.'
-      : 'Drag cards here, or press Maybe on a suggestion, to keep them in mind without adding them.';
+    hint.textContent = 'Drag cards here, or press Maybe on a suggestion, to keep them in mind without adding them.';
     section.append(title, hint, grid);
     return section;
   }
@@ -4376,11 +4414,18 @@ function renderEditor(c) {
   // (Target Interaction = Spot interaction) is the same chip, not two.
   const pi = planCardInfo(c.name);
   const planKeys = new Set(((planState.data || {}).jobs || []).map(j => j.key));
-  const over = !pi ? null : c.job && (c.job === '__none' || planKeys.has(c.job)) ? c.job
-    : planKeys.has(BASIC_CORE[c.role]) ? BASIC_CORE[c.role] : null;
-  const myJobs = !pi ? [] : over === '__none' ? [] : over ? [over] : (pi.jobs || []);
-  const jf = (t, tip) => { const s = document.createElement('span'); s.className = 'ed-flag job'; s.textContent = t; s.title = tip; $('.ed-flags').appendChild(s); };
-  myJobs.forEach(j => jf(jobLabel(j), over ? 'The job you gave this card' : 'A job this card fills in the plan'));
+  const jg0 = pi && !isCommander(c) ? jobGroups() : null;
+  const over = jg0 ? jg0.over.get(lc(c.name)) || null : null;
+  const myJobs = !pi ? [] : jg0 ? cardJobs(c, jg0) : (pi.jobs || []);
+  const jf = (t, tip) => { const s = document.createElement('span'); s.className = 'ed-flag job'; s.textContent = t; s.title = tip; $('.ed-flags').appendChild(s); return s; };
+  myJobs.forEach(j => {
+    const chip = jf(jobLabel(j), over ? 'A job you gave this card' : 'A job this card fills in the plan');
+    if (!jg0) return;
+    const x = document.createElement('button'); x.className = 'ed-flag-x'; x.textContent = '×';
+    x.title = `Not a ${jobLabel(j).toLowerCase()} card in this deck - take this job off it`;
+    x.onclick = () => setCardJobs(c.name, myJobs.filter(k => k !== j));
+    chip.appendChild(x);
+  });
   for (const r of c.roles || []) {
     const core = BASIC_CORE[r];
     if (core && myJobs.includes(core)) continue;  // already shown as the plan's job
@@ -4406,9 +4451,11 @@ function renderEditor(c) {
     const keys = new Set(jg.jobs.map(j => j.key));
     const nat = keys.has(BASIC_CORE[c.role]) ? BASIC_CORE[c.role] : jg.auto.get(lc(c.name));
     opt('', `Auto (${nat ? jobLabel(nat) : 'no job'})`);
-    for (const j of jg.jobs) opt('job:' + j.key, jobLabel(j.key)).title = j.description || '';
+    const mine = jg.over.get(lc(c.name)), has = cardJobs(c, jg);
+    for (const j of jg.jobs) opt('job:' + j.key, (has.includes(j.key) ? '✓ ' : '') + jobLabel(j.key)).title =
+      (j.description || '') + (has.includes(j.key) ? '' : ' - adds it as the main job, keeping the others');
     opt('job:__none', 'No job in the plan');
-    sel.value = c.job && (c.job === '__none' || keys.has(c.job)) ? 'job:' + c.job : '';
+    sel.value = !mine ? '' : mine.length ? 'job:' + mine[0] : 'job:__none';
   } else {
     opt('', `Auto (${basicLabel(autoGroup(c))})`);
     for (const r of DECK_ROLES.filter(r => r !== 'Commander')) opt(r, basicLabel(r));
@@ -5579,12 +5626,8 @@ function setBuilder(on) {
   BUILDER = !!on;
   document.body.classList.toggle('builder', BUILDER);
   newChatBtn.textContent = BUILDER ? '+ New deck' : '+ New chat';
-  sidebarToggle.title = BUILDER ? 'Toggle deck list' : 'Toggle chat list';
   if (BUILDER) { stopAnswer(); document.querySelectorAll('.onb').forEach(x => x.remove()); }
   applyPrefs(); renderSidebar();
-  // the deck panel's wording depends on the mode: redraw it (or just the empty note)
-  if (deck) renderDeck();
-  else { const n = mentionView.querySelector(':scope > .empty-note'); if (n) n.textContent = emptyCanvasNote(); }
 }
 setBuilder(BUILDER);
 mePromise.then(me => { if (me && typeof me.builder === 'boolean' && me.builder !== BUILDER) setBuilder(me.builder); });

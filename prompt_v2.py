@@ -165,7 +165,9 @@ def situation_block(deck: dict | None, template: dict | None, note: str = "") ->
             gap = w - h
             rows.append(f"{label} {h}/{w}" + (f" ({gap} short)" if gap > 0 else f" ({-gap} over)" if gap < -2 else ""))
         if rows:
-            out.append(f"- Template (operational threshold {_num(t.get('threshold'), 4)}): " + " · ".join(rows))
+            src = (" - ramp/draw/interaction targets are this deck's plan targets, the same as COVERAGE; "
+                   "don't push a section the plan already has covered") if t.get("from_plan") else ""
+            out.append(f"- Template (operational threshold {_num(t.get('threshold'), 4)}{src}): " + " · ".join(rows))
         # secondary: Scryfall tags them for the section, the deck plan doesn't count them there
         also = t.get("also") if isinstance(t.get("also"), dict) else {}
         extra = [f"{label}: {', '.join(str(x) for x in also[k][:12])}"

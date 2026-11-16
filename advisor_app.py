@@ -1892,10 +1892,15 @@ async def _deck_context(deck) -> tuple[str, str, str | None]:
     overrides = [f"{c['name']} -> {c['role']}" for c in cards if c.get("role")]
     if overrides:
         lines.append("Player-assigned roles (their read of the deck - respect it): " + "; ".join(sorted(overrides)))
-    jobs = [f"{c['name']} -> {'no job' if c['job'] == '__none' else str(c['job'])[:60]}"
-            for c in cards if isinstance(c.get("job"), str) and c.get("job")]
+    def _jobs_of(j):  # a list of job keys ([] = no job); older saves hold one key or "__none"
+        if isinstance(j, list):
+            ks = [str(k)[:60] for k in j if isinstance(k, str) and k][:8]
+            return ", ".join(ks) if ks else "no job"
+        return "no job" if j == "__none" else str(j)[:60]
+    jobs = [f"{c['name']} -> {_jobs_of(c['job'])}"
+            for c in cards if isinstance(c.get("job"), (str, list)) and c.get("job") is not None and c.get("job") != ""]
     if jobs:
-        lines.append("Player-assigned plan jobs (overrides the DECK ANALYSIS for these cards - the job they say the "
+        lines.append("Player-assigned plan jobs (overrides the DECK ANALYSIS for these cards - the jobs they say the "
                      "card does here; count it there, not where the analysis put it): " + "; ".join(sorted(jobs)))
     tagged = [f"{c['name']} #{' #'.join(c['tags'])}" for c in cards if c.get("tags")]
     if tagged:
