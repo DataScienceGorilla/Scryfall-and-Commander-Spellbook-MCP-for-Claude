@@ -22,7 +22,8 @@ ROOT = Path(__file__).parent
 PATH = ROOT / "lab_cache" / "card_facts.json"
 MODEL = "claude-sonnet-5-5"
 PRICES = {"claude-opus-5-5": (4, 20), "claude-sonnet-5-5": (2, 10), "claude-haiku-5-5": (0.10, 0.50)}
-VERSION = 2  # 2: needs name enablers, not payoffs / lands / plain creatures (older entries are not re-judged)
+VERSION = 3  # 2: needs name enablers, not payoffs / lands / plain creatures (older entries are not re-judged)
+# 3: goad, attack_damage, drain_engine - older entries are topped up with just these tags (see _top_up)
 
 # The closed vocabulary. Each card gets every tag that describes something it does (most get 1-4).
 TAGS = {
@@ -45,6 +46,7 @@ TAGS = {
     "board_wipe": "removes many permanents at once (scope = what it hits)",
     "graveyard_hate": "exiles graveyards or stops graveyard use",
     "stax": "taxes, restricts or slows opponents",
+    "goad": "goads creatures or forces opponents' creatures to attack (goad, 'attacks each combat if able', forced combat)",
     "fog": "prevents combat damage",
     "protection": "grants hexproof / indestructible / phasing / shroud / protection, or regenerates",
     # graveyard
@@ -63,6 +65,8 @@ TAGS = {
     "drain": "makes opponents lose life outside combat (each-opponent drain, pings)",
     "etb_payoff": "triggers when permanents enter",
     "attack_payoff": "triggers on attacking or combat damage",
+    "attack_damage": "deals damage to, or drains, a player when creatures attack or deal combat damage - not attack triggers that only make tokens, draw, goad or pump",
+    "drain_engine": "repeatable damage or life loss to EACH opponent that scales with what the deck does (per creature dying / entering / attacking, per spell) - not a one-off ping or a single-target pinger",
     "landfall_payoff": "triggers when lands enter",
     "cast_payoff": "triggers when you cast spells (of some kind)",
     "lifegain_payoff": "triggers on gaining life",
@@ -85,6 +89,7 @@ TAGS = {
     "lifegain": "gains life",
     "card_type_matters": "cares about a card type or creature type density (artifacts, tribal, ...)",
 }
+ADDED = {3: ["goad", "attack_damage", "drain_engine"]}
 SPEEDS = ["instant", "sorcery", "trigger", "static"]
 COSTS = ["free", "mana", "tap", "life", "sacrifice", "other"]
 SCOPES = ["creature", "artifact", "enchantment", "land", "planeswalker", "permanent", "nonland", "any"]
@@ -174,13 +179,13 @@ def _text(c: dict) -> str:
 _client = None
 
 
-def _ask(prompt: str, model: str = MODEL) -> list:
+def _ask(prompt: str, model: str = MODEL, schema: dict | None = None) -> list:
     global _client
     import anthropic
     if _client is None:
         _client = anthropic.Anthropic(timeout=180, max_retries=2)
     extra = {"thinking": {"type": "adaptive"},
-             "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}}}
+             "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": schema or SCHEMA}}}
     for attempt in range(3):
         try:
             with _client.beta.messages.stream(model=model, max_tokens=16000, system=SYSTEM,
@@ -208,6 +213,48 @@ def _clean(entry: dict) -> dict:
     return {"facts": facts, "needs": needs, "summary": str(entry.get("summary") or "")[:200], "v": VERSION}
 
 
+def _new_tags(v) -> list[str]:
+    """Tags added to the vocabulary after an entry of version v was judged."""
+    return [t for ver, tags in ADDED.items() if (v or 1) < ver for t in tags]
+
+
+def _top_up(cards: list[dict], batch: int = 30, workers: int = 4, log=print) -> None:
+    """Judge cached cards only for the tags added since they were judged, and merge them in - cheaper
+    than re-judging every card, and their other facts stay as they were."""
+    cache = _load()
+    todo = [c for c in cards if (e := cache.get(key(c["name"]))) and _new_tags(e.get("v"))]
+    if not todo:
+        return
+    tags = sorted({t for c in todo for t in _new_tags(cache[key(c["name"])].get("v"))})
+    fact = _obj({**FACT["properties"], "tag": {"type": "string", "enum": tags}})
+    schema = _obj({"cards": {"type": "array", "items": _obj({"name": _S, "facts": {"type": "array", "items": fact}})}})
+    attrs = INSTRUCTIONS.split("Then NEEDS:")[0].split("decide whether it can do that job:")[1]
+    head = ("These cards were already classified; only these tags are new. For each card list the facts from "
+            "THESE TAGS ONLY (most cards get none - return an empty list), with the same attributes as always:\n"
+            + attrs + "\nNEW TAGS:\n" + "\n".join(f"- {t}: {TAGS[t]}" for t in tags))
+    chunks = [todo[i:i + batch] for i in range(0, len(todo), batch)]
+    log(f"card facts: topping up {len(todo)} card(s) with {', '.join(tags)}")
+
+    def one(chunk):
+        body = "\n".join(f"- {_text(c)}" for c in chunk)
+        return chunk, _ask(head + f"\n\nCARDS ({len(chunk)}):\n{body}", schema=schema)
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for chunk, res in ex.map(one, chunks):
+            got = {key(r.get("name", "")): r for r in res}
+            for c in chunk:
+                r = got.get(key(c["name"]))
+                if r is None:
+                    continue  # stays at its old version; topped up next time
+                with _lock:
+                    e = cache[key(c["name"])]
+                    new = [f for f in r.get("facts") or [] if f.get("tag") in tags]
+                    e["facts"] = [f for f in e.get("facts") or [] if f.get("tag") not in tags] + new
+                    e["v"] = VERSION
+    with _lock:
+        _save()
+
+
 def cached(cards: list[dict]) -> dict:
     """{key(name): facts or None} from the cache only - never calls a model."""
     cache = _load()
@@ -217,6 +264,7 @@ def cached(cards: list[dict]) -> dict:
 def get(cards: list[dict], batch: int = 20, workers: int = 4, log=print) -> dict:
     """{key(name): facts} for the given full Scryfall cards, judging only the ones not cached yet."""
     cache = _load()
+    _top_up(cards, log=log)
     todo = {key(c["name"]): c for c in cards if key(c["name"]) not in cache}
     if todo:
         items = list(todo.values())

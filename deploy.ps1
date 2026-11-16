@@ -72,7 +72,7 @@ if (-not $Force) {
     $open = @{}
     foreach ($line in $recent) {
         if ($line -match "^(\S+ \S+) \| QUERY\s+sid=(\w+)") { $open[$Matches[2]] = [datetime]$Matches[1] }
-        elseif ($line -match "\| ANSWER sid=(\w+)") { $open.Remove($Matches[1]) }
+        elseif ($line -match "\| (ANSWER|ABORT)\s+sid=(\w+)") { $open.Remove($Matches[2]) }  # an aborted answer is over too
     }
     $inflight = $open.GetEnumerator() | Where-Object { $_.Value -gt (Get-Date).AddMinutes(-5) }
     if ($inflight) {

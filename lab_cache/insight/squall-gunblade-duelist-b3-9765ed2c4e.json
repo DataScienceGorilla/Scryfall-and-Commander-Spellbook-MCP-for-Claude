@@ -1,0 +1,617 @@
+{
+ "role": {
+  "role": "engine",
+  "evidence": "The stated plan is built on Squall: low-power or low-toughness bodies (1/1 tokens, X/1 tokens, 2/1s) trigger it on every attack, and goad effects force opponents' creatures to attack other opponents so it fires on their combats too. About 25 cards (goaders and 1-power or 1-toughness token makers) feed it, and no other commander would run the same 99.",
+  "covers": [
+   "attack_payoff",
+   "drain",
+   "attack_damage"
+  ]
+ },
+ "engine": "Squall chooses a number on entering, most likely 1. Whenever creatures attack an opponent and any has power or toughness equal to that number, Squall deals damage equal to its own power (a 3/3 deals 3) to the defending player. Cheap 1/1 and X/1 token makers keep the trigger live on my attacks. Goad effects (Kardur, Kang, Puppet Master, Fast Forward, Goblin Spymaster, Life of the Party, Rabblemaster) and Maha (opponents' base toughness 1) make opponents' creatures attack each other, so Squall fires on their combats too. Isshin and Windcrag Siege (Mardu) double attack-caused triggers, including Squall, Ingris and Banon. Damage is per attack declaration against each opponent, not per creature.",
+ "traps": [
+  "Squall triggers on attacks against one of my opponents; opponents attacking me never trigger it",
+  "It checks power or toughness equal to the chosen number at declaration, so pump effects and anthems can push a creature off the number",
+  "Damage equals Squall's own power, so Squall being on the battlefield matters and it is not a combat-damage trigger",
+  "Goaded creatures attack a player other than me only if able, so with one opponent left they must attack me and Squall does not trigger",
+  "Isshin and Windcrag Siege double only triggers caused by an attacking creature, not ETB or upkeep triggers",
+  "Maha makes opponents' creatures base toughness 1, which matches the chosen number only if I chose 1 and only helps when they are attacking an opponent"
+ ],
+ "plan": {
+  "name": "Goad and Squall burn",
+  "win": "Resolve Squall choosing 1, flood the board with 1-power and 1-toughness tokens, goad opposing creatures, and drain each opponent with Squall, Ingris and Marionette triggers on every combat until all are dead.",
+  "engine_turn": 4,
+  "win_turn": 7
+ },
+ "jobs": [
+  {
+   "key": "ramp",
+   "description": "Mana rocks, lands that fetch, and mana dorks to deploy the engine early",
+   "target": 10,
+   "match": [
+    {
+     "tag": "mana_rock",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "ramp_land",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "mana_dork",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "treasure_maker",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Command Tower",
+    "Fabled Passage",
+    "Shattered Landscape"
+   ],
+   "except": [
+    "Black Market Connections",
+    "Fountainport",
+    "Loyal Warhound",
+    "Puppet Master, String Puller"
+   ]
+  },
+  {
+   "key": "card_flow",
+   "description": "Repeatable or burst card draw and selection",
+   "target": 9,
+   "match": [
+    {
+     "tag": "draw_engine",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "draw_burst",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "card_selection",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Orcish Bowmasters"
+   ],
+   "except": [
+    "Minas Tirith",
+    "Mind Stone",
+    "Savai Triome",
+    "Shattered Landscape",
+    "Breena, the Demagogue"
+   ]
+  },
+  {
+   "key": "spot_interaction",
+   "description": "Cheap removal for blockers and threats",
+   "target": 7,
+   "match": [
+    {
+     "tag": "removal",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [
+    "Orcish Bowmasters"
+   ]
+  },
+  {
+   "key": "mass_interaction",
+   "description": "Board wipes as a reset when behind",
+   "target": 2,
+   "match": [
+    {
+     "tag": "board_wipe",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "protection",
+   "description": "Protect Squall and the board and recover the commander",
+   "target": 4,
+   "match": [
+    {
+     "tag": "protection",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [
+    "Maha, Its Feathers Night"
+   ]
+  },
+  {
+   "key": "tutors",
+   "description": "Find the key piece",
+   "target": 1,
+   "match": [
+    {
+     "tag": "tutor",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [
+    "Lagomos, Hand of Hatred"
+   ]
+  },
+  {
+   "key": "recursion",
+   "description": "Get creatures back from the graveyard",
+   "target": 1,
+   "match": [
+    {
+     "tag": "recursion",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "goad_effects",
+   "description": "Force opposing creatures to attack other opponents so Squall fires on their combats",
+   "target": 8,
+   "match": [
+    {
+     "tag": "goad",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [
+    "Goblin Rabblemaster",
+    "Goblin Spymaster"
+   ]
+  },
+  {
+   "key": "low_stat_bodies",
+   "description": "Tokens and creatures with power or toughness 1 that trigger Squall",
+   "target": 16,
+   "match": [
+    {
+     "tag": "creature_tokens",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Marionette Apprentice",
+    "Orcish Bowmasters",
+    "Enduring Innocence",
+    "Cathar Commando",
+    "Loyal Warhound",
+    "Scuzzback Scrounger",
+    "Tomik, Izzet Sparkmage",
+    "Banon, the Returners' Leader"
+   ],
+   "except": [
+    "Black Market Connections",
+    "Fountainport",
+    "Rite of the Raging Storm",
+    "Ingris Stingerquill",
+    "Lagomos, Hand of Hatred",
+    "Urabrask's Forge",
+    "Esper Sentinel",
+    "Windcrag Siege"
+   ]
+  },
+  {
+   "key": "attack_drain",
+   "description": "Extra damage on attack or damage triggers that stack with Squall",
+   "target": 6,
+   "match": [
+    {
+     "tag": "drain",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "attack_damage",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "drain_engine",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Master of Barbs"
+   ],
+   "except": [
+    "Decorum Dissertation",
+    "Rite of the Raging Storm",
+    "Marionette Apprentice"
+   ]
+  },
+  {
+   "key": "trigger_doublers",
+   "description": "Double attack-caused triggers like Squall's",
+   "target": 2,
+   "match": [
+    {
+     "tag": "doubler",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "haste_evasion",
+   "description": "Make fresh tokens attack immediately and get through blockers",
+   "target": 6,
+   "match": [
+    {
+     "tag": "haste_enabler",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "evasion",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Lightning Skelemental"
+   ],
+   "except": [
+    "Breena, the Demagogue",
+    "Glasswing Grace // Age-Graced Chapel",
+    "Maha, Its Feathers Night",
+    "Master of Barbs",
+    "Untimely Malfunction",
+    "Summon: Brynhildr"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "key": "squall_burn",
+   "name": "Squall plus tokens and goad",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Squall, Gunblade Duelist",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "low_stat_bodies",
+     "count": 2
+    },
+    {
+     "kind": "job",
+     "name": "goad_effects",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "doubled_squall",
+   "name": "Doubled Squall and Ingris",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Squall, Gunblade Duelist",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "trigger_doublers",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "low_stat_bodies",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "ping_swarm",
+   "name": "Attack pings with token swarm",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Ingris Stingerquill",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "low_stat_bodies",
+     "count": 3
+    },
+    {
+     "kind": "job",
+     "name": "haste_evasion",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "commander_synergies": [
+  {
+   "card": "Isshin, Two Heavens as One",
+   "why": "Doubles Squall's attack trigger, doubling its damage to the defending player."
+  },
+  {
+   "card": "Windcrag Siege",
+   "why": "Mardu mode doubles Squall's attack trigger, the same way as Isshin."
+  },
+  {
+   "card": "Kardur, Doomscourge",
+   "why": "Goads opponents' creatures into attacking each other so Squall fires on their combats, and drains on attacking creatures' deaths."
+  },
+  {
+   "card": "Maha, Its Feathers Night",
+   "why": "Sets opponents' creatures to base toughness 1, so with chosen number 1 their goaded attackers trigger Squall."
+  },
+  {
+   "card": "Goblin Rabblemaster",
+   "why": "Makes a 1/1 each turn that attacks, a reliable trigger for the chosen number 1, and goads its own Goblins."
+  }
+ ],
+ "commanders": [
+  "Squall, Gunblade Duelist"
+ ],
+ "bracket": 3,
+ "theme": "Get squall on board, force my opponents to attack, and goad a bunch. run a bunch of creatures with 1 power or toughness to trigger squall. get a bunch of burn damage via squall triggers on both my combats, and my opponents",
+ "deck": [
+  "arcane signet",
+  "austere command",
+  "banon, the returners' leader",
+  "black market connections",
+  "blood crypt",
+  "bojuka bog",
+  "bravado",
+  "breena, the demagogue",
+  "cathar commando",
+  "caves of koilos",
+  "clifftop retreat",
+  "command beacon",
+  "command tower",
+  "cost of brilliance",
+  "dark fortress",
+  "decorum dissertation",
+  "despark",
+  "dragonskull summit",
+  "enduring innocence",
+  "esper sentinel",
+  "exotic orchard",
+  "fabled passage",
+  "farewell",
+  "fast forward",
+  "flawless maneuver",
+  "forbidden orchard",
+  "fountainport",
+  "glasswing grace // age-graced chapel",
+  "goblin rabblemaster",
+  "goblin spymaster",
+  "grand crescendo",
+  "howlsquad heavy",
+  "ingris stingerquill",
+  "isolated chapel",
+  "isshin, two heavens as one",
+  "kang, suspicious captain",
+  "kardur, doomscourge",
+  "lagomos, hand of hatred",
+  "legion leadership // legion stronghold",
+  "life of the party",
+  "lightning skelemental",
+  "loyal apprentice",
+  "loyal warhound",
+  "luxury suite",
+  "maha, its feathers night",
+  "mana confluence",
+  "mangara, the diplomat",
+  "marionette apprentice",
+  "master of barbs",
+  "minas tirith",
+  "mind stone",
+  "mithril coat",
+  "mortify",
+  "mountain",
+  "nomad outpost",
+  "orcish bowmasters",
+  "outlaws' merriment",
+  "path to exile",
+  "plains",
+  "puppet master, string puller",
+  "razorgrass ambush // razorgrass field",
+  "reflecting pool",
+  "rite of the raging storm",
+  "rugged prairie",
+  "savai triome",
+  "scuzzback scrounger",
+  "sejiri shelter // sejiri glacier",
+  "shattered landscape",
+  "siege-gang lieutenant",
+  "skullclamp",
+  "smoldering marsh",
+  "sol ring",
+  "song of totentanz",
+  "spectator seating",
+  "summon: brynhildr",
+  "swamp",
+  "swords to plowshares",
+  "tainted field",
+  "tempt with bunnies",
+  "tempt with vengeance",
+  "terminate",
+  "the queen of dale",
+  "tocasia's welcome",
+  "tomik, izzet sparkmage",
+  "untimely malfunction",
+  "urabrask's forge",
+  "vault of the archangel",
+  "wayfarer's bauble",
+  "windbrisk heights",
+  "windcrag siege",
+  "witch enchanter // witch-blessed meadow"
+ ],
+ "n_cards": 95,
+ "made": "2026-11-16 17:49",
+ "checked": "2026-11-16 17:49",
+ "check_edits": {
+  "ramp": {
+   "remove": [
+    "Black Market Connections",
+    "Fountainport",
+    "Loyal Warhound",
+    "Puppet Master, String Puller"
+   ],
+   "add": [
+    "Command Tower",
+    "Fabled Passage",
+    "Shattered Landscape"
+   ]
+  },
+  "card_flow": {
+   "remove": [
+    "Minas Tirith",
+    "Mind Stone",
+    "Savai Triome",
+    "Shattered Landscape",
+    "Breena, the Demagogue"
+   ],
+   "add": [
+    "Orcish Bowmasters"
+   ]
+  },
+  "spot_interaction": {
+   "remove": [
+    "Orcish Bowmasters"
+   ],
+   "add": []
+  },
+  "protection": {
+   "remove": [
+    "Maha, Its Feathers Night"
+   ],
+   "add": []
+  },
+  "tutors": {
+   "remove": [
+    "Lagomos, Hand of Hatred"
+   ],
+   "add": []
+  },
+  "goad_effects": {
+   "remove": [
+    "Goblin Rabblemaster",
+    "Goblin Spymaster"
+   ],
+   "add": []
+  },
+  "low_stat_bodies": {
+   "remove": [
+    "Black Market Connections",
+    "Fountainport",
+    "Rite of the Raging Storm",
+    "Ingris Stingerquill",
+    "Lagomos, Hand of Hatred",
+    "Urabrask's Forge",
+    "Esper Sentinel",
+    "Windcrag Siege"
+   ],
+   "add": [
+    "Cathar Commando",
+    "Loyal Warhound",
+    "Scuzzback Scrounger",
+    "Tomik, Izzet Sparkmage",
+    "Banon, the Returners' Leader"
+   ]
+  },
+  "attack_drain": {
+   "remove": [
+    "Decorum Dissertation",
+    "Rite of the Raging Storm",
+    "Marionette Apprentice"
+   ],
+   "add": [
+    "Master of Barbs"
+   ]
+  },
+  "haste_evasion": {
+   "remove": [
+    "Breena, the Demagogue",
+    "Glasswing Grace // Age-Graced Chapel",
+    "Maha, Its Feathers Night",
+    "Master of Barbs",
+    "Untimely Malfunction",
+    "Summon: Brynhildr"
+   ],
+   "add": [
+    "Lightning Skelemental"
+   ]
+  }
+ }
+}

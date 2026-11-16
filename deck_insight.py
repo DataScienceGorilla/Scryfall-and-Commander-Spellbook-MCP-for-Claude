@@ -156,6 +156,85 @@ def _ask(prompt):
     raise RuntimeError(f"deck plan failed: {last}")
 
 
+CHECK_SCHEMA = _obj({"jobs": _arr(_obj({"key": S, "remove": _arr(S), "add": _arr(S)}))})
+
+CHECK_PROMPT = """A deck plan defined its JOBS as filters over shared card tags. Tags are broad (an
+"attack trigger" tag catches a card that makes tokens on attack as well as one that deals damage), so
+the filters caught some cards that don't do the job as described, and missed some that do. Below are the
+list's card texts, then each job with the cards its filters caught.
+
+For each job, judge by the CARD TEXT against the job's DESCRIPTION, in this deck:
+- remove: caught cards that don't actually do this job here (exact names from its list).
+- add: cards from the list that do this job but weren't caught (exact names from THE LIST).
+Only clear calls - a card that does the job weakly or now and then still counts. Most jobs need no
+change: return empty lists for them. Lands only belong in a job whose description is about lands.
+
+COMMANDER(S): {cmdrs}
+
+THE LIST:
+{deck}
+
+JOBS:
+{jobs}"""
+
+
+def _ask_check(prompt):
+    """The check pass: one short call that edits the jobs' membership. (result, cost)."""
+    import anthropic
+    client = anthropic.Anthropic(timeout=240, max_retries=2)
+    extra = {"thinking": {"type": "adaptive"}, "fallbacks": "default",
+             "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": CHECK_SCHEMA}}}
+    with client.beta.messages.stream(model=MODEL, max_tokens=16000, system=SYSTEM,
+                                     messages=[{"role": "user", "content": prompt}],
+                                     extra_body=extra, betas=["server-side-fallback-2026-07-01"]) as s:
+        msg = s.get_final_message()
+    u = msg.usage
+    pin, pout = cf.PRICES[MODEL]
+    text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+    return json.loads(text), (u.input_tokens * pin + u.output_tokens * pout) / 1e6
+
+
+def check_jobs(plan, cmdr_cards, deck_cards, facts, log=print):
+    """The plan with each job's membership checked against the card text: misfits the filters caught go
+    to the job's except list, cards they missed to its also list. (plan, cost). On failure the plan is
+    returned unchanged - the filters alone are still a usable plan."""
+    nonbasic = list({c["name"].lower(): c for c in deck_cards if c["name"].lower() not in BASICS}.values())
+    nameset = {c["name"].lower() for c in nonbasic}
+    proper = {c["name"].lower(): c["name"] for c in nonbasic}
+    lands = {c["name"].lower() for c in nonbasic if "Land" in _all_types(c)}
+    jobs_txt = []
+    for j in plan["jobs"]:
+        got = sorted(_members(j, facts, nameset, lands))
+        jobs_txt.append(f"- {j['key']}: {j.get('description', '')}\n  caught ({len(got)}): "
+                        + ("; ".join(proper[n] for n in got) or "none"))
+    prompt = CHECK_PROMPT.format(cmdrs=", ".join(c["name"] for c in cmdr_cards),
+                                 deck="\n".join(f"- {_card_text(c, None)}" for c in nonbasic),
+                                 jobs="\n".join(jobs_txt))
+    try:
+        got, cost = _ask_check(prompt)
+    except Exception as e:  # noqa: BLE001 - the check is a refinement; never lose the plan over it
+        log(f"deck plan: job check failed ({str(e)[:120]})")
+        return plan, 0.0
+    edits = {e["key"]: e for e in got.get("jobs") or [] if isinstance(e, dict)}
+    jobs, changed = [], []
+    for j in plan["jobs"]:
+        e = edits.get(j["key"]) or {}
+        rm = [proper[n.lower()] for n in e.get("remove") or [] if n.lower() in proper]
+        add = [proper[n.lower()] for n in e.get("add") or [] if n.lower() in proper]
+        if rm or add:
+            low_rm = {n.lower() for n in rm}
+            also = [a for a in j.get("also") or [] if a.lower() not in low_rm] + add
+            exc = [x for x in j.get("except") or [] if x.lower() not in {n.lower() for n in add}] + rm
+            j = {**j, "also": list(dict.fromkeys(also)), "except": list(dict.fromkeys(exc))}
+            changed.append(f"{j['key']} -{len(rm)} +{len(add)}")
+        jobs.append(j)
+    log("deck plan: job check " + (", ".join(changed) if changed else "- no changes"))
+    return {**plan, "jobs": jobs, "checked": time.strftime("%Y-%m-%d %H:%M"),
+            "check_edits": {k: {"remove": (edits.get(k) or {}).get("remove") or [],
+                                "add": (edits.get(k) or {}).get("add") or []}
+                            for k in (j["key"] for j in jobs) if (edits.get(k) or {}).get("remove") or (edits.get(k) or {}).get("add")}}, cost
+
+
 def _card_text(c, facts):
     faces = c.get("card_faces") or [c]
     tl = c.get("type_line") or " // ".join(f.get("type_line", "") for f in faces)
@@ -542,6 +621,13 @@ def analyze(cmdr_cards, deck_cards, bracket=None, theme=None, log=print, refresh
     else:
         reused, note = sim < 1.0, f"plan reused from {plan.get('made', '?')}: {why}"
         log(f"deck plan: {note}")
+    if use_model and not plan.get("checked"):  # once per plan: check its jobs' cards against their text
+        plan, check_cost = check_jobs(plan, cmdr_cards, deck_cards, facts, log)
+        plan_cost += check_cost
+        if plan.get("checked"):
+            (DIR / f"{_ckey(plan['commanders'], plan['bracket'])}-{_hash(plan['deck'], plan.get('theme'))}.json").write_text(
+                json.dumps(plan, indent=1), encoding="utf-8")
+            note += " - jobs checked"
     plan = core_keys(plan)
     out = compute(plan, cmdr_cards, deck_cards, facts)
     drift = sorted((set(names) - set(plan["deck"])) - BASICS), sorted((set(plan["deck"]) - set(names)) - BASICS)

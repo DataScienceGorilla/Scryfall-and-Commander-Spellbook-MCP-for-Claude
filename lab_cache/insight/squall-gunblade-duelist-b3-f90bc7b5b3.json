@@ -1,0 +1,482 @@
+{
+ "role": {
+  "role": "engine",
+  "evidence": "The player's plan is built on Squall's attack trigger: goaded and forced attackers, plus many 1-power or 1-toughness creatures, each hit the chosen number and trigger it for damage. Roughly 15 token makers and goad cards feed it, and Isshin and Windcrag Siege double it. Another commander would leave the burn plan without its payoff.",
+  "covers": [
+   "drain",
+   "attack_payoff",
+   "finisher"
+  ]
+ },
+ "engine": "Squall is cast and 1 is chosen as the number. Many 1/1 tokens, plus goaded opponent creatures that Maha makes toughness 1, attack. Each attack declaration where any attacker has power or toughness 1 triggers Squall for damage equal to his power. Opponents' forced attacks at other players count too. Isshin or Windcrag Siege (Mardu) doubles the trigger, and pump or auras raise Squall's power.",
+ "traps": [
+  "Squall triggers once per attack declaration, not once per creature, so ten 1/1s attacking together give one trigger, not ten.",
+  "It triggers only when creatures attack an opponent of yours, never when they attack you. Goaded creatures must attack someone else, which suits this.",
+  "Squall does not need to attack himself, and his damage is dealt by Squall, so it is not combat damage and does not need the attacker to connect.",
+  "Pump on attackers does nothing for the damage; only Squall's own power counts.",
+  "Isshin and Windcrag Siege only double triggers caused by an attacking creature, so they do not double Decorum Dissertation or ETB triggers.",
+  "Squall's damage goes only to the defending player, not to every opponent."
+ ],
+ "plan": {
+  "name": "Goad and Burn Squall",
+  "win": "Go wide with 1-power or 1-toughness tokens and goad or force opponents' creatures to attack. Every combat, including opponents' combats, triggers Squall (doubled by Isshin or Windcrag Siege). Drain pings from Ingris and Kardur and extra damage from Tomik finish the opponents.",
+  "engine_turn": 4,
+  "win_turn": 7
+ },
+ "jobs": [
+  {
+   "key": "ramp",
+   "description": "Mana rocks, ramp lands and treasure to land Squall and the go-wide cards early",
+   "target": 10,
+   "match": [
+    {
+     "tag": "mana_rock",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "ramp_land",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "mana_dork",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "treasure_maker",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "card_flow",
+   "description": "Draw and card selection to keep deploying bodies",
+   "target": 9,
+   "match": [
+    {
+     "tag": "draw_engine",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "draw_burst",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "card_selection",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "spot_interaction",
+   "description": "Removal for blockers and threats",
+   "target": 6,
+   "match": [
+    {
+     "tag": "removal",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "mass_interaction",
+   "description": "Board wipes as a reset",
+   "target": 2,
+   "match": [
+    {
+     "tag": "board_wipe",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "protection",
+   "description": "Keeps Squall and the team alive and lets Squall be recast",
+   "target": 4,
+   "match": [
+    {
+     "tag": "protection",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "tutors",
+   "description": "Finds the key pieces",
+   "target": 1,
+   "match": [
+    {
+     "tag": "tutor",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "recursion",
+   "description": "Recasts creatures from the graveyard",
+   "target": 1,
+   "match": [
+    {
+     "tag": "recursion",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "token_makers",
+   "description": "Cheap bodies with 1 power or toughness to attack each combat",
+   "target": 14,
+   "match": [
+    {
+     "tag": "creature_tokens",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "artifact_tokens",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Esper Sentinel",
+    "Enduring Innocence"
+   ],
+   "except": []
+  },
+  {
+   "key": "goad_force",
+   "description": "Goad or forced-attack effects that make opponents attack and trigger Squall",
+   "target": 6,
+   "match": [
+    {
+     "tag": "stax",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Puppet Master, String Puller",
+    "Kang, Suspicious Captain",
+    "Fast Forward",
+    "Kardur, Doomscourge",
+    "Life of the Party",
+    "Goblin Spymaster"
+   ],
+   "except": [
+    "Esper Sentinel"
+   ]
+  },
+  {
+   "key": "trigger_doubler",
+   "description": "Doubles Squall's attack trigger",
+   "target": 2,
+   "match": [
+    {
+     "tag": "doubler",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "burn_payoff",
+   "description": "Extra damage from attack and drain triggers",
+   "target": 6,
+   "match": [
+    {
+     "tag": "drain",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "attack_payoff",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Tomik, Izzet Sparkmage",
+    "Master of Barbs"
+   ],
+   "except": []
+  },
+  {
+   "key": "squall_power",
+   "description": "Raises Squall's power so each trigger hits harder",
+   "target": 4,
+   "match": [
+    {
+     "tag": "anthem",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "counters_payoff",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Bravado",
+    "Legion Leadership // Legion Stronghold",
+    "Glasswing Grace // Age-Graced Chapel"
+   ],
+   "except": []
+  }
+ ],
+ "lines": [
+  {
+   "key": "squall_goad_burn",
+   "name": "Squall with goaded attackers",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Squall, Gunblade Duelist",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "goad_force",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "token_makers",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "squall_doubled",
+   "name": "Doubled Squall triggers",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Squall, Gunblade Duelist",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "trigger_doubler",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "token_makers",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "squall_big",
+   "name": "Powered-up Squall",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Squall, Gunblade Duelist",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "squall_power",
+     "count": 2
+    },
+    {
+     "kind": "job",
+     "name": "goad_force",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "commander_synergies": [
+  {
+   "card": "Isshin, Two Heavens as One",
+   "why": "Doubles Squall's attack-triggered burn each combat."
+  },
+  {
+   "card": "Windcrag Siege",
+   "why": "Mardu mode doubles Squall's attack trigger."
+  },
+  {
+   "card": "Maha, Its Feathers Night",
+   "why": "Sets opposing creatures' base toughness to 1, so every goaded attacker triggers Squall on choosing 1."
+  },
+  {
+   "card": "Fast Forward",
+   "why": "Goads every opposing creature so they attack each other and keep triggering Squall."
+  },
+  {
+   "card": "Bravado",
+   "why": "Raises Squall's power, which is the damage each trigger deals."
+  }
+ ],
+ "commanders": [
+  "Squall, Gunblade Duelist"
+ ],
+ "bracket": 3,
+ "theme": "Get squall on board, force my opponents to attack, and goad a bunch. run a bunch of creatures with 1 power or toughness to trigger squall. get a bunch of burn damage via squall triggers on both my combats, and my opponents. I also want to make squall have more power when I can because the attack trigger damage scales with squall's power",
+ "deck": [
+  "arcane signet",
+  "austere command",
+  "banon, the returners' leader",
+  "black market connections",
+  "blood crypt",
+  "bojuka bog",
+  "bravado",
+  "breena, the demagogue",
+  "cathar commando",
+  "caves of koilos",
+  "clifftop retreat",
+  "command beacon",
+  "command tower",
+  "cost of brilliance",
+  "dark fortress",
+  "decorum dissertation",
+  "despark",
+  "dragonskull summit",
+  "enduring innocence",
+  "esper sentinel",
+  "exotic orchard",
+  "fabled passage",
+  "farewell",
+  "fast forward",
+  "flawless maneuver",
+  "forbidden orchard",
+  "fountainport",
+  "glasswing grace // age-graced chapel",
+  "goblin rabblemaster",
+  "goblin spymaster",
+  "grand crescendo",
+  "howlsquad heavy",
+  "ingris stingerquill",
+  "isolated chapel",
+  "isshin, two heavens as one",
+  "kang, suspicious captain",
+  "kardur, doomscourge",
+  "lagomos, hand of hatred",
+  "legion leadership // legion stronghold",
+  "life of the party",
+  "lightning skelemental",
+  "loyal apprentice",
+  "loyal warhound",
+  "luxury suite",
+  "maha, its feathers night",
+  "mana confluence",
+  "mangara, the diplomat",
+  "marionette apprentice",
+  "master of barbs",
+  "minas tirith",
+  "mind stone",
+  "mithril coat",
+  "mortify",
+  "mountain",
+  "nomad outpost",
+  "orcish bowmasters",
+  "outlaws' merriment",
+  "path to exile",
+  "plains",
+  "puppet master, string puller",
+  "razorgrass ambush // razorgrass field",
+  "reflecting pool",
+  "rite of the raging storm",
+  "rugged prairie",
+  "savai triome",
+  "scuzzback scrounger",
+  "sejiri shelter // sejiri glacier",
+  "shattered landscape",
+  "siege-gang lieutenant",
+  "skullclamp",
+  "smoldering marsh",
+  "sol ring",
+  "song of totentanz",
+  "spectator seating",
+  "summon: brynhildr",
+  "swamp",
+  "swords to plowshares",
+  "tainted field",
+  "tempt with bunnies",
+  "tempt with vengeance",
+  "terminate",
+  "the queen of dale",
+  "tocasia's welcome",
+  "tomik, izzet sparkmage",
+  "untimely malfunction",
+  "urabrask's forge",
+  "vault of the archangel",
+  "wayfarer's bauble",
+  "windbrisk heights",
+  "windcrag siege",
+  "witch enchanter // witch-blessed meadow"
+ ],
+ "n_cards": 95,
+ "made": "2026-11-16 17:47"
+}

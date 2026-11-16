@@ -345,7 +345,7 @@
 ],
 "needs": [],
 "summary": "Taps for one mana of your commander's colors.",
-"v": 1
+"v": 3
 },
 "arcbound ravager": {
 "facts": [
@@ -486,6 +486,20 @@
 "summary": "Exiles an opponent's graveyard and assimilates exiled creatures when attacking.",
 "v": 2
 },
+"austere command": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "permanent",
+"speed": "sorcery",
+"tag": "board_wipe"
+}
+],
+"needs": [],
+"summary": "Modal sweeper: choose two of artifacts, enchantments, small creatures, or big creatures to destroy.",
+"v": 3
+},
 "avacyn, angel of hope": {
 "facts": [
 {
@@ -583,6 +597,41 @@
 "needs": [],
 "summary": "6/6 flyer that deals combat damage dealt to a player to each of their creatures.",
 "v": 1
+},
+"banon, the returners' leader": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "recursion"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "attack_payoff"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "discard_outlet"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "card_selection"
+}
+],
+"needs": [],
+"summary": "Lets you cast a creature that hit the graveyard this turn from elsewhere, and loots when you attack for {1}.",
+"v": 3
 },
 "battle of wolf 359": {
 "facts": [
@@ -799,6 +848,34 @@
 "summary": "Destroy a creature or planeswalker, discarding a card or paying 3 life.",
 "v": 2
 },
+"black market connections": {
+"facts": [
+{
+"cost": "life",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "treasure_maker"
+},
+{
+"cost": "life",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "life",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+}
+],
+"needs": [],
+"summary": "Each first main phase, choose modes to make Treasure, draw a card, or make a 3/2 changeling, paying life for each.",
+"v": 3
+},
 "blasphemous act": {
 "facts": [
 {
@@ -825,7 +902,7 @@
 ],
 "needs": [],
 "summary": "Swamp Mountain dual that can enter untapped for 2 life.",
-"v": 1
+"v": 3
 },
 "bloodstained mire": {
 "facts": [
@@ -860,7 +937,7 @@
 ],
 "needs": [],
 "summary": "Tapped Swamp-like land that exiles a player's graveyard on entering.",
-"v": 2
+"v": 3
 },
 "bolas's citadel": {
 "facts": [
@@ -1028,6 +1105,55 @@
 "summary": "At end step sacrifice a permanent; opponents sacrifice a matching permanent or lose 2 and you draw.",
 "v": 1
 },
+"bravado": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "anthem"
+}
+],
+"needs": [],
+"summary": "Aura giving the enchanted creature +1/+1 for each other creature you control.",
+"v": 3
+},
+"breena, the demagogue": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "attack_payoff"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+}
+],
+"needs": [],
+"summary": "Flyer that gives attacking players a card and puts two +1/+1 counters on your creature when someone attacks an opponent with more life.",
+"v": 3
+},
 "budding insurgent": {
 "facts": [
 {
@@ -1111,6 +1237,27 @@
 "summary": "Land that taps for G; can pay 2GG and tap to add six G for creature spells and creature abilities.",
 "v": 1
 },
+"cathar commando": {
+"facts": [
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "artifact",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "enchantment",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Flash 3/1 that can sacrifice itself for {1} to destroy an artifact or enchantment.",
+"v": 3
+},
 "caves of koilos": {
 "facts": [
 {
@@ -1123,7 +1270,7 @@
 ],
 "needs": [],
 "summary": "Painland producing white or black.",
-"v": 2
+"v": 3
 },
 "chandra, spark hunter": {
 "facts": [
@@ -1265,6 +1412,34 @@
 "summary": "Makes two Borg artifact tokens and, once stationed, becomes a flying creature giving artifact creatures +1/+1.",
 "v": 2
 },
+"clifftop retreat": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "static",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Checkland producing red or white, entering tapped unless you control a Mountain or Plains.",
+"v": 3
+},
+"command beacon": {
+"facts": [
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "protection"
+}
+],
+"needs": [],
+"summary": "Colorless land that can be sacrificed to return your commander to hand.",
+"v": 3
+},
 "command subadjunct": {
 "facts": [
 {
@@ -1291,7 +1466,7 @@
 ],
 "needs": [],
 "summary": "Taps for any color in your commander's identity.",
-"v": 1
+"v": 3
 },
 "commune with nature": {
 "facts": [
@@ -1396,6 +1571,27 @@
 "needs": [],
 "summary": "Colorless land that sacrifices to fetch a basic Plains, Island or Swamp, or can be cycled.",
 "v": 2
+},
+"cost of brilliance": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "sorcery",
+"tag": "draw_burst"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "counters_payoff"
+}
+],
+"needs": [],
+"summary": "Target player draws two cards and loses 2 life; put a +1/+1 counter on up to one creature.",
+"v": 3
 },
 "crime novelist": {
 "facts": [
@@ -1639,6 +1835,20 @@
 "summary": "Planeswalker that loots, sacrifices an artifact to reanimate another artifact, and has an ultimate that returns artifacts.",
 "v": 1
 },
+"dark fortress": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "static",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Land making colorless, or black or red if it just entered or you control a basic land.",
+"v": 3
+},
 "darksteel angel": {
 "facts": [
 {
@@ -1707,6 +1917,27 @@
 "needs": [],
 "summary": "Exile target creature; free if you control a commander.",
 "v": 1
+},
+"decorum dissertation": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "sorcery",
+"tag": "draw_burst"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "sorcery",
+"tag": "drain"
+}
+],
+"needs": [],
+"summary": "Target player draws two and loses 2 life, then paradigm recasts it for free each turn.",
+"v": 3
 },
 "defiling daemogoth": {
 "facts": [
@@ -1867,7 +2098,7 @@
 ],
 "needs": [],
 "summary": "Exiles target permanent with mana value 4 or greater.",
-"v": 2
+"v": 3
 },
 "dina, essence brewer": {
 "facts": [
@@ -1984,7 +2215,7 @@
 ],
 "needs": [],
 "summary": "Dual land for black and red; enters tapped unless you control a Swamp or Mountain.",
-"v": 1
+"v": 3
 },
 "dross skullbomb": {
 "facts": [
@@ -2166,6 +2397,41 @@
 "summary": "1/1 creature that taps for green mana.",
 "v": 1
 },
+"enduring innocence": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "static",
+"tag": "lifegain"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "fodder"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "etb_payoff"
+}
+],
+"needs": [],
+"summary": "Lifelinker that draws when small creatures enter and returns as an enchantment when it dies.",
+"v": 3
+},
 "enlightened tutor": {
 "facts": [
 {
@@ -2179,6 +2445,27 @@
 "needs": [],
 "summary": "Finds an artifact or enchantment and puts it on top of your library.",
 "v": 2
+},
+"esper sentinel": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "nonland",
+"speed": "trigger",
+"tag": "stax"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "nonland",
+"speed": "trigger",
+"tag": "draw_engine"
+}
+],
+"needs": [],
+"summary": "Taxes opponents' first noncreature spell each turn or draws you a card.",
+"v": 3
 },
 "essence flux": {
 "facts": [
@@ -2400,7 +2687,7 @@
 ],
 "needs": [],
 "summary": "Land that taps for colors opponents' lands could make.",
-"v": 1
+"v": 3
 },
 "extraction integrant": {
 "facts": [
@@ -2442,7 +2729,7 @@
 ],
 "needs": [],
 "summary": "Sacrifice to fetch a basic land onto the battlefield, untapped if you have four or more lands.",
-"v": 1
+"v": 3
 },
 "fanatic of rhonas": {
 "facts": [
@@ -2472,6 +2759,27 @@
 "summary": "1/4 mana dork that taps for G, or GGGG with a power 4+ creature; it can eternalize from the graveyard as a 4/4.",
 "v": 1
 },
+"farewell": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "permanent",
+"speed": "sorcery",
+"tag": "board_wipe"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "sorcery",
+"tag": "graveyard_hate"
+}
+],
+"needs": [],
+"summary": "Exiles any combination of artifacts, creatures, enchantments, and graveyards.",
+"v": 3
+},
 "farseek": {
 "facts": [
 {
@@ -2492,6 +2800,34 @@
 "needs": [],
 "summary": "Fetches a Plains, Island, Swamp or Mountain onto the battlefield tapped.",
 "v": 1
+},
+"fast forward": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "stax"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "static",
+"tag": "cost_reducer"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "goad"
+}
+],
+"needs": [],
+"summary": "Goads all opponents' creatures, cheaper for each opponent you attacked this turn.",
+"v": 3
 },
 "fateful discovery": {
 "facts": [
@@ -2598,6 +2934,20 @@
 "summary": "Finds a creature with MV X or less from library or graveyard and puts it onto the battlefield; at X 10+ pumps team with haste.",
 "v": 1
 },
+"flawless maneuver": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "protection"
+}
+],
+"needs": [],
+"summary": "Gives your creatures indestructible this turn; free if you control a commander.",
+"v": 3
+},
 "forbidden orchard": {
 "facts": [
 {
@@ -2617,7 +2967,7 @@
 ],
 "needs": [],
 "summary": "Land that taps for any color but gives an opponent a 1/1 Spirit each time.",
-"v": 1
+"v": 3
 },
 "foreboding ruins": {
 "facts": [
@@ -2715,6 +3065,41 @@
 "needs": [],
 "summary": "3/2 artifact creature that makes artifact spells cheaper by one.",
 "v": 1
+},
+"fountainport": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "creature_tokens"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "treasure_maker"
+},
+{
+"cost": "sacrifice",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_engine"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "permanent",
+"speed": "instant",
+"tag": "sac_outlet"
+}
+],
+"needs": [],
+"summary": "Colorless utility land that makes Fish and Treasures and can sacrifice tokens to draw.",
+"v": 3
 },
 "frenzied baloth": {
 "facts": [
@@ -2937,6 +3322,41 @@
 "summary": "Dual land for white and blue that enters tapped unless you control a Plains or Island.",
 "v": 2
 },
+"glasswing grace": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "anthem"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "static",
+"tag": "lifegain"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "static",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Aura giving +2/+2, flying and lifelink, or a white-black land on its back.",
+"v": 3
+},
 "gleaming bastion": {
 "facts": [
 {
@@ -3013,6 +3433,76 @@
 "summary": "Puts an artifact into your graveyard on enter, then sacrifices artifacts to reanimate cheap ones.",
 "v": 1
 },
+"goblin rabblemaster": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "haste_enabler"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "goad"
+}
+],
+"needs": [],
+"summary": "Makes a hasty Goblin each combat and grows when attacking with other Goblins.",
+"v": 3
+},
+"goblin spymaster": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "stax"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "goad"
+}
+],
+"needs": [],
+"summary": "First striker that gives each opponent a 1/1 Goblin at their end step, forcing their creatures to attack.",
+"v": 3
+},
 "goblin welder": {
 "facts": [
 {
@@ -3068,6 +3558,27 @@
 "needs": [],
 "summary": "Makes power 4+ creature spells cheaper and pumps big attackers with trample.",
 "v": 1
+},
+"grand crescendo": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "creature_tokens"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "protection"
+}
+],
+"needs": [],
+"summary": "Instant: makes X 1/1 Citizens and gives your creatures indestructible this turn.",
+"v": 3
 },
 "great divide guide": {
 "facts": [
@@ -3531,6 +4042,41 @@
 "summary": "Returns a creature card from graveyard to hand on entering and makes your creature spells cost 1 less.",
 "v": 1
 },
+"howlsquad heavy": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "haste_enabler"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "mana_dork"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Makes a hasty 1/1 Goblin each combat, gives other Goblins haste, and at max speed taps for R per Goblin.",
+"v": 3
+},
 "hugh, first of many": {
 "facts": [
 {
@@ -3677,6 +4223,62 @@
 "summary": "Destroy target creature at instant speed, you lose 2 life.",
 "v": 1
 },
+"ingris stingerquill": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_payoff"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "creature_tokens"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "haste_enabler"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_damage"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "drain_engine"
+}
+],
+"needs": [],
+"summary": "Flyer that pings each opponent for each attacking creature and pays 4 to make a 2/2 and give haste.",
+"v": 3
+},
 "inscription of abundance": {
 "facts": [
 {
@@ -3744,7 +4346,34 @@
 ],
 "needs": [],
 "summary": "Dual land for W or B; enters tapped unless you control a Plains or Swamp.",
-"v": 2
+"v": 3
+},
+"isshin, two heavens as one": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "doubler"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "attack_payoff"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "attack_payoff"
+}
+],
+"summary": "Attack-triggered abilities of your permanents trigger an extra time.",
+"v": 3
 },
 "jarad, golgari lich lord": {
 "facts": [
@@ -3899,6 +4528,34 @@
 "summary": "Adds one extra +1/+1 counter whenever you'd put counters on your permanents, and taps for mana equal to its power.",
 "v": 1
 },
+"kang, suspicious captain": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "stax"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "goad"
+}
+],
+"needs": [],
+"summary": "Goads itself and an opposing creature; when goaded creatures attack, put a +1/+1 counter on your creature.",
+"v": 3
+},
 "kappa cannoneer": {
 "facts": [
 {
@@ -3940,6 +4597,55 @@
 "needs": [],
 "summary": "Artifact creature with improvise and ward 4 that grows and becomes unblockable whenever an artifact enters.",
 "v": 2
+},
+"kardur, doomscourge": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "stax"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "death_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "lifegain"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "goad"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "drain_engine"
+}
+],
+"needs": [],
+"summary": "Forces opponents' creatures to attack other players on ETB and drains 1 whenever an attacking creature dies.",
+"v": 3
 },
 "klauth, unrivaled ancient": {
 "facts": [
@@ -4010,6 +4716,47 @@
 "summary": "Sacrifice an artifact to add two colorless mana.",
 "v": 1
 },
+"lagomos, hand of hatred": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "haste_enabler"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "tutor"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "fodder"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "sac_outlet"
+}
+],
+"summary": "Makes a temporary hasty 2/1 each combat; taps to tutor any card if five creatures died this turn.",
+"v": 3
+},
 "last march of the ents": {
 "facts": [
 {
@@ -4036,6 +4783,76 @@
 ],
 "summary": "Draws cards equal to your greatest toughness, then puts creatures from hand onto the battlefield.",
 "v": 1
+},
+"legion leadership": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "anthem"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "instant",
+"tag": "mana_rock"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Instant that doubles a creature's power and gives first strike, or a tapped land making R or W.",
+"v": 3
+},
+"life of the party": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_payoff"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "haste_enabler"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "stax"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "goad"
+}
+],
+"needs": [],
+"summary": "Hasty first-strike trampler that grows with your creature count and gives each opponent a goaded copy.",
+"v": 3
 },
 "lifeblood hydra": {
 "facts": [
@@ -4119,6 +4936,34 @@
 "needs": [],
 "summary": "Equipment with equip 0 giving a creature haste and shroud.",
 "v": 2
+},
+"lightning skelemental": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "stax"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "fodder"
+}
+],
+"needs": [],
+"summary": "6/1 trample haste that makes a player discard two on damage, then sacrifices itself at end step.",
+"v": 3
 },
 "llanowar elves": {
 "facts": [
@@ -4280,6 +5125,48 @@
 "summary": "Sacrifice for one mana of any color.",
 "v": 1
 },
+"loyal apprentice": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "artifact_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "haste_enabler"
+}
+],
+"needs": [],
+"summary": "Hasty 2/1 that makes a flying Thopter each combat while you control your commander.",
+"v": 3
+},
+"loyal warhound": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "land",
+"speed": "trigger",
+"tag": "ramp_land"
+}
+],
+"needs": [],
+"summary": "3/1 vigilance that fetches a basic Plains onto the battlefield tapped if an opponent has more lands.",
+"v": 3
+},
 "luxury suite": {
 "facts": [
 {
@@ -4292,7 +5179,7 @@
 ],
 "needs": [],
 "summary": "Land tapping for black or red, enters tapped unless you have two or more opponents.",
-"v": 1
+"v": 3
 },
 "maelstrom wanderer": {
 "facts": [
@@ -4336,6 +5223,41 @@
 "summary": "Each player adds GG at the start of their first main phase.",
 "v": 1
 },
+"maha, its feathers night": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "stax"
+},
+{
+"cost": "other",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "protection"
+}
+],
+"needs": [],
+"summary": "6/5 flying trampler with discard ward that makes opponents' creatures base toughness 1.",
+"v": 3
+},
 "mana confluence": {
 "facts": [
 {
@@ -4355,7 +5277,104 @@
 ],
 "needs": [],
 "summary": "Land that taps for any color, costing 1 life.",
-"v": 1
+"v": 3
+},
+"mangara, the diplomat": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "static",
+"tag": "lifegain"
+}
+],
+"needs": [],
+"summary": "Lifelink 2/4 that draws when opponents attack with several creatures or cast a second spell each turn.",
+"v": 3
+},
+"marionette apprentice": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "permanent",
+"speed": "trigger",
+"tag": "death_payoff"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "fodder"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "drain_engine"
+}
+],
+"needs": [],
+"summary": "Fabricate 1 body that drains each opponent for 1 when your other creatures or artifacts go to the graveyard.",
+"v": 3
+},
+"master of barbs": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "anthem"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "any",
+"tag": "drain"
+}
+],
+"summary": "2/1 menace that pumps your creatures +1/+0 whenever opponents take noncombat damage.",
+"v": 3
 },
 "master of etherium": {
 "facts": [
@@ -4460,6 +5479,48 @@
 "needs": [],
 "summary": "Draws a card and loses 1 life when it enters and again when it goes to the graveyard.",
 "v": 1
+},
+"minas tirith": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_engine"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Land that taps for W and draws a card for 1W if you attacked with two or more creatures; enters tapped without a legend.",
+"v": 3
+},
+"mind stone": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "mana_rock"
+},
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_burst"
+}
+],
+"needs": [],
+"summary": "Taps for colorless mana, or can be cashed in later to draw a card.",
+"v": 3
 },
 "mindless automaton": {
 "facts": [
@@ -4573,6 +5634,20 @@
 "summary": "Fetchland that finds a Forest or Island untapped.",
 "v": 1
 },
+"mithril coat": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "protection"
+}
+],
+"needs": [],
+"summary": "Flash equipment that makes the equipped creature indestructible and attaches to a legendary creature when it enters.",
+"v": 3
+},
 "momentous fall": {
 "facts": [
 {
@@ -4675,6 +5750,27 @@
 "needs": [],
 "summary": "Instant that destroys target nonland permanent; cheaper if you gained life this turn.",
 "v": 1
+},
+"mortify": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "enchantment",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Instant that destroys target creature or enchantment.",
+"v": 3
 },
 "mouser foundry": {
 "facts": [
@@ -4913,6 +6009,20 @@
 "summary": "Each land drop draws a card and the first each turn also puts a random creature from the library onto the battlefield.",
 "v": 1
 },
+"nomad outpost": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Tapped tri-land producing R, W, or B.",
+"v": 3
+},
 "obsessive pursuit": {
 "facts": [
 {
@@ -5142,6 +6252,41 @@
 "summary": "Flash creature that takes over opponents' library searches, exiling found cards for you to play.",
 "v": 1
 },
+"orcish bowmasters": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "removal"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "stax"
+}
+],
+"needs": [],
+"summary": "Flash creature that pings and amasses Orcs on ETB and whenever opponents draw extra cards.",
+"v": 3
+},
 "organic extinction": {
 "facts": [
 {
@@ -5232,6 +6377,41 @@
 "needs": [],
 "summary": "Each combat, puts counters on each of your creatures equal to its power, snowballing the team.",
 "v": 1
+},
+"outlaws' merriment": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "haste_enabler"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "lifegain"
+}
+],
+"needs": [],
+"summary": "Each upkeep makes a random hasty Human token that may ping, gain life, or trample.",
+"v": 3
 },
 "overgrowth": {
 "facts": [
@@ -5383,7 +6563,7 @@
 ],
 "needs": [],
 "summary": "Exile target creature; its controller may fetch a basic land.",
-"v": 2
+"v": 3
 },
 "phyrexian devourer": {
 "facts": [
@@ -5612,6 +6792,41 @@
 "summary": "When your creature with counters dies, return a permanent card with MV up to its counters to hand, once per turn.",
 "v": 1
 },
+"puppet master, string puller": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "treasure_maker"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "stax"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "goad"
+}
+],
+"needs": [],
+"summary": "When you attack, goad a creature so it can't block; goaded creatures dealing combat damage to opponents make Treasure.",
+"v": 3
+},
 "pyrite spellbomb": {
 "facts": [
 {
@@ -5766,6 +6981,27 @@
 "summary": "Tapped B/R dual land that surveils 1 when it enters.",
 "v": 1
 },
+"razorgrass ambush": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "life",
+"repeatable": false,
+"scope": "land",
+"speed": "static",
+"tag": "ramp_land"
+}
+],
+"needs": [],
+"summary": "Instant deals 3 damage to an attacking or blocking creature, or play it as a W land.",
+"v": 3
+},
 "red elemental blast": {
 "facts": [
 {
@@ -5799,7 +7035,7 @@
 ],
 "needs": [],
 "summary": "Land that taps for any type your lands could produce.",
-"v": 2
+"v": 3
 },
 "return of the wildspeaker": {
 "facts": [
@@ -5856,6 +7092,41 @@
 "summary": "Each turn mill three, then pay 1 and 3 life to take one of them into hand.",
 "v": 1
 },
+"rite of the raging storm": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "stax"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "haste_enabler"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_damage"
+}
+],
+"needs": [],
+"summary": "Each upkeep the active player gets a 5/1 trample haste token that is sacrificed at end step; the tokens can't attack you.",
+"v": 3
+},
 "roadside reliquary": {
 "facts": [
 {
@@ -5889,6 +7160,20 @@
 "needs": [],
 "summary": "Colorless land that can make a creature unblockable for 4 and tap.",
 "v": 2
+},
+"rugged prairie": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Land that taps for colorless or filters R/W mana.",
+"v": 3
 },
 "s.h.i.e.l.d. flying car": {
 "facts": [
@@ -6049,6 +7334,27 @@
 "summary": "Whenever you gain life, target opponent loses that much life.",
 "v": 1
 },
+"savai triome": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "fixing"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "card_selection"
+}
+],
+"needs": [],
+"summary": "Tapped triome producing R, W or B, with cycling.",
+"v": 3
+},
 "scrap trawler": {
 "facts": [
 {
@@ -6076,6 +7382,41 @@
 "needs": [],
 "summary": "Artifact creature that returns a cheaper artifact card from graveyard when it or another artifact dies.",
 "v": 1
+},
+"scuzzback scrounger": {
+"facts": [
+{
+"cost": "other",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "treasure_maker"
+}
+],
+"needs": [],
+"summary": "Each turn you may put a -1/-1 counter on a creature you control to create a Treasure.",
+"v": 3
+},
+"sejiri shelter": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "protection"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "land",
+"speed": "static",
+"tag": "ramp_land"
+}
+],
+"needs": [],
+"summary": "Instant giving a creature protection from a color, or play it as a tapped W land.",
+"v": 3
 },
 "selvala, heart of the wilds": {
 "facts": [
@@ -6209,6 +7550,34 @@
 "summary": "Creature that taps for two mana of any colors for creature spells, with an expensive life-total-resetting ability.",
 "v": 1
 },
+"shattered landscape": {
+"facts": [
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "land",
+"speed": "instant",
+"tag": "ramp_land"
+},
+{
+"cost": "tap",
+"repeatable": false,
+"scope": "land",
+"speed": "instant",
+"tag": "fixing"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "card_selection"
+}
+],
+"needs": [],
+"summary": "Colorless land that can sacrifice to fetch a basic Mountain, Plains or Swamp tapped, or cycle.",
+"v": 3
+},
 "shore leave planet": {
 "facts": [
 {
@@ -6222,6 +7591,41 @@
 "needs": [],
 "summary": "Tapped blue land that can become a copy of a creature you control until end of turn.",
 "v": 2
+},
+"siege-gang lieutenant": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "sac_outlet"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "haste_enabler"
+}
+],
+"needs": [],
+"summary": "With your commander, makes two hasty Goblins each combat; can sacrifice Goblins to ping for 1.",
+"v": 3
 },
 "silver myr": {
 "facts": [
@@ -6279,6 +7683,33 @@
 "summary": "Scry 2, then makes growing Construct tokens when artifacts with MV 3+ enter.",
 "v": 2
 },
+"skullclamp": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "death_payoff"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "fodder"
+}
+],
+"summary": "Equipment that draws two cards when the equipped creature dies, best with small creatures.",
+"v": 3
+},
 "skycloud expanse": {
 "facts": [
 {
@@ -6319,7 +7750,7 @@
 ],
 "needs": [],
 "summary": "B/R dual land that often enters untapped.",
-"v": 1
+"v": 3
 },
 "smuggler's surprise": {
 "facts": [
@@ -6395,7 +7826,7 @@
 ],
 "needs": [],
 "summary": "Taps for two colorless mana.",
-"v": 1
+"v": 3
 },
 "somberwald sage": {
 "facts": [
@@ -6410,6 +7841,41 @@
 "needs": [],
 "summary": "Creature that taps for three mana of one color for creature spells.",
 "v": 1
+},
+"song of totentanz": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "creature_tokens"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "haste_enabler"
+}
+],
+"needs": [],
+"summary": "Creates X 1/1 Rats that can't block and gives your creatures haste this turn.",
+"v": 3
+},
+"spectator seating": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Land tapping for R or W, enters untapped in multiplayer.",
+"v": 3
 },
 "sphinx of the second sun": {
 "facts": [
@@ -6492,6 +7958,34 @@
 ],
 "summary": "Black land whose ability makes a creature connive based on creatures that died this turn.",
 "v": 1
+},
+"squall, gunblade duelist": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_damage"
+}
+],
+"needs": [],
+"summary": "First striker that deals damage to the defending player when attackers match the chosen power or toughness.",
+"v": 3
 },
 "starwinder": {
 "facts": [
@@ -6681,6 +8175,27 @@
 "summary": "Saga creature that destroys a nonland permanent twice, draws two, then deals damage equal to your other permanents' total mana value.",
 "v": 1
 },
+"summon: brynhildr": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "haste_enabler"
+}
+],
+"needs": [],
+"summary": "Saga creature that exiles the top card to play it, then gives your next creature spell haste.",
+"v": 3
+},
 "sunken ruins": {
 "facts": [
 {
@@ -6749,7 +8264,27 @@
 ],
 "needs": [],
 "summary": "Exile target creature; its controller gains life equal to its power.",
-"v": 2
+"v": 3
+},
+"tainted field": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "land",
+"tag": "fixing"
+}
+],
+"summary": "Land that taps for colorless, or W or B if you control a Swamp.",
+"v": 3
 },
 "talisman of hierarchy": {
 "facts": [
@@ -6848,6 +8383,48 @@
 "summary": "Artifact creatures you control get +2/+2.",
 "v": 2
 },
+"tempt with bunnies": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "sorcery",
+"tag": "draw_burst"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "creature_tokens"
+}
+],
+"needs": [],
+"summary": "Tempting offer: you draw and make a Rabbit, and again for each opponent who accepts.",
+"v": 3
+},
+"tempt with vengeance": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "creature_tokens"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "haste_enabler"
+}
+],
+"needs": [],
+"summary": "Tempting offer: creates X hasty 1/1 Elementals for you, and again for each opponent who accepts.",
+"v": 3
+},
 "terminate": {
 "facts": [
 {
@@ -6860,7 +8437,7 @@
 ],
 "needs": [],
 "summary": "Destroys target creature.",
-"v": 1
+"v": 3
 },
 "terrasymbiosis": {
 "facts": [
@@ -7098,6 +8675,34 @@
 "summary": "Protects you for a turn, then taps to add burden counters and draw increasing cards at a life cost.",
 "v": 2
 },
+"the queen of dale": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "card_selection"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "discard_outlet"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+}
+],
+"needs": [],
+"summary": "When an opponent first casts a noncreature spell each turn, you loot and may make a 1/1 Soldier.",
+"v": 3
+},
 "the skullspore nexus": {
 "facts": [
 {
@@ -7256,6 +8861,27 @@
 "summary": "Fetches a Forest onto the battlefield untapped.",
 "v": 1
 },
+"tocasia's welcome": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "etb_payoff"
+}
+],
+"needs": [],
+"summary": "Draw a card once each turn when creatures with MV 3 or less enter under your control.",
+"v": 3
+},
 "tom, bert, and william": {
 "facts": [
 {
@@ -7303,6 +8929,27 @@
 ],
 "summary": "5/5 that sacrifices other creatures for cards equal to power and returns once as a noncreature artifact when it dies.",
 "v": 1
+},
+"tomik, izzet sparkmage": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "static",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "nonland",
+"speed": "trigger",
+"tag": "cast_payoff"
+}
+],
+"needs": [],
+"summary": "Prowess creature that adds 1 to noncombat damage your sources deal to opponents and their permanents.",
+"v": 3
 },
 "toski, bearer of secrets": {
 "facts": [
@@ -7542,6 +9189,34 @@
 "summary": "Painland tapping for colorless, or blue or black with 1 damage to you.",
 "v": 2
 },
+"untimely malfunction": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "artifact",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "counterspell"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "evasion"
+}
+],
+"needs": [],
+"summary": "Modal instant: destroy an artifact, redirect a spell or ability, or stop two creatures from blocking.",
+"v": 3
+},
 "up the beanstalk": {
 "facts": [
 {
@@ -7569,6 +9244,34 @@
 "needs": [],
 "summary": "Draws a card on entering and whenever you cast a spell with mana value 5 or more.",
 "v": 1
+},
+"urabrask's forge": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "haste_enabler"
+}
+],
+"needs": [],
+"summary": "Each combat makes a growing hasty trampling X/1 Horror that is sacrificed at end step.",
+"v": 3
 },
 "urborg, tomb of yawgmoth": {
 "facts": [
@@ -7755,6 +9458,27 @@
 "needs": [],
 "summary": "Instant that bottoms any number of cards from hand and draws that many plus one; or play it as a red-producing land that enters tapped.",
 "v": 1
+},
+"vault of the archangel": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "anthem"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "lifegain"
+}
+],
+"needs": [],
+"summary": "Colorless land that can give your creatures deathtouch and lifelink for 2WB and tap.",
+"v": 3
 },
 "vaultborn tyrant": {
 "facts": [
@@ -7990,7 +9714,7 @@
 ],
 "needs": [],
 "summary": "Pay 2, tap and sacrifice to fetch a basic land onto the battlefield tapped.",
-"v": 1
+"v": 3
 },
 "weapons manufacturing": {
 "facts": [
@@ -8082,6 +9806,47 @@
 "summary": "Aura making the enchanted land tap for an additional G.",
 "v": 1
 },
+"windbrisk heights": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "nonland",
+"speed": "instant",
+"tag": "cheat_into_play"
+}
+],
+"needs": [
+{
+"count": 0,
+"scope": "creature",
+"tag": "token_payoff"
+}
+],
+"summary": "Land that hides a card and lets you play it free if you attacked with three or more creatures.",
+"v": 3
+},
+"windcrag siege": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "doubler"
+}
+],
+"needs": [],
+"summary": "Choose Mardu to double attack-caused triggers, or Jeskai to make a hasty lifelink Goblin each upkeep.",
+"v": 3
+},
 "windswept heath": {
 "facts": [
 {
@@ -8123,6 +9888,27 @@
 "needs": [],
 "summary": "Tutor any card to hand up to three times, but an opponent gains control of it each time; only on your turn.",
 "v": 1
+},
+"witch enchanter": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "removal"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "enchantment",
+"speed": "trigger",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Creature that destroys an opponent's artifact or enchantment on entering; can instead be played as a land.",
+"v": 3
 },
 "witch of the moors": {
 "facts": [

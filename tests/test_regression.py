@@ -254,6 +254,51 @@ class DeckInsight(unittest.TestCase):
         self.assertIn("Giant Growth", block.split("LIGHTEST CARDS")[1])
 
 
+class JobCheckAndTopUp(unittest.TestCase):
+    """The check pass moves misfits to except / missed cards to also; the fact top-up judges cached cards
+    only for the tags added since, and keeps their other facts. Model calls stubbed."""
+    def test_check_jobs_edits_membership(self):
+        import deck_insight as di
+        F = lambda tag: {"tag": tag, "scope": "any", "speed": "trigger", "cost": "free", "repeatable": True}  # noqa: E731
+        facts = {"puppet master": {"facts": [F("attack_payoff")]}, "ingris": {"facts": [F("attack_payoff")]},
+                 "master of barbs": {"facts": []}}
+        deck = [{"name": n, "type_line": "Creature", "oracle_text": "x"} for n in ("Puppet Master", "Ingris", "Master of Barbs")]
+        plan = {"jobs": [{"key": "attack_drain", "description": "damage on attack", "target": 3, "also": [],
+                          "except": [], "match": [{"tag": "attack_payoff", "scope": "any", "speeds": [],
+                                                   "repeatable_only": False, "free_only": False}]}]}
+        old = di._ask_check
+        di._ask_check = lambda p: ({"jobs": [{"key": "attack_drain", "remove": ["puppet master", "Not In List"],
+                                              "add": ["Master of Barbs"]}]}, 0.01)
+        try:
+            out, cost = di.check_jobs(plan, [], deck, facts, log=lambda m: None)
+        finally:
+            di._ask_check = old
+        j = out["jobs"][0]
+        self.assertEqual(j["except"], ["Puppet Master"])
+        self.assertEqual(j["also"], ["Master of Barbs"])
+        self.assertTrue(out["checked"])
+        self.assertEqual(di._members(j, facts, {"puppet master", "ingris", "master of barbs"}), {"ingris", "master of barbs"})
+
+    def test_top_up_adds_only_new_tags(self):
+        import card_facts as cf
+        F = lambda tag: {"tag": tag, "scope": "any", "speed": "trigger", "cost": "free", "repeatable": True}  # noqa: E731
+        old_cache, old_ask, old_save = cf._cache, cf._ask, cf._save
+        cf._cache = {"kardur": {"facts": [F("stax")], "needs": [], "summary": "s", "v": 2},
+                     "fresh": {"facts": [], "needs": [], "summary": "s", "v": cf.VERSION}}
+        seen = []
+        cf._ask = lambda prompt, model=cf.MODEL, schema=None: (seen.append(prompt), [{"name": "Kardur", "facts": [F("goad"), F("stax")]}])[1]
+        cf._save = lambda: None
+        try:
+            cf._top_up([{"name": "Kardur", "type_line": "Creature"}, {"name": "Fresh", "type_line": "Creature"}], log=lambda m: None)
+            got = cf._cache["kardur"]
+        finally:
+            cf._cache, cf._ask, cf._save = old_cache, old_ask, old_save
+        self.assertEqual(len(seen), 1)
+        self.assertNotIn("Fresh", seen[0])
+        self.assertEqual(sorted(f["tag"] for f in got["facts"]), ["goad", "stax"])  # old stax kept, stray stax dropped
+        self.assertEqual(got["v"], cf.VERSION)
+
+
 class DeckInsightFixes(unittest.TestCase):
     """The Dina-test fixes: no plan for near-empty lists, plan reuse while a list grows, colour identity in
     the plan prompt, needs that basics / creature cards meet, mistagged needs, broad 'plan lines',
