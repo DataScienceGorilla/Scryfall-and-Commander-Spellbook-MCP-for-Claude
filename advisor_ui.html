@@ -1348,6 +1348,14 @@ function regroupMentions() {
 const DECK_ROLES = ['Commander','Ramp','Draw','Tutor','Recursion','Target Interaction','Mass Interaction',
                     'Protection','Stax','Enabler','Payoff','Force Multiplier','Threats','Finisher','Misc Value',
                     'Other','Lands'];
+// The basic jobs: the built-in categories above, read from each card's Scryfall tags (c.roles). Stored
+// values stay the same (the server and saved decks use them); only the names shown change. BASIC_CORE
+// maps them onto the plan's core job keys, so a basic job you set carries over once there's a plan.
+const BASIC_LABEL = { Draw: 'Card flow', Tutor: 'Tutors', 'Target Interaction': 'Spot interaction',
+                      'Mass Interaction': 'Mass interaction', 'Force Multiplier': 'Force multiplier', 'Misc Value': 'Misc value' };
+const basicLabel = r => BASIC_LABEL[r] || r;
+const BASIC_CORE = { Ramp: 'ramp', Draw: 'card_flow', Tutor: 'tutors', Recursion: 'recursion',
+                     'Target Interaction': 'spot_interaction', 'Mass Interaction': 'mass_interaction', Protection: 'protection' };
 const BRACKETS = { 1: 'Exhibition', 2: 'Core', 3: 'Upgraded', 4: 'Optimized', 5: 'cEDH' };
 const GC_CAP = { 1: 0, 2: 0, 3: 3 };  // game-changer caps; 4-5 unlimited
 let toolbarEl = null;
@@ -2066,7 +2074,7 @@ function oddsCategories(comp) {
   const groups = {};
   for (const c of lib) { const g = cardGroup(c); if (g !== 'Lands') groups[g] = (groups[g] || 0) + (c.qty || 1); }
   DECK_ROLES.concat(Object.keys(groups).filter(g => !DECK_ROLES.includes(g)))
-    .forEach(g => add('role:' + g, 'Role: ' + g, groups[g] || 0));
+    .forEach(g => add('role:' + g, 'Job: ' + basicLabel(g), groups[g] || 0));
   for (const x of MANA_COLORS.filter(x => !comp.colors.length || comp.colors.includes(x))) add('src:' + x, `${MANA_NAMES[x]} sources (lands)`, count(c => c.is_land && producedColors(c).colors.includes(x)));
   add('rocks', 'Mana rocks & dorks', count(c => !c.is_land && producedColors(c).colors.length));
   add('gc', 'Game changers', count(c => c.game_changer));
@@ -2496,7 +2504,9 @@ function refreshPlan() {
 }
 // Canvas grouping by the plan's jobs: each card sits under the first job (in plan order) it fills;
 // the commander, lands and cards no job counts get their own groups. null = no plan to group by.
-function deckGrouping() { return prefs.deckGroup || 'jobs'; }
+function deckGrouping() { return prefs.deckGroup === 'type' ? 'type' : 'jobs'; }  // 'roles' (old) = jobs
+const TYPE_GROUP = { Land: 'Lands', Creature: 'Creatures', Planeswalker: 'Planeswalkers', Battle: 'Battles',
+                     Instant: 'Instants', Sorcery: 'Sorceries', Artifact: 'Artifacts', Enchantment: 'Enchantments', Other: 'Other' };
 const jobLabel = k => { const t = String(k).replace(/_/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
 // c.job = the player's override: a job key, or '__none' (no job). It moves the card between job
 // groups and replaces the plan's jobs for that card in the counts; the advisor hears it too.
@@ -2511,9 +2521,10 @@ function jobGroups() {
   for (const [j] of byScarce) for (const m of j.members || []) if (!auto.has(lc(m))) auto.set(lc(m), j.key);
   const of = new Map(auto), over = new Map();
   for (const c of deck.cards) {
-    if (!c.job || (c.job !== '__none' && !keys.has(c.job))) continue;
-    over.set(lc(c.name), c.job);
-    if (c.job === '__none') of.delete(lc(c.name)); else of.set(lc(c.name), c.job);
+    const want = c.job && (c.job === '__none' || keys.has(c.job)) ? c.job : keys.has(BASIC_CORE[c.role]) ? BASIC_CORE[c.role] : null;
+    if (!want) continue;
+    over.set(lc(c.name), want);
+    if (want === '__none') of.delete(lc(c.name)); else of.set(lc(c.name), want);
   }
   const jobs = d.jobs.map(j => {
     const kept = (j.members || []).filter(m => !over.has(lc(m)));
@@ -2527,7 +2538,9 @@ function jobGroups() {
 }
 function setCardJob(name, job) {
   const c = deckFind(name), g = jobGroups(); if (!c) return;
-  const natural = g && g.auto.get(lc(c.name));
+  // the job the card has without a plan-job override: the basic job you set (when the plan has it), else the plan's pick
+  const keys = new Set(((planState.data || {}).jobs || []).map(j => j.key));
+  const natural = keys.has(BASIC_CORE[c.role]) ? BASIC_CORE[c.role] : g && g.auto.get(lc(c.name));
   const want = !job || job === natural || (job === '__none' && !natural) ? null : job;
   if ((c.job || null) === want) return;
   pushUndo();
@@ -2743,11 +2756,11 @@ function buildToolbar() {
     + '<button class="tb-btn" id="copyDeckBtn" title="Copy the decklist in a format your deckbuilder imports">Export ▾</button>'
     + '<button class="tb-btn" id="goldfishBtn" title="Open this list in the Archidekt playtester to goldfish it - no account needed">Goldfish ↗</button>'
     + '<div class="seg view-seg" role="group" aria-label="Card layout">'
-    + '<button type="button" data-view="stacks" title="Stacks: a column per role, cards overlapped - hover one to open it">Stacks</button>'
+    + '<button type="button" data-view="stacks" title="Stacks: a column per group, cards overlapped - hover one to open it">Stacks</button>'
     + '<button type="button" data-view="grid" title="Grid: every card shown whole">Grid</button></div>'
     + '<div class="seg view-seg group-seg" role="group" aria-label="Group cards by">'
-    + '<button type="button" data-group="jobs" title="Group by the jobs in this deck\'s plan (from the deck analysis): what each card does for THIS deck">Jobs</button>'
-    + '<button type="button" data-group="roles" title="Group by general role: ramp, draw, tutor, interaction...">Roles</button></div>'
+    + '<button type="button" data-group="jobs" title="Group by job: what each card does for this deck. The deck plan\'s own jobs when there is one, else the basic jobs from Scryfall\'s tags (ramp, card flow, interaction...)">Jobs</button>'
+    + '<button type="button" data-group="type" title="Group by card type: creatures, instants, sorceries...">Type</button></div>'
     + '<button class="tb-btn tb-icon" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>';
   const input = tb.querySelector('#addCardInput');
   attachAutocomplete(input, tb.querySelector('.ac-list'), {
@@ -2839,7 +2852,7 @@ function renderDeck() {
 
   const head = document.createElement('div');
   head.className = 'deck-head';
-  const roleStr = DECK_ROLES.filter(r => comp.roleCounts[r]).map(r => `${r} ${comp.roleCounts[r]}`).join('  ·  ');
+  const roleStr = DECK_ROLES.filter(r => comp.roleCounts[r]).map(r => `${basicLabel(r)} ${comp.roleCounts[r]}`).join('  ·  ');
   const cap = GC_CAP[deck.bracket];
   const stat = (n, of, label) => `<div class="ds"><span class="ds-n">${n}${of !== undefined ? `<small>/${of}</small>` : ''}</span><span class="ds-l">${label}</span></div>`;
   head.innerHTML =
@@ -2874,25 +2887,29 @@ function renderDeck() {
 
   // group -> cards: by the plan's jobs when there is a plan and Jobs is picked, else in taxonomy
   // order (plus any custom role names at the end)
-  const byJob = deckGrouping() === 'jobs' && deck.cards.length ? jobGroups() : null;
-  if (deckGrouping() === 'jobs' && deck.cards.length) schedulePlan();
+  const byType = deckGrouping() === 'type';
+  const byJob = !byType && deck.cards.length ? jobGroups() : null;
+  if (deck.cards.length) schedulePlan();  // the plan's jobs also feed the card editor and the Plan panel
   const NOJOB = 'No job in the plan';
-  const groupOf = c => !byJob ? cardGroup(c) : isCommander(c) ? 'Commander'
+  const groupOf = c => isCommander(c) ? 'Commander' : byType ? TYPE_GROUP[mainType(c)]
+    : !byJob ? cardGroup(c)
     : byJob.of.has(lc(c.name)) ? 'job:' + byJob.of.get(lc(c.name)) : c.is_land ? 'Lands' : NOJOB;
   const byGroup = {};
   for (const c of deck.cards) (byGroup[groupOf(c)] = byGroup[groupOf(c)] || []).push(c);
-  const order = byJob ? ['Commander', ...byJob.jobs.map(j => 'job:' + j.key), NOJOB, 'Lands']
+  const order = byType ? ['Commander', ...TYPE_ORDER.filter(t => t !== 'Land').map(t => TYPE_GROUP[t]), 'Other', 'Lands']
+    : byJob ? ['Commander', ...byJob.jobs.map(j => 'job:' + j.key), NOJOB, 'Lands']
     : DECK_ROLES.concat(Object.keys(byGroup).filter(g => !DECK_ROLES.includes(g)));
-  if (deckGrouping() === 'jobs' && deck.cards.length && !byJob) {
-    // Jobs picked but no plan to group by yet: say why, and offer to work one out
+  if (!byType && deck.cards.length && !byJob) {
+    // no plan to group by yet: the basic jobs from Scryfall's tags - say why, and offer to work one out
     const d = planState.data || {};
     const gn = document.createElement('div'); gn.className = 'group-note';
     const nonCmd = deck.cards.reduce((a, c) => a + (isCommander(c) ? 0 : (c.qty || 1)), 0);
-    gn.textContent = !(deck.commander || []).length ? 'Grouped by role - set a commander to group by the plan\'s jobs.'
-      : d.skipped || nonCmd < 40 ? `Grouped by role - the plan's jobs show once the list has 40 cards besides the commander (${nonCmd} now).`
+    const basic = 'Basic jobs, from Scryfall\'s card tags';
+    gn.textContent = !(deck.commander || []).length ? `${basic} - set a commander to get this deck's own jobs.`
+      : d.skipped || nonCmd < 40 ? `${basic} - this deck's own jobs show once the list has 40 cards besides the commander (${nonCmd} now).`
       : planState.loading && !planState.data ? 'Loading the plan…'
-      : d.computing ? 'Grouped by role - the advisor is working out the plan…'
-      : 'Grouped by role - no plan for this list yet.';
+      : d.computing ? `${basic} - the advisor is working out this deck's own jobs…`
+      : `${basic} - no plan for this list yet.`;
     if ((deck.commander || []).length && nonCmd >= 40 && !d.computing && d.can_compute && !d.ready) {
       const b = document.createElement('button'); b.className = 'tb-btn'; b.textContent = 'Work out the plan';
       b.title = 'One advisor call (about 5-10 cents): finds the jobs this deck needs and which cards fill them';
@@ -2934,7 +2951,10 @@ function renderDeck() {
         + `<span class="rg-meta ${f}">${job.count}/${job.target || 0}${f === 'thin' ? ' THIN' : f === 'over' ? ' OVER' : ''}</span>`;
       title.title = `${job.description || job.key}\n${job.count} card(s) fill it / ${job.target || 0} in a well-built version`
         + ` - cards that also fill an earlier job are counted here but shown there. Drag a card here to give it this job.`;
-    } else title.textContent = `${g} · ${n}`;
+    } else {
+      if (byType) section.dataset.type = g;
+      title.textContent = `${byJob || byType ? g : basicLabel(g)} · ${n}`;
+    }
     const grid = document.createElement('div'); grid.className = 'role-grid';
     for (const c of cards) grid.appendChild(deckCardTile(c, ident));
     section.appendChild(title); section.appendChild(grid);
@@ -3003,14 +3023,19 @@ function bindDropZone(section) {
   section.addEventListener('dragover', (e) => {
     e.preventDefault(); e.dataTransfer.dropEffect = isOwnDrag(e) ? 'move' : 'copy'; section.classList.add('drop-over');
     setDropHint(section.dataset.job ? `${dragFrom === 'deck' ? 'Move to' : 'Add to'} ${jobLabel(section.dataset.job)}`
-      : `${dragFrom === 'deck' ? 'Move to' : 'Add to'} ${section.dataset.group}`);
+      : section.dataset.type && section.dataset.group !== 'Commander' ? (dragFrom === 'deck' ? 'Grouped by type - switch to Jobs to move it' : 'Add to the deck')
+      : `${dragFrom === 'deck' ? 'Move to' : 'Add to'} ${basicLabel(section.dataset.group)}`);
   });
   section.addEventListener('dragleave', (e) => { if (!section.contains(e.relatedTarget)) section.classList.remove('drop-over'); });
   section.addEventListener('drop', (e) => {
     e.preventDefault(); section.classList.remove('drop-over'); endDrag();
     const d = getDragCard(e);
     if (!d) return;
-    if (section.dataset.job || section.dataset.group === 'No job in the plan') {
+    if (section.dataset.type && section.dataset.group !== 'Commander') {
+      // a card's type isn't something you set: drops add new cards, moves do nothing
+      if (d.from === 'deck' || (d.from === 'text' && deckFind(d.name))) return;
+      dropOnDeckGroup(d, null);
+    } else if (section.dataset.job || section.dataset.group === 'No job in the plan') {
       // job groups: a deck card dropped here takes that job (your override); a new card is added first
       const job = section.dataset.job || '__none';
       if (d.from === 'deck' || (d.from === 'text' && deckFind(d.name))) { setCardJob(d.name, job); return; }
@@ -3098,7 +3123,7 @@ function setCardTags(name, text) {
 // printings as "(SET) 123"; the plain list stays bare so it imports anywhere.
 const EXPORT_FORMATS = {
   plain: 'Plain list (most sites)',
-  archidekt: 'Archidekt (commander tagged, printings)',
+  archidekt: 'Archidekt (jobs as categories, printings)',
   arena: 'MTG Arena / Moxfield style (printings)',
 };
 function decklistText(format) {
@@ -3109,9 +3134,17 @@ function decklistText(format) {
   const comp = deck.companion;
   if (format === 'plain')
     return cmdrs.concat(rest).map(c => `${c.qty || 1} ${c.name}`).join('\n') + (comp ? `\n\nCompanion\n1 ${comp.name}` : '');
-  if (format === 'archidekt')
-    return cmdrs.map(c => `${c.qty || 1}x ${c.name}${pr(c)} [Commander{top}]`).concat(rest.map(c => `${c.qty || 1}x ${c.name}${pr(c)}`))
+  if (format === 'archidekt') {
+    // each card's job becomes its Archidekt category ("1x Sol Ring [Ramp]"): the plan's job when there
+    // is a plan, else its basic job - the same grouping as the canvas
+    const jg = jobGroups();
+    const cat = c => c.is_land && !(jg && jg.of.has(lc(c.name))) ? 'Land'
+      : jg ? (jg.of.has(lc(c.name)) ? jobLabel(jg.of.get(lc(c.name))) : 'No job')
+      : basicLabel(cardGroup(c));
+    const clean = s => String(s).replace(/[\[\],{}^]/g, ' ').trim();
+    return cmdrs.map(c => `${c.qty || 1}x ${c.name}${pr(c)} [Commander{top}]`).concat(rest.map(c => `${c.qty || 1}x ${c.name}${pr(c)} [${clean(cat(c))}]`))
       .concat(comp ? [`1x ${comp.name} [Companion]`] : []).join('\n');
+  }
   if (format === 'arena' && cmdrs.length)
     return (comp ? `Companion\n1 ${comp.name}\n\n` : '') + `Commander\n${cmdrs.map(line).join('\n')}\n\nDeck\n${rest.map(line).join('\n')}`;
   return cmdrs.concat(rest).map(line).join('\n') + (comp ? `\n\nCompanion\n1 ${comp.name}` : '');
@@ -4260,8 +4293,7 @@ function renderEditor(c) {
         <div class="ed-flags"></div>
         <div class="ed-row"><label>Quantity</label>
           <span class="stepper"><button data-a="dec">−</button><span class="ed-qty"></span><button data-a="inc">+</button></span></div>
-        <div class="ed-row"><label>Role</label><select class="ed-role"></select></div>
-        <div class="ed-row ed-job-row" hidden><label>Plan job</label><select class="ed-job"></select></div>
+        <div class="ed-row"><label>Job</label><select class="ed-role"></select></div>
         <div class="ed-row"><label>Tags (comma-separated)</label><input class="ed-tags" placeholder="e.g. combo piece, pet card"></div>
         <div class="ed-row"><label>Printing</label>
           <div class="ed-print"><span class="ed-print-cur"></span><button type="button" class="ed-print-btn">Change</button></div>
@@ -4293,29 +4325,31 @@ function renderEditor(c) {
   }
   $('.ed-qty').textContent = c.qty || 1;
   $('.stepper').addEventListener('click', (e) => { const a = e.target.dataset.a; if (a) changeQty(c.name, a === 'inc' ? +1 : -1); });
+  // Job: the deck plan's jobs when there is a plan (Auto = the analysis' pick), else the basic jobs
+  // from Scryfall's tags (Auto = the first tag that matches)
   const sel = $('.ed-role');
-  const auto = document.createElement('option'); auto.value = ''; auto.textContent = `Auto (${autoGroup(c)})`; sel.appendChild(auto);
-  for (const r of DECK_ROLES.filter(r => r !== 'Commander')) { const o = document.createElement('option'); o.value = r; o.textContent = r; sel.appendChild(o); }
-  // last entry: take the card out of the deck onto the Maybe board (same as dragging it there)
-  const sep = document.createElement('option'); sep.disabled = true; sep.textContent = '──────────'; sel.appendChild(sep);
-  const mb = document.createElement('option'); mb.value = '__maybe'; mb.textContent = 'Maybe board (out of the deck)'; sel.appendChild(mb);
-  sel.value = c.role || '';
-  sel.addEventListener('change', () => {
-    if (sel.value === '__maybe') { closeEditor(); dropOnMaybe({ name: c.name, from: 'deck' }); }
-    else setCardRole(c.name, sel.value);
-  });
+  const opt = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); return o; };
   const jg = !isCommander(c) && jobGroups();
   if (jg) {
-    // which of the plan's jobs this card does for the deck - Auto is the analysis' pick
-    $('.ed-job-row').hidden = false;
-    const js = $('.ed-job'), nat = jg.auto.get(lc(c.name));
-    const opt = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; js.appendChild(o); };
+    const keys = new Set(jg.jobs.map(j => j.key));
+    const nat = keys.has(BASIC_CORE[c.role]) ? BASIC_CORE[c.role] : jg.auto.get(lc(c.name));
     opt('', `Auto (${nat ? jobLabel(nat) : 'no job'})`);
-    for (const j of jg.jobs) opt(j.key, jobLabel(j.key));
-    opt('__none', 'No job in the plan');
-    js.value = c.job || '';
-    js.addEventListener('change', () => setCardJob(c.name, js.value || null));
+    for (const j of jg.jobs) opt('job:' + j.key, jobLabel(j.key)).title = j.description || '';
+    opt('job:__none', 'No job in the plan');
+    sel.value = c.job && (c.job === '__none' || keys.has(c.job)) ? 'job:' + c.job : '';
+  } else {
+    opt('', `Auto (${basicLabel(autoGroup(c))})`);
+    for (const r of DECK_ROLES.filter(r => r !== 'Commander')) opt(r, basicLabel(r));
+    sel.value = c.role || '';
   }
+  // last entry: take the card out of the deck onto the Maybe board (same as dragging it there)
+  opt('', '──────────').disabled = true;
+  opt('__maybe', 'Maybe board (out of the deck)');
+  sel.addEventListener('change', () => {
+    if (sel.value === '__maybe') { closeEditor(); dropOnMaybe({ name: c.name, from: 'deck' }); }
+    else if (jg) setCardJob(c.name, sel.value ? sel.value.slice(4) : null);
+    else setCardRole(c.name, sel.value);
+  });
   const tags = $('.ed-tags'); tags.value = (c.tags || []).join(', ');
   tags.addEventListener('change', () => setCardTags(c.name, tags.value));
   tags.addEventListener('keydown', (e) => { if (e.key === 'Enter') tags.blur(); });

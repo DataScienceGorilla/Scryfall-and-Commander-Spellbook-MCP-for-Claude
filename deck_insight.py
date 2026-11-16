@@ -101,8 +101,10 @@ Work out what this deck is doing and what it needs, so its coverage and odds can
 3. plan: a short name; how it wins; the turn the engine is usually online and the turn it usually
    threatens to win, for this list at this bracket.
 4. jobs: the 6-14 functional JOBS this deck's plan depends on - groups where any member does the job,
-   so having one can be counted. Always include ramp, card flow, spot interaction, and - when the list
-   runs them - mass interaction and protection, plus the jobs specific to its engine and its combos
+   so having one can be counted. Always include the core jobs under these exact keys: ramp, card_flow,
+   spot_interaction, and - when the list runs them - mass_interaction, protection, tutors, recursion
+   (narrow one with a suffix, e.g. spot_interaction_instant, only when you split it). Add the jobs
+   specific to its engine and its combos
    (cost reducers, untappers, recursion pieces a loop needs). Every nonland card that does something
    the plan uses should land in at least one job; a card in no job is read as a cut candidate. Define each as filters over the FACT tags (match: a card qualifies
    if any filter matches - tag plus optional scope / speeds / repeatable_only / free_only; leave speeds
@@ -298,6 +300,37 @@ def _with_fodder_job(jobs, facts, deck_cards):
                     "match": [m("fodder"), m("creature_tokens")],
                     "description": "Disposable bodies for the sacrifice outlets: fodder, token makers, cheap "
                                    "creatures with high power for their cost (added by the analysis)"}]
+
+
+# The core jobs every plan carries, under fixed keys so the builder can match them to its basic jobs.
+# Plans made before the prompt fixed the keys used other names; they're renamed on load.
+CORE_JOBS = ["ramp", "card_flow", "spot_interaction", "mass_interaction", "protection", "tutors", "recursion"]
+_CORE_ALIASES = {
+    "mana_ramp": "ramp", "mana": "ramp", "acceleration": "ramp",
+    "card_draw": "card_flow", "draw": "card_flow", "card_advantage": "card_flow",
+    "spot_removal": "spot_interaction", "removal": "spot_interaction", "targeted_removal": "spot_interaction",
+    "target_interaction": "spot_interaction", "interaction": "spot_interaction",
+    "board_wipe": "mass_interaction", "board_wipes": "mass_interaction", "wipes": "mass_interaction",
+    "mass_removal": "mass_interaction", "sweepers": "mass_interaction",
+    "tutor": "tutors",
+}
+
+
+def core_keys(plan):
+    """The plan with old names for the core jobs renamed (jobs and the lines that need them). A rename
+    that would collide with a job already using the core key is skipped."""
+    have = {j["key"] for j in plan.get("jobs") or []}
+    ren = {}
+    for k in have:
+        new = _CORE_ALIASES.get(k)
+        if new and new not in have and new not in ren.values():
+            ren[k] = new
+    if not ren:
+        return plan
+    jobs = [{**j, "key": ren.get(j["key"], j["key"])} for j in plan["jobs"]]
+    lines = [{**ln, "needs": [{**n, "name": ren.get(n["name"], n["name"])} if n.get("kind") == "job" else n
+                              for n in ln.get("needs") or []]} for ln in plan.get("lines") or []]
+    return {**plan, "jobs": jobs, "lines": lines}
 
 
 def compute(plan, cmdr_cards, deck_cards, facts):
@@ -509,6 +542,7 @@ def analyze(cmdr_cards, deck_cards, bracket=None, theme=None, log=print, refresh
     else:
         reused, note = sim < 1.0, f"plan reused from {plan.get('made', '?')}: {why}"
         log(f"deck plan: {note}")
+    plan = core_keys(plan)
     out = compute(plan, cmdr_cards, deck_cards, facts)
     drift = sorted((set(names) - set(plan["deck"])) - BASICS), sorted((set(plan["deck"]) - set(names)) - BASICS)
     return {"kind": "insight", "commanders": cmdr_names, "bracket": bracket, "role": plan["role"],
