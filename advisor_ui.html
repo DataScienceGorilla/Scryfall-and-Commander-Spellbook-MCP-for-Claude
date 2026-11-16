@@ -578,6 +578,7 @@
   .ed-flags { display: flex; flex-wrap: wrap; gap: 6px; }
   .ed-flag { font-size: 11.5px; padding: 2px 8px; border-radius: var(--radius); border: 1px solid var(--accent); color: var(--accent); }
   .ed-flag.bad { border-color: var(--danger); color: var(--danger-text); }
+  .ed-flag.tag { border-style: dashed; opacity: .8; }
   .ed-row label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin-bottom: 5px; }
   .ed-row select, .ed-row input { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 7px 9px; font: inherit; font-size: 13px; }
@@ -4352,15 +4353,29 @@ function renderEditor(c) {
   if (isCommander(c)) flag('Commander');
   if (c.game_changer) flag('Game changer');
   if (off) flag('Outside commander identity', true);
-  (c.roles || []).forEach(r => flag(r));
-  // the plan's jobs for this card (deck analysis), next to the concrete role tags
+  // One set of job chips: the plan's jobs for this card (the job you gave it wins), then the
+  // Scryfall tags the plan doesn't already show - a tag naming the same job as a plan job
+  // (Target Interaction = Spot interaction) is the same chip, not two.
   const pi = planCardInfo(c.name);
+  const planKeys = new Set(((planState.data || {}).jobs || []).map(j => j.key));
+  const over = !pi ? null : c.job && (c.job === '__none' || planKeys.has(c.job)) ? c.job
+    : planKeys.has(BASIC_CORE[c.role]) ? BASIC_CORE[c.role] : null;
+  const myJobs = !pi ? [] : over === '__none' ? [] : over ? [over] : (pi.jobs || []);
+  const jf = (t, tip) => { const s = document.createElement('span'); s.className = 'ed-flag job'; s.textContent = t; s.title = tip; $('.ed-flags').appendChild(s); };
+  myJobs.forEach(j => jf(jobLabel(j), over ? 'The job you gave this card' : 'A job this card fills in the plan'));
+  for (const r of c.roles || []) {
+    const core = BASIC_CORE[r];
+    if (core && myJobs.includes(core)) continue;  // already shown as the plan's job
+    const t = document.createElement('span'); t.className = 'ed-flag tag'; t.textContent = basicLabel(r);
+    t.title = pi && core && planKeys.has(core)
+      ? `Scryfall tags it ${basicLabel(r)}, but the plan doesn't count it as ${jobLabel(core).toLowerCase()} for this deck`
+      : "From Scryfall's card tags";
+    $('.ed-flags').appendChild(t);
+  }
   if (pi) {
-    const jf = (t, tip) => { const s = document.createElement('span'); s.className = 'ed-flag job'; s.textContent = t; s.title = tip; $('.ed-flags').appendChild(s); };
-    (pi.jobs || []).forEach(j => jf(String(j).replace(/_/g, ' '), 'A job this card fills in the plan'));
     (pi.lines || []).forEach(l => jf('piece of: ' + l, 'Part of this winning line'));
     if (pi.cmd_synergy || pi.commander_synergy) jf('commander synergy', String(pi.cmd_synergy || pi.commander_synergy) === 'true' ? 'Its payoff comes from the commander' : String(pi.cmd_synergy || pi.commander_synergy));
-    if (!(pi.jobs || []).length && !(pi.lines || []).length && !pi.is_land) jf('no plan job', "Fills none of the jobs the plan counts - a cut lead, not a verdict");
+    if (!myJobs.length && !(pi.lines || []).length && !pi.is_land) jf('no plan job', "Fills none of the jobs the plan counts - a cut lead, not a verdict");
   }
   $('.ed-qty').textContent = c.qty || 1;
   $('.stepper').addEventListener('click', (e) => { const a = e.target.dataset.a; if (a) changeQty(c.name, a === 'inc' ? +1 : -1); });
