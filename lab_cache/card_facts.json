@@ -48,6 +48,130 @@
 "summary": "Land making colorless, or any color for creature spells, and can pay 6 to make a changeling token.",
 "v": 1
 },
+"academy ruins": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "mana_rock"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "artifact",
+"speed": "instant",
+"tag": "recursion"
+}
+],
+"needs": [],
+"summary": "Land that taps for colorless and can put an artifact card from your graveyard on top of your library.",
+"v": 2
+},
+"aether spellbomb": {
+"facts": [
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_burst"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "artifact",
+"speed": "static",
+"tag": "fodder"
+}
+],
+"needs": [],
+"summary": "Sacrifice to bounce a creature or to draw a card.",
+"v": 2
+},
+"aetherflux reservoir": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "lifegain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "cast_payoff"
+},
+{
+"cost": "life",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "finisher"
+},
+{
+"cost": "life",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "drain"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "any",
+"tag": "cast_payoff"
+}
+],
+"summary": "Gains life as you cast spells; pay 50 life to deal 50 damage to any target.",
+"v": 1
+},
+"ageless entity": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "lifegain_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+}
+],
+"needs": [
+{
+"count": 2,
+"scope": "any",
+"tag": "lifegain"
+}
+],
+"summary": "4/4 that grows by the amount of life you gain.",
+"v": 1
+},
 "agent of the iron throne": {
 "facts": [
 {
@@ -68,6 +192,83 @@
 "needs": [],
 "summary": "Background: commander drains each opponent for 1 whenever your artifact or creature dies.",
 "v": 1
+},
+"akroma's will": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "anthem"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "evasion"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "protection"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "lifegain"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "finisher"
+}
+],
+"needs": [],
+"summary": "Instant that gives creatures flying, double strike, vigilance or lifelink, indestructible and protection; both with a commander.",
+"v": 2
+},
+"ambulatory reactor": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "artifact",
+"speed": "instant",
+"tag": "mana_dork"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Gives your artifact creatures a tap ability for colorless mana usable on artifacts.",
+"v": 2
+},
+"an offer you can't refuse": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "nonland",
+"speed": "instant",
+"tag": "counterspell"
+}
+],
+"needs": [],
+"summary": "Counters a noncreature spell; its controller gets two Treasures.",
+"v": 2
 },
 "ancient tomb": {
 "facts": [
@@ -96,6 +297,34 @@
 "needs": [],
 "summary": "Land that taps for any color, only for creature spells.",
 "v": 1
+},
+"anguished unmaking": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "nonland",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Exile a nonland permanent and lose 3 life.",
+"v": 2
+},
+"arcane sanctum": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Tapped tri-land producing white, blue or black.",
+"v": 2
 },
 "arcane signet": {
 "facts": [
@@ -201,6 +430,62 @@
 "summary": "6/6 flyer that on entering or attacking makes an opponent sacrifice, discard and lose 3 while you draw and gain 3.",
 "v": 1
 },
+"assassin's trophy": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "permanent",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Destroy target opponent's permanent; they may fetch a basic land.",
+"v": 1
+},
+"assimilation assessor": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "graveyard_hate"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "cheat_into_play"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+}
+],
+"needs": [],
+"summary": "Exiles an opponent's graveyard and assimilates exiled creatures when attacking.",
+"v": 2
+},
 "avacyn, angel of hope": {
 "facts": [
 {
@@ -227,6 +512,41 @@
 ],
 "needs": [],
 "summary": "8/8 indestructible flying vigilance that makes your other permanents indestructible.",
+"v": 1
+},
+"avacyn, angel of horror": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "recursion"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "death_payoff"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+}
+],
+"needs": [],
+"summary": "8/8 flying deathtouch that returns itself and your other nontoken creatures at next end step when they die.",
 "v": 1
 },
 "balefire dragon": {
@@ -264,6 +584,33 @@
 "summary": "6/6 flyer that deals combat damage dealt to a player to each of their creatures.",
 "v": 1
 },
+"battle of wolf 359": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "board_wipe"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "artifact",
+"speed": "sorcery",
+"tag": "card_type_matters"
+}
+],
+"needs": [
+{
+"count": 3,
+"scope": "artifact",
+"tag": "card_type_matters"
+}
+],
+"summary": "Gives nonartifact creatures -X/-X where X is your artifact creature count.",
+"v": 2
+},
 "beast whisperer": {
 "facts": [
 {
@@ -285,6 +632,20 @@
 "summary": "Draws a card whenever you cast a creature spell.",
 "v": 1
 },
+"beast within": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "permanent",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Instant that destroys any permanent; its controller gets a 3/3 Beast.",
+"v": 1
+},
 "bedevil": {
 "facts": [
 {
@@ -297,6 +658,41 @@
 ],
 "needs": [],
 "summary": "Instant that destroys target artifact, creature, or planeswalker.",
+"v": 1
+},
+"beifong's bounty hunters": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "death_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "land",
+"speed": "trigger",
+"tag": "ramp_land"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "land",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+}
+],
+"needs": [],
+"summary": "4/4 that turns a land into a hasty creature with counters whenever your nonland creature dies.",
 "v": 1
 },
 "big score": {
@@ -382,6 +778,27 @@
 "summary": "Sacrifice a creature to fetch a creature costing one more onto the battlefield, at sorcery speed.",
 "v": 1
 },
+"bitter triumph": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "other",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "discard_outlet"
+}
+],
+"needs": [],
+"summary": "Destroy a creature or planeswalker, discarding a card or paying 3 life.",
+"v": 2
+},
 "blasphemous act": {
 "facts": [
 {
@@ -430,6 +847,20 @@
 "needs": [],
 "summary": "Fetch land that finds a Swamp or Mountain.",
 "v": 1
+},
+"bojuka bog": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "graveyard_hate"
+}
+],
+"needs": [],
+"summary": "Tapped Swamp-like land that exiles a player's graveyard on entering.",
+"v": 2
 },
 "bolas's citadel": {
 "facts": [
@@ -485,6 +916,55 @@
 "needs": [],
 "summary": "Redirects a single-target spell or ability; cheaper with a power 4+ creature.",
 "v": 1
+},
+"borg incursion": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "artifact",
+"speed": "instant",
+"tag": "creature_tokens"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "artifact",
+"speed": "instant",
+"tag": "protection"
+}
+],
+"needs": [],
+"summary": "Makes two 1/1 Borg artifact tokens and gives artifact creatures protection from a color.",
+"v": 2
+},
+"borg scout sphere": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "draw_burst"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "evasion"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Draws a card on entering; stationed, it gives artifact creatures flying.",
+"v": 2
 },
 "boseiju, who endures": {
 "facts": [
@@ -548,6 +1028,27 @@
 "summary": "At end step sacrifice a permanent; opponents sacrifice a matching permanent or lose 2 and you draw.",
 "v": 1
 },
+"budding insurgent": {
+"facts": [
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "artifact",
+"speed": "sorcery",
+"tag": "removal"
+},
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "enchantment",
+"speed": "sorcery",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "3/3 vigilance that sacrifices itself at sorcery speed to destroy an artifact or enchantment, drawing if it was a legendary enchantment.",
+"v": 1
+},
 "buried ruin": {
 "facts": [
 {
@@ -560,6 +1061,20 @@
 ],
 "needs": [],
 "summary": "Colorless land that can sacrifice itself to return an artifact card to hand.",
+"v": 1
+},
+"bygone colossus": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "big_threat"
+}
+],
+"needs": [],
+"summary": "9/9 artifact creature for 9, or warp for 3 to attack for a turn at a time.",
 "v": 1
 },
 "cabal coffers": {
@@ -595,6 +1110,20 @@
 "needs": [],
 "summary": "Land that taps for G; can pay 2GG and tap to add six G for creature spells and creature abilities.",
 "v": 1
+},
+"caves of koilos": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Painland producing white or black.",
+"v": 2
 },
 "chandra, spark hunter": {
 "facts": [
@@ -708,6 +1237,48 @@
 "summary": "Land that taps for any color, dealing 1 damage to you each time it becomes tapped.",
 "v": 1
 },
+"class-4 tactical cube": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "anthem"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Makes two Borg artifact tokens and, once stationed, becomes a flying creature giving artifact creatures +1/+1.",
+"v": 2
+},
+"command subadjunct": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Cheap 2/1 that gives artifact creatures vigilance.",
+"v": 2
+},
 "command tower": {
 "facts": [
 {
@@ -720,6 +1291,27 @@
 ],
 "needs": [],
 "summary": "Taps for any color in your commander's identity.",
+"v": 1
+},
+"commune with nature": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "card_selection"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "tutor"
+}
+],
+"needs": [],
+"summary": "Look at the top five cards and take a creature card to hand; the rest go on the bottom.",
 "v": 1
 },
 "conjurer's bauble": {
@@ -749,6 +1341,61 @@
 "needs": [],
 "summary": "Sacrifice to put a graveyard card on library bottom and draw a card.",
 "v": 1
+},
+"conquest mission": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "etb_payoff"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "artifact",
+"tag": "card_type_matters"
+}
+],
+"summary": "Makes Borg artifact tokens whenever a nontoken artifact enters under your control.",
+"v": 2
+},
+"contaminated landscape": {
+"facts": [
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "land",
+"speed": "instant",
+"tag": "ramp_land"
+},
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "land",
+"speed": "instant",
+"tag": "fixing"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "card_selection"
+}
+],
+"needs": [],
+"summary": "Colorless land that sacrifices to fetch a basic Plains, Island or Swamp, or can be cycled.",
+"v": 2
 },
 "crime novelist": {
 "facts": [
@@ -782,6 +1429,173 @@
 }
 ],
 "summary": "Whenever you sacrifice an artifact, it grows and adds R.",
+"v": 1
+},
+"cryptothrall": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "protection"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "3/3 that gives other artifact creatures hexproof.",
+"v": 2
+},
+"cyberdrive awakener": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "4/4 flyer that gives other artifact creatures flying and animates noncreature artifacts for a turn when it enters.",
+"v": 2
+},
+"cyclonic rift": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "nonland",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "nonland",
+"speed": "instant",
+"tag": "board_wipe"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "nonland",
+"speed": "instant",
+"tag": "stax"
+}
+],
+"needs": [],
+"summary": "Bounces one nonland permanent you don't control, or all of them for seven mana with overload.",
+"v": 2
+},
+"daemogoth woe-eater": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "sac_outlet"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "draw_burst"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "lifegain"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "death_payoff"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "fodder"
+}
+],
+"summary": "7/6 that makes you sacrifice a creature each upkeep; when sacrificed, opponents discard, you draw and gain 2.",
+"v": 1
+},
+"dancing from dark to dawn": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "cast_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "land",
+"speed": "trigger",
+"tag": "landfall_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+}
+],
+"needs": [],
+"summary": "Puts counters on a creature when you cast creatures and makes a 2/2 Bear whenever a land enters.",
 "v": 1
 },
 "daretti, scrap savant": {
@@ -894,6 +1708,55 @@
 "summary": "Exile target creature; free if you control a commander.",
 "v": 1
 },
+"defiling daemogoth": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "lifegain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "lifegain_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+}
+],
+"needs": [],
+"summary": "5/4 menace that gains life on combat damage and drains opponents at end step for life you gained this turn.",
+"v": 1
+},
 "delighted halfling": {
 "facts": [
 {
@@ -922,6 +1785,41 @@
 "summary": "1-drop mana dork that taps for colorless, or any color for legendary spells, which then can't be countered.",
 "v": 1
 },
+"demonic junker": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "removal"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "artifact",
+"speed": "static",
+"tag": "cost_reducer"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Affinity vehicle that destroys up to one creature per player on entering and grows if it kills your own creature.",
+"v": 2
+},
 "descent into avernus": {
 "facts": [
 {
@@ -941,6 +1839,82 @@
 ],
 "needs": [],
 "summary": "Each upkeep adds counters, giving every player growing Treasure and damage to each player.",
+"v": 1
+},
+"deserted beach": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "static",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Dual land for white and blue that enters tapped unless you control two or more other lands.",
+"v": 2
+},
+"despark": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "permanent",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Exiles target permanent with mana value 4 or greater.",
+"v": 2
+},
+"dina, essence brewer": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "sac_outlet"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "lifegain"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "death_payoff"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "fodder"
+}
+],
+"summary": "Draws a card the first time each turn you sacrifice a creature; for {2}, tap and sacrifice another creature to gain life and add +1/+1 counters equal to its power.",
 "v": 1
 },
 "disciple of freyalise": {
@@ -977,6 +1951,26 @@
 "needs": [],
 "summary": "Elf Druid that on entering can sacrifice another creature to gain life and draw cards equal to its power; or play as a land that taps for G (pay 3 life or enters tapped).",
 "v": 1
+},
+"dispatch": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [
+{
+"count": 3,
+"scope": "artifact",
+"tag": "artifact_tokens"
+}
+],
+"summary": "Taps a creature, exiling it if you control three or more artifacts.",
+"v": 2
 },
 "dragonskull summit": {
 "facts": [
@@ -1019,6 +2013,68 @@
 "needs": [],
 "summary": "Sacrifice this to draw a card, or pay more to return a creature card to hand and draw.",
 "v": 1
+},
+"drowned catacomb": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "static",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Dual land for blue and black that enters tapped unless you control an Island or Swamp.",
+"v": 2
+},
+"earth's mightiest heroes": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "cheat_into_play"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "sorcery",
+"tag": "self_mill"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "card_selection"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "card_type_matters"
+}
+],
+"summary": "Reveals the top eight cards and puts one creature onto the battlefield, or any number if teamwork was paid; the rest go to the graveyard.",
+"v": 1
+},
+"eclipsed steppe": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "static",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Plains Swamp dual that enters tapped unless you control two or more basic lands.",
+"v": 2
 },
 "elder gargaroth": {
 "facts": [
@@ -1110,6 +2166,75 @@
 "summary": "1/1 creature that taps for green mana.",
 "v": 1
 },
+"enlightened tutor": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "artifact",
+"speed": "instant",
+"tag": "tutor"
+}
+],
+"needs": [],
+"summary": "Finds an artifact or enchantment and puts it on top of your library.",
+"v": 2
+},
+"essence flux": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "flicker"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "protection"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "counters_payoff"
+}
+],
+"needs": [],
+"summary": "Instant-speed flicker of your own creature to reuse its enter effect or dodge removal; Spirits get a +1/+1 counter.",
+"v": 2
+},
+"essence harvest": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "sorcery",
+"tag": "drain"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "sorcery",
+"tag": "lifegain"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "big_threat"
+}
+],
+"summary": "Target player loses life and you gain life equal to your greatest creature power.",
+"v": 1
+},
 "etali, primal conqueror": {
 "facts": [
 {
@@ -1137,6 +2262,41 @@
 "needs": [],
 "summary": "On entering, each player exiles to a nonland card and you cast them free; can transform into a poison-dealing trampler.",
 "v": 1
+},
+"etched oracle": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_burst"
+}
+],
+"needs": [],
+"summary": "Sunburst artifact creature that removes four counters for 1 mana to make a player draw three cards.",
+"v": 1
+},
+"etherium sculptor": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "cost_reducer"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Artifact spells you cast cost one less.",
+"v": 2
 },
 "evereth, viceroy of plunder": {
 "facts": [
@@ -1186,6 +2346,27 @@
 "summary": "Flying creature that sacrifices creatures or artifacts at sorcery speed to grow, and deals damage on death.",
 "v": 1
 },
+"evolution witness": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "permanent",
+"speed": "trigger",
+"tag": "recursion"
+}
+],
+"needs": [],
+"summary": "Adapts for mana; whenever it gets +1/+1 counters, returns a permanent card from graveyard to hand.",
+"v": 1
+},
 "executioner's capsule": {
 "facts": [
 {
@@ -1221,6 +2402,27 @@
 "summary": "Land that taps for colors opponents' lands could make.",
 "v": 1
 },
+"extraction integrant": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Artifact creatures you control gain menace and shrink creatures that block them.",
+"v": 2
+},
 "fabled passage": {
 "facts": [
 {
@@ -1242,6 +2444,83 @@
 "summary": "Sacrifice to fetch a basic land onto the battlefield, untapped if you have four or more lands.",
 "v": 1
 },
+"fanatic of rhonas": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "mana_dork"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "recursion"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "big_threat"
+}
+],
+"needs": [],
+"summary": "1/4 mana dork that taps for G, or GGGG with a power 4+ creature; it can eternalize from the graveyard as a 4/4.",
+"v": 1
+},
+"farseek": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "land",
+"speed": "sorcery",
+"tag": "ramp_land"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "land",
+"speed": "sorcery",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Fetches a Plains, Island, Swamp or Mountain onto the battlefield tapped.",
+"v": 1
+},
+"fateful discovery": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "etb_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Draw a card whenever an artifact enters under your control.",
+"v": 2
+},
 "fell the profane": {
 "facts": [
 {
@@ -1262,6 +2541,20 @@
 "needs": [],
 "summary": "Instant that destroys a creature or planeswalker, or can be played as a black-producing land.",
 "v": 1
+},
+"fetid heath": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "land",
+"speed": "static",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Filter land that taps for colorless or filters white-black mana.",
+"v": 2
 },
 "finale of devastation": {
 "facts": [
@@ -1340,6 +2633,68 @@
 "summary": "Dual land for black and red; enters tapped unless you reveal a Swamp or Mountain.",
 "v": 1
 },
+"forgotten ancient": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "cast_payoff"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "creature_tokens"
+}
+],
+"summary": "Grows whenever anyone casts a spell and can move its counters onto other creatures each upkeep.",
+"v": 1
+},
+"forsaken monument": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "anthem"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "static",
+"tag": "doubler"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "lifegain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Colorless creatures get +2/+2, colorless mana is doubled, and colorless spells gain you 2 life.",
+"v": 2
+},
 "foundry inspector": {
 "facts": [
 {
@@ -1409,6 +2764,213 @@
 "needs": [],
 "summary": "Land that taps for colorless, or any color if started on the battlefield with a luck counter.",
 "v": 1
+},
+"germination practicum": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "anthem"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "doubler"
+}
+],
+"needs": [
+{
+"count": 2,
+"scope": "creature",
+"tag": "creature_tokens"
+}
+],
+"summary": "Puts two +1/+1 counters on each of your creatures now and again each of your main phases.",
+"v": 1
+},
+"ghalta the unstoppable": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "big_threat"
+}
+],
+"summary": "8/8 trampler that costs less by your greatest power and gives other creatures trample.",
+"v": 1
+},
+"ghalta, primal hunger": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "big_threat"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "big_threat"
+}
+],
+"summary": "12/12 trampler that costs less by the total power of your creatures.",
+"v": 1
+},
+"ghostly flicker": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "permanent",
+"speed": "instant",
+"tag": "flicker"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "permanent",
+"speed": "instant",
+"tag": "protection"
+}
+],
+"needs": [],
+"summary": "Instant that blinks two of your artifacts, creatures, or lands.",
+"v": 2
+},
+"gift of perfection": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "cheat_into_play"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "big_threat"
+}
+],
+"needs": [],
+"summary": "Steals a creature from an opponent's library and puts it onto the battlefield as an artifact Borg with a +1/+1 counter.",
+"v": 2
+},
+"giggling skitterspike": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "protection"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+}
+],
+"needs": [],
+"summary": "Indestructible artifact creature that damages each opponent when it attacks, blocks or is targeted; can become 6/6 monstrous.",
+"v": 1
+},
+"glacial fortress": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "static",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Dual land for white and blue that enters tapped unless you control a Plains or Island.",
+"v": 2
+},
+"gleaming bastion": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "static",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Land that taps for colorless, or white or blue if it just entered or you control a basic land.",
+"v": 2
+},
+"gleaming splendor": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "treasure_maker"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_burst"
+}
+],
+"needs": [],
+"summary": "Makes Treasure when an opponent draws a second card in a turn, and can make two players draw for mana.",
+"v": 2
 },
 "goblin engineer": {
 "facts": [
@@ -1528,6 +3090,45 @@
 "summary": "Your lands and Allies tap for any color.",
 "v": 1
 },
+"greater good": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "sac_outlet"
+},
+{
+"cost": "sacrifice",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_engine"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "discard_outlet"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "fodder"
+},
+{
+"count": 1,
+"scope": "creature",
+"tag": "big_threat"
+}
+],
+"summary": "Sacrifice a creature to draw cards equal to its power, then discard three.",
+"v": 1
+},
 "greenweaver druid": {
 "facts": [
 {
@@ -1576,6 +3177,55 @@
 "summary": "Sacrifice an artifact to mill three; untaps when an artifact enters.",
 "v": 1
 },
+"gruff triplets": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "copy"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "death_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "fodder"
+}
+],
+"needs": [],
+"summary": "Enters with two copies; when one dies, its power goes as counters onto other Triplets.",
+"v": 1
+},
 "guardian project": {
 "facts": [
 {
@@ -1595,6 +3245,27 @@
 ],
 "needs": [],
 "summary": "Draws a card when a nontoken creature with a unique name enters.",
+"v": 1
+},
+"guerrilla gorilla": {
+"facts": [
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "artifact",
+"speed": "sorcery",
+"tag": "removal"
+},
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "enchantment",
+"speed": "sorcery",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Reach creature that sacrifices itself at sorcery speed to destroy a noncreature artifact or enchantment.",
 "v": 1
 },
 "gut, true soul zealot": {
@@ -1680,6 +3351,81 @@
 "summary": "Taps for two mana for creatures; grows and untaps when you cast power 5+ creatures.",
 "v": 1
 },
+"gyre sage": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "mana_dork"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "creature_tokens"
+}
+],
+"summary": "Evolves when bigger creatures enter and taps for G per +1/+1 counter on it.",
+"v": 1
+},
+"hall of echoes": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "copy"
+}
+],
+"needs": [],
+"summary": "Colorless land that can become a copy of your creature until end of turn for five mana.",
+"v": 2
+},
+"hallowed fountain": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "static",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Plains Island dual land that taps for W or U and enters untapped if you pay 2 life.",
+"v": 2
+},
+"hatred": {
+"facts": [
+{
+"cost": "life",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "finisher"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "evasion"
+}
+],
+"summary": "Pay X life to give a target creature +X/+0 until end of turn, usually as a surprise lethal burst.",
+"v": 1
+},
 "herd heirloom": {
 "facts": [
 {
@@ -1728,6 +3474,83 @@
 "needs": [],
 "summary": "Your permanents gain hexproof and indestructible until end of turn.",
 "v": 1
+},
+"hive mind coprocessor": {
+"facts": [
+{
+"cost": "life",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "life",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Your artifact creatures can draw a card for 1 life when they deal combat damage to a player.",
+"v": 2
+},
+"honest rutstein": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "recursion"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "etb_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "cost_reducer"
+}
+],
+"needs": [],
+"summary": "Returns a creature card from graveyard to hand on entering and makes your creature spells cost 1 less.",
+"v": 1
+},
+"hugh, first of many": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "copy"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Gives your artifact spells replicate, letting you copy them as tokens for extra mana.",
+"v": 2
 },
 "ichor wellspring": {
 "facts": [
@@ -1854,6 +3677,34 @@
 "summary": "Destroy target creature at instant speed, you lose 2 life.",
 "v": 1
 },
+"inscription of abundance": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "counters_payoff"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "lifegain"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Instant with kicker: two counters, lifegain by greatest power, or a fight.",
+"v": 1
+},
 "inventors' fair": {
 "facts": [
 {
@@ -1879,6 +3730,103 @@
 }
 ],
 "summary": "Land that taps for colorless, gains life with three artifacts, and can be sacrificed to tutor an artifact.",
+"v": 1
+},
+"isolated chapel": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Dual land for W or B; enters tapped unless you control a Plains or Swamp.",
+"v": 2
+},
+"jarad, golgari lich lord": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "sac_outlet"
+},
+{
+"cost": "sacrifice",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "drain"
+},
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "recursion"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "graveyard_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "fodder"
+}
+],
+"summary": "Grows with creatures in your graveyard; pays mana and sacrifices a creature to drain opponents for its power.",
+"v": 1
+},
+"jenova, ancient calamity": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "death_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "doubler"
+}
+],
+"needs": [],
+"summary": "Each combat puts counters equal to its power on another creature, making it a Mutant that draws cards when it dies on your turn.",
 "v": 1
 },
 "junk diver": {
@@ -1908,6 +3856,90 @@
 "needs": [],
 "summary": "Flying artifact creature that returns another artifact card from graveyard to hand when it dies.",
 "v": 1
+},
+"kalakscion, hunger tyrant": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+}
+],
+"needs": [],
+"summary": "Cheap 7/2 body with no abilities listed.",
+"v": 1
+},
+"kami of whispered hopes": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "mana_dork"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "permanent",
+"speed": "static",
+"tag": "doubler"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "permanent",
+"speed": "static",
+"tag": "counters_payoff"
+}
+],
+"needs": [],
+"summary": "Adds one extra +1/+1 counter whenever you'd put counters on your permanents, and taps for mana equal to its power.",
+"v": 1
+},
+"kappa cannoneer": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "etb_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "evasion"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Artifact creature with improvise and ward 4 that grows and becomes unblockable whenever an artifact enters.",
+"v": 2
 },
 "klauth, unrivaled ancient": {
 "facts": [
@@ -2005,6 +4037,89 @@
 "summary": "Draws cards equal to your greatest toughness, then puts creatures from hand onto the battlefield.",
 "v": 1
 },
+"lifeblood hydra": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "draw_burst"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "lifegain"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "fodder"
+}
+],
+"needs": [],
+"summary": "Trampling X-cost Hydra that gains life and draws cards equal to its power when it dies.",
+"v": 1
+},
+"lifestream's blessing": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_burst"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "lifegain"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "big_threat"
+}
+],
+"summary": "Draw cards equal to your greatest creature power; if cast from exile, also gain twice that much life.",
+"v": 1
+},
+"lightning greaves": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "haste_enabler"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "protection"
+}
+],
+"needs": [],
+"summary": "Equipment with equip 0 giving a creature haste and shroud.",
+"v": 2
+},
 "llanowar elves": {
 "facts": [
 {
@@ -2019,6 +4134,83 @@
 "summary": "Taps for G.",
 "v": 1
 },
+"locutus of borg": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "artifact_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "static",
+"tag": "lifegain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Lifelink artifact creature; your artifact creatures make Borg tokens when they deal combat damage to a player.",
+"v": 2
+},
+"locutus, the one who speaks": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "anthem"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "lifegain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Gives artifact creatures +1/+1; can be discarded for 2 damage to a creature and 2 life.",
+"v": 2
+},
 "loot, the nexus": {
 "facts": [
 {
@@ -2031,6 +4223,33 @@
 ],
 "needs": [],
 "summary": "Taps for mana of one color per different power among your creatures.",
+"v": 1
+},
+"lord of extinction": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "static",
+"tag": "graveyard_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "any",
+"tag": "self_mill"
+}
+],
+"summary": "Power and toughness equal to cards in all graveyards.",
 "v": 1
 },
 "lotus petal": {
@@ -2138,6 +4357,27 @@
 "summary": "Land that taps for any color, costing 1 life.",
 "v": 1
 },
+"master of etherium": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "anthem"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Size equals your artifact count and gives other artifact creatures +1/+1.",
+"v": 2
+},
 "maular, the next evolution": {
 "facts": [
 {
@@ -2219,6 +4459,34 @@
 ],
 "needs": [],
 "summary": "Draws a card and loses 1 life when it enters and again when it goes to the graveyard.",
+"v": 1
+},
+"mindless automaton": {
+"facts": [
+{
+"cost": "other",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_engine"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "discard_outlet"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "counters_payoff"
+}
+],
+"needs": [],
+"summary": "Artifact creature with two counters that can discard to grow or remove two counters to draw a card.",
 "v": 1
 },
 "mirrex": {
@@ -2305,6 +4573,47 @@
 "summary": "Fetchland that finds a Forest or Island untapped.",
 "v": 1
 },
+"momentous fall": {
+"facts": [
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_burst"
+},
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "lifegain"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "big_threat"
+}
+],
+"summary": "Sacrifice a creature as an additional cost; draw cards equal to its power and gain life equal to its toughness.",
+"v": 1
+},
+"monoist sentry": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "fodder"
+}
+],
+"needs": [],
+"summary": "One-mana 4/1 defender artifact creature.",
+"v": 1
+},
 "monstrous vortex": {
 "facts": [
 {
@@ -2337,6 +4646,34 @@
 }
 ],
 "summary": "Casting a creature with power 5+ discovers for its mana value, giving a free spell or a card.",
+"v": 1
+},
+"morphic pool": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Dual land for U or B; enters tapped unless you have two or more opponents.",
+"v": 2
+},
+"mortality spear": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "nonland",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Instant that destroys target nonland permanent; cheaper if you gained life this turn.",
 "v": 1
 },
 "mouser foundry": {
@@ -2372,6 +4709,20 @@
 ],
 "needs": [],
 "summary": "Makes a Robot token on entering and leaving, and can be sacrificed for 3 damage to a creature.",
+"v": 1
+},
+"multiply by zero": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Sets a creature's base power and toughness to 0/0 until end of turn, killing it unless it has counters or bonuses.",
 "v": 1
 },
 "myr retriever": {
@@ -2428,6 +4779,34 @@
 ],
 "needs": [],
 "summary": "Look at top card anytime, cast artifacts and colorless spells from the top, and tap to exile the top card.",
+"v": 1
+},
+"mystic gate": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "land",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Land tapping for colorless, or filtering hybrid W/U into WW, WU or UU.",
+"v": 2
+},
+"nature's lore": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "land",
+"speed": "sorcery",
+"tag": "ramp_land"
+}
+],
+"needs": [],
+"summary": "Fetches a Forest onto the battlefield untapped.",
 "v": 1
 },
 "nezahal, primal tide": {
@@ -2686,6 +5065,55 @@
 "summary": "Flying 7/7 that makes Treasure equal to combat damage your creatures deal to players.",
 "v": 1
 },
+"one, borg evolved": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "evasion"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "anthem"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "protection"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "lifegain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "finisher"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Gives your artifact creatures flying, double strike, vigilance, menace, lifelink and ward 2.",
+"v": 2
+},
 "opposition agent": {
 "facts": [
 {
@@ -2712,6 +5140,97 @@
 ],
 "needs": [],
 "summary": "Flash creature that takes over opponents' library searches, exiling found cards for you to play.",
+"v": 1
+},
+"organic extinction": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "board_wipe"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Sorcery with improvise that destroys all nonartifact creatures.",
+"v": 2
+},
+"ornithopter of paradise": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "mana_dork"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "mana_rock"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "fixing"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+}
+],
+"needs": [],
+"summary": "Flying artifact creature that taps for any color.",
+"v": 2
+},
+"ouroboroid": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "anthem"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "doubler"
+}
+],
+"needs": [],
+"summary": "Each combat, puts counters on each of your creatures equal to its power, snowballing the team.",
 "v": 1
 },
 "overgrowth": {
@@ -2769,6 +5288,34 @@
 "summary": "Taps to put a creature or Vehicle from hand onto the battlefield, and gives attackers trample.",
 "v": 1
 },
+"padeem, consul of innovation": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "protection"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Gives your artifacts hexproof and draws each upkeep if you have the highest-MV artifact.",
+"v": 2
+},
 "palladium myr": {
 "facts": [
 {
@@ -2788,6 +5335,82 @@
 ],
 "needs": [],
 "summary": "Artifact creature that taps for two colorless mana.",
+"v": 1
+},
+"part in friendship": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "death_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "cheat_into_play"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "card_selection"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "sac_outlet"
+}
+],
+"summary": "When a nontoken creature of yours dies, once per turn dig for a creature and put it onto the battlefield or into your hand.",
+"v": 1
+},
+"path to exile": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Exile target creature; its controller may fetch a basic land.",
+"v": 2
+},
+"phyrexian devourer": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "self_mill"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "big_threat"
+}
+],
+"needs": [],
+"summary": "Exiles top cards of your library to grow with counters, but sacrifices itself at power 7 or more.",
 "v": 1
 },
 "pitiless plunderer": {
@@ -2851,6 +5474,26 @@
 "summary": "Land that taps for colorless or colors for legendary permanents, and can sacrifice itself to protect a legendary creature.",
 "v": 1
 },
+"predator's rapport": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "lifegain"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "big_threat"
+}
+],
+"summary": "Instant that gains life equal to your creature's power plus toughness.",
+"v": 1
+},
 "prismatic vista": {
 "facts": [
 {
@@ -2898,6 +5541,75 @@
 ],
 "needs": [],
 "summary": "Creates a Treasure when it enters and when it goes to the graveyard.",
+"v": 1
+},
+"professor dellian fel": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "sorcery",
+"tag": "lifegain"
+},
+{
+"cost": "life",
+"repeatable": true,
+"scope": "any",
+"speed": "sorcery",
+"tag": "draw_engine"
+},
+{
+"cost": "other",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "removal"
+},
+{
+"cost": "other",
+"repeatable": false,
+"scope": "any",
+"speed": "sorcery",
+"tag": "drain"
+}
+],
+"needs": [],
+"summary": "Planeswalker that gains life, draws, destroys a creature, and ultimately makes lifegain drain opponents.",
+"v": 1
+},
+"puca's covenant": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "death_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "permanent",
+"speed": "trigger",
+"tag": "recursion"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "counters_payoff"
+}
+],
+"summary": "When your creature with counters dies, return a permanent card with MV up to its counters to hand, once per turn.",
 "v": 1
 },
 "pyrite spellbomb": {
@@ -3075,6 +5787,47 @@
 "summary": "Counters a blue spell or destroys a blue permanent.",
 "v": 1
 },
+"reflecting pool": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "land",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Land that taps for any type your lands could produce.",
+"v": 2
+},
+"return of the wildspeaker": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_burst"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "anthem"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "big_threat"
+}
+],
+"summary": "Choose one: draw cards equal to your greatest non-Human power, or give non-Human creatures +3/+3.",
+"v": 1
+},
 "ripples of undeath": {
 "facts": [
 {
@@ -3123,6 +5876,55 @@
 "summary": "Colorless land that can be sacrificed to draw a card for an artifact and one for an enchantment.",
 "v": 1
 },
+"rogue's passage": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "evasion"
+}
+],
+"needs": [],
+"summary": "Colorless land that can make a creature unblockable for 4 and tap.",
+"v": 2
+},
+"s.h.i.e.l.d. flying car": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "flicker"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "etb_payoff"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "protection"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "evasion"
+}
+],
+"needs": [],
+"summary": "Flash flying Vehicle that blinks a creature of yours at the next end step when it enters.",
+"v": 2
+},
 "sage of the maze": {
 "facts": [
 {
@@ -3158,6 +5960,34 @@
 "summary": "Creature that taps for two mana of any colors and can animate a land, better with Gates.",
 "v": 1
 },
+"sakura-tribe elder": {
+"facts": [
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "land",
+"speed": "instant",
+"tag": "ramp_land"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "sac_outlet"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "fodder"
+}
+],
+"needs": [],
+"summary": "Sacrifice it at any time to fetch a basic land onto the battlefield tapped; it can also chump block and then sacrifice.",
+"v": 1
+},
 "salvaging station": {
 "facts": [
 {
@@ -3183,6 +6013,40 @@
 }
 ],
 "summary": "Taps to return a cheap noncreature artifact from graveyard to battlefield; untaps when a creature dies.",
+"v": 1
+},
+"sanguine bond": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "lifegain_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "finisher"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "any",
+"tag": "lifegain"
+}
+],
+"summary": "Whenever you gain life, target opponent loses that much life.",
 "v": 1
 },
 "scrap trawler": {
@@ -3345,6 +6209,104 @@
 "summary": "Creature that taps for two mana of any colors for creature spells, with an expensive life-total-resetting ability.",
 "v": 1
 },
+"shore leave planet": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "copy"
+}
+],
+"needs": [],
+"summary": "Tapped blue land that can become a copy of a creature you control until end of turn.",
+"v": 2
+},
+"silver myr": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "mana_dork"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "mana_rock"
+}
+],
+"needs": [],
+"summary": "Artifact creature that taps for blue mana.",
+"v": 2
+},
+"simulacrum synthesizer": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "card_selection"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "etb_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Scry 2, then makes growing Construct tokens when artifacts with MV 3+ enter.",
+"v": 2
+},
+"skycloud expanse": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "land",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Land that pays 1 and taps to add W and U.",
+"v": 2
+},
+"slumbering trudge": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "sorcery",
+"tag": "big_threat"
+}
+],
+"needs": [],
+"summary": "Flexible X creature: 6/6 that enters with stun counters unless X is 3 or more.",
+"v": 1
+},
 "smoldering marsh": {
 "facts": [
 {
@@ -3398,6 +6360,27 @@
 }
 ],
 "summary": "Spree instant that can mill four and take creatures or lands, put two creatures from hand onto the battlefield, and protect big creatures.",
+"v": 1
+},
+"snakeskin veil": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "protection"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "counters_payoff"
+}
+],
+"needs": [],
+"summary": "Instant that puts a +1/+1 counter on your creature and gives it hexproof until end of turn.",
 "v": 1
 },
 "sol ring": {
@@ -3538,6 +6521,69 @@
 "summary": "7/7 that draws cards equal to combat damage dealt to players by your creatures; can be warped in cheaper.",
 "v": 1
 },
+"steelbane hydra": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "artifact",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "enchantment",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "counters_payoff"
+}
+],
+"needs": [],
+"summary": "X-cost creature with +1/+1 counters that can remove them to destroy artifacts or enchantments.",
+"v": 1
+},
+"stratagem emulator": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "artifact_tokens"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "fodder"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "death_payoff"
+}
+],
+"needs": [],
+"summary": "When it dies, creates Borg artifact tokens equal to its power.",
+"v": 2
+},
 "stridehangar automaton": {
 "facts": [
 {
@@ -3635,6 +6681,20 @@
 "summary": "Saga creature that destroys a nonland permanent twice, draws two, then deals damage equal to your other permanents' total mana value.",
 "v": 1
 },
+"sunken ruins": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Land that taps for colorless, or filters hybrid U/B mana into two blue/black mana.",
+"v": 2
+},
 "surrak and goreclaw": {
 "facts": [
 {
@@ -3677,6 +6737,117 @@
 "summary": "6/5 trampler giving others trample and putting a +1/+1 counter and haste on nontoken creatures entering.",
 "v": 1
 },
+"swords to plowshares": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Exile target creature; its controller gains life equal to its power.",
+"v": 2
+},
+"talisman of hierarchy": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "mana_rock"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Mana rock tapping for colorless, or white or black with 1 damage to you.",
+"v": 2
+},
+"talisman of progress": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "mana_rock"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Mana rock tapping for colorless, or white or blue with 1 damage to you.",
+"v": 2
+},
+"tear asunder": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "artifact",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "enchantment",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "nonland",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Instant that exiles an artifact or enchantment; kicked, it exiles any nonland permanent.",
+"v": 1
+},
+"tempered steel": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "anthem"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "artifact",
+"tag": "card_type_matters"
+}
+],
+"summary": "Artifact creatures you control get +2/+2.",
+"v": 2
+},
 "terminate": {
 "facts": [
 {
@@ -3690,6 +6861,145 @@
 "needs": [],
 "summary": "Destroys target creature.",
 "v": 1
+},
+"terrasymbiosis": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+}
+],
+"needs": [
+{
+"count": 2,
+"scope": "creature",
+"tag": "counters_payoff"
+}
+],
+"summary": "Draw cards equal to the counters you put on your creatures, once each turn.",
+"v": 1
+},
+"test of courage": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "graveyard_hate"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "lifegain"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "artifact",
+"speed": "instant",
+"tag": "removal"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "enchantment",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Instant that exiles a card from a graveyard and gains 2 life, or destroys an artifact or enchantment with MV 3 or less.",
+"v": 1
+},
+"the borg queen": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "anthem"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "cheat_into_play"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "attack_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "counters_payoff"
+}
+],
+"needs": [],
+"summary": "Gives artifact creatures +2/+2 and steals an opponent's creature from their library when it enters or attacks.",
+"v": 2
+},
+"the everforger": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "copy"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "cast_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "4/5 that copies the first artifact creature or Equipment spell you cast each turn.",
+"v": 2
 },
 "the great henge": {
 "facts": [
@@ -3746,6 +7056,96 @@
 "summary": "Costs less based on your biggest creature; taps for GG and 2 life; nontoken creatures entering get a +1/+1 counter and draw a card.",
 "v": 1
 },
+"the mycosynth gardens": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "fixing"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "artifact",
+"speed": "instant",
+"tag": "copy"
+}
+],
+"needs": [],
+"summary": "Land that makes colorless, fixes any color for {1}, or becomes a copy of an artifact you control.",
+"v": 2
+},
+"the one ring": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "protection"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_engine"
+}
+],
+"needs": [],
+"summary": "Protects you for a turn, then taps to add burden counters and draw increasing cards at a life cost.",
+"v": 2
+},
+"the skullspore nexus": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "static",
+"tag": "cost_reducer"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "death_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "doubler"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "big_threat"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "big_threat"
+}
+],
+"summary": "Gets cheaper with big creatures, turns dying nontoken creatures into Fungus Dinosaurs, and doubles a creature's power.",
+"v": 1
+},
 "thespian's stage": {
 "facts": [
 {
@@ -3758,6 +7158,150 @@
 ],
 "needs": [],
 "summary": "Colorless land that can become a copy of another land.",
+"v": 1
+},
+"thirst for knowledge": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_burst"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "discard_outlet"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "card_selection"
+}
+],
+"needs": [],
+"summary": "Draw three, then discard two cards or one artifact.",
+"v": 2
+},
+"thought monitor": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "trigger",
+"tag": "draw_burst"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "artifact",
+"speed": "static",
+"tag": "cost_reducer"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "static",
+"tag": "evasion"
+}
+],
+"needs": [
+{
+"count": 3,
+"scope": "artifact",
+"tag": "card_type_matters"
+}
+],
+"summary": "Flying artifact creature with affinity that draws two cards on entering.",
+"v": 2
+},
+"thoughtcast": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "sorcery",
+"tag": "draw_burst"
+}
+],
+"needs": [
+{
+"count": 3,
+"scope": "artifact",
+"tag": "card_type_matters"
+}
+],
+"summary": "Draw two cards; costs less for each artifact you control.",
+"v": 2
+},
+"three visits": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "land",
+"speed": "sorcery",
+"tag": "ramp_land"
+}
+],
+"needs": [],
+"summary": "Fetches a Forest onto the battlefield untapped.",
+"v": 1
+},
+"tom, bert, and william": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "sac_outlet"
+},
+{
+"cost": "sacrifice",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_engine"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "discard_outlet"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "trigger",
+"tag": "recursion"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "creature",
+"tag": "fodder"
+}
+],
+"summary": "5/5 that sacrifices other creatures for cards equal to power and returns once as a noncreature artifact when it dies.",
 "v": 1
 },
 "toski, bearer of secrets": {
@@ -3844,6 +7388,104 @@
 "summary": "Artifact land that can be sacrificed for X Treasures.",
 "v": 1
 },
+"turbulent shore": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Plains Island dual that enters tapped unless opponents control eight or more lands.",
+"v": 2
+},
+"turbulent wetlands": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Island Swamp dual that enters tapped unless opponents control eight or more lands.",
+"v": 2
+},
+"turn to mist": {
+"facts": [
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "flicker"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "protection"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "creature",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Exiles a creature until the next end step, which can save your own creature, reuse its enter effect, or temporarily remove a blocker or attacker.",
+"v": 2
+},
+"type-03 borg vessel": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "cost_reducer"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "artifact_gy_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "cast_payoff"
+},
+{
+"cost": "other",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+}
+],
+"needs": [],
+"summary": "Spacecraft that discounts artifact spells and makes a Borg artifact token whenever you cast a spell.",
+"v": 2
+},
 "ultron the annihilator": {
 "facts": [
 {
@@ -3885,6 +7527,20 @@
 "needs": [],
 "summary": "Flying artifact creature that makes 2/2 Robots on entering and attacking and drains when artifacts hit the graveyard.",
 "v": 1
+},
+"underground river": {
+"facts": [
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "fixing"
+}
+],
+"needs": [],
+"summary": "Painland tapping for colorless, or blue or black with 1 damage to you.",
+"v": 2
 },
 "up the beanstalk": {
 "facts": [
@@ -3982,6 +7638,75 @@
 ],
 "summary": "Saga land that taps for colorless, makes artifact Constructs, then tutors a 0 or 1 cost artifact onto the battlefield.",
 "v": 1
+},
+"urza, lord high artificer": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "creature_tokens"
+},
+{
+"cost": "tap",
+"repeatable": true,
+"scope": "artifact",
+"speed": "instant",
+"tag": "mana_dork"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_engine"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [
+{
+"count": 2,
+"scope": "artifact",
+"tag": "card_type_matters"
+}
+],
+"summary": "Makes a Construct, taps artifacts for blue mana, and spends {5} to play a random card free.",
+"v": 2
+},
+"uthros research craft": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "draw_engine"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "cast_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "Spacecraft that draws a card on each artifact spell cast once stationed to 3.",
+"v": 2
 },
 "utopia sprawl": {
 "facts": [
@@ -4150,6 +7875,75 @@
 "summary": "Instant: optionally sacrifice an artifact or discard a card to draw two cards.",
 "v": 1
 },
+"vito, thorn of the dusk rose": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "lifegain_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "drain"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "any",
+"speed": "trigger",
+"tag": "finisher"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "lifegain"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "any",
+"tag": "lifegain"
+}
+],
+"summary": "Opponent loses life when you gain life; can give your creatures lifelink for five mana.",
+"v": 1
+},
+"v\u00f5x, child of the collective": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "trigger",
+"tag": "cost_reducer"
+}
+],
+"needs": [],
+"summary": "Makes the next artifact creature and Spacecraft spell cheaper by one per opponent each turn.",
+"v": 2
+},
+"wall of blood": {
+"facts": [
+{
+"cost": "free",
+"repeatable": false,
+"scope": "creature",
+"speed": "static",
+"tag": "fodder"
+}
+],
+"needs": [],
+"summary": "0/2 defender that pumps by paying life.",
+"v": 1
+},
 "warren soultrader": {
 "facts": [
 {
@@ -4239,6 +8033,27 @@
 "summary": "Whenever a nontoken artifact enters, make a Munitions token that deals 2 damage to any target when it leaves.",
 "v": 1
 },
+"web of life and destiny": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "cheat_into_play"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "card_selection"
+}
+],
+"needs": [],
+"summary": "Convoke enchantment that each combat looks at the top five and puts a creature onto the battlefield.",
+"v": 1
+},
 "welding jar": {
 "facts": [
 {
@@ -4309,6 +8124,68 @@
 "summary": "Tutor any card to hand up to three times, but an opponent gains control of it each time; only on your turn.",
 "v": 1
 },
+"witch of the moors": {
+"facts": [
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "removal"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "trigger",
+"tag": "recursion"
+}
+],
+"needs": [
+{
+"count": 1,
+"scope": "any",
+"tag": "lifegain"
+}
+],
+"summary": "4/4 deathtouch; if you gained life, at end step each opponent sacrifices a creature and you regrow a creature card.",
+"v": 1
+},
+"witherbloom charm": {
+"facts": [
+{
+"cost": "sacrifice",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "draw_burst"
+},
+{
+"cost": "free",
+"repeatable": false,
+"scope": "permanent",
+"speed": "instant",
+"tag": "sac_outlet"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "any",
+"speed": "instant",
+"tag": "lifegain"
+},
+{
+"cost": "mana",
+"repeatable": false,
+"scope": "nonland",
+"speed": "instant",
+"tag": "removal"
+}
+],
+"needs": [],
+"summary": "Charm: sacrifice a permanent to draw two, gain 5 life, or destroy a nonland permanent with MV 2 or less.",
+"v": 1
+},
 "withering torment": {
 "facts": [
 {
@@ -4370,6 +8247,62 @@
 ],
 "needs": [],
 "summary": "Makes every land a Forest in addition to its other types, so each taps for G.",
+"v": 1
+},
+"ygra, eater of all": {
+"facts": [
+{
+"cost": "sacrifice",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "protection"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "lifegain"
+},
+{
+"cost": "mana",
+"repeatable": true,
+"scope": "creature",
+"speed": "instant",
+"tag": "sac_outlet"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "permanent",
+"speed": "trigger",
+"tag": "counters_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "permanent",
+"speed": "trigger",
+"tag": "death_payoff"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "creature",
+"speed": "static",
+"tag": "big_threat"
+},
+{
+"cost": "free",
+"repeatable": true,
+"scope": "artifact",
+"speed": "static",
+"tag": "card_type_matters"
+}
+],
+"needs": [],
+"summary": "6/6 ward that turns other creatures into Food that can be sacrificed to gain 3 life, growing Ygra when Foods die.",
 "v": 1
 },
 "zetalpa, primal dawn": {

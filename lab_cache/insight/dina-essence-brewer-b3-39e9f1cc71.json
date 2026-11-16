@@ -1,0 +1,438 @@
+{
+ "role": {
+  "role": "amplifier",
+  "evidence": "The plan of sacrificing big creatures for life, counters, cards and drain stands on its own through Jarad, Tom Bert and William, Greater Good, Momentous Fall and the lifegain drain pieces. Dina adds a once-per-turn draw and a life-and-counters outlet, but about a dozen other cards would run in any BG sacrifice deck.",
+  "covers": [
+   "sac_outlet",
+   "draw_engine",
+   "lifegain",
+   "counters"
+  ]
+ },
+ "engine": "Big creatures (ramped out quickly by dorks and Auras, then pumped with counters from Jenova, Dancing from Dark to Dawn and Phyrexian Devourer) are sacrificed to outlets (Dina, Jarad, Tom Bert and William, Greater Good). Each sacrifice converts power into cards (Greater Good, Tom, Dina), life (Dina, Momentous Fall) or direct loss (Jarad), and the life gained feeds Sanguine Bond, Vito and Defiling Daemogoth for drain. Death payoffs (Skullspore Nexus, Beifong's Bounty Hunters, Jenova) replace the sacrificed body with more power.",
+ "traps": [
+  "Dina's draw triggers only once each turn, so extra sacrifices past the first add no cards from her",
+  "Dina's life gain and counters scale with the sacrificed creature's power, so sacrificing small fodder wastes the activation",
+  "Jarad's drain uses the sacrificed creature's power as it last existed, so pump it before sacrificing in response",
+  "Phyrexian Devourer sacrifices itself at power 7 or more, so it must be sacrificed to an outlet in response rather than left to die",
+  "Sanguine Bond, Vito and Defiling Daemogoth only drain when life is gained, so Hatred, Essence Harvest and Jarad's drain do not trigger them",
+  "Greater Good makes you discard three cards, so it needs a full hand or a large power to be worth it",
+  "Beifong's Bounty Hunters earthbends only for nonland creatures, so it ignores its own earthbent lands dying"
+ ],
+ "plan": {
+  "name": "Sacrifice big creatures for value and drain",
+  "win": "Ramp into a large creature, pump it with counters, then sacrifice it to Jarad for a drain, or loop lifegain through Sanguine Bond or Vito. Finish with Hatred plus Jarad, Wall of Blood plus Jarad, or Aetherflux Reservoir.",
+  "engine_turn": 4,
+  "win_turn": 7
+ },
+ "jobs": [
+  {
+   "key": "ramp",
+   "description": "Mana dorks, rocks and land ramp to deploy big creatures early",
+   "target": 11,
+   "match": [
+    {
+     "tag": "mana_dork",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "mana_rock",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "ramp_land",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "card_flow",
+   "description": "Repeatable and burst draw that converts power into cards",
+   "target": 9,
+   "match": [
+    {
+     "tag": "draw_engine",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "draw_burst",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "spot_removal",
+   "description": "Cheap interaction against opposing threats",
+   "target": 4,
+   "match": [
+    {
+     "tag": "removal",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "instant_sac_outlet",
+   "description": "Creature sacrifice outlets usable at instant speed in response to removal",
+   "target": 5,
+   "match": [
+    {
+     "tag": "sac_outlet",
+     "scope": "creature",
+     "speeds": [
+      "instant"
+     ],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Momentous Fall"
+   ],
+   "except": []
+  },
+  {
+   "key": "big_threats",
+   "description": "High-power creatures that make sacrifice payoffs large",
+   "target": 8,
+   "match": [
+    {
+     "tag": "big_threat",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Defiling Daemogoth"
+   ],
+   "except": [
+    "Beifong's Bounty Hunters"
+   ]
+  },
+  {
+   "key": "counter_pump",
+   "description": "Counter and power boosts that raise the sacrificed creature's stats",
+   "target": 6,
+   "match": [
+    {
+     "tag": "counters_payoff",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "doubler",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "anthem",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Hatred"
+   ],
+   "except": []
+  },
+  {
+   "key": "death_payoffs",
+   "description": "Cards that reward creatures dying or being sacrificed",
+   "target": 4,
+   "match": [
+    {
+     "tag": "death_payoff",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "drain_finishers",
+   "description": "Direct life loss that ends the game",
+   "target": 6,
+   "match": [
+    {
+     "tag": "drain",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "finisher",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "lifegain_sources",
+   "description": "Life gain that triggers Sanguine Bond, Vito and the Dellian emblem",
+   "target": 6,
+   "match": [
+    {
+     "tag": "lifegain",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Dina, Essence Brewer"
+   ],
+   "except": []
+  },
+  {
+   "key": "lifegain_payoffs",
+   "description": "Permanents that drain when you gain life",
+   "target": 4,
+   "match": [
+    {
+     "tag": "lifegain_payoff",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "fodder",
+   "description": "Cheap bodies to sacrifice and early outlet feeders",
+   "target": 5,
+   "match": [
+    {
+     "tag": "fodder",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "creature_tokens",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "tutor_selection",
+   "description": "Finding creatures and key pieces",
+   "target": 2,
+   "match": [
+    {
+     "tag": "tutor",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "card_selection",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "discard_outlets",
+   "description": "Outlets that discard or cash in excess cards",
+   "target": 3,
+   "match": [
+    {
+     "tag": "discard_outlet",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  }
+ ],
+ "lines": [
+  {
+   "key": "jarad_wall",
+   "name": "Jarad plus Wall of Blood",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Jarad, Golgari Lich Lord",
+     "count": 1
+    },
+    {
+     "kind": "card",
+     "name": "Wall of Blood",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "jarad_hatred",
+   "name": "Jarad plus Hatred on a sacrifice",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Jarad, Golgari Lich Lord",
+     "count": 1
+    },
+    {
+     "kind": "card",
+     "name": "Hatred",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "fodder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "lifegain_drain",
+   "name": "Lifegain loop into drain",
+   "needs": [
+    {
+     "kind": "job",
+     "name": "lifegain_payoffs",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "lifegain_sources",
+     "count": 2
+    },
+    {
+     "kind": "job",
+     "name": "instant_sac_outlet",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "big_sac_drain",
+   "name": "Pump and sacrifice a big creature",
+   "needs": [
+    {
+     "kind": "job",
+     "name": "big_threats",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "counter_pump",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "instant_sac_outlet",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "drain_finishers",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "commanders": [
+  "Dina, Essence Brewer"
+ ],
+ "bracket": 3,
+ "theme": "Big creature sacrifice and turning raw stats into an advantage engine. use +1/+1 counters, gain life, utilize fling effects.",
+ "deck": [
+  "aetherflux reservoir",
+  "assassin's trophy",
+  "beast whisperer",
+  "beifong's bounty hunters",
+  "birds of paradise",
+  "commune with nature",
+  "dancing from dark to dawn",
+  "defiling daemogoth",
+  "delighted halfling",
+  "elvish mystic",
+  "essence harvest",
+  "etched oracle",
+  "fanatic of rhonas",
+  "giggling skitterspike",
+  "greater good",
+  "gyre sage",
+  "hatred",
+  "jarad, golgari lich lord",
+  "jenova, ancient calamity",
+  "lifeblood hydra",
+  "lifestream's blessing",
+  "llanowar elves",
+  "mindless automaton",
+  "momentous fall",
+  "multiply by zero",
+  "phyrexian devourer",
+  "professor dellian fel",
+  "return of the wildspeaker",
+  "sakura-tribe elder",
+  "sanguine bond",
+  "sol ring",
+  "terrasymbiosis",
+  "the skullspore nexus",
+  "tom, bert, and william",
+  "utopia sprawl",
+  "vito, thorn of the dusk rose",
+  "wall of blood",
+  "wild growth"
+ ],
+ "made": "2026-11-14 22:14"
+}

@@ -1,0 +1,521 @@
+{
+ "role": {
+  "role": "amplifier",
+  "evidence": "The list runs about 30 artifact creatures and many anthems (Tempered Steel, Master of Etherium, Locutus, One, Class-4 Cube) that work without The Borg Queen. She adds a further +2/+2 anthem and a steal-a-creature trigger, but at 7 mana she is a top-end piece rather than the thing the deck stops without.",
+  "covers": [
+   "anthem",
+   "steal_creatures",
+   "cheat_into_play"
+  ]
+ },
+ "engine": "Cheap artifact creatures and artifact token makers fill the board, anthems and evasion grant (Tempered Steel, Master of Etherium, Locutus, One, Borg Queen) make them big and hard to block, and assimilate effects (Borg Queen, Gift of Perfection, Assimilation Assessor) steal opponents' creatures as free Borg artifact creatures that the anthems also buff. Artifact payoffs (Fateful Discovery, Kappa Cannoneer, Conquest Mission, Simulacrum Synthesizer) turn each artifact into cards, tokens or counters.",
+ "traps": [
+  "Assimilated creatures only count as artifact creatures, so they get the anthems, but Master of Etherium and Forsaken Monument are not interchangeable: Forsaken Monument only buffs colorless creatures, which assimilated cards are not (they keep their color)",
+  "Borg Queen's trigger fires on enter or attack, not on combat damage, and removal in response or a chump block does not stop the steal",
+  "Artifact-creature anthems skip Spacecraft and Vehicles unless they are currently creatures (Cube needs 7+ charge, Borg Scout Sphere needs 6+)",
+  "Hugh's replicate copies are tokens that enter without being cast, so they don't trigger cast payoffs, and the copy is not an extra assimilate",
+  "Ambulatory Reactor mana is restricted to artifact spells and artifact abilities",
+  "Battle of Wolf 359 only kills nonartifact creatures and counts your artifact creatures, so it hurts only opponents' boards when you have many"
+ ],
+ "plan": {
+  "name": "Borg artifact swarm with anthems and assimilation",
+  "win": "Build a wide board of artifact creatures, apply anthems and evasion (One, Borg Scout Sphere, Cyberdrive Awakener, Akroma's Will), steal opposing creatures with assimilation, and swing for lethal across four players.",
+  "engine_turn": 5,
+  "win_turn": 8
+ },
+ "jobs": [
+  {
+   "key": "ramp",
+   "description": "Mana rocks and dorks that accelerate into 4-7 drops",
+   "target": 10,
+   "match": [
+    {
+     "tag": "mana_rock",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "mana_dork",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "ramp_land",
+     "scope": "land",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Lotus Petal"
+   ],
+   "except": []
+  },
+  {
+   "key": "card_flow",
+   "description": "Draw engines and burst draw to refuel",
+   "target": 8,
+   "match": [
+    {
+     "tag": "draw_engine",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "draw_burst",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "spot_removal",
+   "description": "Cheap instant-speed answers to single threats",
+   "target": 7,
+   "match": [
+    {
+     "tag": "removal",
+     "scope": "any",
+     "speeds": [
+      "instant"
+     ],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [
+    "Cyclonic Rift",
+    "Turn to Mist"
+   ]
+  },
+  {
+   "key": "mass_interaction",
+   "description": "Sweepers that favor the artifact board, plus bounce reset",
+   "target": 2,
+   "match": [
+    {
+     "tag": "board_wipe",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "protection",
+   "description": "Protect the board or key pieces from removal and wipes",
+   "target": 5,
+   "match": [
+    {
+     "tag": "protection",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "counterspell",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "anthems",
+   "description": "Static buffs and keyword grants for artifact creatures",
+   "target": 8,
+   "match": [
+    {
+     "tag": "anthem",
+     "scope": "any",
+     "speeds": [
+      "static"
+     ],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "evasion",
+     "scope": "artifact",
+     "speeds": [
+      "static"
+     ],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Tempered Steel",
+    "The Borg Queen"
+   ],
+   "except": [
+    "Forsaken Monument"
+   ]
+  },
+  {
+   "key": "steal_effects",
+   "description": "Assimilate or otherwise cheat opposing creatures onto our board",
+   "target": 4,
+   "match": [
+    {
+     "tag": "cheat_into_play",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "artifact_creature_bodies",
+   "description": "Artifact creatures and token makers that form the swarm",
+   "target": 24,
+   "match": [
+    {
+     "tag": "creature_tokens",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "artifact_tokens",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Command Subadjunct",
+    "Etherium Sculptor",
+    "Extraction Integrant",
+    "Foundry Inspector",
+    "Palladium Myr",
+    "Silver Myr",
+    "Ornithopter of Paradise",
+    "Ambulatory Reactor",
+    "Cryptothrall",
+    "Hive Mind Coprocessor",
+    "Kappa Cannoneer",
+    "Master of Etherium",
+    "Stratagem Emulator",
+    "Locutus, the One Who Speaks",
+    "Cyberdrive Awakener",
+    "Thought Monitor",
+    "Assimilation Assessor",
+    "Hugh, First of Many",
+    "Locutus of Borg",
+    "V\u00f5x, Child of the Collective",
+    "One, Borg Evolved",
+    "The Everforger"
+   ],
+   "except": []
+  },
+  {
+   "key": "cost_reducers",
+   "description": "Reduce artifact spell costs to deploy several per turn",
+   "target": 4,
+   "match": [
+    {
+     "tag": "cost_reducer",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": [
+    "Demonic Junker",
+    "Thought Monitor"
+   ]
+  },
+  {
+   "key": "artifact_payoffs",
+   "description": "Cards that reward each artifact entering",
+   "target": 4,
+   "match": [
+    {
+     "tag": "etb_payoff",
+     "scope": "artifact",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "cast_payoff",
+     "scope": "artifact",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Hugh, First of Many"
+   ],
+   "except": []
+  },
+  {
+   "key": "finishers",
+   "description": "Evasion or alpha-strike pieces that close the game",
+   "target": 4,
+   "match": [
+    {
+     "tag": "finisher",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Cyberdrive Awakener",
+    "Borg Scout Sphere",
+    "Rogue's Passage"
+   ],
+   "except": []
+  },
+  {
+   "key": "tutors",
+   "description": "Find key artifacts or enchantments like anthems and engines",
+   "target": 2,
+   "match": [
+    {
+     "tag": "tutor",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  }
+ ],
+ "lines": [
+  {
+   "key": "borg_alpha",
+   "name": "Anthem swarm alpha strike",
+   "needs": [
+    {
+     "kind": "job",
+     "name": "artifact_creature_bodies",
+     "count": 4
+    },
+    {
+     "kind": "job",
+     "name": "anthems",
+     "count": 2
+    },
+    {
+     "kind": "job",
+     "name": "finishers",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "queen_steal",
+   "name": "Borg Queen steal and swing",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "The Borg Queen",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "artifact_creature_bodies",
+     "count": 3
+    },
+    {
+     "kind": "job",
+     "name": "ramp",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "assimilate_stack",
+   "name": "Multiple assimilations with anthems",
+   "needs": [
+    {
+     "kind": "job",
+     "name": "steal_effects",
+     "count": 2
+    },
+    {
+     "kind": "job",
+     "name": "anthems",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "artifact_creature_bodies",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "key": "one_borg_alpha",
+   "name": "One, Borg Evolved flying double strike alpha",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "One, Borg Evolved",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "artifact_creature_bodies",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "commander_synergies": [
+  {
+   "card": "Assimilation Assessor",
+   "why": "Assimilated creatures are Borg artifact creatures and receive the commander's +2/+2 and the artifact anthems, and the commander's exile theme feeds it."
+  },
+  {
+   "card": "Gift of Perfection",
+   "why": "Its assimilated creature becomes a Borg artifact creature that is immediately buffed by Borg Queen's +2/+2."
+  },
+  {
+   "card": "Tempered Steel",
+   "why": "Stacks with the commander's +2/+2 on every artifact creature, including assimilated ones."
+  },
+  {
+   "card": "Locutus of Borg",
+   "why": "Gives every artifact creature, including assimilated ones buffed by Borg Queen, a combat damage trigger that makes more Borg tokens."
+  }
+ ],
+ "commanders": [
+  "The Borg Queen"
+ ],
+ "bracket": 3,
+ "theme": "assemble a bunch of artifact creatures and buff them up, steal enemy creatures, and swing out for victory. I'd also be open to some artifact combo lines.",
+ "deck": [
+  "academy ruins",
+  "aether spellbomb",
+  "akroma's will",
+  "ambulatory reactor",
+  "an offer you can't refuse",
+  "anguished unmaking",
+  "arcane sanctum",
+  "arcane signet",
+  "assimilation assessor",
+  "battle of wolf 359",
+  "bitter triumph",
+  "bojuka bog",
+  "borg incursion",
+  "borg scout sphere",
+  "buried ruin",
+  "caves of koilos",
+  "class-4 tactical cube",
+  "command subadjunct",
+  "command tower",
+  "conquest mission",
+  "contaminated landscape",
+  "cryptothrall",
+  "cyberdrive awakener",
+  "cyclonic rift",
+  "demonic junker",
+  "deserted beach",
+  "despark",
+  "dispatch",
+  "drowned catacomb",
+  "eclipsed steppe",
+  "enlightened tutor",
+  "etherium sculptor",
+  "exotic orchard",
+  "extraction integrant",
+  "fabled passage",
+  "fateful discovery",
+  "fetid heath",
+  "forsaken monument",
+  "foundry inspector",
+  "ghostly flicker",
+  "gift of perfection",
+  "glacial fortress",
+  "gleaming bastion",
+  "gleaming splendor",
+  "hall of echoes",
+  "hallowed fountain",
+  "hive mind coprocessor",
+  "hugh, first of many",
+  "island",
+  "isolated chapel",
+  "kappa cannoneer",
+  "lightning greaves",
+  "locutus of borg",
+  "locutus, the one who speaks",
+  "lotus petal",
+  "master of etherium",
+  "morphic pool",
+  "mystic gate",
+  "one, borg evolved",
+  "organic extinction",
+  "ornithopter of paradise",
+  "padeem, consul of innovation",
+  "palladium myr",
+  "path to exile",
+  "plains",
+  "reflecting pool",
+  "rogue's passage",
+  "s.h.i.e.l.d. flying car",
+  "shore leave planet",
+  "silver myr",
+  "simulacrum synthesizer",
+  "skycloud expanse",
+  "sol ring",
+  "spire of industry",
+  "stratagem emulator",
+  "sunken ruins",
+  "swamp",
+  "swords to plowshares",
+  "talisman of hierarchy",
+  "talisman of progress",
+  "tempered steel",
+  "the everforger",
+  "the mycosynth gardens",
+  "the one ring",
+  "thirst for knowledge",
+  "thought monitor",
+  "thoughtcast",
+  "turbulent shore",
+  "turbulent wetlands",
+  "turn to mist",
+  "type-03 borg vessel",
+  "underground river",
+  "urza's saga",
+  "urza, lord high artificer",
+  "uthros research craft",
+  "v\u00f5x, child of the collective"
+ ],
+ "n_cards": 100,
+ "made": "2026-11-15 12:42"
+}

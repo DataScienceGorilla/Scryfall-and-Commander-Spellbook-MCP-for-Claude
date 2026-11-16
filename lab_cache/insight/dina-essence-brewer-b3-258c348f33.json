@@ -1,0 +1,396 @@
+{
+ "role": {
+  "role": "engine",
+  "evidence": "Dina is the only card given, so the list is empty; her sacrifice-draw and sac-outlet-with-counters-and-life ability are the whole stated plan (sacrifice big creatures, counters, life, fling). A different commander would not run the same 99 because every payoff keys off her outlet and power-based X.",
+  "covers": [
+   "sac_outlet",
+   "draw_engine",
+   "lifegain",
+   "counters_payoff"
+  ]
+ },
+ "engine": "Big creatures (and fodder) are sacrificed to Dina, which draws a card once per turn, gains life equal to the sacrificed creature's power, and puts that many +1/+1 counters on another creature, so raw power becomes cards, life and an ever bigger threat that can be flung or attack.",
+ "traps": [
+  "Dina's draw triggers only once each turn, so extra sacrifices past the first give no cards and doublers do not help it",
+  "Dina's outlet needs {2} and a tap and sacrifices only creatures, so it cannot sacrifice artifacts or respond for free more than once per turn cycle",
+  "X uses the sacrificed creature's power as it last existed, so shrinking effects and zero-power fodder give nothing",
+  "Counters go on a target creature you control and do not matter if the board is wiped or the target is removed in response",
+  "Only one Dina activation per turn cycle because it taps, so fling effects and extra outlets are needed for burst damage",
+  "Dina's activation does not draw by itself unless the sacrifice is the turn's first one, so cheap free outlets should be used on the same turn"
+ ],
+ "plan": {
+  "name": "Big creature sacrifice value into fling finish",
+  "win": "Grow a huge creature with Dina counters and lifegain, then sacrifice it to a fling effect or swing with it for lethal; Jumbo Cactuar with Dina is a near-infinite lifegain and counters payoff.",
+  "engine_turn": 4,
+  "win_turn": 7
+ },
+ "jobs": [
+  {
+   "key": "ramp",
+   "description": "Mana rocks, dorks and land ramp to deploy big creatures and pay Dina's {2}",
+   "target": 10,
+   "match": [
+    {
+     "tag": "ramp_land",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "mana_rock",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "mana_dork",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "card_flow",
+   "description": "Repeatable or burst card draw and selection beyond Dina",
+   "target": 8,
+   "match": [
+    {
+     "tag": "draw_engine",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "draw_burst",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "card_selection",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "spot_removal",
+   "description": "Targeted removal to answer threats",
+   "target": 7,
+   "match": [
+    {
+     "tag": "removal",
+     "scope": "any",
+     "speeds": [
+      "instant",
+      "sorcery"
+     ],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "board_wipe",
+   "description": "Mass interaction when behind",
+   "target": 2,
+   "match": [
+    {
+     "tag": "board_wipe",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "protection",
+   "description": "Protect Dina and the key creature from removal",
+   "target": 4,
+   "match": [
+    {
+     "tag": "protection",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "sac_outlets",
+   "description": "Creature sacrifice outlets besides Dina, ideally free and instant",
+   "target": 4,
+   "match": [
+    {
+     "tag": "sac_outlet",
+     "scope": "creature",
+     "speeds": [
+      "instant"
+     ],
+     "repeatable_only": true,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "fodder",
+   "description": "Creatures and tokens that are cheap to sacrifice or leave value behind",
+   "target": 9,
+   "match": [
+    {
+     "tag": "fodder",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "creature_tokens",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "big_threats",
+   "description": "High-power creatures whose sacrifice gives a large X and finishes the game",
+   "target": 10,
+   "match": [
+    {
+     "tag": "big_threat",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Jumbo Cactuar"
+   ],
+   "except": []
+  },
+  {
+   "key": "death_payoffs",
+   "description": "Cards that reward sacrifices and deaths with value or drain",
+   "target": 6,
+   "match": [
+    {
+     "tag": "death_payoff",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "drain",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "counters_lifegain",
+   "description": "Counter and lifegain payoffs that scale with Dina's output",
+   "target": 5,
+   "match": [
+    {
+     "tag": "counters_payoff",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "lifegain_payoff",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "lifegain",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "fling_finishers",
+   "description": "Fling or finisher effects that convert power into damage",
+   "target": 4,
+   "match": [
+    {
+     "tag": "finisher",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "evasion",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "recursion",
+   "description": "Return sacrificed creatures to keep the engine running",
+   "target": 4,
+   "match": [
+    {
+     "tag": "recursion",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "reanimation",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  }
+ ],
+ "lines": [
+  {
+   "key": "dina_value_loop",
+   "name": "Dina sacrifice value engine",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Dina, Essence Brewer",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "big_threats",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "ramp",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "fling_kill",
+   "name": "Counter up then fling for lethal",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Dina, Essence Brewer",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "big_threats",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "fling_finishers",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "cactuar_combo",
+   "name": "Jumbo Cactuar near-infinite counters and life",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Dina, Essence Brewer",
+     "count": 1
+    },
+    {
+     "kind": "card",
+     "name": "Jumbo Cactuar",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "ramp",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "fling_finishers",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "drain_out",
+   "name": "Sacrifice chain drain",
+   "needs": [
+    {
+     "kind": "job",
+     "name": "sac_outlets",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "fodder",
+     "count": 2
+    },
+    {
+     "kind": "job",
+     "name": "death_payoffs",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "commanders": [
+  "Dina, Essence Brewer"
+ ],
+ "bracket": 3,
+ "theme": "Big creature sacrifice and turning raw stats into an advantage engine. use +1/+1 counters, gain life, utilize fling effects.",
+ "deck": [],
+ "made": "2026-11-14 21:49"
+}

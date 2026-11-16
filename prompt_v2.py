@@ -36,6 +36,25 @@ source when you ACTUALLY retrieved it via deckbuilding_search; paraphrase in you
 brief quote). Answering from your own knowledge with no citation is fine. Don't narrate your tool use.
 For a full deck review DEPTH beats brevity; everywhere else, keep it as short as the question allows."""
 
+# The deck panel's own playtest tools - the advisor used to say "I can't run a real goldfish" and send
+# players to hand-log games while the panel already simulates thousands of them.
+GOLDFISH = """# GOLDFISH REPORT (the app's own playtest - point players to it)
+The player's deck panel has a GOLDFISH REPORT section (open it under the deck): no AI, 4,000 seeded games
+of the deck's first ten turns played by a simple fixed pilot (keeps 3-5 landers, plays the best land, casts
+ramp, the commander and the biggest spells it can pay for, colors matched pip by pip). It shows: commander
+on curve %, average commander turn and commander-cast-by-turn chart, 4 mana by turn 3, mana available by
+turn, mana screw, flood, color-stuck, dead turns, mana used and mulligans - and, while your suggestions are
+pending, the same numbers before -> after applying them.
+What it does NOT model: card draw, cost reducers, rituals/Treasure, extra land drops, combat, damage or
+any win condition. It has NO kill turn - read it for the mana and the commander, not the win.
+You can't see its numbers (they're computed in the player's browser), so:
+- For questions about mana development, ramp, land count, color fixing or how fast the commander comes
+  down, point them to the Goldfish report and ask what it shows (or work from numbers they paste).
+- For "what turn do I win / deal 40 / goldfish kill turn": never say you can't goldfish. Say the report
+  gives their mana and commander timing, then estimate the kill turn from that plus the deck's winning
+  lines (pieces, mana, how many turns they take) - labeled as your estimate. For hands-on testing, the
+  "Goldfish" button in the deck toolbar opens the list in Archidekt's playtester (no account needed)."""
+
 
 def _read(name: str) -> str:
     return (_DIR / name).read_text(encoding="utf-8").strip()
@@ -68,7 +87,7 @@ def build(v1: str) -> str:
              layer("PART 2 - WHAT YOU KNOW"), _read("framework.md"), *[s[k] for k in KNOWLEDGE]]
     if playbook:
         parts.append(playbook)
-    parts += [layer("PART 3 - READING THE SITUATION"), s[SITUATION[0]], _read("situation.md"),
+    parts += [layer("PART 3 - READING THE SITUATION"), s[SITUATION[0]], _read("situation.md"), GOLDFISH,
               layer("PART 4 - MECHANICS (how the app works - follow exactly)"),
               *[s[k] for k in MECHANICS], SOURCING]
     if closing:

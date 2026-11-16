@@ -1,0 +1,394 @@
+{
+ "role": {
+  "role": "amplifier",
+  "evidence": "The plan of sacrificing big creatures for drain, life, and counters runs on Jarad, Skullspore Nexus, Vito, Sanguine Bond and the other drain pieces, none of which need Dina. Dina adds a sac-draw trigger and a second outlet that turns sacrificed power into life and counters. A different B/G commander could run nearly the same list.",
+  "covers": [
+   "card_draw",
+   "sac_outlet",
+   "lifegain"
+  ]
+ },
+ "engine": "Big creatures are sacrificed to outlets (Jarad, Dina, Sakura-Tribe Elder). Jarad turns the sacrificed creature's power into direct life loss, and Dina turns it into life gain and counters. Counter makers (Jenova, Phyrexian Devourer, monstrosity) and doublers (Skullspore Nexus) inflate power first. Life gain then feeds Vito, Sanguine Bond and Defiling Daemogoth for drain. Death payoffs (Skullspore Nexus, Beifong's Bounty Hunters, Jenova) return value from the sacrifice.",
+ "traps": [
+  "Dina's draw triggers only once per turn, so more outlets don't draw extra cards.",
+  "Dina's outlet needs {2} and a tap, and Jarad's costs {1}{B}{G}, so they share mana and Dina can't activate while tapped for mana.",
+  "Jarad's drain reads the sacrificed creature's power, so Wall of Blood must be pumped first and Devourer sacrificed at high power.",
+  "Sanguine Bond and Vito trigger on life gained, not on life paid, so Hatred and Wall of Blood don't feed them.",
+  "Phyrexian Devourer sacrifices itself at power 7 or more, so the outlet must be held with priority.",
+  "Jenova's draw works only for Mutants dying on your own turn.",
+  "Aetherflux Reservoir needs 50 life, so it is a late finisher and not a reliable one."
+ ],
+ "plan": {
+  "name": "Sacrifice big creatures for drain and life",
+  "win": "Pump a creature's power with counters or Wall of Blood, sacrifice it to Jarad to drain, or gain large life under Vito or Sanguine Bond. Essence Harvest, Aetherflux Reservoir and Giggling Skitterspike close the game.",
+  "engine_turn": 5,
+  "win_turn": 7
+ },
+ "jobs": [
+  {
+   "key": "ramp",
+   "description": "Mana ramp to cast and activate big threats and outlets",
+   "target": 9,
+   "match": [
+    {
+     "tag": "mana_dork",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "ramp_land",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "mana_rock",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "card_flow",
+   "description": "Repeatable card draw and selection",
+   "target": 6,
+   "match": [
+    {
+     "tag": "draw_engine",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "draw_burst",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "card_selection",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "spot_removal",
+   "description": "Targeted removal",
+   "target": 5,
+   "match": [
+    {
+     "tag": "removal",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "board_wipe",
+   "description": "Mass removal",
+   "target": 2,
+   "match": [
+    {
+     "tag": "board_wipe",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "creature_sac_outlet",
+   "description": "Instant-speed outlet that sacrifices creatures",
+   "target": 4,
+   "match": [
+    {
+     "tag": "sac_outlet",
+     "scope": "creature",
+     "speeds": [
+      "instant"
+     ],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "sac_fodder",
+   "description": "Cheap creatures or tokens to sacrifice",
+   "target": 8,
+   "match": [
+    {
+     "tag": "fodder",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "creature_tokens",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "power_growth",
+   "description": "Counters and doublers that raise power before the sacrifice",
+   "target": 6,
+   "match": [
+    {
+     "tag": "counters_payoff",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "doubler",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Wall of Blood"
+   ],
+   "except": []
+  },
+  {
+   "key": "big_threats",
+   "description": "Large creatures worth sacrificing for power",
+   "target": 6,
+   "match": [
+    {
+     "tag": "big_threat",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "lifegain_sources",
+   "description": "Ways to gain life",
+   "target": 6,
+   "match": [
+    {
+     "tag": "lifegain",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "drain_payoffs",
+   "description": "Drain and finisher effects",
+   "target": 7,
+   "match": [
+    {
+     "tag": "drain",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "lifegain_payoff",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "finisher",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "death_value",
+   "description": "Payoffs for sacrificed or dying creatures",
+   "target": 4,
+   "match": [
+    {
+     "tag": "death_payoff",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "recursion",
+   "description": "Recovery of dead creatures and outlets",
+   "target": 3,
+   "match": [
+    {
+     "tag": "recursion",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "reanimation",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  }
+ ],
+ "lines": [
+  {
+   "key": "jarad_wall",
+   "name": "Jarad sacrifices a pumped Wall of Blood",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Jarad, Golgari Lich Lord",
+     "count": 1
+    },
+    {
+     "kind": "card",
+     "name": "Wall of Blood",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "jarad_hatred",
+   "name": "Hatred on a creature and Jarad sacrifice",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Jarad, Golgari Lich Lord",
+     "count": 1
+    },
+    {
+     "kind": "card",
+     "name": "Hatred",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "sac_fodder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "lifegain_drain",
+   "name": "Life gain through Vito or Sanguine Bond",
+   "needs": [
+    {
+     "kind": "job",
+     "name": "lifegain_sources",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "drain_payoffs",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "creature_sac_outlet",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "counters_sac",
+   "name": "Counters inflate a creature and an outlet sacrifices it",
+   "needs": [
+    {
+     "kind": "job",
+     "name": "power_growth",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "big_threats",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "creature_sac_outlet",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "commanders": [
+  "Dina, Essence Brewer"
+ ],
+ "bracket": 3,
+ "theme": "Big creature sacrifice and turning raw stats into an advantage engine. use +1/+1 counters, gain life, utilize fling effects.",
+ "deck": [
+  "aetherflux reservoir",
+  "beifong's bounty hunters",
+  "defiling daemogoth",
+  "essence harvest",
+  "fanatic of rhonas",
+  "giggling skitterspike",
+  "gyre sage",
+  "hatred",
+  "jarad, golgari lich lord",
+  "jenova, ancient calamity",
+  "phyrexian devourer",
+  "professor dellian fel",
+  "sakura-tribe elder",
+  "sanguine bond",
+  "the skullspore nexus",
+  "vito, thorn of the dusk rose",
+  "wall of blood"
+ ],
+ "made": "2026-11-14 22:02"
+}

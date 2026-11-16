@@ -21,7 +21,9 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 PY_FILES = ["advisor_app.py", "mtg_tools.py", "role_index.py", "mtg_mcp.py", "accounts.py"]
 UI_MARKERS = ["function send(", "function renderDeck(", "function initChats(", "initChats();",
               "function deckForChat(", "const UI_VERSION = '__UI_VERSION__'", "function openIntake(", "function startDeckCard(", "function startBuild(", "function buildPanel(", "function activeDecisionEntry(",
-              "function renderTurnExtras(", "function acceptProposal(", "function openWelcome(", "function startTour(", "function syncChats(", "function openProfile(", "</html>"]
+              "function renderTurnExtras(", "function acceptProposal(", "function openWelcome(", "function startTour(", "function syncChats(", "function openProfile(",
+              "function reconsiderProposal(", "function stillOpenNote(", "function planPanel(",
+              "function jobGroups(", "function setCardJob(", "function computePlan(", "</html>"]
 
 failures = []
 
@@ -119,7 +121,7 @@ def main():
     check("remember dedupes", a._remember_note("smoketest", "plays bracket 3 at most.") == "Already in their profile.")
     check("no account -> nothing saved", not a._remember_note("", "x").startswith("Saved"))
     check("learn off", c.put("/me/profile", json={"learn": False}).json().get("learn") is False
-          and c.post("/me/profile/learn").status_code == 409)
+          and c.post("/me/profile/learn").status_code in (403, 409))  # 403 while the account is in builder mode
     pr = c.delete("/me/profile").json()
     check("forget", pr["text"] == "" and pr["notes"] == [] and "PLAYER PROFILE" not in a._profile_for_chat("smoketest", "smoke-sid-1"))
 
@@ -196,6 +198,9 @@ def main():
          {"cut": "Skullclamp", "reason": "r"}], pdeck, "R"))
     check("proposals: valid swap shown; off-color add + must-keep cut refused",
           len(shown) == 1 and shown[0].get("add") == "Goblin Warchief" and len(refused) == 2, str(refused))
+    r = c.post("/deck/insight", json={"deck": pdeck})
+    check("/deck/insight (small list -> no plan, no AI call)", r.status_code == 200 and (r.json().get("ready") is False or r.json().get("skipped") is True),
+          r.text[:120])
     many = "\n".join(f"1x Card {i} (set) {i} [Other]" for i in range(16))
     check("'1x' pastes route to the review model", a.pick_model(many)[0] == a.REVIEW_MODEL)
 

@@ -254,6 +254,177 @@ class DeckInsight(unittest.TestCase):
         self.assertIn("Giant Growth", block.split("LIGHTEST CARDS")[1])
 
 
+class DeckInsightFixes(unittest.TestCase):
+    """The Dina-test fixes: no plan for near-empty lists, plan reuse while a list grows, colour identity in
+    the plan prompt, needs that basics / creature cards meet, mistagged needs, broad 'plan lines',
+    the cheap-fodder job, and commander synergies kept out of the cut leads. Stub facts, no network."""
+    F = staticmethod(lambda tag, scope="any", speed="static", cost="free", rep=True: {
+        "tag": tag, "scope": scope, "speed": speed, "cost": cost, "repeatable": rep})
+
+    def setUp(self):
+        import deck_insight
+        self.di = deck_insight
+        self._dir, self._ask, self._get = deck_insight.DIR, deck_insight._ask, deck_insight.cf.get
+        deck_insight.DIR = Path(tempfile.mkdtemp())
+
+        def no_model(*a, **k):
+            raise AssertionError("no model call expected")
+        deck_insight._ask = no_model
+        deck_insight.cf.get = lambda cards, log=None: {}
+
+    def tearDown(self):
+        self.di.DIR, self.di._ask, self.di.cf.get = self._dir, self._ask, self._get
+
+    @staticmethod
+    def card(name, type_line="Creature — Elf", cmc=2, oracle="", power=None, ci=("G",)):
+        c = {"name": name, "type_line": type_line, "cmc": cmc, "oracle_text": oracle, "color_identity": list(ci)}
+        if power is not None:
+            c["power"], c["toughness"] = str(power), "1"
+        return c
+
+    def plan(self, **kw):
+        p = {"role": {"role": "amplifier", "evidence": "e", "covers": []}, "engine": "e", "traps": [],
+             "plan": {"name": "P", "win": "w", "engine_turn": 4, "win_turn": 7}, "jobs": [], "lines": []}
+        p.update(kw)
+        return p
+
+    @staticmethod
+    def job(key, tag, scope="any", target=4, also=()):
+        return {"key": key, "description": "d", "target": target, "also": list(also), "except": [],
+                "match": [{"tag": tag, "scope": scope, "speeds": [], "repeatable_only": False, "free_only": False}]}
+
+    def test_small_list_skips_the_plan(self):
+        cmdr = [self.card("Dina, Essence Brewer", "Legendary Creature — Elf", ci=("B", "G"))]
+        deck = [self.card(f"Card {i}") for i in range(25)] + [self.card("Forest", "Basic Land — Forest")] * 10
+        a = self.di.analyze(cmdr, deck, bracket=3, log=lambda m: None)
+        self.assertTrue(a["skipped"])
+        self.assertEqual(a["cost"], 0.0)
+        block = "\n".join(self.di.context_lines(a))
+        self.assertIn("not computed yet", block)
+        self.assertNotIn("LIGHTEST", block)
+
+    def test_reuse_while_growing(self):
+        old = {f"c{i}" for i in range(30)}
+        self.assertTrue(self.di._reuse_ok(old | {f"n{i}" for i in range(10)}, old, 70, 60)[0])  # 40 contain 30
+        grown, why = self.di._reuse_ok(old | {f"n{i}" for i in range(20)}, old, 80, 60)
+        self.assertFalse(grown, why)  # 50 nonbasic vs 30 analysed: > 1.5x, re-plan
+        self.assertIn("grew", why)
+        more = old | {f"n{i}" for i in range(10)}
+        self.assertFalse(self.di._reuse_ok(more, old, 99, 70)[0])  # crossed from <80 to a full list
+        self.assertTrue(self.di._reuse_ok(more, old, 99, None)[0])  # old plans without n_cards
+        self.assertTrue(self.di._reuse_ok(old | {"x"}, old, 99, 70)[0])  # only basics added: same plan
+        edited = (old - {"c0", "c1", "c2"}) | {"e1", "e2", "e3"}
+        ok, why = self.di._reuse_ok(edited, old, 99, 99)
+        self.assertTrue(ok)
+        self.assertIn("similar", why)
+        self.assertFalse(self.di._reuse_ok({f"z{i}" for i in range(30)}, old, 99, 99)[0])
+
+    def test_find_plan_by_containment_and_identity_in_prompt(self):
+        import json as _json
+        cmdr = [self.card("Dina, Essence Brewer", "Legendary Creature — Elf", ci=("B", "G"))]
+        deck = [self.card(f"Card {i}") for i in range(45)] + [self.card("Forest", "Basic Land — Forest")] * 10
+        names = sorted({c["name"].lower() for c in deck[:30]})
+        stored = {**self.plan(), "commanders": ["Dina, Essence Brewer"], "bracket": 3, "theme": "", "deck": names,
+                  "n_cards": 30, "made": "then"}
+        (self.di.DIR / "dina-essence-brewer-b3-old.json").write_text(_json.dumps(stored), encoding="utf-8")
+        notes = []
+        a = self.di.analyze(cmdr, deck, bracket=3, log=notes.append)  # 30 analysed, all still in the 45
+        self.assertTrue(a["plan_reused"])
+        self.assertIn("contained", a["plan_note"])
+        # a fresh list for other commanders makes a plan, and the prompt carries the colour identity
+        seen = {}
+
+        def fake_ask(prompt):
+            seen["prompt"] = prompt
+            return self.plan(), 0.0
+        self.di._ask = fake_ask
+        other = [self.card("Someone Else", "Legendary Creature — Elf", ci=("B", "G"))]
+        a = self.di.analyze(other, deck, bracket=3, log=lambda m: None)
+        self.assertIn("new plan", a["plan_note"])
+        self.assertIn("COLOR IDENTITY: BG (black, green only)", seen["prompt"])
+        self.assertIn("10 basic lands", seen["prompt"])  # copies of a basic count
+
+    def test_needs_basics_creatures_and_mistags(self):
+        F = self.F
+        facts = {
+            "utopia sprawl": {"facts": [F("ramp_land", "land")], "summary": "s",
+                              "needs": [{"tag": "fixing", "scope": "land", "count": 1}]},
+            "germination practicum": {"facts": [F("counters_payoff", "creature")], "summary": "s",
+                                      "needs": [{"tag": "creature_tokens", "scope": "creature", "count": 2}]},
+            "aetherflux reservoir": {"facts": [F("lifegain"), F("cast_payoff")], "summary": "s",
+                                     "needs": [{"tag": "cast_payoff", "scope": "any", "count": 1}]},
+        }
+        deck = [self.card("Utopia Sprawl", "Enchantment — Aura", 1, "Enchant Forest\nWhenever enchanted Forest is "
+                          "tapped for mana, its controller adds an additional one mana."),
+                self.card("Germination Practicum", "Sorcery", 5),
+                self.card("Aetherflux Reservoir", "Artifact", 4)] \
+            + [self.card("Forest", "Basic Land — Forest", 0)] * 20 + [self.card("Swamp", "Basic Land — Swamp", 0)] * 15 \
+            + [self.card(f"Bear {i}") for i in range(20)] + [self.card("Bear 1")]
+        out = self.di.compute(self.plan(jobs=[self.job("ramp", "ramp_land")]), [self.card("C", "Legendary Enchantment")],
+                              deck, facts)
+        rows = {c["name"]: c for c in out["cards"]}
+        self.assertIn("(20 in list)", rows["Utopia Sprawl"]["needs"][0])  # the 20 Forests, not the Swamps
+        self.assertGreater(rows["Utopia Sprawl"]["p_works"], 0.8)
+        self.assertIn("(21 in list)", rows["Germination Practicum"]["needs"][0])  # creature cards are bodies too
+        self.assertGreater(rows["Germination Practicum"]["p_works"], 0.5)
+        self.assertEqual(rows["Aetherflux Reservoir"]["needs_unclear"], ["cast_payoff"])
+        self.assertEqual(rows["Aetherflux Reservoir"]["p_works"], 1.0)
+        self.assertIn("need unclear", rows["Aetherflux Reservoir"]["needs"][0])
+        self.assertEqual(len([c for c in out["cards"] if c["name"] == "Bear 1"]), 1)
+
+    def test_plan_lines_fodder_job_and_commander_synergy(self):
+        F = self.F
+        facts = {
+            "dina, essence brewer": {"facts": [F("sac_outlet", "creature", "instant", "mana"),
+                                               F("counters_payoff", "creature", "instant", "mana")],
+                                     "needs": [], "summary": "s"},
+            "jarad": {"facts": [F("sac_outlet", "creature", "instant", "mana")], "needs": [], "summary": "s"},
+            "terrasymbiosis": {"facts": [F("draw_engine", "creature", "trigger")], "summary": "draws X",
+                               "needs": [{"tag": "counters_payoff", "scope": "creature", "count": 2}]},
+            "odd payoff": {"facts": [F("drain")], "needs": [], "summary": "s"},
+        }
+        for i in range(6):
+            facts[f"gainer {i}"] = {"facts": [F("lifegain")], "needs": [], "summary": "s"}
+        deck = [self.card("Jarad", "Legendary Creature — Zombie", 4, power=2),
+                self.card("Terrasymbiosis", "Enchantment", 3),
+                self.card("Odd Payoff", "Enchantment", 6),
+                self.card("Monoist Sentry", "Artifact Creature — Construct", 1, power=4)] \
+            + [self.card(f"Gainer {i}", "Instant", 2) for i in range(6)] \
+            + [self.card("Forest", "Basic Land — Forest", 0)] * 30
+        plan = self.plan(
+            jobs=[self.job("outlets", "sac_outlet", "creature"), self.job("lifegain_sources", "lifegain"),
+                  self.job("card_flow", "draw_engine", target=2), self.job("drain", "drain", target=1)],
+            lines=[{"key": "l1", "name": "Lifegain drain loop", "needs": [{"kind": "job", "name": "lifegain_sources",
+                                                                          "count": 2}]},
+                   {"key": "l2", "name": "Jarad fling", "needs": [{"kind": "card", "name": "Jarad", "count": 1}]}],
+            commander_synergies=[{"card": "Odd Payoff", "why": "drains for each counter Dina places"}])
+        cmdr = [self.card("Dina, Essence Brewer", "Legendary Creature — Elf", 3, power=2, ci=("B", "G"))]
+        out = self.di.compute(plan, cmdr, deck, facts)
+        kinds = {ln["name"]: ln["kind"] for ln in out["lines"]}
+        self.assertEqual(kinds, {"Lifegain drain loop": "plan", "Jarad fling": "combo"})
+        self.assertIn("cheap_fodder", out["members"])  # the deck sacrifices creatures and named no fodder job
+        self.assertIn("monoist sentry", out["members"]["cheap_fodder"])
+        rows = {c["name"]: c for c in out["cards"]}
+        self.assertTrue(rows["Terrasymbiosis"]["cmdr_synergy"])  # its need is met by Dina's counters
+        self.assertTrue(rows["Odd Payoff"]["cmdr_synergy"])  # named by the plan
+        self.assertFalse(rows["Jarad"]["cmdr_synergy"])
+        a = {"role": plan["role"], "engine": "e", "traps": [], "plan": plan["plan"], "lines": out["lines"],
+             "seen": out["seen"], "cmd_jobs": out["cmd_jobs"], "cards": out["cards"],
+             "jobs": [{**j, "count": out["counts"][j["key"]], "members": out["members"][j["key"]]}
+                      for j in out["jobs"]]}
+        block = "\n".join(self.di.context_lines(a))
+        core, weak = block.split("LIGHTEST CARDS")
+        self.assertIn("Terrasymbiosis", core)
+        self.assertIn("COMMANDER SYNERGY", core)
+        self.assertNotIn("Terrasymbiosis", weak)
+        self.assertNotIn("Odd Payoff", weak)
+        self.assertEqual(rows["Monoist Sentry"]["jobs"], ["cheap_fodder"])
+        self.assertIn("Plan lines", block)
+        win = [ln for ln in block.splitlines() if ln.startswith("Winning lines")][0]
+        self.assertIn("Jarad fling", win)
+        self.assertNotIn("Lifegain drain loop", win)
+
+
 class BuilderMode(unittest.TestCase):
     """Builder mode is the default; the AI password unlocks the advisor per account, and going
     back to builder is free."""
@@ -277,6 +448,158 @@ class BuilderMode(unittest.TestCase):
         self.assertTrue(c.post("/me/builder", json={"on": True}).json()["builder"])
         self.assertTrue(c.get("/me").json()["builder"])
         advisor_app._login_fails.clear()
+
+
+class BackendFixesDina(unittest.TestCase):
+    """Fixes from the Dina test (lab_reports/FIXES-dina-test.md): the profile learner never slices
+    the profile, the colour check is time-bounded, the advisor knows the Goldfish report."""
+
+    def setUp(self):
+        from types import SimpleNamespace as NS
+        self.NS = NS
+        self.logs = []
+        self._log, self._aclient = advisor_app.log_activity, advisor_app.aclient
+        advisor_app.log_activity = self.logs.append
+
+    def tearDown(self):
+        advisor_app.log_activity, advisor_app.aclient = self._log, self._aclient
+
+    def _stub_learner(self, outputs):
+        NS, calls = self.NS, []
+
+        async def create(**kw):
+            calls.append(kw)
+            text = outputs[min(len(calls), len(outputs)) - 1]
+            return NS(content=[NS(type="text", text=text)], stop_reason="end_turn",
+                      usage=NS(input_tokens=100, output_tokens=50))
+        advisor_app.aclient = NS(messages=NS(create=create))
+        return calls
+
+    HISTORY = [{"role": "user", "text": "I always run 38 lands."}, {"role": "assistant", "text": "Noted."},
+               {"role": "user", "text": "Decided on those - accepted 5, rejected 5."},
+               {"role": "assistant", "text": "Ok."}]
+
+    def _seed(self, user, text):
+        advisor_app._save_profile(user, {"text": text, "notes": [], "learn": True, "learned": {}})
+
+    def test_overshoot_retries_compress_and_never_slices(self):
+        user = "regtest-learn-a"
+        self._seed(user, "## Likes\n- Old profile.")
+        cap = advisor_app.PROFILE_MAX_CHARS
+        good = "## Deckbuilding habits\n- Runs 38 lands. " + "x" * (cap - 200) + " end."
+        calls = self._stub_learner(["y" * (cap + 700), good])
+        self.assertTrue(run(advisor_app._learn_profile(user, "sid-aaaaaaaa", self.HISTORY, None)))
+        self.assertEqual(len(calls), 2)
+        self.assertIn("over the", calls[1]["messages"][-1]["content"])  # the compress request
+        prof = advisor_app._load_profile(user)
+        self.assertEqual(prof["text"], good)
+        self.assertEqual(prof["learned"]["sid-aaaaaaaa"], len(self.HISTORY))
+
+    def test_still_over_keeps_previous_text(self):
+        user = "regtest-learn-b"
+        old = "## Likes\n- Pet card: Sol Ring. Complete sentence."
+        self._seed(user, old)
+        calls = self._stub_learner(["z" * (advisor_app.PROFILE_MAX_CHARS + 50)])
+        run(advisor_app._learn_profile(user, "sid-bbbbbbbb", self.HISTORY, None))
+        self.assertEqual(len(calls), 2)
+        prof = advisor_app._load_profile(user)
+        self.assertEqual(prof["text"], old)  # whole, not cut
+        self.assertEqual(prof["learned"]["sid-bbbbbbbb"], len(self.HISTORY))  # no re-bill every message
+        self.assertTrue(any("KEPT previous text" in s for s in self.logs), self.logs)
+
+    def test_existing_profile_passed_whole(self):
+        user = "regtest-learn-c"
+        long_old = "## Decks\n- " + "w" * (advisor_app.PROFILE_MAX_CHARS + 2000) + " TAIL"
+        self._seed(user, long_old)
+        calls = self._stub_learner(["## Decks\n- short."])
+        run(advisor_app._learn_profile(user, "sid-cccccccc", self.HISTORY, None))
+        self.assertIn(long_old, calls[0]["messages"][0]["content"])
+
+    def test_auto_decision_messages_annotated(self):
+        ex = advisor_app._learn_excerpt(self.HISTORY + [
+            {"role": "user", "text": "Done deciding - accepted 2, maybe 1, rejected 0. Take my decisions and reasons "
+                                     "into account and keep going."}], 0, None)
+        self.assertNotIn("Decided on those", ex)
+        self.assertNotIn("Done deciding", ex)
+        self.assertEqual(ex.count("[auto:"), 2)
+        self.assertIn("I always run 38 lands.", ex)
+        self.assertIsNone(advisor_app._AUTO_DECISION_RE.match("Decided on those - accepted 5, rejected 5. But why?"))
+
+    def test_color_check_is_time_bounded(self):
+        orig = advisor_app._batch_resolve
+
+        async def slow(names):
+            await asyncio.sleep(3)
+        advisor_app._batch_resolve = slow
+        try:
+            async def go():
+                t = asyncio.get_running_loop().time()
+                await advisor_app._resolve_for_check(["Zzz Unknown Card"], timeout=0.2)
+                return asyncio.get_running_loop().time() - t
+            self.assertLess(run(go()), 1.0)
+            self.assertTrue(any("unchecked" in s for s in self.logs), self.logs)
+        finally:
+            advisor_app._batch_resolve = orig
+
+    def test_color_check_unresolved_names_unchecked(self):
+        orig = advisor_app._batch_resolve
+
+        async def fake(names):
+            advisor_app.CARD_IMG_CACHE["regtest bolt"] = {"name": "Regtest Bolt", "color_identity": ["R"]}
+        advisor_app._batch_resolve = fake
+        try:
+            off = run(advisor_app._check_off_color("Try [[Regtest Bolt]] and [[Regtest Mystery]].", "G"))
+            self.assertEqual([o["name"] for o in off], ["Regtest Bolt"])
+        finally:
+            advisor_app._batch_resolve = orig
+            advisor_app.CARD_IMG_CACHE.pop("regtest bolt", None)
+
+    def test_color_check_skips_scryfall_lockout(self):
+        orig, called = advisor_app._batch_resolve, []
+
+        async def fake(names):
+            called.append(names)
+        advisor_app._batch_resolve = fake
+        try:
+            async def go():
+                mtg_tools._scryfall_blocked_until = asyncio.get_running_loop().time() + 50
+                await advisor_app._resolve_for_check(["Regtest Locked"])
+            run(go())
+            self.assertEqual(called, [])
+        finally:
+            advisor_app._batch_resolve = orig
+            mtg_tools._scryfall_blocked_until = 0.0
+
+    def test_failed_collection_skips_fuzzy_storm(self):
+        import httpx
+        orig_client, orig_resolve, fuzzed = advisor_app.scryfall_client, advisor_app._resolve_card, []
+
+        class Down:
+            async def __aenter__(self):
+                return self
+
+            async def __aexit__(self, *a):
+                return False
+
+            async def post(self, *a, **kw):
+                raise httpx.ConnectError("down")
+
+        async def resolve(n):
+            fuzzed.append(n)
+        advisor_app.scryfall_client = lambda **kw: Down()
+        advisor_app._resolve_card = resolve
+        try:
+            run(advisor_app._batch_resolve(["Regtest Down One", "Regtest Down Two"]))
+            self.assertEqual(fuzzed, [])
+            self.assertNotIn("regtest down one", advisor_app.CARD_IMG_CACHE)  # retried next time
+        finally:
+            advisor_app.scryfall_client, advisor_app._resolve_card = orig_client, orig_resolve
+
+    def test_v2_prompt_knows_goldfish_report(self):
+        p = advisor_app.SYSTEM_PROMPT_V2
+        self.assertIn("# GOLDFISH REPORT", p)
+        self.assertIn("NO kill turn", p)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

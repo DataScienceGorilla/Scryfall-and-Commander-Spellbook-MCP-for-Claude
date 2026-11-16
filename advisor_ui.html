@@ -114,6 +114,37 @@
   .prop-card.rejected { opacity: .55; }
   .prop-card.maybe { border-style: dashed; border-color: var(--accent); }
   .prop-btn.maybe { border-style: dashed; }
+  .prop-card.unsure { border-style: dashed; }
+  .prop-card.superseded { opacity: .55; }
+  .prop-card.withdrawn { opacity: .55; }
+  .prop-rc { font-size: 12.5px; margin: 0 0 8px; padding: 6px 8px; border-left: 2px solid var(--accent); background: var(--surface-2, rgba(127,127,127,.08)); border-radius: 4px; }
+  .prop-rc .rc-you { color: var(--muted); }
+  .prop-rc .rc-was { color: var(--muted); font-size: 11.5px; }
+  .prop-btn.reconsider { color: var(--accent); }
+  /* deck plan (jobs from the deck analysis) */
+  .plan-head { font-size: 13px; margin: var(--s2) 0; }
+  .plan-head b { color: var(--ink-strong); }
+  .plan-job { display: grid; grid-template-columns: minmax(90px, 150px) 1fr 52px 54px; align-items: center; gap: var(--s2);
+    font-size: 12.5px; padding: 3px 4px; border-radius: var(--radius); cursor: pointer; }
+  .plan-job:hover { background: var(--panel-2); }
+  .plan-job.on { background: var(--accent-tint); }
+  .plan-job .pj-k { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .plan-job .pj-n { text-align: right; font-variant-numeric: tabular-nums; }
+  .plan-job .pj-f { font-size: 10.5px; font-weight: 700; }
+  .plan-job.thin .pj-f, .plan-job.thin .pj-n { color: var(--danger-text); }
+  .plan-job.over .pj-f { color: var(--muted); }
+  .plan-job.thin .tpl-bar i { background: var(--danger); opacity: .8; }
+  .plan-job.ok .tpl-bar i { background: var(--success); }
+  .plan-line { display: grid; grid-template-columns: 1fr 44px; gap: var(--s2); font-size: 12.5px; padding: 2px 4px; }
+  .plan-line small { display: block; color: var(--muted); font-size: 11.5px; }
+  .plan-line .pl-o { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .card-tile.plan-dim { opacity: .25; }
+  .rg-meta { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .rg-meta.thin { color: var(--warning-text, #c58a00); }
+  .rg-meta.over { color: var(--accent); }
+  .group-note { font-size: 12.5px; color: var(--muted); margin: 0 0 var(--s2, 8px); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .card-tile.plan-hit { box-shadow: 0 0 0 2px var(--accent); }
+  .ed-flag.job { background: var(--accent-tint); color: var(--accent); }
   .maybe-group .card-tile { outline: 2px dashed var(--accent); outline-offset: -2px; }
   .maybe-group .card-tile img { opacity: .85; }
   .prop-thumbs { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
@@ -1368,7 +1399,7 @@ function deckForChat() {
   return { commander: deck.commander || [], bracket: deck.bracket || null, intake: deck.intake || null,
            build: deck.build || null, companion: deck.companion ? { name: deck.companion.name } : null,
            maybe: (deck.maybe || []).map(m => ({ add: m.add, cut: m.cut })),
-           cards: deck.cards.map(c => ({ name: c.name, qty: c.qty || 1, role: c.role || null,
+           cards: deck.cards.map(c => ({ name: c.name, qty: c.qty || 1, role: c.role || null, job: c.job || null,
                                          tags: c.tags || [], color_identity: c.color_identity || [],
                                          roles: c.roles || [], cmc: c.cmc || 0, is_land: !!c.is_land,
                                          type_line: c.type_line || '' })) };
@@ -2427,6 +2458,180 @@ function gfHtml({ base: b, after: a, n }) {
     <div class="adv-note">${GF_GAMES.toLocaleString()} simulated games, same shuffles every run. The pilot keeps 3-5 landers, or 2 with cheap plays (first mulligan free), draws every turn, plays its best land, then casts ramp, the commander and the biggest spells it can pay for, colors included. It doesn't model card draw, cost reducers, rituals, treasure or extra land drops - read it for the mana, not the win.</div>`;
 }
 
+// ---- Plan: the jobs the advisor's deck analysis counts (POST /deck/insight - cached, no AI call) ----
+// The server computes the analysis when the advisor reads a deck in chat; this only shows it. Each
+// job: count / target with THIN / OVER; the winning lines with odds; click a job to highlight its
+// cards in the deck. Per-card jobs show in the card editor and the tile's hover title.
+let planState = { key: null, data: null, loading: false };
+let planFilter = null;  // job key whose cards are highlighted
+let planEl = null;
+function planKey() {
+  return JSON.stringify([deck.cards.map(c => [c.name, c.qty || 1]).sort(), deck.commander || [], deck.bracket || null,
+                         (deck.intake && deck.intake.plan) || '']);
+}
+// refetch when the list changed, or after a reply while it wasn't ready / was from an older list
+async function loadPlan(force) {
+  if (!deck || !deck.cards || !deck.cards.length || planState.loading) return;
+  const key = planKey();
+  if (!force && planState.key === key && planState.data) return;
+  planState.loading = true;
+  try {
+    const r = await fetch('/deck/insight', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                             body: JSON.stringify({ deck: deckForChat() }) });
+    planState = { key, data: r.ok ? await r.json() : { ready: false, error: true }, loading: false };
+  } catch (e) { planState = { key, data: { ready: false, error: true }, loading: false }; }
+  if (planFilter && !(planState.data.jobs || []).some(j => j.key === planFilter)) planFilter = null;
+  if (deckGrouping() === 'jobs' && deck) renderDeck();  // regroup the canvas (renderDeck repaints the plan)
+  else { paintPlan(); applyPlanFilter(); }
+}
+let planTimer = null;
+function schedulePlan() {  // the canvas groups by jobs: fetch the plan for the list on screen, after edits settle
+  if (planState.loading || (planState.key === planKey() && planState.data)) return;
+  clearTimeout(planTimer);
+  planTimer = setTimeout(() => loadPlan(), planState.data ? 700 : 0);
+}
+function refreshPlan() {
+  const d = planState.data;
+  if (deck && (prefs.planOpen || deckGrouping() === 'jobs') && (!d || !d.ready || d.stale)) loadPlan(true);
+}
+// Canvas grouping by the plan's jobs: each card sits under the first job (in plan order) it fills;
+// the commander, lands and cards no job counts get their own groups. null = no plan to group by.
+function deckGrouping() { return prefs.deckGroup || 'jobs'; }
+const jobLabel = k => { const t = String(k).replace(/_/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
+// c.job = the player's override: a job key, or '__none' (no job). It moves the card between job
+// groups and replaces the plan's jobs for that card in the counts; the advisor hears it too.
+function jobGroups() {
+  const d = planState.data;
+  if (!d || !d.ready || d.skipped || !(d.jobs || []).length) return null;
+  const keys = new Set(d.jobs.map(j => j.key));
+  // a card filling several jobs shows under its scarcest one (fewest cards), so narrow jobs like
+  // payoffs aren't emptied by broad ones listed before them; ties go to plan order
+  const auto = new Map();
+  const byScarce = d.jobs.map((j, i) => [j, i]).sort((a, b) => (a[0].count - b[0].count) || (a[1] - b[1]));
+  for (const [j] of byScarce) for (const m of j.members || []) if (!auto.has(lc(m))) auto.set(lc(m), j.key);
+  const of = new Map(auto), over = new Map();
+  for (const c of deck.cards) {
+    if (!c.job || (c.job !== '__none' && !keys.has(c.job))) continue;
+    over.set(lc(c.name), c.job);
+    if (c.job === '__none') of.delete(lc(c.name)); else of.set(lc(c.name), c.job);
+  }
+  const jobs = d.jobs.map(j => {
+    const kept = (j.members || []).filter(m => !over.has(lc(m)));
+    const added = [...over].filter(([n, k]) => k === j.key).map(([n]) => (deckFind(n) || {}).name || n)
+      .filter(n => !kept.some(m => lc(m) === lc(n)));
+    const members = kept.concat(added);
+    const qty = n => { const c = deckFind(n); return (c && c.qty) || 1; };
+    return over.size ? Object.assign({}, j, { members, count: members.reduce((a, n) => a + qty(n), 0) }) : j;
+  });
+  return { of, auto, jobs };
+}
+function setCardJob(name, job) {
+  const c = deckFind(name), g = jobGroups(); if (!c) return;
+  const natural = g && g.auto.get(lc(c.name));
+  const want = !job || job === natural || (job === '__none' && !natural) ? null : job;
+  if ((c.job || null) === want) return;
+  pushUndo();
+  c.job = want;
+  deckChanged();
+  if (editorName) renderEditor(c);
+}
+// Work out a plan now (advisor accounts; one model call, ~$0.05-0.10) instead of waiting for a chat
+async function computePlan(btn) {
+  if (!deck || planState.loading) return;
+  if (btn) { btn.disabled = true; btn.textContent = 'Working out the plan… (up to a minute)'; }
+  planState.loading = true;
+  const key = planKey();
+  try {
+    const r = await fetch('/deck/insight', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                             body: JSON.stringify({ deck: deckForChat(), compute: true }) });
+    planState = { key, data: r.ok ? await r.json() : { ready: false, error: true }, loading: false };
+  } catch (e) { planState = { key, data: { ready: false, error: true }, loading: false }; }
+  if (!planState.data.ready) showToast(planState.data.computing ? 'Still working on it - check back in a minute' : "Couldn't work out the plan");
+  renderDeck();
+}
+function planPanel() {
+  const el = planEl = document.createElement('details'); el.className = 'deck-statspanel odds plan';
+  el.open = !!prefs.planOpen;
+  el.innerHTML = '<summary>Plan</summary><div class="plan-body"></div>';
+  el.addEventListener('toggle', () => {
+    prefs.planOpen = el.open; savePrefs();
+    if (el.open) loadPlan(); else { planFilter = null; applyPlanFilter(); }
+  });
+  if (el.open) setTimeout(() => { paintPlan(); loadPlan(); }, 0);
+  return el;
+}
+function planCardInfo(name) {
+  const d = planState.data;
+  if (!d || !d.ready || !name) return null;
+  return (d.cards || []).find(c => lc(c.name) === lc(name)) || null;
+}
+const jobFlag = j => {
+  const t = j.target || 0;
+  return t && j.count < 0.6 * t ? 'thin' : t && j.count > 1.5 * t ? 'over' : 'ok';
+};
+function paintPlan() {
+  if (!planEl || !planEl.isConnected || !planEl.open) return;
+  const body = planEl.querySelector('.plan-body');
+  const d = planState.data;
+  if (!d) { body.innerHTML = '<div class="adv-note">Loading the plan…</div>'; return; }
+  if (!d.ready) {
+    body.innerHTML = `<div class="adv-note">${d.error ? "Couldn't load the plan." : d.computing
+      ? 'The advisor is still working out the plan for this list - it shows here after its next answer.'
+      : (deck.commander || []).length ? "No plan for this list yet. The advisor works it out when it reads the deck - it shows here after its next answer in chat."
+      : 'Set a commander first - the plan is built around it.'}</div>`;
+    if (d.can_compute && !d.computing && (deck.commander || []).length) {
+      const b = document.createElement('button'); b.className = 'tb-btn'; b.textContent = 'Work out the plan';
+      b.title = 'One advisor call (about 5-10 cents)';
+      b.onclick = () => computePlan(b);
+      body.appendChild(b);
+    }
+    return;
+  }
+  const p = d.plan || {}, cmd = new Set(d.cmd_jobs || []);
+  const role = d.role && d.role.role ? `${String(d.role.role).replace(/_/g, ' ')} commander` : '';
+  const head = `<div class="plan-head"><b>${escapeHtml(String(p.name || 'Plan'))}</b>${p.win ? ' - ' + escapeHtml(String(p.win)) : ''}
+      <div class="adv-note">${[role, p.engine_turn ? `engine online ~turn ${p.engine_turn}` : '', p.win_turn ? `threatening a win ~turn ${p.win_turn}` : '']
+        .filter(Boolean).map(escapeHtml).join(' · ')}</div></div>`;
+  const jobs = (d.jobs || []).map(j => {
+    const t = j.target || 0, f = jobFlag(j);
+    const w = Math.min(100, t ? 100 * j.count / t : (j.count ? 100 : 0));
+    const tip = `${j.description || j.key}\n${j.count} in the list / ${t} in a well-built version${cmd.has(j.key) ? ' (+ the command zone)' : ''}\n`
+      + ((j.members || []).length ? 'Cards: ' + j.members.join(', ') : 'No cards yet') + '\nClick to highlight these cards';
+    return `<div class="plan-job ${f}${planFilter === j.key ? ' on' : ''}" data-job="${escapeHtml(String(j.key))}" title="${escapeHtml(tip)}">
+      <span class="pj-k">${escapeHtml(String(j.key).replace(/_/g, ' '))}${cmd.has(j.key) ? ' ★' : ''}</span>
+      <span class="tpl-bar"><i style="width:${w.toFixed(0)}%"></i></span>
+      <span class="pj-n">${j.count}/${t}</span><span class="pj-f">${f === 'thin' ? 'THIN' : f === 'over' ? 'OVER' : ''}</span></div>`;
+  }).join('');
+  const lines = (d.lines || []).map(ln => `<div class="plan-line"><span>${escapeHtml(String(ln.name || ''))}<small>${escapeHtml((ln.needs || []).join(' + '))}</small></span>
+      <span class="pl-o">${ln.odds === null || ln.odds === undefined ? '-' : Math.round(100 * ln.odds) + '%'}</span></div>`).join('');
+  body.innerHTML = head
+    + (d.stale ? '<div class="gf-after">From an earlier version of this list - the advisor refreshes it on its next answer.</div>' : '')
+    + `<div class="adv-h">Jobs <span>count / target - click one to highlight its cards${cmd.size ? ' · ★ the commander does it too' : ''}</span></div>${jobs || '<div class="adv-note">No jobs.</div>'}`
+    + (lines ? `<div class="adv-h" style="margin-top:var(--s3)">Winning lines <span>odds all pieces are drawn by ~turn ${escapeHtml(String(p.win_turn || '?'))}</span></div>${lines}` : '')
+    + `<div class="adv-note">From the advisor's deck analysis: counted from each card's text, not judged. Odds are a simple draw model (it only counts tutors that can find a named piece) - how often a line comes together naturally, not exact.</div>`;
+  body.querySelectorAll('.plan-job').forEach(row => row.addEventListener('click', () => {
+    planFilter = planFilter === row.dataset.job ? null : row.dataset.job;
+    body.querySelectorAll('.plan-job').forEach(r => r.classList.toggle('on', r.dataset.job === planFilter));
+    applyPlanFilter();
+  }));
+}
+// highlight the filtered job's cards (dim the rest); tiles also get the card's jobs in their hover title
+function applyPlanFilter() {
+  const d = planState.data;
+  const job = planFilter && d && d.ready ? (d.jobs || []).find(j => j.key === planFilter) : null;
+  const hits = new Set(((job && job.members) || []).map(lc));
+  const cmdHit = job && (d.cmd_jobs || []).includes(job.key);
+  for (const [name, tile] of deckTiles) {
+    const c = deckFind(name);
+    const hit = hits.has(name) || (cmdHit && c && isCommander(c));
+    tile.classList.toggle('plan-hit', !!job && hit);
+    tile.classList.toggle('plan-dim', !!job && !hit);
+    const info = planCardInfo(name);
+    const base = tile.title.split('\nPlan jobs:')[0];
+    tile.title = info && (info.jobs || []).length ? `${base}\nPlan jobs: ${info.jobs.join(', ')}` : base;
+  }
+}
+
 // Rulebreaker commanders (Mystery Booster Commander Edition): cards they allow outside the
 // commander's colors aren't flagged off-color. Mirrors rulebreakers.exempt() on the server.
 const RULEBREAKERS = ['Grizzlegom, Hurloon Hero', 'Maular, the Next Evolution', 'Seluma, Light of Aysen', 'The Everforger',
@@ -2540,6 +2745,9 @@ function buildToolbar() {
     + '<div class="seg view-seg" role="group" aria-label="Card layout">'
     + '<button type="button" data-view="stacks" title="Stacks: a column per role, cards overlapped - hover one to open it">Stacks</button>'
     + '<button type="button" data-view="grid" title="Grid: every card shown whole">Grid</button></div>'
+    + '<div class="seg view-seg group-seg" role="group" aria-label="Group cards by">'
+    + '<button type="button" data-group="jobs" title="Group by the jobs in this deck\'s plan (from the deck analysis): what each card does for THIS deck">Jobs</button>'
+    + '<button type="button" data-group="roles" title="Group by general role: ramp, draw, tutor, interaction...">Roles</button></div>'
     + '<button class="tb-btn tb-icon" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>';
   const input = tb.querySelector('#addCardInput');
   attachAutocomplete(input, tb.querySelector('.ac-list'), {
@@ -2551,15 +2759,20 @@ function buildToolbar() {
   tb.querySelector('#briefBtn').addEventListener('click', () => openIntake());
   tb.querySelector('#goldfishBtn').addEventListener('click', goldfishInArchidekt);
   tb.querySelector('#importTbBtn').addEventListener('click', () => openImport());
-  tb.querySelectorAll('.view-seg button').forEach(b => b.addEventListener('click', () => {
+  tb.querySelectorAll('.view-seg button[data-view]').forEach(b => b.addEventListener('click', () => {
     if (prefs.deckView === b.dataset.view) return;
     prefs.deckView = b.dataset.view; savePrefs(); renderDeck();
+  }));
+  tb.querySelectorAll('.group-seg button').forEach(b => b.addEventListener('click', () => {
+    if (deckGrouping() === b.dataset.group) return;
+    prefs.deckGroup = b.dataset.group; savePrefs(); renderDeck();
   }));
   return tb;
 }
 function syncToolbar() {
   toolbarEl.querySelector('#undoBtn').disabled = !undoStack.length;
-  toolbarEl.querySelectorAll('.view-seg button').forEach(b => b.classList.toggle('on', b.dataset.view === (prefs.deckView || 'stacks')));
+  toolbarEl.querySelectorAll('.view-seg button[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === (prefs.deckView || 'stacks')));
+  toolbarEl.querySelectorAll('.group-seg button').forEach(b => b.classList.toggle('on', b.dataset.group === deckGrouping()));
 }
 // Deck title: the deck's name (the player's, or commander + number - see assignDeckName), edited
 // in place; it's what the sidebar lists. Below it the commander, which opens the Brief where the
@@ -2656,13 +2869,48 @@ function renderDeck() {
   deckView.appendChild(head);
   if (building()) deckView.append(buildPanel(comp), mentionView);
   else if (mentionView.parentNode !== cardsEl) cardsEl.appendChild(mentionView);
-  if (deck.cards.length) deckView.append(templatePanel(comp), statsPanel(), advancedPanel(comp), oddsPanel(comp), goldfishPanel(comp));
+  if (deck.cards.length) deckView.append(templatePanel(comp), statsPanel(), advancedPanel(comp), oddsPanel(comp), goldfishPanel(comp), planPanel());
   refreshCompanion();
 
-  // group -> cards, in taxonomy order (plus any custom role names at the end)
+  // group -> cards: by the plan's jobs when there is a plan and Jobs is picked, else in taxonomy
+  // order (plus any custom role names at the end)
+  const byJob = deckGrouping() === 'jobs' && deck.cards.length ? jobGroups() : null;
+  if (deckGrouping() === 'jobs' && deck.cards.length) schedulePlan();
+  const NOJOB = 'No job in the plan';
+  const groupOf = c => !byJob ? cardGroup(c) : isCommander(c) ? 'Commander'
+    : byJob.of.has(lc(c.name)) ? 'job:' + byJob.of.get(lc(c.name)) : c.is_land ? 'Lands' : NOJOB;
   const byGroup = {};
-  for (const c of deck.cards) (byGroup[cardGroup(c)] = byGroup[cardGroup(c)] || []).push(c);
-  const order = DECK_ROLES.concat(Object.keys(byGroup).filter(g => !DECK_ROLES.includes(g)));
+  for (const c of deck.cards) (byGroup[groupOf(c)] = byGroup[groupOf(c)] || []).push(c);
+  const order = byJob ? ['Commander', ...byJob.jobs.map(j => 'job:' + j.key), NOJOB, 'Lands']
+    : DECK_ROLES.concat(Object.keys(byGroup).filter(g => !DECK_ROLES.includes(g)));
+  if (deckGrouping() === 'jobs' && deck.cards.length && !byJob) {
+    // Jobs picked but no plan to group by yet: say why, and offer to work one out
+    const d = planState.data || {};
+    const gn = document.createElement('div'); gn.className = 'group-note';
+    const nonCmd = deck.cards.reduce((a, c) => a + (isCommander(c) ? 0 : (c.qty || 1)), 0);
+    gn.textContent = !(deck.commander || []).length ? 'Grouped by role - set a commander to group by the plan\'s jobs.'
+      : d.skipped || nonCmd < 40 ? `Grouped by role - the plan's jobs show once the list has 40 cards besides the commander (${nonCmd} now).`
+      : planState.loading && !planState.data ? 'Loading the plan…'
+      : d.computing ? 'Grouped by role - the advisor is working out the plan…'
+      : 'Grouped by role - no plan for this list yet.';
+    if ((deck.commander || []).length && nonCmd >= 40 && !d.computing && d.can_compute && !d.ready) {
+      const b = document.createElement('button'); b.className = 'tb-btn'; b.textContent = 'Work out the plan';
+      b.title = 'One advisor call (about 5-10 cents): finds the jobs this deck needs and which cards fill them';
+      b.onclick = () => computePlan(b);
+      gn.appendChild(b);
+    }
+    deckView.appendChild(gn);
+  } else if (byJob && planState.data.stale) {
+    const gn = document.createElement('div'); gn.className = 'group-note';
+    gn.textContent = 'Jobs from an earlier version of this list - new cards sit under "No job in the plan" until it refreshes.';
+    if (planState.data.can_compute) {
+      const b = document.createElement('button'); b.className = 'tb-btn'; b.textContent = 'Refresh';
+      b.title = 'Recount for this exact list (free when the plan can be reused; otherwise one advisor call)';
+      b.onclick = () => computePlan(b);
+      gn.appendChild(b);
+    }
+    deckView.appendChild(gn);
+  }
   const ident = commanderIdentity();
   deckTiles = new Map();
   // Stacks: each group is a column of overlapping cards (title bars showing, hover opens one),
@@ -2676,7 +2924,17 @@ function renderDeck() {
     section.className = 'role-group' + (cards.length ? '' : ' empty-group');
     section.dataset.group = g;
     const title = document.createElement('div'); title.className = 'role-group-title';
-    title.textContent = `${g} · ${cards.reduce((s, c) => s + (c.qty || 1), 0)}`;
+    const n = cards.reduce((s, c) => s + (c.qty || 1), 0);
+    const job = byJob && g.startsWith('job:') ? byJob.jobs.find(j => 'job:' + j.key === g) : null;
+    if (job) {
+      // a job's title: its count / target in a well-built version (a card filling two jobs counts in both)
+      section.dataset.job = job.key;
+      const f = jobFlag(job);
+      title.innerHTML = `<span>${escapeHtml(jobLabel(job.key))} · ${n}</span>`
+        + `<span class="rg-meta ${f}">${job.count}/${job.target || 0}${f === 'thin' ? ' THIN' : f === 'over' ? ' OVER' : ''}</span>`;
+      title.title = `${job.description || job.key}\n${job.count} card(s) fill it / ${job.target || 0} in a well-built version`
+        + ` - cards that also fill an earlier job are counted here but shown there. Drag a card here to give it this job.`;
+    } else title.textContent = `${g} · ${n}`;
     const grid = document.createElement('div'); grid.className = 'role-grid';
     for (const c of cards) grid.appendChild(deckCardTile(c, ident));
     section.appendChild(title); section.appendChild(grid);
@@ -2686,6 +2944,7 @@ function renderDeck() {
   }
   groupsEl._sections = [...groupsEl.children];  // role order, for re-laying out the stacks
   layoutStacks();
+  if (planState.data) applyPlanFilter();  // job highlight + per-card jobs on the new tiles
   if (!deck.maybe) deck.maybe = [];
   deckView.appendChild(maybeSection());
   cardsEl.scrollTop = scroll;
@@ -2743,13 +3002,20 @@ function deckCardTile(c, ident) {
 function bindDropZone(section) {
   section.addEventListener('dragover', (e) => {
     e.preventDefault(); e.dataTransfer.dropEffect = isOwnDrag(e) ? 'move' : 'copy'; section.classList.add('drop-over');
-    setDropHint(`${dragFrom === 'deck' ? 'Move to' : 'Add to'} ${section.dataset.group}`);
+    setDropHint(section.dataset.job ? `${dragFrom === 'deck' ? 'Move to' : 'Add to'} ${jobLabel(section.dataset.job)}`
+      : `${dragFrom === 'deck' ? 'Move to' : 'Add to'} ${section.dataset.group}`);
   });
   section.addEventListener('dragleave', (e) => { if (!section.contains(e.relatedTarget)) section.classList.remove('drop-over'); });
   section.addEventListener('drop', (e) => {
     e.preventDefault(); section.classList.remove('drop-over'); endDrag();
     const d = getDragCard(e);
-    if (d) dropOnDeckGroup(d, section.dataset.group);
+    if (!d) return;
+    if (section.dataset.job || section.dataset.group === 'No job in the plan') {
+      // job groups: a deck card dropped here takes that job (your override); a new card is added first
+      const job = section.dataset.job || '__none';
+      if (d.from === 'deck' || (d.from === 'text' && deckFind(d.name))) { setCardJob(d.name, job); return; }
+      dropOnDeckGroup(d, null).then(() => { if (deckFind(d.name)) setCardJob(d.name, job); });
+    } else dropOnDeckGroup(d, section.dataset.group);
   });
 }
 
@@ -3139,10 +3405,44 @@ function lastAssistantEntry() {
   for (let i = conversation.length - 1; i >= 0; i--) if (conversation[i].role === 'assistant') return conversation[i];
   return null;
 }
-function activeDecisionEntry() { const m = lastAssistantEntry(); return m && entryPending(m) ? m : null; }
+// The latest reply when it waits on the player - else an earlier batch kept open (keepOpen) by an
+// app message that wasn't the player moving on (a decision on another batch, a Reconsider).
+function activeDecisionEntry() {
+  const m = lastAssistantEntry();
+  if (m && entryPending(m)) return m;
+  for (let i = conversation.length - 1; i >= 0; i--) {
+    const e = conversation[i];
+    if (e.role === 'assistant' && e.keepOpen && entryPending(e)) return e;
+  }
+  return null;
+}
+// entries whose undecided proposals the player can still decide (the latest reply + kept-open batches)
+function openEntries() {
+  const last = lastAssistantEntry();
+  return conversation.filter(m => m.role === 'assistant' && (m === last || m.keepOpen) && entryPending(m));
+}
+const propLabel = p => p.cut && p.add ? `swap ${p.cut} → ${p.add}` : p.add ? `add ${p.add}` : `cut ${p.cut}`;
+// "Still open" note for app messages that leave other proposals pending, so the advisor doesn't
+// read them as skipped or propose them again. `except` = proposals this message is about.
+function stillOpenNote(except) {
+  const rows = [];
+  for (const m of openEntries())
+    for (const p of m.proposals || []) if (p.status === 'pending' && !(except || []).includes(p)) rows.push(propLabel(p));
+  return rows.length ? ` Still open - I haven't decided these yet, so don't propose them again or treat them as skipped: ${rows.join('; ')}.` : '';
+}
+// reply entry -> its chat bubble, so an earlier kept-open batch can be redrawn (tray <-> chat)
+const extrasBubble = new WeakMap();
+function refreshOpenBatches(except) {
+  for (const m of conversation) {
+    if (m.role !== 'assistant' || !m.keepOpen || m === except) continue;
+    const b = extrasBubble.get(m);
+    if (b && b.isConnected) renderTurnExtras(m, b);
+  }
+}
 // close out undecided items: `typed` = the player's message, which answers a pending question
 function skipPending(m, typed) {
-  (m.proposals || []).forEach(p => { if (p.status === 'pending') p.status = 'skipped'; });
+  (m.proposals || []).forEach(p => { if (p.status === 'pending') p.status = 'skipped'; delete p.reconsidering; });
+  delete m.keepOpen;
   if (m.question && !m.question.answer && !m.question.skipped) {
     const pick = Array.isArray(m.question.pick) ? m.question.pick : [];
     // typed in the chat box: with an option picked above, the message is a note on that pick
@@ -3154,7 +3454,9 @@ function skipPending(m, typed) {
 }
 function settleStale() {
   const last = lastAssistantEntry();
-  for (const m of conversation) if (m.role === 'assistant' && m !== last && entryPending(m)) skipPending(m);
+  for (const m of conversation) if (m.role === 'assistant' && m !== last && !m.keepOpen && entryPending(m)) skipPending(m);
+  // a Reconsider whose reply never came (reload mid-answer) - give the buttons back
+  for (const m of conversation) (m.proposals || []).forEach(p => { if (p.reconsidering && !reconsiderBusy.has(p)) delete p.reconsidering; });
 }
 function trayLabel(m) {
   const n = (m.proposals || []).filter(p => p.status === 'pending').length;
@@ -3166,6 +3468,7 @@ function trayLabel(m) {
 function renderTurnExtras(entry, bubble) {
   const msg = bubble && bubble.closest('.msg');
   if (!msg || (!(entry.proposals || []).length && !entry.question && !entry.startDeck)) return;
+  extrasBubble.set(entry, bubble);
   let box = msg.querySelector('.turn-extras');
   if (!box) { box = document.createElement('div'); box.className = 'turn-extras'; msg.appendChild(box); }
   box.innerHTML = '';
@@ -3186,7 +3489,7 @@ function renderTurnExtras(entry, bubble) {
 function fillExtras(box, entry, bubble) {
   const props = entry.proposals || [];
   if (props.length) {
-    const pending = props.filter(p => p.status === 'pending');
+    const pending = props.filter(p => p.status === 'pending' && !p.reconsidering);
     const head = document.createElement('div'); head.className = 'prop-head';
     head.innerHTML = `<span>Proposed changes · ${props.length}</span>`;
     if (pending.length > 1 && deck) {
@@ -3254,22 +3557,44 @@ function proposalCard(p, entry, bubble) {
   card.innerHTML = `<div class="prop-thumbs">${thumb(p.cutImage, 'out')}${p.cut && p.add ? '<span class="prop-arrow">→</span>' : ''}${thumb(p.addCard && p.addCard.image, 'in')}</div>
     <div class="prop-body"><div class="prop-title"><span class="prop-verb">${verb}</span> ${p.cut ? `<s>${escapeHtml(p.cut)}</s>` : ''}${p.cut && p.add ? ' → ' : ''}${p.add ? `<b>${p.qty > 1 ? p.qty + '× ' : ''}${escapeHtml(p.add)}</b>` : ''}
       ${p.addCard && p.addCard.game_changer ? '<span class="prop-gc">game changer</span>' : ''}</div>
-      <div class="prop-reason"></div><div class="prop-actions"></div></div>`;
+      <div class="prop-reason"></div><div class="prop-rc" hidden></div><div class="prop-actions"></div></div>`;
   card.querySelector('.prop-reason').textContent = p.reason || '';
+  if (p.reconsider && p.reconsider.answer) {
+    // the second opinion and the advisor's re-judgement, right on the card
+    const rc = card.querySelector('.prop-rc'); rc.hidden = false;
+    const v = { withdraw: 'Withdrawn', keep: 'Still recommends it', replace: 'Changed it' }[p.reconsider.verdict] || 'Re-judged';
+    rc.innerHTML = `${p.reconsider.was ? `<div class="rc-was">Was: ${escapeHtml(p.reconsider.was)}</div>` : ''}`
+      + `<div class="rc-you">You: “${escapeHtml(p.reconsider.note || '')}”</div>`
+      + `<div><b>${v}:</b> ${escapeHtml(p.reconsider.answer)}</div>`;
+  }
   const actions = card.querySelector('.prop-actions');
-  if (p.status === 'pending' && deck) {
+  let note = null;  // the "Why?" box below - Reconsider reads it
+  if (p.status === 'pending' && deck && p.reconsidering) {
+    // asked the advisor to rethink this one - it stays open until the reply comes back
+    actions.innerHTML = '<span class="prop-status">↻ Reconsidering this one…</span>';
+  } else if (p.status === 'pending' && deck) {
     const ok = document.createElement('button'); ok.className = 'prop-btn ok'; ok.textContent = 'Accept';
     ok.onclick = async () => { ok.disabled = true; await acceptProposal(p); afterDecision(entry, bubble, verb === 'Swap' ? `Swapped ${p.cut} → ${p.add}` : `${verb === 'Add' ? 'Added' : 'Cut'} ${p.add || p.cut}`); };
     // Maybe is a final answer like the other two ("I like it, but show me more / tell me why"):
-    // the card goes on the deck's Maybe board, where the player can still add or drop it
+    // an add (or a swap) goes on the deck's Maybe board, where the player can still add or drop it.
+    // On a cut it means "not sure about cutting this": the card stays in the deck, nothing goes on
+    // the board, and the advisor hears the cut is undecided (status 'unsure').
     const mb = document.createElement('button'); mb.className = 'prop-btn maybe'; mb.textContent = 'Maybe';
-    mb.title = "Interested, but not sure yet - saves it to your Maybe board";
-    mb.onclick = () => { setMaybe(p, true); p.status = 'maybe'; afterDecision(entry, bubble, `Saved ${p.add || p.cut} to Maybe`); };
+    mb.title = verb === 'Cut' ? "Not sure about cutting it - it stays in the deck for now"
+                              : "Interested, but not sure yet - saves it to your Maybe board";
+    mb.onclick = () => {
+      if (verb === 'Cut') { p.status = 'unsure'; afterDecision(entry, bubble, `Kept ${p.cut} - cut undecided`); }
+      else { setMaybe(p, true); p.status = 'maybe'; afterDecision(entry, bubble, `Saved ${p.add || p.cut} to Maybe`); }
+    };
     const no = document.createElement('button'); no.className = 'prop-btn'; no.textContent = 'Reject';
     no.onclick = () => { p.status = 'rejected'; afterDecision(entry, bubble); };
-    actions.append(ok, mb, no);
+    // Reconsider: the note is the player's second opinion; the advisor re-checks just this one
+    const rc = document.createElement('button'); rc.className = 'prop-btn reconsider'; rc.textContent = 'Reconsider';
+    rc.title = 'Ask the advisor to rethink this one - write your second opinion in the note first';
+    rc.onclick = () => reconsiderProposal(p, entry, bubble, note);
+    actions.append(ok, mb, no, rc);
   } else {
-    actions.innerHTML = `<span class="prop-status">${p.status === 'accepted' ? '✓ Accepted' : p.status === 'rejected' ? '✗ Rejected' : p.status === 'maybe' ? '? Maybe - saved to your Maybe board' : p.status === 'skipped' ? '– Skipped' : 'No deck loaded'}</span>`;
+    actions.innerHTML = `<span class="prop-status">${p.status === 'accepted' ? '✓ Accepted' : p.status === 'rejected' ? '✗ Rejected' : p.status === 'maybe' ? '? Maybe - saved to your Maybe board' : p.status === 'unsure' ? '? Undecided - kept in deck' : p.status === 'superseded' ? '⇄ Replaced by the advisor\'s new proposal' : p.status === 'withdrawn' ? '✗ Withdrawn - the advisor agreed with you' : p.status === 'skipped' ? '– Skipped' : 'No deck loaded'}</span>`;
     if (canUndoDecision(p, entry)) {
       const u = document.createElement('button'); u.className = 'prop-btn prop-undo'; u.textContent = '↶ Undo';
       u.title = 'Take this decision back';
@@ -3280,7 +3605,7 @@ function proposalCard(p, entry, bubble) {
   // Optional reason - before or after deciding. It goes back to the advisor with the
   // decision ("rejected - I don't own it"), so it learns what this player values.
   if (deck) {
-    const note = document.createElement('input');
+    note = document.createElement('input');
     note.type = 'search'; note.className = 'prop-note';
     note.placeholder = p.status === 'pending' ? 'Why? (optional - e.g. "don\'t own it", "love the haste")' : 'Add a reason (optional)';
     note.value = p.note || '';
@@ -3333,8 +3658,9 @@ async function acceptProposal(p, quiet) {
 // that reply). Accepting is reversed exactly (the added card out, the cut card back), Maybe comes
 // off the board, and the suggestion goes back to waiting on a decision.
 function canUndoDecision(p, entry) {
-  return !!deck && ['accepted', 'rejected', 'maybe'].includes(p.status)
-    && entry === lastAssistantEntry() && conversation[conversation.length - 1] === entry;
+  return !!deck && ['accepted', 'rejected', 'maybe', 'unsure', 'withdrawn'].includes(p.status)
+    && ((entry === lastAssistantEntry() && conversation[conversation.length - 1] === entry)
+        || (!!entry.keepOpen && !entry.continued));  // an earlier batch still open (see keepOpen)
 }
 function undoDecision(p, entry, bubble) {
   if (streaming || !canUndoDecision(p, entry)) return;
@@ -3345,6 +3671,53 @@ function undoDecision(p, entry, bubble) {
   deckChanged();
   renderTurnExtras(entry, bubble);  // back in the decision tray
   showToast(`Undid your decision on ${p.add || p.cut}`, true);
+}
+
+// Reconsider: the player's note is a second opinion. The advisor re-judges just this proposal in
+// place (POST /proposal/reconsider - no chat turn): withdraws it, keeps it with a better argument,
+// or changes it to a different swap for the same slot. The exchange stays on the card, and the
+// advisor hears it with the decision later.
+const reconsiderBusy = new Set();  // proposals with a Reconsider request in flight
+async function reconsiderProposal(p, entry, bubble, noteEl) {
+  const why = ((noteEl && noteEl.value) || p.note || '').trim();
+  if (!why) {
+    if (noteEl) { noteEl.placeholder = 'Your second opinion first - e.g. "it draws X off the commander\'s counters"'; noteEl.focus(); }
+    showToast('Write your second opinion in the note, then press Reconsider');
+    return;
+  }
+  if (p.reconsidering || !deck) return;
+  p.note = why;
+  p.reconsidering = true;
+  reconsiderBusy.add(p);
+  const redraw = () => { const b = extrasBubble.get(entry) || bubble; if (b) renderTurnExtras(entry, b); };
+  saveState(); redraw();
+  const history = conversation.slice(-6).map(m => ({ role: m.role, text: String(m.text || '').slice(0, 2500) }));
+  let withdrawn = false;
+  try {
+    const r = await fetch('/proposal/reconsider', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ deck: deckForChat(), note: why, history,
+                             proposal: { cut: p.cut || '', add: p.add || '', qty: p.qty || 1, reason: p.reason || '' } }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.verdict) throw new Error(d.error || d.detail || `error ${r.status}`);
+    const rc = { note: why, verdict: d.verdict, answer: d.answer || '' };
+    if (d.verdict === 'withdraw') { p.status = 'withdrawn'; withdrawn = true; }
+    else if (d.verdict === 'replace' && d.proposal) {
+      rc.was = propLabel(p);
+      for (const k of ['cut', 'add', 'qty', 'addCard', 'cutImage', 'cutBack', 'cutUri']) delete p[k];
+      const np = d.proposal;
+      Object.assign(p, { reason: np.reason || '' }, np.cut ? { cut: np.cut } : {}, np.add ? { add: np.add, addCard: np.addCard } : {},
+                    np.qty > 1 ? { qty: np.qty } : {});
+      p.note = '';
+    }
+    p.reconsider = rc;
+  } catch (e) {
+    showToast("Couldn't reconsider: " + e.message);
+  } finally {
+    delete p.reconsidering;
+    reconsiderBusy.delete(p);
+  }
+  if (withdrawn) afterDecision(entry, extrasBubble.get(entry) || bubble, `Withdrawn: ${p.add || p.cut}`);
+  else { saveState(); redraw(); }
 }
 
 // reverse what a decision did to the deck and put the proposal back to waiting (no undo snapshot)
@@ -3717,12 +4090,14 @@ let autoContinueTimer = null;  // the live countdown (Undo on a decision cancels
 function maybeAutoContinue(entry, bubble) {
   const props = entry.proposals || [];
   if (!props.length || props.some(p => p.status === 'pending') || entry.continued) return;
-  // only the latest reply hands the turn back - a decision on an older batch must never
-  // read to the advisor as a verdict on its newest one
-  if (entry !== lastAssistantEntry() || entryPending(entry) || trayBody.querySelector('.auto-continue')) return;
-  const box = trayBody;
-  box.innerHTML = '';
-  showTray(entry, 'All decided');
+  // only the latest reply - or an earlier batch kept open - hands the turn back, and the message
+  // names its batch, so a decision on an older batch never reads as a verdict on a newer one
+  if (!(entry === lastAssistantEntry() || entry.keepOpen) || entryPending(entry) || document.querySelector('.auto-continue')) return;
+  // another batch still waiting keeps the tray; the countdown then sits under this batch in the chat
+  const other = activeDecisionEntry();
+  const eb = extrasBubble.get(entry), ebox = eb && eb.closest('.msg') && eb.closest('.msg').querySelector('.turn-extras');
+  const box = other && ebox ? ebox : trayBody;
+  if (box === trayBody) { box.innerHTML = ''; showTray(entry, 'All decided'); }
   const bar = document.createElement('div'); bar.className = 'auto-continue';
   bar.innerHTML = '<span class="ac-text"></span><button class="prop-btn ok ac-go">Continue now</button><button class="prop-btn ac-wait">Wait</button>';
   box.appendChild(bar);
@@ -3735,24 +4110,39 @@ function maybeAutoContinue(entry, bubble) {
   };
   const go = () => {
     clearInterval(timer);
-    if (entry.continued || entryPending(entry)) return;  // a decision was undone meanwhile
+    // a decision was undone meanwhile, or the player's own message already carried these decisions
+    if (entry.continued || entryPending(entry)) { bar.remove(); return; }
     if (streaming) { label.textContent = 'Waiting for the current answer…'; setTimeout(go, 1500); return; }
-    entry.continued = true; saveState();
-    hideTray();
-    const acc = props.filter(p => p.status === 'accepted').length;
-    const may = props.filter(p => p.status === 'maybe').length, rej = props.length - acc - may;
-    const tally = `accepted ${acc}, ${may ? `maybe ${may}, ` : ''}rejected ${rej}`;
+    // every fully decided batch not handed back yet goes in this one message
+    const last = lastAssistantEntry();
+    const done = conversation.filter(m => m.role === 'assistant' && (m === entry || m === last || m.keepOpen)
+                                     && (m.proposals || []).length && !entryPending(m) && !m.continued);
+    done.forEach(m => { m.continued = true; delete m.keepOpen; });
+    saveState();
+    bar.remove();
+    if (box === trayBody) hideTray();
+    const all = done.flatMap(m => m.proposals || []);
+    const n = s => all.filter(p => p.status === s).length;
+    const acc = n('accepted'), may = n('maybe'), rej = n('rejected');
+    const unsure = all.filter(p => p.status === 'unsure').map(p => p.cut);
+    const tally = `accepted ${acc}, ${may ? `maybe ${may}, ` : ''}rejected ${rej}`
+      + (unsure.length ? `, not sure about cutting ${unsure.join(', ')} (kept in the deck for now - the cut is undecided, weigh it again later or offer another cut for that slot)` : '');
+    // an older batch while a newer one is out: say which one, and what's still open
+    const which = done.includes(last) ? '' : ' your earlier batch';
+    const open = stillOpenNote();
     inputEl.value = building()
-      ? `Decided on those - ${tally}.`
-      : `Done deciding - ${tally}. Take my decisions and reasons into account and keep going.`;
-    send(true);
+      ? `Decided on${which ? which : ' those'} - ${tally}.${open}`
+      : `Done deciding${which ? ' on' + which : ''} - ${tally}. Take my decisions and reasons into account and keep going.${open}`;
+    send(true, { keepOpen: true });
   };
   autoContinueTimer = timer = setInterval(() => { if (!paint() && --left <= 0) go(); else paint(); }, 1000);
   paint();
   bar.querySelector('.ac-go').onclick = go;
   bar.querySelector('.ac-wait').onclick = () => {
     clearInterval(timer); entry.continued = true; saveState();
-    hideTray(); showToast("Okay - send a message whenever you're ready.");
+    bar.remove();
+    if (box === trayBody) hideTray();
+    showToast("Okay - send a message whenever you're ready.");
   };
 }
 function questionCard(q) {
@@ -3871,6 +4261,7 @@ function renderEditor(c) {
         <div class="ed-row"><label>Quantity</label>
           <span class="stepper"><button data-a="dec">−</button><span class="ed-qty"></span><button data-a="inc">+</button></span></div>
         <div class="ed-row"><label>Role</label><select class="ed-role"></select></div>
+        <div class="ed-row ed-job-row" hidden><label>Plan job</label><select class="ed-job"></select></div>
         <div class="ed-row"><label>Tags (comma-separated)</label><input class="ed-tags" placeholder="e.g. combo piece, pet card"></div>
         <div class="ed-row"><label>Printing</label>
           <div class="ed-print"><span class="ed-print-cur"></span><button type="button" class="ed-print-btn">Change</button></div>
@@ -3891,6 +4282,15 @@ function renderEditor(c) {
   if (c.game_changer) flag('Game changer');
   if (off) flag('Outside commander identity', true);
   (c.roles || []).forEach(r => flag(r));
+  // the plan's jobs for this card (deck analysis), next to the concrete role tags
+  const pi = planCardInfo(c.name);
+  if (pi) {
+    const jf = (t, tip) => { const s = document.createElement('span'); s.className = 'ed-flag job'; s.textContent = t; s.title = tip; $('.ed-flags').appendChild(s); };
+    (pi.jobs || []).forEach(j => jf(String(j).replace(/_/g, ' '), 'A job this card fills in the plan'));
+    (pi.lines || []).forEach(l => jf('piece of: ' + l, 'Part of this winning line'));
+    if (pi.cmd_synergy || pi.commander_synergy) jf('commander synergy', String(pi.cmd_synergy || pi.commander_synergy) === 'true' ? 'Its payoff comes from the commander' : String(pi.cmd_synergy || pi.commander_synergy));
+    if (!(pi.jobs || []).length && !(pi.lines || []).length && !pi.is_land) jf('no plan job', "Fills none of the jobs the plan counts - a cut lead, not a verdict");
+  }
   $('.ed-qty').textContent = c.qty || 1;
   $('.stepper').addEventListener('click', (e) => { const a = e.target.dataset.a; if (a) changeQty(c.name, a === 'inc' ? +1 : -1); });
   const sel = $('.ed-role');
@@ -3904,6 +4304,18 @@ function renderEditor(c) {
     if (sel.value === '__maybe') { closeEditor(); dropOnMaybe({ name: c.name, from: 'deck' }); }
     else setCardRole(c.name, sel.value);
   });
+  const jg = !isCommander(c) && jobGroups();
+  if (jg) {
+    // which of the plan's jobs this card does for the deck - Auto is the analysis' pick
+    $('.ed-job-row').hidden = false;
+    const js = $('.ed-job'), nat = jg.auto.get(lc(c.name));
+    const opt = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; js.appendChild(o); };
+    opt('', `Auto (${nat ? jobLabel(nat) : 'no job'})`);
+    for (const j of jg.jobs) opt(j.key, jobLabel(j.key));
+    opt('__none', 'No job in the plan');
+    js.value = c.job || '';
+    js.addEventListener('change', () => setCardJob(c.name, js.value || null));
+  }
   const tags = $('.ed-tags'); tags.value = (c.tags || []).join(', ');
   tags.addEventListener('change', () => setCardTags(c.name, tags.value));
   tags.addEventListener('keydown', (e) => { if (e.key === 'Enter') tags.blur(); });
@@ -4450,8 +4862,11 @@ function offerBuild(text) {
   scrollToBottom();
 }
 
-async function send(force) {
+// opts.keepOpen: an app message that isn't the player moving on (a decision on one batch, a
+// Reconsider) - other undecided proposals stay open instead of becoming "skipped".
+async function send(force, opts) {
   if (BUILDER) return;  // builder-only mode: no advisor
+  opts = opts || {};
   const text = inputEl.value.trim();
   if (streaming) {
     // the app's own follow-ups (auto-continue, build steps) never cut an answer off
@@ -4481,16 +4896,34 @@ async function send(force) {
   // moving on: a pending question takes this message as its answer; undecided proposals
   // are marked skipped (the advisor is told), and the tray clears
   const live = activeDecisionEntry();
-  if (live) skipPending(live, force === true ? null : text);
+  if (opts.keepOpen) {
+    // whatever is still undecided stays decidable after this turn's reply (the message lists it)
+    for (const m of openEntries()) m.keepOpen = true;
+  } else {
+    // the player's own message moves on: it carries any decisions not handed back yet (they
+    // travel with the history), so a running "continuing in 4s" countdown must not fire after
+    // it and skip the batch this message brings back (#7)
+    clearInterval(autoContinueTimer);
+    document.querySelectorAll('.auto-continue').forEach(x => x.remove());
+    for (const m of conversation) if (m.role === 'assistant' && (m.proposals || []).length && !entryPending(m)) m.continued = true;
+    for (const m of conversation) {
+      if (m.role !== 'assistant' || !m.keepOpen || m === live) continue;
+      skipPending(m);
+      const b = extrasBubble.get(m);
+      if (b && b.isConnected) renderTurnExtras(m, b);
+    }
+    if (live) skipPending(live, force === true ? null : text);
+  }
   // An answer button already settled the question before calling send(), so nothing is
   // "live" any more - but the tray still holds it. Clear it either way and file the record
   // back under its reply, or it sits there as "Waiting on you" through every later turn.
-  const held = live || trayEntry;
+  const held = opts.keepOpen ? null : live || trayEntry;
   if (held) {
     hideTray();
-    const lb = [...messagesEl.querySelectorAll('.msg.assistant .bubble')].pop();
-    if (lb) renderTurnExtras(held, lb);
+    const lb = extrasBubble.get(held) || [...messagesEl.querySelectorAll('.msg.assistant .bubble')].pop();
+    if (lb && lb.isConnected) renderTurnExtras(held, lb);
   }
+  if (opts.keepOpen) refreshOpenBatches();
   setStreamingUI(true);
   const abort = streamAbort = new AbortController(); streamChat = originId;
   let finishStream; streamDone = new Promise(r => { finishStream = r; });
@@ -4623,13 +5056,16 @@ async function send(force) {
       if (onScreen()) {
         if (interrupted && !bubble) bubble = addMessage('assistant', '');
         if (!bubble || !bubble.isConnected) loadActiveIntoUI();
-        else renderTurnExtras(entry, bubble);
+        else { renderTurnExtras(entry, bubble); refreshOpenBatches(entry); }
         if (turnProposals.length && prefs.goldfishOpen) renderDeck();  // goldfish report: before/after the new suggestions
         scrollToBottom();  // the tray just took space from the chat - keep the reply in view
       }
     }
+    if (rp) saveState(originId);
     if (streamAbort === abort) streamAbort = null;
     setStreamingUI(false);
+    if (onScreen() && (rp || opts.keepOpen)) refreshOpenBatches();  // e.g. an empty or stopped reply
+    if (onScreen()) refreshPlan();  // the turn may have just computed this list's analysis
     // marked after streaming ends, so the Go back button is offered when it applies
     if (interrupted && onScreen() && bubble && bubble.isConnected) markInterrupted(bubble, !acc.trim());
     finishStream();

@@ -1,0 +1,374 @@
+{
+ "role": {
+  "role": "amplifier",
+  "evidence": "The plan of sacrificing big creatures, gaining life and draining stands without Dina: Jarad, Vito, Sanguine Bond and Essence Harvest all work independently, and only a few cards interact with Dina directly. Dina adds repeatable sac-for-card draw and an extra outlet that pumps a creature and gains life, which feeds the lifegain drain payoffs.",
+  "covers": [
+   "card_flow",
+   "sac_outlet",
+   "lifegain"
+  ]
+ },
+ "engine": "Big creatures or counter-growing creatures are sacrificed to outlets (Dina, Jarad, Sakura-Tribe Elder). Jarad drains for the sacrificed power, Dina gains life equal to power and puts counters on another creature, and Skullspore Nexus turns dead creatures into big Fungus Dinosaurs. Lifegain feeds Vito, Sanguine Bond and Defiling Daemogoth to drain opponents, while Dina and Jenova draw cards.",
+ "traps": [
+  "Dina's draw triggers once per turn, so extra sacrifices after the first do not draw more",
+  "Dina's life gain uses the sacrificed creature's power and does nothing if the creature is a 0-power fodder",
+  "Vito and Sanguine Bond trigger only on life gained, not on Jarad's life loss drain",
+  "Hatred only pumps; it needs a sac outlet such as Jarad or Dina to convert power to damage, and combat-damage triggers like Defiling Daemogoth are not attack triggers",
+  "Phyrexian Devourer sacrifices itself at power 7 and Jarad needs a response while holding priority",
+  "Wall of Blood has defender and gives no value unless it is sacrificed or used as a mana sink"
+ ],
+ "plan": {
+  "name": "Sacrifice big creatures, drain and gain life",
+  "win": "Pump a creature with life payments, counters or Hatred, then sacrifice it to Jarad for a lethal drain, or chain lifegain triggers through Vito and Sanguine Bond. Giggling Skitterspike and Aetherflux Reservoir are backup finishers.",
+  "engine_turn": 4,
+  "win_turn": 7
+ },
+ "jobs": [
+  {
+   "key": "ramp",
+   "description": "Mana dorks, rocks and land ramp to deploy big creatures early",
+   "target": 11,
+   "match": [
+    {
+     "tag": "mana_dork",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "mana_rock",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "ramp_land",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "card_flow",
+   "description": "Repeatable card draw from sacrifice and creature deaths",
+   "target": 4,
+   "match": [
+    {
+     "tag": "draw_engine",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "card_selection",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Dina, Essence Brewer"
+   ],
+   "except": []
+  },
+  {
+   "key": "sac_outlet_creature",
+   "description": "Instant-speed outlets that sacrifice creatures",
+   "target": 4,
+   "match": [
+    {
+     "tag": "sac_outlet",
+     "scope": "creature",
+     "speeds": [
+      "instant"
+     ],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [
+    "Dina, Essence Brewer"
+   ],
+   "except": []
+  },
+  {
+   "key": "fodder_big",
+   "description": "Fodder and big bodies that become power to cash in",
+   "target": 7,
+   "match": [
+    {
+     "tag": "fodder",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "big_threat",
+     "scope": "creature",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "stat_boost",
+   "description": "Counters, doublers and pumps that raise a creature's power before sacrifice",
+   "target": 5,
+   "match": [
+    {
+     "tag": "counters_payoff",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "doubler",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "finisher",
+     "scope": "creature",
+     "speeds": [
+      "instant"
+     ],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "drain_payoff",
+   "description": "Drain effects that turn sacrifices and life gain into lost life",
+   "target": 8,
+   "match": [
+    {
+     "tag": "drain",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    },
+    {
+     "tag": "lifegain_payoff",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "lifegain_source",
+   "description": "Ways to gain life that trigger Vito and Sanguine Bond",
+   "target": 4,
+   "match": [
+    {
+     "tag": "lifegain",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "death_value",
+   "description": "Death triggers that convert sacrificed creatures into value",
+   "target": 4,
+   "match": [
+    {
+     "tag": "death_payoff",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "spot_removal",
+   "description": "Targeted removal for blockers or threats",
+   "target": 3,
+   "match": [
+    {
+     "tag": "removal",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "protection",
+   "description": "Protect key creatures from removal",
+   "target": 3,
+   "match": [
+    {
+     "tag": "protection",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  },
+  {
+   "key": "recursion",
+   "description": "Return Jarad or key creatures after removal",
+   "target": 2,
+   "match": [
+    {
+     "tag": "recursion",
+     "scope": "any",
+     "speeds": [],
+     "repeatable_only": false,
+     "free_only": false
+    }
+   ],
+   "also": [],
+   "except": []
+  }
+ ],
+ "lines": [
+  {
+   "key": "jarad_sac_drain",
+   "name": "Jarad sacrifices a pumped creature",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Jarad, Golgari Lich Lord",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "stat_boost",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "fodder_big",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "jarad_wall",
+   "name": "Jarad and Wall of Blood loop for lethal",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Jarad, Golgari Lich Lord",
+     "count": 1
+    },
+    {
+     "kind": "card",
+     "name": "Wall of Blood",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "lifegain_drain",
+   "name": "Dina lifegain feeding Vito or Sanguine Bond",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Dina, Essence Brewer",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "drain_payoff",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "fodder_big",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "key": "hatred_jarad",
+   "name": "Hatred pumps a creature sacrificed to Jarad",
+   "needs": [
+    {
+     "kind": "card",
+     "name": "Jarad, Golgari Lich Lord",
+     "count": 1
+    },
+    {
+     "kind": "card",
+     "name": "Hatred",
+     "count": 1
+    },
+    {
+     "kind": "job",
+     "name": "fodder_big",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "commanders": [
+  "Dina, Essence Brewer"
+ ],
+ "bracket": 3,
+ "theme": "Big creature sacrifice and turning raw stats into an advantage engine. use +1/+1 counters, gain life, utilize fling effects.",
+ "deck": [
+  "aetherflux reservoir",
+  "beifong's bounty hunters",
+  "birds of paradise",
+  "defiling daemogoth",
+  "delighted halfling",
+  "elvish mystic",
+  "essence harvest",
+  "fanatic of rhonas",
+  "giggling skitterspike",
+  "gyre sage",
+  "hatred",
+  "jarad, golgari lich lord",
+  "jenova, ancient calamity",
+  "llanowar elves",
+  "phyrexian devourer",
+  "professor dellian fel",
+  "sakura-tribe elder",
+  "sanguine bond",
+  "sol ring",
+  "the skullspore nexus",
+  "utopia sprawl",
+  "vito, thorn of the dusk rose",
+  "wall of blood",
+  "wild growth"
+ ],
+ "made": "2026-11-14 22:08"
+}

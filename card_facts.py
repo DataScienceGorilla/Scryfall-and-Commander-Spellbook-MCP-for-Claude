@@ -22,7 +22,7 @@ ROOT = Path(__file__).parent
 PATH = ROOT / "lab_cache" / "card_facts.json"
 MODEL = "claude-sonnet-5-5"
 PRICES = {"claude-opus-5-5": (4, 20), "claude-sonnet-5-5": (2, 10), "claude-haiku-5-5": (0.10, 0.50)}
-VERSION = 1
+VERSION = 2  # 2: needs name enablers, not payoffs / lands / plain creatures (older entries are not re-judged)
 
 # The closed vocabulary. Each card gets every tag that describes something it does (most get 1-4).
 TAGS = {
@@ -126,7 +126,11 @@ does - with the attributes that decide whether it can do that job:
 Then NEEDS: what the card needs from the REST of the deck to do its everyday job - as tags from the same
 vocabulary with a scope and how many at once (KCI needs fodder/artifact 1; Ashnod's Altar needs fodder/
 creature 1; Blood Artist needs nothing to be playable but rewards fodder, so leave it empty). Most
-cards need nothing. Never list the commander or a specific card.
+cards need nothing. Never list the commander or a specific card. A need names what SUPPLIES the card
+(the enabler), never another payoff: Aetherflux Reservoir triggers on any spell you cast, so it needs
+nothing - not cast_payoff. Don't list what every deck has: lands (Utopia Sprawl needs a Forest - any
+deck with Forests has one, so leave it empty), creatures in general (a card that grows or counts your
+creatures needs nothing; creature_tokens is only for a card that needs TOKENS specifically), or spells.
 summary: one short line on what the card does, in plain words.
 Return one entry per card, with the card's exact name.
 
@@ -202,6 +206,12 @@ def _clean(entry: dict) -> dict:
     facts = [f for f in entry.get("facts") or [] if f.get("tag") in TAGS]
     needs = [n for n in entry.get("needs") or [] if n.get("tag") in TAGS]
     return {"facts": facts, "needs": needs, "summary": str(entry.get("summary") or "")[:200], "v": VERSION}
+
+
+def cached(cards: list[dict]) -> dict:
+    """{key(name): facts or None} from the cache only - never calls a model."""
+    cache = _load()
+    return {key(c["name"]): cache.get(key(c["name"])) for c in cards}
 
 
 def get(cards: list[dict], batch: int = 20, workers: int = 4, log=print) -> dict:

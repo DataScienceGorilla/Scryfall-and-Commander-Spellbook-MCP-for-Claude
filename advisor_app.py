@@ -1199,8 +1199,9 @@ async def _check_off_color(answer_text: str, identity_override: str | None = Non
     names = list(dict.fromkeys(_CARD_RE.findall(answer_text)))  # unique, in order
     if not names:
         return []
-    # one batched lookup for the whole answer, shared with the card panel's cache
-    await _batch_resolve(names)
+    # one batched lookup for the whole answer, shared with the card panel's cache; bounded in
+    # time - a name that can't be resolved in COLOR_CHECK_TIMEOUT just isn't checked
+    await _resolve_for_check(names)
     off = []
     for name in names:
         slim = CARD_IMG_CACHE.get(name.lower())
@@ -1213,6 +1214,46 @@ async def _check_off_color(answer_text: str, identity_override: str | None = Non
                 continue
             off.append({"name": name, "identity": "".join(sorted(ci)) or "C"})
     return off
+
+
+# The colour check used to wait out Scryfall 429 lockouts (Retry-After ~50s, which pauses ALL
+# Scryfall traffic process-wide) - answers sat 50s on "color check". Now it waits at most this
+# long; the lookup keeps running in the background so the cache is warm next time.
+COLOR_CHECK_TIMEOUT = 8.0
+_resolve_tasks: set = set()  # strong refs to background lookups that outlived a colour check
+
+
+def _scryfall_blocked_for() -> float:
+    """Seconds left on a Scryfall 429 lockout (0 when Scryfall is open)."""
+    import mtg_tools
+    try:
+        return max(0.0, mtg_tools._scryfall_blocked_until - asyncio.get_running_loop().time())
+    except (AttributeError, RuntimeError):
+        return 0.0
+
+
+async def _resolve_for_check(names: list[str], timeout: float | None = None) -> None:
+    """_batch_resolve for the colour check: never waits longer than the timeout, and skips
+    Scryfall outright while it's locked out for longer than that. Unresolved names stay
+    unresolved (unchecked), and are logged."""
+    timeout = COLOR_CHECK_TIMEOUT if timeout is None else timeout
+    todo = [n for n in dict.fromkeys(names) if n.lower() not in CARD_IMG_CACHE]
+    if not todo:
+        return
+    blocked = _scryfall_blocked_for()
+    if blocked > timeout:
+        log_activity(f"color check: Scryfall locked out {blocked:.0f}s - {len(todo)} uncached name(s) unchecked: "
+                     + ", ".join(todo[:8])[:300])
+        return
+    task = asyncio.ensure_future(_batch_resolve(todo))
+    _resolve_tasks.add(task)
+    task.add_done_callback(lambda t: (_resolve_tasks.discard(t), t.cancelled() or t.exception()))
+    try:
+        await asyncio.wait_for(asyncio.shield(task), timeout)
+    except asyncio.TimeoutError:
+        left = [n for n in todo if n.lower() not in CARD_IMG_CACHE]
+        log_activity(f"color check: lookup over {timeout:.0f}s - {len(left)} name(s) unchecked: "
+                     + ", ".join(left[:8])[:300])
 
 
 def _strip_off_color_lines(text: str, off_names: list) -> str:
@@ -1757,25 +1798,43 @@ _INSIGHT: dict[str, dict] = {}
 _INSIGHT_TASKS: dict[str, asyncio.Task] = {}
 
 
+def _insight_theme(deck: dict) -> str:
+    intake = deck.get("intake") if isinstance(deck.get("intake"), dict) else {}
+    return " ".join(str(intake.get("plan") or "").split())[:400]
+
+
+async def _insight_inputs(deck: dict) -> tuple | None:
+    """(commander cards, deck cards one per copy, bracket, theme) as deck_insight.analyze takes them."""
+    cmdrs = deck.get("commander") or []
+    entries = [(c["name"], min(99, int(c.get("qty") or 1))) for c in deck.get("cards") or [] if c.get("name")]
+    full_cmdr = [c for c, _ in await _full_cards([(n, 1) for n in cmdrs])]
+    if not full_cmdr:
+        return None
+    full_deck = [c for c, q in await _full_cards(entries) for _ in range(q)]  # one per copy (basics count)
+    bracket = deck.get("bracket") if str(deck.get("bracket") or "").isdigit() else None
+    return full_cmdr, full_deck, int(bracket) if bracket else None, _insight_theme(deck) or None
+
+
+def _log_insight(deck: dict, a: dict, how: str = "") -> None:
+    log_activity(f"INSIGHT {' + '.join(deck.get('commander') or [])} b{deck.get('bracket')} ~${a['cost']:.3f} {a['secs']}s"
+                 f" - {a.get('plan_note') or ('plan reused' if a.get('plan_reused') else 'plan made')}{how}")
+
+
 async def _insight_lines(deck: dict, deck_text: str, details: str = "") -> list[str]:
     cmdrs = deck.get("commander") or []
     if not cmdrs or os.getenv("ADVISOR_INSIGHT", "1") == "0":
         return []
-    theme = " ".join(str((deck.get("intake") or {}).get("plan") or "").split())[:400] \
-        if isinstance(deck.get("intake"), dict) else ""
-    key = f"{deck_text}#b{deck.get('bracket')}#{theme}"
+    key = f"{deck_text}#b{deck.get('bracket')}#{_insight_theme(deck)}"
     if key in _INSIGHT:
         return deck_insight.context_lines(_INSIGHT[key])
     task = _INSIGHT_TASKS.get(key)
     if task is None:
-        entries = [(c["name"], 1) for c in deck.get("cards") or [] if c.get("name")]
-        full_cmdr = [c for c, _ in await _full_cards([(n, 1) for n in cmdrs])]
-        full_deck = [c for c, _ in await _full_cards(entries)]
-        if not full_cmdr:
+        inputs = await _insight_inputs(deck)
+        if not inputs:
             return []
-        bracket = deck.get("bracket") if str(deck.get("bracket") or "").isdigit() else None
+        full_cmdr, full_deck, bracket, theme = inputs
         task = asyncio.create_task(asyncio.to_thread(
-            deck_insight.analyze, full_cmdr, full_deck, int(bracket) if bracket else None, theme or None,
+            deck_insight.analyze, full_cmdr, full_deck, bracket, theme,
             lambda m: None, False, _combo_section(details)))
         _INSIGHT_TASKS[key] = task
     try:
@@ -1790,8 +1849,7 @@ async def _insight_lines(deck: dict, deck_text: str, details: str = "") -> list[
     if key not in _INSIGHT:
         _INSIGHT[key] = a
         _INSIGHT_TASKS.pop(key, None)
-        log_activity(f"INSIGHT {' + '.join(cmdrs)} b{deck.get('bracket')} ~${a['cost']:.3f} {a['secs']}s"
-                     f"{' (plan reused)' if a.get('plan_reused') else ''}")
+        _log_insight(deck, a)
     return deck_insight.context_lines(a)
 
 
@@ -1834,6 +1892,11 @@ async def _deck_context(deck) -> tuple[str, str, str | None]:
     overrides = [f"{c['name']} -> {c['role']}" for c in cards if c.get("role")]
     if overrides:
         lines.append("Player-assigned roles (their read of the deck - respect it): " + "; ".join(sorted(overrides)))
+    jobs = [f"{c['name']} -> {'no job' if c['job'] == '__none' else str(c['job'])[:60]}"
+            for c in cards if isinstance(c.get("job"), str) and c.get("job")]
+    if jobs:
+        lines.append("Player-assigned plan jobs (overrides the DECK ANALYSIS for these cards - the job they say the "
+                     "card does here; count it there, not where the analysis put it): " + "; ".join(sorted(jobs)))
     tagged = [f"{c['name']} #{' #'.join(c['tags'])}" for c in cards if c.get("tags")]
     if tagged:
         lines.append("Player tags: " + "; ".join(sorted(tagged)))
@@ -1862,15 +1925,27 @@ def _decisions_summary(m: dict) -> str:
                 "maybe": "MAYBE = a soft yes: they like it but want more context before committing - what the "
                          "deck needs in that slot, how it compares - or want to see other options (it's on their "
                          "Maybe board, NOT in the deck)",
-                "skipped": "SKIPPED (they moved on without deciding - it's not in the deck)"}
+                "skipped": "SKIPPED (they moved on without deciding - it's not in the deck)",
+                "unsure": "UNDECIDED CUT - they're not sure about cutting it; it stays in the deck. Weigh it "
+                          "again later or offer another cut for that slot",
+                "superseded": "REPLACED - they asked you to reconsider and your re-proposal replaced it",
+                "withdrawn": "WITHDRAWN - they pushed back and you agreed to drop it",
+                "pending": "still open - they haven't decided it yet; don't re-propose it"}
         rows = []
         for p in props:
             what = " / ".join(x for x in (f"cut {p.get('cut')}" if p.get("cut") else "",
                                           (f"add {p.get('qty')}x {p.get('add')}" if (p.get("qty") or 1) > 1
                                            else f"add {p.get('add')}") if p.get("add") else "") if x)
             why = " ".join(str(p.get("note") or "").split())[:240]
+            rc = p.get("reconsider") if isinstance(p.get("reconsider"), dict) else None
+            pushed = ""
+            if rc:
+                pushed = (f" (they pushed back: \"{' '.join(str(rc.get('note') or '').split())[:240]}\" - you"
+                          f" re-judged it: {rc.get('verdict')}"
+                          + (f", changed from {rc.get('was')}" if rc.get("was") else "")
+                          + f" - \"{' '.join(str(rc.get('answer') or '').split())[:300]}\")")
             rows.append(f"{what} -> {mark.get(p.get('status'), 'undecided')}"
-                        + (f" (player's reason: \"{why}\")" if why else ""))
+                        + (f" (player's reason: \"{why}\")" if why and not rc else "") + pushed)
         out.append("[Your proposals and the player's decisions: " + "; ".join(rows)
                    + ". Don't re-propose rejected ones, and learn from their reasons - they tell you what "
                    "this player values.]")
@@ -2708,7 +2783,8 @@ Evidence rules:
 - Hedge when it matters ("usually", "said once"). When new evidence conflicts with the profile, prefer the newer and note the shift if it's real.
 - Record only what the PLAYER said or did - never the advisor's own opinions, suggestions or card analysis (cards the advisor merely offered don't belong in the profile), and never invent.
 - The TOLD DIRECTLY notes are stored separately and shown alongside this profile. Do NOT restate them in any section, even reworded - only add what goes beyond them.
-- Keep card names exact. Short bullets, no padding. Stay under {PROFILE_MAX_CHARS} characters - when it's full, compress or drop the oldest, weakest items first.
+- PLAYER lines reading "[auto: ...]" were sent by the app's buttons, not typed - they say nothing about how the player talks or reports decisions. The decisions themselves (on the advisor turn) still count.
+- Keep card names exact. Short bullets, no padding. HARD LIMIT: {PROFILE_MAX_CHARS} characters (aim for about {PROFILE_MAX_CHARS - 500}) - a longer profile is thrown away, not saved. When it's full, compress wording and merge bullets first, then drop the oldest, weakest items.
 - If the excerpt reveals nothing about the player, return the existing profile unchanged.
 Output only the profile."""
 
@@ -2776,6 +2852,13 @@ def _profile_for_chat(user: str, session_id: str) -> str:
     return _profile_snapshots[key]
 
 
+# The page's automatic message after the player clicks through a batch of proposals
+# (advisor_ui.html: "Decided on those - accepted 5, rejected 5." / "Done deciding - ... keep going.")
+_AUTO_DECISION_RE = re.compile(
+    r"^(?:Decided on those|Done deciding) - accepted \d+, (?:maybe \d+, )?rejected \d+\."
+    r"(?: Take my decisions and reasons into account and keep going\.)?$")
+
+
 def _learn_excerpt(history: list, start: int, deck: dict | None, title: str = "") -> str:
     """The unlearned part of a chat, as the learner sees it: the player's messages in full
     (minus pasted lists), the advisor's replies clipped (their analysis isn't the signal), and
@@ -2794,7 +2877,12 @@ def _learn_excerpt(history: list, start: int, deck: dict | None, title: str = ""
             continue
         text = (m.get("text") or "").strip()
         if m["role"] == "user":
-            text = _collapse_pasted_decklist(text)[:3000]
+            if _AUTO_DECISION_RE.match(text):
+                # sent by the page's decision buttons, not typed - its decisions are on the
+                # advisor turn above; read as text it looked like a habit ("reports in bulk")
+                text = "[auto: the app sent this when they finished deciding the proposals above - not typed by the player]"
+            else:
+                text = _collapse_pasted_decklist(text)[:3000]
             if m.get("note"):
                 text += "\n" + str(m["note"])[:600]
         else:
@@ -2821,30 +2909,54 @@ async def _learn_profile(user: str, session_id: str, history: list, deck: dict |
         before = prof["text"]
         excerpt = _learn_excerpt(history, start, deck, title)
         notes = [n.get("text") for n in prof["notes"] if isinstance(n, dict) and n.get("text")]
-        msg = (f"EXISTING PROFILE:\n{prof['text'] or '(none yet)'}\n\n"
+        size = f" ({len(prof['text'])} characters; the cap is {PROFILE_MAX_CHARS})" if prof["text"] else ""
+        msg = (f"EXISTING PROFILE{size}:\n{prof['text'] or '(none yet)'}\n\n"
                f"TOLD DIRECTLY (stored separately):\n" + ("\n".join(f"- {n}" for n in notes) or "(none)")
                + f"\n\nNEW CONVERSATION EXCERPT:\n{excerpt}")
-        resp = await aclient.messages.create(
-            model=REVIEW_MODEL, max_tokens=4000, system=PROFILE_PROMPT,
-            messages=[{"role": "user", "content": msg}],
-            extra_body={"output_config": {"effort": "medium"}},
-        )
-        text = "".join(b.text for b in resp.content if b.type == "text").strip()
-        if resp.stop_reason == "max_tokens" or not text:
-            raise RuntimeError(f"learner returned no usable profile ({resp.stop_reason})")
+        msgs = [{"role": "user", "content": msg}]
+        text, usage = await _learner_call(msgs)
+        tries = [len(text)]
+        if len(text) > PROFILE_MAX_CHARS:  # overshot the cap: one compress pass, never a slice
+            msgs += [{"role": "assistant", "content": text},
+                     {"role": "user", "content": PROFILE_COMPRESS.format(n=len(text))}]
+            text, u2 = await _learner_call(msgs)
+            usage = [usage[0] + u2[0], usage[1] + u2[1]]
+            tries.append(len(text))
         # The player may have edited the profile meanwhile (those paths don't wait on this lock):
         # keep their notes, and if they rewrote the text, keep that too and learn this part next time.
         prof = _load_profile(user)
         if prof["text"] != before or not prof.get("learn"):
             return False
-        prof["text"] = text[:PROFILE_MAX_CHARS + 1000]
+        over = len(text) > PROFILE_MAX_CHARS
+        if not over:  # still over after the retry: keep the old text whole (cutting it loses data)
+            prof["text"] = text
+        # mark learned either way, so an over-cap learner doesn't re-run (and re-bill) every message
         prof["learned"][session_id] = len(history)
         _save_profile(user, prof)
-    u = resp.usage
     pin, pout = PRICES[REVIEW_MODEL]
-    log_activity(f"PROFILE user={user} learned sid={session_id[:8]} msgs {start}->{len(history)} "
-                 f"in={u.input_tokens} out={u.output_tokens} ~${u.input_tokens * pin + u.output_tokens * pout:.4f}")
+    log_activity(f"PROFILE user={user} " + ("KEPT previous text - learner stayed over the cap " if over else "learned ")
+                 + f"sid={session_id[:8]} msgs {start}->{len(history)} chars {'->'.join(map(str, tries))}"
+                 + f" (cap {PROFILE_MAX_CHARS}) in={usage[0]} out={usage[1]} ~${usage[0] * pin + usage[1] * pout:.4f}")
     return True
+
+
+PROFILE_COMPRESS = ("That profile is {n} characters - over the " + str(PROFILE_MAX_CHARS) + "-character cap. "
+                    "Rewrite it to under " + str(PROFILE_MAX_CHARS - 400) + " characters: keep every section and "
+                    "every distinct fact you can, merge overlapping bullets and shorten the wording first; drop "
+                    "the oldest, weakest items only if you must. Every bullet a complete thought - nothing cut "
+                    "off. Output only the profile.")
+
+
+async def _learner_call(messages: list) -> tuple[str, list]:
+    """One profile-learner call -> (profile text, [input tokens, output tokens])."""
+    resp = await aclient.messages.create(
+        model=REVIEW_MODEL, max_tokens=4000, system=PROFILE_PROMPT, messages=messages,
+        extra_body={"output_config": {"effort": "medium"}},
+    )
+    text = "".join(b.text for b in resp.content if b.type == "text").strip()
+    if resp.stop_reason == "max_tokens" or not text:
+        raise RuntimeError(f"learner returned no usable profile ({resp.stop_reason})")
+    return text, [resp.usage.input_tokens, resp.usage.output_tokens]
 
 
 def _spawn_learn(user: str, jobs: list[tuple]) -> None:
@@ -3598,6 +3710,181 @@ async def deck_roles(request: Request, _: None = Depends(require_auth)):
     return JSONResponse({"roles": roles, "produced": produced, "sims": sims})
 
 
+@app.post("/deck/insight")
+async def deck_insight_cached(request: Request, _: None = Depends(require_auth)):
+    """The deck analysis for this list (the deck panel's Plan section and the canvas's plan-job groups).
+    Body: {"deck": <same shape /chat gets>, "compute": bool}. Without "compute" it never calls a model:
+    the analysis already in memory, else one counted from a cached plan and cached card facts, else
+    the latest for a mostly-overlapping list ("stale": true), else {"ready": false}. "compute": true
+    (advisor accounts only) works a new plan out when there is none - about $0.05-0.10."""
+    body = await request.json()
+    body = body if isinstance(body, dict) else {}
+    deck = body.get("deck")
+    if not isinstance(deck, dict) or not deck.get("cards") or not deck.get("commander"):
+        return JSONResponse({"ready": False})
+    can_compute = not _builder_only(request)
+    key = f"{_deck_to_text(deck)}#b{deck.get('bracket')}#{_insight_theme(deck)}"  # same key as _insight_lines
+    a, stale = _INSIGHT.get(key), False
+    if a is None and key not in _INSIGHT_TASKS:
+        try:
+            inputs = await _insight_inputs(deck)
+            if inputs:
+                a = await asyncio.to_thread(deck_insight.analyze, *inputs, lambda m: None, False, None, False)
+                if a is not None:
+                    _INSIGHT[key] = a
+        except Exception as e:  # noqa: BLE001 - a panel extra; report not ready
+            log_activity(f"INSIGHT (cached-only) failed: {str(e)[:200]}")
+            a = None
+    if a is None and body.get("compute") and can_compute:
+        task = _INSIGHT_TASKS.get(key)
+        if task is None:
+            inputs = await _insight_inputs(deck)
+            if inputs:
+                task = asyncio.create_task(asyncio.to_thread(deck_insight.analyze, *inputs, lambda m: None))
+                _INSIGHT_TASKS[key] = task
+        if task is not None:
+            try:
+                a = await asyncio.wait_for(asyncio.shield(task), timeout=180)
+                if key not in _INSIGHT:
+                    _INSIGHT[key] = a
+                    _log_insight(deck, a, f" (Plan button, user={_session_user(request)!r})")
+            except asyncio.TimeoutError:
+                return JSONResponse({"ready": False, "computing": True, "can_compute": can_compute})
+            except Exception as e:  # noqa: BLE001
+                log_activity(f"INSIGHT failed for {' + '.join(deck.get('commander') or [])}: {str(e)[:200]}")
+                return JSONResponse({"ready": False, "error": True, "can_compute": can_compute})
+            finally:
+                if task.done():
+                    _INSIGHT_TASKS.pop(key, None)
+    if a is None:
+        # latest analysis for the same commanders whose cards mostly match this list (an edit ago)
+        cmdrs = {str(n).lower() for n in deck.get("commander") or []}
+        cur = {str(c.get("name") or "").lower() for c in deck.get("cards") or []} - cmdrs - deck_insight.BASICS
+        for k in reversed(list(_INSIGHT)):
+            x = _INSIGHT[k]
+            if x.get("skipped") or {str(n).lower() for n in x.get("commanders") or []} != cmdrs:
+                continue
+            old = {str(c.get("name") or "").lower() for c in x.get("cards") or []}  # analysis skips basics
+            if old and len(cur & old) >= 0.8 * max(len(cur), len(old)):
+                a, stale = x, True
+                break
+    if a is None:
+        return JSONResponse({"ready": False, "computing": key in _INSIGHT_TASKS, "can_compute": can_compute})
+    keep = ("commanders", "bracket", "role", "engine", "traps", "plan", "jobs", "cmd_jobs", "lines", "seen", "cards",
+            "plan_reused", "drift", "skipped", "n_cards")
+    return JSONResponse({"ready": True, "stale": stale, "can_compute": can_compute, **{k: a.get(k) for k in keep}})
+
+
+# Reconsider: the player's second opinion on one proposal, re-judged in place - one focused model
+# call with the card texts, the deck analysis and the recent chat, no new chat turn. The page updates
+# the proposal card: withdrawn, kept with a better argument, or changed to a new (validated) swap.
+RECONSIDER_SYSTEM = """You are a Commander (EDH) deckbuilding advisor re-judging ONE proposal you made, because the player pushed back with a second opinion. Take their point seriously: check it against the cards' actual text, the deck analysis (the jobs each card fills and how thin they are, winning lines, commander synergies) and the conversation. Don't just restate your first reason.
+
+Decide one of:
+- "withdraw": their point holds - drop the proposal.
+- "keep": you still think it's right - give a better argument that answers their point directly.
+- "replace": the slot still needs a change, but a different one fits better - name it in new_cut / new_add (exact card names; a cut must be in the deck, an add must be in the commander's colors and not already in it).
+
+"answer" is what the player reads on the proposal card: 1-3 short sentences, plain, addressed to them. new_reason (replace only) is the one-line reason shown on the new proposal. Leave new_cut / new_add / new_reason empty strings unless replacing."""
+
+RECONSIDER_SCHEMA = {"type": "object", "additionalProperties": False,
+                     "required": ["verdict", "answer", "new_cut", "new_add", "new_reason"],
+                     "properties": {"verdict": {"type": "string", "enum": ["withdraw", "keep", "replace"]},
+                                    "answer": {"type": "string"}, "new_cut": {"type": "string"},
+                                    "new_add": {"type": "string"}, "new_reason": {"type": "string"}}}
+
+
+def _oracle_block(c: dict) -> str:
+    faces = c.get("card_faces") or [c]
+    text = " // ".join(f.get("oracle_text", "") for f in faces).strip()
+    return f"{c.get('name')} {c.get('mana_cost') or ''} - {c.get('type_line') or ''}: {text}"
+
+
+@app.post("/proposal/reconsider")
+async def proposal_reconsider(request: Request, _: None = Depends(require_ai)):
+    body = await request.json()
+    body = body if isinstance(body, dict) else {}
+    deck, prop = body.get("deck"), body.get("proposal")
+    note = " ".join(str(body.get("note") or "").split())[:600]
+    if not isinstance(deck, dict) or not deck.get("cards") or not isinstance(prop, dict) or not note:
+        return JSONResponse({"error": "need a deck, a proposal and your second opinion"}, status_code=400)
+    cut, add = str(prop.get("cut") or "")[:150], str(prop.get("add") or "")[:150]
+    if not cut and not add:
+        return JSONResponse({"error": "empty proposal"}, status_code=400)
+    deck_text = _deck_to_text(deck)
+    identity = _deck_identity(deck)
+    what = " -> ".join(x for x in (f"cut {cut}" if cut else "", f"add {add}" if add else "") if x)
+    cards = [c for c, _ in await _full_cards([(n, 1) for n in (cut, add) if n])]
+    insight = await _insight_lines(deck, deck_text) if deck.get("commander") else []
+    hist = []
+    for m in (body.get("history") or [])[-6:]:
+        if isinstance(m, dict) and m.get("text"):
+            hist.append(f"[{'PLAYER' if m.get('role') == 'user' else 'ADVISOR'}] {str(m['text'])[:2500]}")
+    user = _session_user(request)
+    prof = _profile_block(_load_profile(user)) if user else ""
+    intake = deck.get("intake") if isinstance(deck.get("intake"), dict) else {}
+    head = (f"COMMANDER: {' + '.join(deck.get('commander') or []) or 'not set'} | colors {identity or '?'} | "
+            f"bracket {deck.get('bracket') or 'not set'}" + (f"\nTHEIR GAMEPLAN: {intake.get('plan')}" if intake.get("plan") else ""))
+    qty = prop.get("qty") if isinstance(prop.get("qty"), int) else 1
+    msg = "\n\n".join(x for x in (
+        prof, head, "DECK:\n" + deck_text, "\n".join(insight).strip(),
+        ("RECENT CHAT:\n" + "\n\n".join(hist)) if hist else "",
+        "CARDS IN THE PROPOSAL:\n" + "\n".join(_oracle_block(c) for c in cards),
+        f"YOUR PROPOSAL: {what}" + (f" ({qty}x)" if qty > 1 else "")
+        + f"\nYOUR REASON: {str(prop.get('reason') or '')[:400]}",
+        f'THE PLAYER\'S SECOND OPINION: "{note}"') if x)
+    pin, pout = PRICES[REVIEW_MODEL]
+    messages = [{"role": "user", "content": msg}]
+    usage, got, shown, refused = [0, 0], None, [], []
+    t0 = time.monotonic()
+    try:
+        for attempt in range(2):
+            resp = await aclient.messages.create(
+                model=REVIEW_MODEL, max_tokens=8000, system=RECONSIDER_SYSTEM, messages=messages,
+                extra_body={"thinking": {"type": "adaptive"},
+                            "output_config": {"effort": "medium",
+                                              "format": {"type": "json_schema", "schema": RECONSIDER_SCHEMA}}})
+            usage[0] += resp.usage.input_tokens
+            usage[1] += resp.usage.output_tokens
+            text = "".join(b.text for b in resp.content if b.type == "text")
+            try:
+                got = json.loads(text)
+            except json.JSONDecodeError:
+                got = None
+                break
+            if got.get("verdict") != "replace":
+                break
+            shown, refused = await _validate_proposals(
+                [{"cut": got.get("new_cut") or "", "add": got.get("new_add") or "",
+                  "reason": got.get("new_reason") or ""}], deck, identity)
+            if shown or attempt:
+                break
+            messages += [{"role": "assistant", "content": text},
+                         {"role": "user", "content": "That replacement can't be shown: " + "; ".join(refused)
+                          + ". Fix it, or keep / withdraw instead."}]
+    except Exception as e:  # noqa: BLE001 - API trouble: tell the page, don't 500
+        log_activity(f"RECONSIDER failed user={user!r} {what}: {type(e).__name__}: {str(e)[:200]}")
+        return JSONResponse({"error": "The advisor couldn't answer - try again."}, status_code=502)
+    cost = usage[0] * pin + usage[1] * pout
+    if not got:
+        log_activity(f"RECONSIDER failed user={user!r} {what} ~${cost:.4f}")
+        return JSONResponse({"error": "The advisor couldn't answer - try again."}, status_code=502)
+    verdict = got.get("verdict")
+    answer = " ".join(str(got.get("answer") or "").split())[:800]
+    if verdict == "replace" and not shown:
+        verdict = "keep"
+        answer += " (My replacement pick didn't check out, so this one stands for now.)"
+    out = {"verdict": verdict, "answer": answer}
+    new = ""
+    if verdict == "replace":
+        out["proposal"] = shown[0]
+        new = " (" + " / ".join(x for x in (f"cut {shown[0].get('cut')}" if shown[0].get("cut") else "",
+                                            f"add {shown[0].get('add')}" if shown[0].get("add") else "") if x) + ")"
+    log_activity(f"RECONSIDER user={user!r} {what} -> {verdict}{new} in={usage[0]} out={usage[1]}"
+                 f" ~${cost:.4f} {time.monotonic() - t0:.0f}s")
+    return JSONResponse(out)
+
+
 @app.post("/deck/ids")
 async def deck_ids(request: Request, _: None = Depends(require_auth)):
     """Scryfall card ids for deck cards that don't carry a chosen printing - Archidekt's
@@ -3757,6 +4044,7 @@ async def _batch_resolve(names: list[str]) -> None:
     """Fill CARD_IMG_CACHE (and FULL_CARD_CACHE) for these names: Scryfall's collection endpoint
     (75 per call) for exact names, the fuzzy resolver for the rest. Cached names cost nothing."""
     todo = [n for n in dict.fromkeys(names) if n.lower() not in CARD_IMG_CACHE]
+    failed: set[str] = set()  # names whose collection call failed - retried next time, not fuzzed
     for i in range(0, len(todo), 75):
         chunk = todo[i:i + 75]
         async with _scry_sem:
@@ -3764,9 +4052,15 @@ async def _batch_resolve(names: list[str]) -> None:
                 try:
                     r = await client.post(f"{SCRYFALL_API}/cards/collection", headers=SCRYFALL_HEADERS,
                                           json={"identifiers": [{"name": _collection_name(n)} for n in chunk]})
-                    data = (r.json().get("data") or []) if r.status_code == 200 else []
+                    ok = r.status_code == 200
+                    data = (r.json().get("data") or []) if ok else []
                 except (httpx.HTTPError, ValueError):
-                    data = []
+                    ok, data = False, []
+        if not ok:
+            # A failed batch (timeout, lockout) used to send every name in it down the one-by-one
+            # fuzzy chain (up to 7 calls each) - a burst that re-triggers Scryfall's 429 lockout.
+            failed.update(chunk)
+            continue
         by_name = {}
         for full in data:
             by_name[full["name"].lower()] = full
@@ -3778,7 +4072,7 @@ async def _batch_resolve(names: list[str]) -> None:
                     FULL_CARD_CACHE.setdefault(k, full)
                 CARD_IMG_CACHE[n.lower()] = _slim_card(full)
     # typos, nicknames, partial names: the fuzzy resolver (paced, cached)
-    rest = [n for n in todo if n.lower() not in CARD_IMG_CACHE]
+    rest = [n for n in todo if n.lower() not in CARD_IMG_CACHE and n not in failed]
     for n, slim in zip(rest, await asyncio.gather(*(_resolve_card(n) for n in rest))):
         CARD_IMG_CACHE[n.lower()] = slim
 

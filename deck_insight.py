@@ -27,6 +27,9 @@ ROOT = Path(__file__).parent
 DIR = ROOT / "lab_cache" / "insight"
 MODEL = "claude-sonnet-5-5"
 REUSE_JACCARD = 0.8  # a list this similar to an analysed one reuses its plan (counts are recomputed)
+REUSE_CONTAIN = 0.8  # ...or one that still holds this share of the analysed list (cards only being added)
+REGROW = 1.5  # ...unless the list has grown past this multiple of the analysed one (nonbasic cards)
+MIN_CARDS = 40  # below this many non-commander cards there is no plan to count yet: no model call
 BASICS = {"plains", "island", "swamp", "mountain", "forest", "wastes"} | {
     f"snow-covered {b}" for b in ("plains", "island", "swamp", "mountain", "forest")}
 
@@ -63,6 +66,7 @@ PLAN_SCHEMA = _obj({
                        "also": _arr(S), "except": _arr(S)})),
     "lines": _arr(_obj({"key": S, "name": S, "needs": _arr(_obj({
         "kind": {"type": "string", "enum": ["job", "card"]}, "name": S, "count": I}))})),
+    "commander_synergies": _arr(_obj({"card": S, "why": S})),
 })
 
 SYSTEM = """You are an expert Commander (EDH) deck designer who reasons from first principles: what the
@@ -73,6 +77,10 @@ holds settled conclusions only - no thinking aloud."""
 
 PROMPT = """COMMANDER(S):
 {cmdrs}
+
+COLOR IDENTITY: {identity}. The deck can only run cards inside it, so the plan, the win route, the jobs
+and the lines must stay inside it too: never build a win around an effect only other colors get (no red
+"fling" or blue "draw-go" in a deck without those colors) - use what these colors and this list do.
 
 Target: {bracket}{theme}{combos}
 
@@ -102,12 +110,20 @@ Work out what this deck is doing and what it needs, so its coverage and odds can
    attack-triggered outlet can't answer a tutor on the stack; a creature-only outlet can't sacrifice an
    artifact. Use also / except (exact card names from the list) only for deck-specific membership the
    tags can't express, e.g. which creatures are the plan's real threats. target = how many a
-   well-built version of this deck runs. snake_case keys, a one-line description each.
+   well-built version of this deck runs. snake_case keys, a one-line description each. When the deck
+   sacrifices creatures, keep a cheap-fodder job (disposable bodies: token makers, creatures that leave
+   value when they die, cheap bodies with high power for their cost).
 5. lines: the deck's 1-4 real WINNING LINES - the pieces that must be on the battlefield together.
    Each need is a job key (any member works - prefer this) or a specific card (only when that exact
    card is required). count = members needed at once. Look for the combos and loops the text makes
    possible, not just the commander's own trigger - when the list runs its own engine, the commander
-   is usually an amplifier."""
+   is usually an amplifier.
+6. commander_synergies: the few cards (usually 0-6) that get most of their value FROM the commander -
+   the commander supplies what they need, or their payoff scales off what the commander does (a card
+   that draws for each +1/+1 counter placed, beside a commander that places X counters every turn), so
+   they look weak judged alone. Not cards that merely feed the commander or do its job beside it (a
+   second sacrifice outlet that also triggers the commander's draw is redundancy, not a synergy). Exact
+   card names; why = one line naming the interaction. These are never cut candidates. Empty if none."""
 
 
 # --------------------------------------------------------------------------------------------------
@@ -154,16 +170,33 @@ def _ckey(cmdr_names, bracket):
     return re.sub(r"[^a-z0-9]+", "-", "-".join(sorted(n.lower() for n in cmdr_names))).strip("-") + f"-b{bracket or 0}"
 
 
+def _reuse_ok(mine, theirs, n_now, n_then):
+    """(reusable, why) for a cached plan made from list `theirs` (nonbasic names, n_then cards in all
+    when known) on the current list `mine` (n_now cards). Edits reuse by Jaccard; a list that is only
+    growing reuses by containment, until it has grown well past the analysed one."""
+    j = len(mine & theirs) / max(1, len(mine | theirs))
+    if j >= REUSE_JACCARD:
+        return True, f"list {j:.0%} similar to an analysed one"
+    contain = len(mine & theirs) / max(1, len(theirs))
+    if contain < REUSE_CONTAIN:
+        return False, f"closest analysed list only {j:.0%} similar / {contain:.0%} contained"
+    if len(mine) > REGROW * len(theirs):
+        return False, f"list grew {len(theirs)} -> {len(mine)} nonbasic cards since the plan"
+    if n_then and n_then < 80 and n_now >= 90:
+        return False, f"list went from {n_then} cards to a full {n_now} since the plan"
+    return True, f"analysed list {contain:.0%} contained in this one ({len(theirs)} -> {len(mine)} nonbasic cards)"
+
+
 def _find_plan(cmdr_names, bracket, names, theme):
-    """An exact cached plan for this list, else the closest one for the same commanders, bracket and
-    stated gameplan when the lists overlap enough."""
+    """(plan or None, similarity, why) - an exact cached plan for this list, else the closest one for
+    the same commanders, bracket and stated gameplan that _reuse_ok accepts."""
     DIR.mkdir(parents=True, exist_ok=True)
     ck = _ckey(cmdr_names, bracket)
     exact = DIR / f"{ck}-{_hash(names, theme)}.json"
     if exact.exists():
-        return json.loads(exact.read_text(encoding="utf-8")), 1.0
-    best, best_j = None, 0.0
+        return json.loads(exact.read_text(encoding="utf-8")), 1.0, "exact list analysed before"
     mine = set(names) - BASICS
+    best, best_key, why = None, None, "no analysed list for these commanders"
     for p in DIR.glob(f"{ck}-*.json"):
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
@@ -173,9 +206,13 @@ def _find_plan(cmdr_names, bracket, names, theme):
             continue
         theirs = set(d["deck"]) - BASICS
         j = len(mine & theirs) / max(1, len(mine | theirs))
-        if j > best_j:
-            best, best_j = d, j
-    return (best, best_j) if best_j >= REUSE_JACCARD else (None, best_j)
+        ok, reason = _reuse_ok(mine, theirs, len(names), d.get("n_cards"))
+        k = (ok, j, len(theirs))  # an acceptable plan first, then the most similar, then the biggest list
+        if best_key is None or k > best_key:
+            best, best_key, why = d, k, reason
+    if best_key and best_key[0]:
+        return best, best_key[1], why
+    return None, (best_key[1] if best_key else 0.0), why
 
 
 # --------------------------------------------------------------------------------------------------
@@ -218,13 +255,60 @@ def _all_types(c):
     return c.get("type_line") or " // ".join(f.get("type_line", "") for f in c.get("card_faces") or [])
 
 
+LAND_TYPES = ("plains", "island", "swamp", "mountain", "forest")
+# A card needs the ENABLER, not another payoff: a need for one of these with few suppliers in the list is
+# most likely a mistagged fact (Aetherflux Reservoir "needs cast_payoff" - it just needs spells cast).
+PAYOFF_NEEDS = {"cast_payoff", "etb_payoff", "attack_payoff", "landfall_payoff", "lifegain_payoff", "death_payoff",
+                "token_payoff", "graveyard_payoff", "artifact_gy_payoff"}
+NO_SYNERGY_NEEDS = {"fodder", "card_type_matters"}  # the commander merely being a body / a type is no synergy
+
+
+def _oracle(c):
+    return " // ".join(f.get("oracle_text", "") for f in (c.get("card_faces") or [c])).lower()
+
+
+def _land_types_wanted(c):
+    """Basic land types a card has to sit on or count ('Enchant Forest', 'Forests you control')."""
+    text = _oracle(c)
+    return {t for t in LAND_TYPES if re.search(rf"\benchant(?:ed)? {t}\b|\b{t}s? you control\b", text)}
+
+
+def _power(c):
+    try:
+        return int(c.get("power"))
+    except (TypeError, ValueError):
+        return None
+
+
+def _with_fodder_job(jobs, facts, deck_cards):
+    """The plan's jobs, plus a cheap-fodder job when the deck sacrifices creatures and the plan named no
+    fodder job - otherwise a 1-mana 4/1 sacrifice body reads as 'no job'. When the plan has its own fodder
+    job, the cheap high-power bodies join it."""
+    if sum(1 for f in facts.values() if cf.has(f, "sac_outlet", "creature")) < 2:
+        return jobs
+    cheap = sorted({c["name"] for c in deck_cards if "Creature" in _types(c) and "Land" not in _types(c)
+                    and (c.get("cmc") or 0) <= 3 and (_power(c) or 0) >= (c.get("cmc") or 0) + 2})
+    for i, j in enumerate(jobs):
+        if any(m["tag"] in ("fodder", "creature_tokens") and m.get("scope") in ("creature", "any", "permanent", None)
+               for m in j["match"]):
+            return jobs[:i] + [{**j, "also": list(j.get("also") or []) + cheap}] + jobs[i + 1:]
+    m = lambda tag: {"tag": tag, "scope": "creature", "speeds": [], "repeatable_only": False,  # noqa: E731
+                     "free_only": False}
+    return jobs + [{"key": "cheap_fodder", "target": 8, "also": cheap, "except": [], "added": True,
+                    "match": [m("fodder"), m("creature_tokens")],
+                    "description": "Disposable bodies for the sacrifice outlets: fodder, token makers, cheap "
+                                   "creatures with high power for their cost (added by the analysis)"}]
+
+
 def compute(plan, cmdr_cards, deck_cards, facts):
-    """Coverage, odds and per-card evidence for the current list under a plan."""
+    """Coverage, odds and per-card evidence for the current list under a plan. deck_cards may repeat a
+    card once per copy (basic lands): copies count toward needs and odds."""
     names = [c["name"].lower() for c in deck_cards]
     by_name = {c["name"].lower(): c for c in deck_cards + cmdr_cards}
     cmdr = {c["name"].lower() for c in cmdr_cards}
     nameset = set(names)
-    jobs = {j["key"]: j for j in plan["jobs"]}
+    job_list = _with_fodder_job(list(plan["jobs"]), facts, deck_cards)
+    jobs = {j["key"]: j for j in job_list}
     lands = {n for n in nameset if "Land" in _all_types(by_name[n])}
     members = {k: _members(j, facts, nameset, lands) for k, j in jobs.items()}
     cmd_jobs = {k for k, j in jobs.items() if _members(j, facts, cmdr)}
@@ -266,18 +350,33 @@ def compute(plan, cmdr_cards, deck_cards, facts):
         p = 1.0
         for nd in ln["needs"]:
             p *= p_need(nd, seen_win)
-        lines.append({"key": ln["key"], "name": ln["name"], "odds": round(p, 2),
+        # a line made only of broad jobs (no named card, no job with <= 4 members) is the general plan
+        # coming together, not a combo - it is shown apart so its odds don't read as combo odds
+        broad = all(nd["kind"] == "job" and counts.get(nd["name"], 0) > 4 for nd in ln["needs"])
+        lines.append({"key": ln["key"], "name": ln["name"], "kind": "plan" if broad else "combo",
+                      "odds": None if broad else round(p, 2), "p_all_drawn": round(p, 2),
                       "needs": [nd["name"] + (f" x{nd['count']}" if (nd.get("count") or 1) > 1 else "")
                                 for nd in ln["needs"]]})
 
-    def _supplies(m, nd):
-        """Does card m meet one unit of a card's need? Fodder also comes from token makers, and a need
-        for a card type ('needs artifacts') is met by any card of that type."""
+    def _supplies(m, nd, want_lands=()):
+        """Does card m meet one unit of a card's need? Fodder also comes from token makers, a need for a
+        card type ('needs artifacts') is met by any card of that type, a need for creature / artifact
+        tokens by any creature / artifact, and a land-scope mana need by the lands themselves (basics
+        included) - of the basic type the card names when it names one (Utopia Sprawl: a Forest)."""
         f_m, tag, scope = facts.get(m), nd["tag"], nd["scope"]
+        c_m = by_name.get(m, {})
         if tag == "card_type_matters":
-            return scope in ("any", "permanent", "nonland") or scope in _types(by_name.get(m, {})).lower()
+            return scope in ("any", "permanent", "nonland") or scope in _types(c_m).lower()
+        if scope == "land" and tag in LAND_MANA_TAGS:
+            tl = _all_types(c_m)
+            if "Land" in tl:
+                return not want_lands or any(t.title() in tl for t in want_lands)
+            return not want_lands and cf.has(f_m, tag, scope, overlap=True)
         if cf.has(f_m, tag, scope, overlap=True):
             return True
+        if tag in ("creature_tokens", "artifact_tokens"):
+            typ = "creature" if tag == "creature_tokens" else "artifact"
+            return typ in _types(c_m).lower() or (typ == "artifact" and cf.has(f_m, "treasure_maker"))
         if tag == "fodder":
             # anything of the right type can be sacrificed; token makers bring their own bodies
             makers = {"creature": ["creature_tokens"], "artifact": ["artifact_tokens", "treasure_maker"]}
@@ -288,21 +387,38 @@ def compute(plan, cmdr_cards, deck_cards, facts):
             return typed or any(cf.has(f_m, t) for t in alts)
         return False
 
-    cards = []
+    plan_syn = {str(s.get("card", "")).lower(): s.get("why", "") for s in plan.get("commander_synergies") or []}
+    cards, done = [], set()
     for c in deck_cards:
         n = c["name"].lower()
-        if n in BASICS:
+        if n in BASICS or n in done:
             continue
+        done.add(n)
         f = facts.get(n) or {}
         my_jobs = sorted(k for k, v in members.items() if n in v)
+        want = _land_types_wanted(c)
         p = 1.0
-        need_txt = []
+        need_txt, unclear, synergy = [], [], []
+        if plan_syn.get(n) is not None:
+            synergy.append(plan_syn[n] or "the plan names it a commander synergy")
         for nd in f.get("needs", []):
-            K = sum(1 for m in names if m != n and _supplies(m, nd))
-            from_cz = any(_supplies(m, nd) for m in cmdr)
-            q = 1.0 if from_cz else p_at_least(K, max(1, nd.get("count") or 1), seen_floor - 1)
+            K = sum(1 for m in names if m != n and _supplies(m, nd, want))
+            # the commander supplies this need by what it DOES (not just by being a creature): a synergy
+            cz_by_fact = [by_name[x]["name"] for x in sorted(cmdr) if nd["tag"] not in NO_SYNERGY_NEEDS
+                          and cf.has(facts.get(x), nd["tag"], nd["scope"], overlap=True)]
+            from_cz = bool(cz_by_fact) or any(_supplies(m, nd, want) for m in cmdr)
+            label = f"{nd['tag']}/{nd['scope']} ({K} in list{' + the command zone' if from_cz else ''})"
+            if cz_by_fact:
+                synergy.append(f"needs {nd['tag']}/{nd['scope']} - {' and '.join(cz_by_fact)} supplies it")
+            elif K <= 4 and (nd["tag"] in PAYOFF_NEEDS or (K <= 2 and cf.has(f, nd["tag"], nd["scope"]))):
+                # a payoff 'needing' another payoff, or a card needing what it is itself: most likely a
+                # mistagged fact - flag the need, don't call the card starved
+                unclear.append(nd["tag"])
+                need_txt.append(f"{label} - need unclear, judge from the text")
+                continue
+            q = 1.0 if from_cz else p_at_least(min(K, 99), max(1, nd.get("count") or 1), seen_floor - 1)
             p *= q
-            need_txt.append(f"{nd['tag']}/{nd['scope']} ({K} in list{' + the command zone' if from_cz else ''})")
+            need_txt.append(label)
         in_lines = [ln["name"] for ln in plan.get("lines", [])
                     if any((nd["kind"] == "card" and nd["name"].lower() == n) or
                            (nd["kind"] == "job" and n in members.get(nd["name"], ())
@@ -318,64 +434,101 @@ def compute(plan, cmdr_cards, deck_cards, facts):
         cards.append({"name": c["name"], "mv": c.get("cmc", 0), "is_land": "Land" in all_types,
                       "summary": f.get("summary", ""), "facts": cf.short(f), "jobs": my_jobs,
                       "lines": in_lines, "thin_jobs": thin_jobs, "sole_jobs": sole, "surplus": surplus,
-                      "needs": need_txt, "p_works": round(p, 2), "competes_with": competes})
+                      "needs": need_txt, "p_works": round(p, 2), "competes_with": competes,
+                      "needs_unclear": unclear, "cmdr_synergy": list(dict.fromkeys(synergy))})
     return {"counts": counts, "members": {k: sorted(v) for k, v in members.items()}, "cmd_jobs": sorted(cmd_jobs),
-            "lines": lines, "seen": [seen_floor, seen_win], "cards": cards}
+            "lines": lines, "seen": [seen_floor, seen_win], "cards": cards, "jobs": job_list}
 
 
 def _weight(c):
-    """Rough load the card carries in the plan - for ordering the strongest and weakest lists only."""
+    """Rough load the card carries in the plan - for ordering the strongest and weakest lists only.
+    A commander synergy ranks with the load-bearing cards: the commander feeds it every game."""
     return (2 * len(c["lines"]) + len(c["jobs"]) + len(c["sole_jobs"]) + len(c["thin_jobs"])
-            - (1 if c["surplus"] else 0)) * c["p_works"]
+            - (1 if c["surplus"] else 0) + (2 if c.get("cmdr_synergy") else 0)) * c["p_works"]
 
 
 # --------------------------------------------------------------------------------------------------
 # entry point
 # --------------------------------------------------------------------------------------------------
-def analyze(cmdr_cards, deck_cards, bracket=None, theme=None, log=print, refresh=False, combos=None):
+def analyze(cmdr_cards, deck_cards, bracket=None, theme=None, log=print, refresh=False, combos=None, use_model=True):
     """The deck's analysis (dict). Calls the model only for cards it hasn't seen and for a plan when no
-    close-enough list has one; everything else is counted."""
+    close-enough list has one; everything else is counted. use_model=False never calls a model: it
+    returns None unless a reusable plan is cached and nearly every card's facts are too."""
     t0 = time.time()
     cost0 = cf.cost[0]
     deck_cards = [c for c in deck_cards if c["name"].lower() not in {x["name"].lower() for x in cmdr_cards}]
-    nonbasic = [c for c in deck_cards if c["name"].lower() not in BASICS]
-    by_key = cf.get(cmdr_cards + nonbasic, log=log)  # keyed by front-face name
+    cmdr_names = [c["name"] for c in cmdr_cards]
+    if len(deck_cards) < MIN_CARDS:
+        log(f"deck plan: skipped - {len(deck_cards)} cards besides the commander (analysis starts at {MIN_CARDS})")
+        # same shape as a full analysis (the deck panel reads it), with nothing counted
+        return {"kind": "insight", "skipped": True, "commanders": cmdr_names, "bracket": bracket,
+                "role": None, "engine": "", "traps": [], "jobs": [], "cmd_jobs": [], "lines": [], "cards": [],
+                "seen": [0, 0], "drift": {"added": [], "removed": []},
+                "plan": {"name": "No plan yet", "win": f"the analysis starts once the list has {MIN_CARDS} cards "
+                                                        f"besides the commander ({len(deck_cards)} now)."},
+                "n_cards": len(deck_cards), "plan_note": f"skipped: {len(deck_cards)} < {MIN_CARDS} cards",
+                "plan_reused": False, "cost": 0.0, "secs": round(time.time() - t0, 1)}
+    nonbasic = list({c["name"].lower(): c for c in deck_cards if c["name"].lower() not in BASICS}.values())
+    if not use_model:
+        by_key = cf.cached(cmdr_cards + nonbasic)
+        if sum(1 for v in by_key.values() if v is None) > max(2, len(by_key) // 10):
+            return None  # too many cards nobody has judged yet - counting would be wrong
+    else:
+        by_key = cf.get(cmdr_cards + nonbasic, log=log)  # keyed by front-face name
     facts = {c["name"].lower(): by_key.get(cf.key(c["name"])) for c in cmdr_cards + nonbasic}
     facts = {k: v for k, v in facts.items() if v}
-    names = [c["name"].lower() for c in deck_cards]
-    cmdr_names = [c["name"] for c in cmdr_cards]
-    plan, sim = (None, 0.0) if refresh else _find_plan(cmdr_names, bracket, names, theme)
+    names = [c["name"].lower() for c in deck_cards]  # one per copy
+    uniq = sorted(set(names))
+    plan, sim, why = (None, 0.0, "refresh asked") if refresh else _find_plan(cmdr_names, bracket, uniq, theme)
     plan_cost = 0.0
+    if plan is None and not use_model:
+        return None
     if plan is None:
+        log(f"deck plan: new plan ({why})")
         deck_txt = "\n".join(f"- {_card_text(c, facts.get(c['name'].lower()))}" for c in nonbasic)
-        basics = len(deck_cards) - len(nonbasic)
+        basics = sum(1 for n in names if n in BASICS)
         if basics:
             deck_txt += f"\n- {basics} basic lands"
         prompt = PROMPT.format(
             cmdrs="\n".join(_card_text(c, None) + f"\n  FACTS: {cf.short(facts.get(c['name'].lower()))}"
                             for c in cmdr_cards),
+            identity=_identity(cmdr_cards),
             bracket=BRACKETS.get(bracket, "bracket not set - assume Bracket 3"),
             theme=f"\n\nTHE PLAYER'S STATED GAMEPLAN (outranks the commander and the list): {theme}" if theme else "",
             n=len(deck_cards), deck=deck_txt,
             combos=("\n\nCOMBOS COMMANDER SPELLBOOK FOUND IN THIS LIST (authoritative - each complete one is a "
                     "winning-line candidate; 'almost' combos are missing a piece):\n" + combos.strip()[:6000])
             if combos else "")
-        log("deck plan: one model call")
         got, plan_cost = _ask(prompt)
-        plan = {**got, "commanders": cmdr_names, "bracket": bracket, "theme": theme or "", "deck": sorted(names),
-                "made": time.strftime("%Y-%m-%d %H:%M")}
+        plan = {**got, "commanders": cmdr_names, "bracket": bracket, "theme": theme or "", "deck": uniq,
+                "n_cards": len(names), "made": time.strftime("%Y-%m-%d %H:%M")}
         DIR.mkdir(parents=True, exist_ok=True)
-        (DIR / f"{_ckey(cmdr_names, bracket)}-{_hash(names, theme)}.json").write_text(
+        (DIR / f"{_ckey(cmdr_names, bracket)}-{_hash(uniq, theme)}.json").write_text(
             json.dumps(plan, indent=1), encoding="utf-8")
-        sim = 1.0
+        reused, note = False, f"new plan ({why})"
+    else:
+        reused, note = sim < 1.0, f"plan reused from {plan.get('made', '?')}: {why}"
+        log(f"deck plan: {note}")
     out = compute(plan, cmdr_cards, deck_cards, facts)
     drift = sorted((set(names) - set(plan["deck"])) - BASICS), sorted((set(plan["deck"]) - set(names)) - BASICS)
     return {"kind": "insight", "commanders": cmdr_names, "bracket": bracket, "role": plan["role"],
             "engine": plan["engine"], "traps": plan["traps"], "plan": plan["plan"],
-            "jobs": [{**j, "count": out["counts"][j["key"]], "members": out["members"][j["key"]]} for j in plan["jobs"]],
+            "jobs": [{**j, "count": out["counts"][j["key"]], "members": out["members"][j["key"]]} for j in out["jobs"]],
             "cmd_jobs": out["cmd_jobs"], "lines": out["lines"], "seen": out["seen"], "cards": out["cards"],
-            "plan_reused": sim < 1.0, "drift": {"added": drift[0], "removed": drift[1]},
+            "plan_reused": reused,
+            "plan_note": note, "n_cards": len(names), "drift": {"added": drift[0], "removed": drift[1]},
             "cost": round(cf.cost[0] - cost0 + plan_cost, 4), "secs": round(time.time() - t0, 1)}
+
+
+COLOR_WORDS = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
+
+
+def _identity(cmdr_cards):
+    ci = {x for c in cmdr_cards for x in (c.get("color_identity") or [])}
+    if not ci:
+        return "colorless (only colorless cards)"
+    order = [x for x in "WUBRG" if x in ci]
+    return f"{''.join(order)} ({', '.join(COLOR_WORDS[x] for x in order)} only)"
 
 
 def _pct(p):
@@ -391,6 +544,10 @@ def context_lines(a: dict, max_core=8, max_weak=10) -> list[str]:
     """The DECK ANALYSIS evidence block for the advisor's deck context."""
     if not a:
         return []
+    if a.get("skipped"):
+        return ["", f"# DECK ANALYSIS - not computed yet: the list has {a.get('n_cards', 0)} cards besides the "
+                    f"commander, and the plan / coverage analysis starts at {MIN_CARDS}. Reason from the commander, "
+                    "the player's stated plan and the card text; don't propose cuts from a list this incomplete."]
     out = ["", "# DECK ANALYSIS (computed for this list - cite it as evidence, see JUSTIFYING RECOMMENDATIONS)"]
     r = a["role"]
     out.append(f"Commander role: {r['role'].replace('_', ' ')} - {r['evidence']}")
@@ -402,11 +559,17 @@ def context_lines(a: dict, max_core=8, max_weak=10) -> list[str]:
                f"{p['win_turn']}.")
     if a.get("traps"):
         out.append("Traps (what the engine does NOT affect): " + "; ".join(a["traps"][:6]))
-    if a.get("lines"):
+    combos = [ln for ln in a.get("lines") or [] if ln.get("kind", "combo") == "combo"]
+    broad = [ln for ln in a.get("lines") or [] if ln.get("kind") == "plan"]
+    if combos:
         out.append(f"Winning lines - rough odds all pieces are drawn by the win turn (~{a['seen'][1]} cards seen; a "
                    "simple draw model that only counts the tutors that can find a named piece, so treat it as 'how "
                    "often it comes together naturally', not exact): "
-                   + "; ".join(f"{ln['name']} [{', '.join(ln['needs'])}] {_pct(ln['odds'])}" for ln in a["lines"]))
+                   + "; ".join(f"{ln['name']} [{', '.join(ln['needs'])}] {_pct(ln['odds'])}" for ln in combos))
+    if broad:
+        out.append("Plan lines (the general game plan, made only of broad jobs - NOT combos and no combo odds; "
+                   "their coverage is in the job counts below): "
+                   + "; ".join(f"{ln['name']} [{', '.join(ln['needs'])}]" for ln in broad))
     out.append("COVERAGE - the jobs this plan depends on (count in this list / what a well-built version runs: "
                "members). Counted from each card's text-derived facts, so speed and scope limits are applied:")
     cmd = set(a.get("cmd_jobs") or [])
@@ -421,6 +584,8 @@ def context_lines(a: dict, max_core=8, max_weak=10) -> list[str]:
     def row(c):
         bits = [f"{c['name']} (MV {c['mv']:g}): {_short(c['summary'], 110)}",
                 "jobs: " + (", ".join(c["jobs"]) if c["jobs"] else "none the plan counts")]
+        if c.get("cmdr_synergy"):
+            bits.insert(1, "COMMANDER SYNERGY: " + "; ".join(c["cmdr_synergy"]))
         if c["lines"]:
             bits.append("piece of: " + ", ".join(c["lines"]))
         if c["sole_jobs"]:
@@ -435,11 +600,19 @@ def context_lines(a: dict, max_core=8, max_weak=10) -> list[str]:
 
     spells = [c for c in a["cards"] if not c["is_land"]]
     ranked = sorted(spells, key=_weight, reverse=True)
-    out.append("LOAD-BEARING CARDS (most jobs / line pieces / few backups - protect these unless a better card does "
-               "the same jobs):")
-    out += [row(c) for c in ranked[:max_core]]
+    syn = [c for c in ranked if c.get("cmdr_synergy")]
+    core = ranked[:max_core] + [c for c in syn if c not in ranked[:max_core]]
+    out.append("LOAD-BEARING CARDS (most jobs / line pieces / few backups / COMMANDER SYNERGIES - protect these "
+               "unless a better card does the same jobs):")
+    out += [row(c) for c in core]
+    if syn:
+        out.append("COMMANDER SYNERGIES - never cut these as 'needs another card' or 'does nothing alone': the other "
+                   "card is the commander, which is always available: "
+                   + "; ".join(f"{c['name']} ({c['cmdr_synergy'][0]})" for c in syn))
     # cut leads, in order: does no counted job; rarely gets what it needs; or only does over-covered jobs
-    # (pricier first - the cheap version of a crowded job is usually the one to keep)
+    # (pricier first - the cheap version of a crowded job is usually the one to keep). Commander synergies
+    # are never leads.
+    spells = [c for c in spells if not c.get("cmdr_synergy")]
     idle = [c for c in spells if not c["jobs"] and not c["lines"]]
     starved = sorted((c for c in spells if c not in idle and not c["lines"] and c["p_works"] < 0.5),
                      key=lambda c: c["p_works"])
