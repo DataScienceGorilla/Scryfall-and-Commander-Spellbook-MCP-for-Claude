@@ -2632,13 +2632,14 @@ function setCardJobs(name, list) {
   pushUndo();
   c.job = want;
   deckChanged();
+  paintPlan();  // the Plan panel's counts follow your jobs
   if (editorName) renderEditor(c);
 }
 // make a job the card's main one (the group it shows under), keeping its other jobs;
 // from = the group it was dragged out of, which it leaves; '__none' = no job; null = Auto
 function setCardJob(name, job, from) {
   const c = deckFind(name), g = jobGroups(); if (!c || !g) return;
-  if (!job) { if (c.job != null) { pushUndo(); c.job = null; deckChanged(); if (editorName) renderEditor(c); } return; }
+  if (!job) { if (c.job != null) { pushUndo(); c.job = null; deckChanged(); paintPlan(); if (editorName) renderEditor(c); } return; }
   if (job === '__none') return setCardJobs(name, []);
   const now = cardJobs(c, g).filter(k => k !== job && k !== from);
   setCardJobs(name, [job, ...now]);
@@ -2701,7 +2702,8 @@ function paintPlan() {
   const head = `<div class="plan-head"><b>${escapeHtml(String(p.name || 'Plan'))}</b>${p.win ? ' - ' + escapeHtml(String(p.win)) : ''}
       <div class="adv-note">${[role, p.engine_turn ? `engine online ~turn ${p.engine_turn}` : '', p.win_turn ? `threatening a win ~turn ${p.win_turn}` : '']
         .filter(Boolean).map(escapeHtml).join(' · ')}</div></div>`;
-  const jobs = (d.jobs || []).map(j => {
+  const jg = jobGroups();  // the plan's jobs with your job overrides applied
+  const jobs = ((jg && jg.jobs) || d.jobs || []).map(j => {
     const t = j.target || 0, f = jobFlag(j);
     const w = Math.min(100, t ? 100 * j.count / t : (j.count ? 100 : 0));
     const tip = `${j.description || j.key}\n${j.count} in the list / ${t} in a well-built version${cmd.has(j.key) ? ' (+ the command zone)' : ''}\n`
@@ -2727,7 +2729,8 @@ function paintPlan() {
 // highlight the filtered job's cards (dim the rest); tiles also get the card's jobs in their hover title
 function applyPlanFilter() {
   const d = planState.data;
-  const job = planFilter && d && d.ready ? (d.jobs || []).find(j => j.key === planFilter) : null;
+  const jg = jobGroups();  // your job overrides applied
+  const job = planFilter && d && d.ready ? ((jg && jg.jobs) || d.jobs || []).find(j => j.key === planFilter) : null;
   const hits = new Set(((job && job.members) || []).map(lc));
   const cmdHit = job && (d.cmd_jobs || []).includes(job.key);
   for (const [name, tile] of deckTiles) {
@@ -2735,9 +2738,9 @@ function applyPlanFilter() {
     const hit = hits.has(name) || (cmdHit && c && isCommander(c));
     tile.classList.toggle('plan-hit', !!job && hit);
     tile.classList.toggle('plan-dim', !!job && !hit);
-    const info = planCardInfo(name);
+    const mine = jg && c && !isCommander(c) ? cardJobs(c, jg) : (planCardInfo(name) || {}).jobs || [];
     const base = tile.title.split('\nPlan jobs:')[0];
-    tile.title = info && (info.jobs || []).length ? `${base}\nPlan jobs: ${info.jobs.join(', ')}` : base;
+    tile.title = mine.length ? `${base}\nPlan jobs: ${mine.map(jobLabel).join(', ')}` : base;
   }
 }
 
