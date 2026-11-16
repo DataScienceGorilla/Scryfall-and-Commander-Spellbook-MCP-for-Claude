@@ -166,6 +166,14 @@ def situation_block(deck: dict | None, template: dict | None, note: str = "") ->
             rows.append(f"{label} {h}/{w}" + (f" ({gap} short)" if gap > 0 else f" ({-gap} over)" if gap < -2 else ""))
         if rows:
             out.append(f"- Template (operational threshold {_num(t.get('threshold'), 4)}): " + " · ".join(rows))
+        # secondary: Scryfall tags them for the section, the deck plan doesn't count them there
+        also = t.get("also") if isinstance(t.get("also"), dict) else {}
+        extra = [f"{label}: {', '.join(str(x) for x in also[k][:12])}"
+                 for k, label in (("ramp", "Ramp"), ("draw", "Draw"), ("interaction", "Interaction"))
+                 if isinstance(also.get(k), list) and also[k]]
+        if extra:
+            out.append("- Can also do a section in a pinch (tagged for it, but the plan doesn't count them there - "
+                       "a secondary use, not in the counts above): " + "; ".join(extra))
         curve = t.get("curve") or {}
         now, sug = curve.get("now") or [], curve.get("want") or []
         if len(now) == 8 and len(sug) == 8:

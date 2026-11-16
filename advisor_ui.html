@@ -425,6 +425,7 @@
   .tpl-row.over .tpl-bar i { background: var(--danger); opacity: .8; }
   .tpl-n { font-variant-numeric: tabular-nums; text-align: right; }
   .tpl-row.short .tpl-n { color: var(--danger-text); }
+  .tpl-also { color: var(--muted); font-weight: 400; cursor: help; }
   .tpl-odds { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .tpl-act { justify-self: end; }
   .tpl-act button { padding: 3px 10px; font-size: 12px; cursor: pointer; white-space: nowrap; }
@@ -1596,12 +1597,20 @@ function buildCounts() {
       const s = planSectionOf(j.key); if (!s) continue;
       for (const m of j.members || []) { if (!secs.has(lc(m))) secs.set(lc(m), new Set()); secs.get(lc(m)).add(s); }
     }
+    // n.also: the secondary way in - cards Scryfall tags for a section that the plan doesn't count
+    // there (Path to Exile can ramp you off your own creature). Not in the bars; shown beside them
+    // and told to the advisor, so it knows they can cover the section in a pinch.
+    n.also = { ramp: [], draw: [], interaction: [], protection: [] };
     for (const c of deck.cards) {
       if (isCommander(c)) continue;
       const q = c.qty || 1, s = secs.get(lc(c.name));
       if (c.is_land || cardGroup(c) === 'Lands') n.lands += q;  // a land that ramps is still a land
       else if (s && s.size) s.forEach(k => { n[k] += q; });
       else n.gameplan += q;
+      for (const r of c.roles || []) {
+        const k = SECTION_OF[r];
+        if (n.also[k] && !(s && s.has(k)) && !n.also[k].includes(c.name)) n.also[k].push(c.name);
+      }
     }
     return n;
   }
@@ -1713,7 +1722,8 @@ function templateSnapshot() {
   const comp = deckComposition(), t = templateTargets(comp), have = buildCounts();
   const keys = ['lands', 'ramp', 'draw', 'interaction'];
   return { threshold: t.T, targets: Object.fromEntries(keys.map(k => [k, t[k]])),
-           have: Object.fromEntries(keys.map(k => [k, have[k]])), curve: templateCurve(t) };
+           have: Object.fromEntries(keys.map(k => [k, have[k]])), curve: templateCurve(t),
+           also: have.also ? Object.fromEntries(keys.filter(k => (have.also[k] || []).length).map(k => [k, have.also[k].slice(0, 12)])) : undefined };
 }
 let fillTray = null;  // { section, items: [suggestion], skipped: [names], loading, error } - not saved
 function templatePanel(comp) {
@@ -1745,7 +1755,8 @@ function templatePanel(comp) {
     row.className = 'tpl-row ' + (gap > 0 ? 'short' : gap < -2 ? 'over' : 'ok');
     const odds = k === 'lands' ? hyperAtLeast(N, Math.min(n, N), 10, 3) : hyperAtLeast(N, Math.min(n, N), 10, 1);
     row.innerHTML = `<span>${label}</span><span class="tpl-bar"><i style="width:${Math.min(100, Math.round(100 * n / Math.max(1, target)))}%"></i></span>
-      <span class="tpl-n">${n}/${target}</span><span class="tpl-odds" title="${k === 'lands' ? 'Chance of 3+ lands' : 'Chance of at least one'} in your first 10 cards (opening hand + 3 draws)">${pct(odds)}${k === 'lands' ? ' 3+' : ''}</span>
+      <span class="tpl-n">${n}/${target}${(have.also && (have.also[k] || []).length)
+        ? ` <small class="tpl-also" title="Also ${label.toLowerCase()} in a pinch - Scryfall tags them, the plan doesn't count them: ${escapeHtml(have.also[k].join(', '))}">+${have.also[k].length}</small>` : ''}</span><span class="tpl-odds" title="${k === 'lands' ? 'Chance of 3+ lands' : 'Chance of at least one'} in your first 10 cards (opening hand + 3 draws)">${pct(odds)}${k === 'lands' ? ' 3+' : ''}</span>
       <span class="tpl-act"></span>`;
     const act = row.querySelector('.tpl-act');
     if (gap > 0 && k === 'lands') {
