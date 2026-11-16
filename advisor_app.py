@@ -3800,6 +3800,21 @@ def _oracle_block(c: dict) -> str:
     return f"{c.get('name')} {c.get('mana_cost') or ''} - {c.get('type_line') or ''}: {text}"
 
 
+@app.post("/client/error")
+async def client_error(request: Request):
+    """A script error in someone's browser, logged so a hang or a dead button can be traced
+    afterwards. The page sends at most a few per load; everything is cut short here too."""
+    try:
+        body = await request.json()
+    except Exception:
+        return {"ok": False}
+    body = body if isinstance(body, dict) else {}
+    clip = lambda k, n: " ".join(str(body.get(k) or "").split())[:n]
+    log_activity(f"CLIENTERR user={_session_user(request) or '-'} ui={clip('ui', 40)} where={clip('where', 60)} | "
+                 f"{clip('message', 300)} | {clip('stack', 600)}")
+    return {"ok": True}
+
+
 @app.post("/proposal/reconsider")
 async def proposal_reconsider(request: Request, _: None = Depends(require_ai)):
     body = await request.json()

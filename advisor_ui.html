@@ -878,6 +878,20 @@
 // Stamped by the server (fingerprint of this file). If the app is updated while this tab
 // is open, the server's version changes and we ask the user to refresh.
 const UI_VERSION = '__UI_VERSION__';
+// Script errors go to the server's activity log (a few per page load), so "it froze" can be traced.
+let clientErrors = 0;
+function reportError(where, err) {
+  try {
+    console.error(where, err);
+    if (++clientErrors > 5) return;
+    const e = err && err.reason !== undefined ? err.reason : err && err.error !== undefined ? err.error : err;
+    fetch('/client/error', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({ where, ui: UI_VERSION, message: String((e && e.message) || (err && err.message) || e),
+                             stack: String((e && e.stack) || '').slice(0, 1500) }) }).catch(() => {});
+  } catch (x) {}
+}
+window.addEventListener('error', ev => reportError('window', ev));
+window.addEventListener('unhandledrejection', ev => reportError('promise', ev));
 function showStaleBanner() {
   if (document.getElementById('staleBanner')) return;
   const b = document.createElement('div');
@@ -1563,8 +1577,33 @@ function buildTargets() {
 // Every group other than the five named sections is gameplan.
 const SECTION_OF = { Lands: 'lands', Ramp: 'ramp', Draw: 'draw', 'Target Interaction': 'interaction',
                      'Mass Interaction': 'interaction', Protection: 'protection' };
+// With a plan, the sections count the plan's core jobs instead (your job overrides included): a card
+// counts in every section one of its jobs serves - a cantrip ramp spell is ramp AND draw - but once
+// per section, however many interaction jobs it fills. Lands still count by the canvas group.
+const PLAN_SECTION = [['ramp', 'ramp'], ['card_flow', 'draw'], ['spot_interaction', 'interaction'],
+                      ['mass_interaction', 'interaction'], ['protection', 'protection']];
+function planSectionOf(key) {
+  const hit = PLAN_SECTION.find(([k]) => key === k || key.startsWith(k + '_'));
+  return hit ? hit[1] : null;
+}
 function buildCounts() {
   const n = { gameplan: 0, ramp: 0, draw: 0, interaction: 0, protection: 0, lands: 0 };
+  const jg = jobGroups();
+  if (jg) {
+    const secs = new Map();  // lower(name) -> Set(section)
+    for (const j of jg.jobs) {
+      const s = planSectionOf(j.key); if (!s) continue;
+      for (const m of j.members || []) { if (!secs.has(lc(m))) secs.set(lc(m), new Set()); secs.get(lc(m)).add(s); }
+    }
+    for (const c of deck.cards) {
+      if (isCommander(c)) continue;
+      const q = c.qty || 1, s = secs.get(lc(c.name));
+      if (c.is_land || cardGroup(c) === 'Lands') n.lands += q;  // a land that ramps is still a land
+      else if (s && s.size) s.forEach(k => { n[k] += q; });
+      else n.gameplan += q;
+    }
+    return n;
+  }
   for (const c of deck.cards) {
     const g = cardGroup(c);
     if (g === 'Commander') continue;
@@ -2489,8 +2528,7 @@ async function loadPlan(force) {
     planState = { key, data: r.ok ? await r.json() : { ready: false, error: true }, loading: false };
   } catch (e) { planState = { key, data: { ready: false, error: true }, loading: false }; }
   if (planFilter && !(planState.data.jobs || []).some(j => j.key === planFilter)) planFilter = null;
-  if (deckGrouping() === 'jobs' && deck) renderDeck();  // regroup the canvas (renderDeck repaints the plan)
-  else { paintPlan(); applyPlanFilter(); }
+  if (deck) renderDeck();  // regroup the canvas and recount the template (renderDeck repaints the plan)
 }
 let planTimer = null;
 function schedulePlan() {  // the canvas groups by jobs: fetch the plan for the list on screen, after edits settle
@@ -2568,7 +2606,8 @@ function planPanel() {
   el.innerHTML = '<summary>Plan</summary><div class="plan-body"></div>';
   el.addEventListener('toggle', () => {
     prefs.planOpen = el.open; savePrefs();
-    if (el.open) loadPlan(); else { planFilter = null; applyPlanFilter(); }
+    // the plan is often loaded already (the Jobs grouping fetches it), so paint what's there first
+    if (el.open) { paintPlan(); loadPlan(); } else { planFilter = null; applyPlanFilter(); }
   });
   if (el.open) setTimeout(() => { paintPlan(); loadPlan(); }, 0);
   return el;
@@ -5069,9 +5108,12 @@ async function send(force, opts) {
   } catch (e) {
     if (!abort.signal.aborted && onScreen()) addMessage('assistant', '⚠️ Connection error: ' + e.message);
   } finally {
+   // Whatever goes wrong drawing the finished answer, the chat must be released below: a throw
+   // here once left the page "answering" forever - Enter did nothing and the decisions never sent.
+   const interrupted = abort.signal.aborted;
+   try {
     latestReplyText = null;
     if (onScreen()) activity.finish();
-    const interrupted = abort.signal.aborted;
     // Always persist the answer to the chat that ASKED, wherever the user is now. A stopped
     // answer is kept even when empty, so the transcript shows (and the advisor knows) where it was cut.
     if (acc.trim() || turnProposals.length || turnQuestion || turnStartDeck || interrupted) {
@@ -5095,14 +5137,19 @@ async function send(force, opts) {
         scrollToBottom();  // the tray just took space from the chat - keep the reply in view
       }
     }
-    if (rp) saveState(originId);
+   } catch (e) {
+    reportError('send/finish', e);
+    showToast("Something went wrong showing that answer - reload the page if it looks off");
+   }
     if (streamAbort === abort) streamAbort = null;
     setStreamingUI(false);
-    if (onScreen() && (rp || opts.keepOpen)) refreshOpenBatches();  // e.g. an empty or stopped reply
-    if (onScreen()) refreshPlan();  // the turn may have just computed this list's analysis
-    // marked after streaming ends, so the Go back button is offered when it applies
-    if (interrupted && onScreen() && bubble && bubble.isConnected) markInterrupted(bubble, !acc.trim());
     finishStream();
+    try {
+      if (onScreen() && opts.keepOpen) refreshOpenBatches();  // e.g. an empty or stopped reply
+      if (onScreen()) refreshPlan();  // the turn may have just computed this list's analysis
+      // marked after streaming ends, so the Go back button is offered when it applies
+      if (interrupted && onScreen() && bubble && bubble.isConnected) markInterrupted(bubble, !acc.trim());
+    } catch (e) { reportError('send/after', e); }
     inputEl.focus();
   }
 }
