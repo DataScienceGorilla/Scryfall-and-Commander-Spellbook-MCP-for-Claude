@@ -418,9 +418,9 @@ Built up from real battle-testing. Major sections:
   chained extra turns / 2-card combos, B3 "no 2-card combo before turn 6"); respect intentional
   omissions of famous staples.
 - **DEEP CUTS** — surface 1–2 obscure gems (high EDHREC rank) that fit the engine map.
-- **FULL DECK REVIEW OUTPUT** — diagnose first: How it wins → **the Engine Map** (enablers →
-  payoffs → force multipliers → engine → threats/finishers) → structural read (real numbers) →
-  failure modes → recommendations.
+- **FULL DECK REVIEW** — a diagnosis with no fixed sections, built on the DECK ANALYSIS (plan, jobs,
+  coverage with the player's job overrides, winning lines, cut leads): how it wins → where it breaks
+  (ranked by what fails in games) → swaps tied to those failures. Healthy decks get a short review.
 - **Playbook** (`playbooks/unified.md`) appended — distilled deckbuilding lenses from creator content.
 
 ---
