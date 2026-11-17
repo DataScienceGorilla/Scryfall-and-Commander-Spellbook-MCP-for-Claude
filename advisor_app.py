@@ -1820,13 +1820,46 @@ def _log_insight(deck: dict, a: dict, how: str = "") -> None:
                  f" - {a.get('plan_note') or ('plan reused' if a.get('plan_reused') else 'plan made')}{how}")
 
 
+# the basic jobs (Scryfall-tag roles) the player can set, as the plan's core job keys - mirrors the
+# deck editor's BASIC_CORE, so a card the player set to "Ramp" counts as the plan's ramp here too
+_BASIC_CORE = {"Ramp": "ramp", "Draw": "card_flow", "Tutor": "tutors", "Recursion": "recursion",
+               "Target Interaction": "spot_interaction", "Mass Interaction": "mass_interaction",
+               "Protection": "protection"}
+
+
+def _job_overrides(deck: dict, keys: set) -> dict:
+    """{lower card name: [plan job keys]} the player set in the editor ([] = no job), the same way the
+    deck panel reads them: a job list (older saves: one key or "__none"), else a basic job the plan has."""
+    out = {}
+    for c in deck.get("cards") or []:
+        if not isinstance(c, dict) or not c.get("name"):
+            continue
+        j = c.get("job")
+        if isinstance(j, list):
+            ks = [k for k in j if isinstance(k, str) and k in keys]
+        elif j == "__none":
+            ks = []
+        elif isinstance(j, str) and j in keys:
+            ks = [j]
+        elif _BASIC_CORE.get(c.get("role")) in keys:
+            ks = [_BASIC_CORE[c["role"]]]
+        else:
+            continue
+        out[str(c["name"]).lower()] = ks
+    return out
+
+
+def _with_overrides(deck: dict, a: dict) -> dict:
+    return deck_insight.apply_overrides(a, _job_overrides(deck, {j["key"] for j in a.get("jobs") or []}))
+
+
 async def _insight_lines(deck: dict, deck_text: str, details: str = "") -> list[str]:
     cmdrs = deck.get("commander") or []
     if not cmdrs or os.getenv("ADVISOR_INSIGHT", "1") == "0":
         return []
     key = f"{deck_text}#b{deck.get('bracket')}#{_insight_theme(deck)}"
     if key in _INSIGHT:
-        return deck_insight.context_lines(_INSIGHT[key])
+        return deck_insight.context_lines(_with_overrides(deck, _INSIGHT[key]))
     task = _INSIGHT_TASKS.get(key)
     if task is None:
         inputs = await _insight_inputs(deck)
@@ -1850,7 +1883,7 @@ async def _insight_lines(deck: dict, deck_text: str, details: str = "") -> list[
         _INSIGHT[key] = a
         _INSIGHT_TASKS.pop(key, None)
         _log_insight(deck, a)
-    return deck_insight.context_lines(a)
+    return deck_insight.context_lines(_with_overrides(deck, a))
 
 
 async def _deck_context(deck) -> tuple[str, str, str | None]:
@@ -1900,8 +1933,8 @@ async def _deck_context(deck) -> tuple[str, str, str | None]:
     jobs = [f"{c['name']} -> {_jobs_of(c['job'])}"
             for c in cards if isinstance(c.get("job"), (str, list)) and c.get("job") is not None and c.get("job") != ""]
     if jobs:
-        lines.append("Player-assigned plan jobs (overrides the DECK ANALYSIS for these cards - the jobs they say the "
-                     "card does here; count it there, not where the analysis put it): " + "; ".join(sorted(jobs)))
+        lines.append("Player-assigned plan jobs (the jobs they say the card does here - the DECK ANALYSIS counts "
+                     "below already use these, the same numbers their deck panel shows): " + "; ".join(sorted(jobs)))
     tagged = [f"{c['name']} #{' #'.join(c['tags'])}" for c in cards if c.get("tags")]
     if tagged:
         lines.append("Player tags: " + "; ".join(sorted(tagged)))

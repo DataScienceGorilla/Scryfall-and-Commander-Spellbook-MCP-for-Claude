@@ -299,6 +299,30 @@ class JobCheckAndTopUp(unittest.TestCase):
         self.assertEqual(got["v"], cf.VERSION)
 
 
+class AdvisorSeesJobOverrides(unittest.TestCase):
+    """The advisor's DECK ANALYSIS counts the player's job overrides, the way the deck panel does."""
+    def test_overrides_reach_the_block(self):
+        import deck_insight as di
+        row = lambda n, jobs: {"name": n, "jobs": jobs, "lines": [], "thin_jobs": [], "sole_jobs": [],  # noqa: E731
+                               "surplus": False, "competes_with": [], "p_works": 1.0, "needs": [], "summary": "",
+                               "facts": "", "mv": 2, "is_land": False, "needs_unclear": [], "cmdr_synergy": []}
+        a = {"kind": "insight", "role": {"role": "engine", "evidence": "e", "covers": []}, "engine": "e",
+             "traps": [], "plan": {"name": "P", "win": "w", "engine_turn": 4, "win_turn": 7},
+             "jobs": [{"key": "ramp", "description": "d", "target": 9, "count": 1, "members": ["mind stone"]},
+                      {"key": "fodder", "description": "d", "target": 6, "count": 2, "members": ["chromatic star", "mind stone"]}],
+             "cards": [row("Mind Stone", ["fodder", "ramp"]), row("Chromatic Star", ["fodder"]), row("Sol Ring", [])],
+             "lines": [], "seen": [11, 14], "cmd_jobs": [], "n_cards": 99, "drift": {"added": [], "removed": []}}
+        deck = {"cards": [{"name": "Chromatic Star", "job": ["ramp", "fodder"]}, {"name": "Sol Ring", "role": "Ramp"},
+                          {"name": "Mind Stone", "job": "__none"}, {"name": "Swamp", "job": ["ramp"]}]}
+        b = advisor_app._with_overrides(deck, a)
+        counts = {j["key"]: j["count"] for j in b["jobs"]}
+        self.assertEqual(counts, {"ramp": 2, "fodder": 1})
+        rows = {c["name"]: c["jobs"] for c in b["cards"]}
+        self.assertEqual(rows, {"Mind Stone": [], "Chromatic Star": ["fodder", "ramp"], "Sol Ring": ["ramp"]})
+        self.assertIn("ramp 2/9", "\n".join(di.context_lines(b)))
+        self.assertEqual(a["jobs"][0]["count"], 1)  # the cached analysis is untouched
+
+
 class DeckInsightFixes(unittest.TestCase):
     """The Dina-test fixes: no plan for near-empty lists, plan reuse while a list grows, colour identity in
     the plan prompt, needs that basics / creature cards meet, mistagged needs, broad 'plan lines',

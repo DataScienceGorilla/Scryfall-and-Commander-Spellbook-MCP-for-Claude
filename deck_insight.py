@@ -552,6 +552,38 @@ def compute(plan, cmdr_cards, deck_cards, facts):
             "lines": lines, "seen": [seen_floor, seen_win], "cards": cards, "jobs": job_list}
 
 
+def apply_overrides(a: dict, overrides: dict) -> dict:
+    """The analysis with the player's job overrides applied: {lower card name: [job keys]} ([] = no
+    job) replaces the plan's jobs for those cards, in the job counts and each card's row, so the advisor
+    counts what the player's deck panel shows. Line odds are left as computed (a few cards barely move
+    them). Returns a new dict; the cached analysis is untouched."""
+    if not overrides or not a or a.get("skipped") or not a.get("jobs"):
+        return a
+    keys = {j["key"] for j in a["jobs"]}
+    ov = {n.lower(): [k for k in ks if k in keys] for n, ks in overrides.items()}
+    in_deck = {c["name"].lower(): c["name"] for c in a.get("cards") or []}
+    ov = {n: ks for n, ks in ov.items() if n in in_deck}
+    if not ov:
+        return a
+    members = {j["key"]: [m for m in j.get("members") or [] if m.lower() not in ov] for j in a["jobs"]}
+    for n, ks in ov.items():
+        for k in ks:
+            members[k].append(n)
+    counts = {k: len(v) for k, v in members.items()}
+    jobs = [{**j, "members": sorted(members[j["key"]]), "count": counts[j["key"]]} for j in a["jobs"]]
+    target = {j["key"]: j.get("target") or 0 for j in a["jobs"]}
+    cards = []
+    for c in a.get("cards") or []:
+        n = c["name"].lower()
+        mine = sorted(ov[n] if n in ov else (k for k in keys if n in {m.lower() for m in members[k]}))
+        competes = sorted(m for m in members[min(mine, key=lambda x: counts[x])] if m.lower() != n)[:5] if mine else []
+        cards.append({**c, "jobs": mine, "thin_jobs": [k for k in mine if counts[k] < 0.6 * target[k]],
+                      "sole_jobs": [k for k in mine if counts[k] <= 2],
+                      "surplus": bool(mine) and all(counts[k] > 1.5 * target[k] for k in mine),
+                      "competes_with": competes, "player_jobs": n in ov})
+    return {**a, "jobs": jobs, "cards": cards, "overrides_applied": len(ov)}
+
+
 def _weight(c):
     """Rough load the card carries in the plan - for ordering the strongest and weakest lists only.
     A commander synergy ranks with the load-bearing cards: the commander feeds it every game."""

@@ -4020,9 +4020,15 @@ document.addEventListener('drop', (e) => {
 // Scrolling the card canvas mid-drag: the wheel scrolls it (where the browser delivers wheel
 // events during a drag), and holding the card near the canvas's top or bottom edge scrolls it too
 // (Chrome on Windows swallows the wheel while dragging).
-let dragEdge = 0, dragEdgeRaf = 0;
+let dragEdge = 0, dragEdgeRaf = 0, lastDragAt = 0;
+// a drag is live only while drag events keep arriving: a cancelled drag (Esc, a drop off the page, an
+// image dragged out of the chat) can leave the 'dragging' class behind, and then every wheel anywhere
+// scrolled the canvas. Any drag that started here ends with a dragend on the document.
+document.addEventListener('dragover', () => { lastDragAt = Date.now(); }, true);
+document.addEventListener('dragend', () => { if (!pdrag) endDrag(); });
 document.addEventListener('wheel', (e) => {
   if (!document.body.classList.contains('dragging')) return;
+  if (!pdrag && Date.now() - lastDragAt > 1500) { endDrag(); return; }  // stale: let the wheel scroll normally
   e.preventDefault();
   cardsEl.scrollTop += e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
 }, { passive: false });
