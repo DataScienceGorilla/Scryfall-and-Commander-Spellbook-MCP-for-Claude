@@ -52,3 +52,6 @@ evals/results/
 # card lab run logs (heartbeats, background-run output) and script output
 lab_reports/*.log
 mbc_cheapest.csv
+
+# generated caches: card facts, deck plans, analyses (decklists - private, rebuilt by the app)
+lab_cache/
