@@ -72,7 +72,9 @@ PLAN_SCHEMA = _obj({
 SYSTEM = """You are an expert Commander (EDH) deck designer who reasons from first principles: what the
 cards actually say and what four-player Commander actually rewards, never an archetype template. Rules
 precision matters: a doubled trigger only helps effects that stack; a combat-damage trigger is not an
-attack trigger; an outlet that only fires on a trigger can't answer a spell on the stack. Every field
+attack trigger; an outlet that only fires on a trigger can't answer a spell on the stack; a "once each
+turn" limit belongs to the object, so a blinked or flickered permanent returns as a new object and its
+once-per-turn ability can trigger again - a blink outlet on such a permanent is often a loop. Every field
 holds settled conclusions only - no thinking aloud."""
 
 PROMPT = """COMMANDER(S):
@@ -95,7 +97,8 @@ Work out what this deck is doing and what it needs, so its coverage and odds can
    or color_identity (mainly there for its colors)? Measure it from the list: how many cards actually
    interact with it, and could a different commander run nearly the same 99? evidence = that
    measurement in 1-3 sentences; covers = the jobs it does that the 99 would otherwise need slots for.
-   If the player stated a gameplan, that is the plan, whatever the commander does.
+   If the player stated a gameplan, that is the plan, whatever the commander does. A commander that is
+   a piece of the deck's main winning loop is the engine, not an amplifier.
 2. engine: the core engine of the plan in plain terms - what feeds what, and what it produces.
    traps: what the engine does NOT affect (the mistakes a careless builder makes) - 2-6 items.
 3. plan: a short name; how it wins; the turn the engine is usually online and the turn it usually
@@ -117,9 +120,16 @@ Work out what this deck is doing and what it needs, so its coverage and odds can
    value when they die, cheap bodies with high power for their cost).
 5. lines: the deck's 1-4 real WINNING LINES - the pieces that must be on the battlefield together.
    Each need is a job key (any member works - prefer this) or a specific card (only when that exact
-   card is required). count = members needed at once. Look for the combos and loops the text makes
-   possible, not just the commander's own trigger - when the list runs its own engine, the commander
-   is usually an amplifier.
+   card is required). count = members needed at once. Check the COMMANDER first: it is always
+   available, so a loop it is part of needs fewer drawn cards than any other - list every loop the
+   commander forms with cards in the list (a blink outlet, an untapper, a trigger that pays for its own
+   repeat) as a line, with the commander as a card need. Do the arithmetic: for each REPEATABLE outlet
+   in the list (rep - a one-shot spell is not a loop), aimed at the commander, does what the commander's
+   trigger makes on the re-run pay the outlet's cost again? If so it is an infinite loop - name it as
+   one, with the exact outlet card and whatever enabler the trigger needs, and say what the loop makes
+   unbounded. A trap must never contradict such a loop. Then the combos and loops the 99 makes on its
+   own. Every loop or combo you name in the engine must appear here as a line, and when the player's
+   stated gameplan is a commander combo, its loop is the first line.
 6. commander_synergies: the few cards (usually 0-6) that get most of their value FROM the commander -
    the commander supplies what they need, or their payoff scales off what the commander does (a card
    that draws for each +1/+1 counter placed, beside a commander that places X counters every turn), so

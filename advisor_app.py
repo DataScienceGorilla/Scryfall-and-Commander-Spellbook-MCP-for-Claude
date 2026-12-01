@@ -1803,6 +1803,21 @@ def _combo_section(details: str) -> str | None:
     return m.group(1) if m else None
 
 
+async def _deck_combos(deck: dict) -> str | None:
+    """The deck's Commander Spellbook combo check for a new plan: the chat's precomputed one when this
+    deck version has it, else a fresh lookup. None when Spellbook can't be reached - the plan then
+    works from the card text alone."""
+    deck_text = _deck_to_text(deck)
+    if deck_text in _DECK_DETAILS_CACHE:
+        return _combo_section(_DECK_DETAILS_CACHE[deck_text])
+    try:
+        combos = str(await TOOL_FUNCTIONS["spellbook_find_combos_in_decklist"](decklist_text=deck_text, limit=12))
+    except Exception as e:  # noqa: BLE001 - combos sharpen the plan; never block it
+        log_activity(f"INSIGHT combo check failed: {str(e)[:200]}")
+        return None
+    return None if combos.startswith(("Error", "{'error'")) else combos
+
+
 # --- Deck insight: the computed DECK ANALYSIS block -------------------------------------------
 # Card facts are judged once per card (shared cache), the deck's plan is one Sonnet call per list
 # (reused while the list stays close), and coverage / odds are counted in code. The first message
@@ -3793,7 +3808,9 @@ async def deck_insight_cached(request: Request, _: None = Depends(require_auth))
         if task is None:
             inputs = await _insight_inputs(deck)
             if inputs:
-                task = asyncio.create_task(asyncio.to_thread(deck_insight.analyze, *inputs, lambda m: None))
+                combos = await _deck_combos(deck)
+                task = asyncio.create_task(asyncio.to_thread(deck_insight.analyze, *inputs, lambda m: None,
+                                                             False, combos))
                 _INSIGHT_TASKS[key] = task
         if task is not None:
             try:
