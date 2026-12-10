@@ -1674,10 +1674,22 @@ def _build_coverage(deck: dict) -> tuple[dict, list[str]]:
     return n, multi
 
 
-def _build_lines(deck: dict) -> list[str]:
-    build = deck.get("build")
+# A build this close to 100 is tuning, not filling: every change is a swap, which belongs on
+# proposal cards - so the advisor leaves BUILD MODE even if the player never clicked Finish build.
+BUILD_MODE_MAX_CARDS = 95
+
+
+def _building(deck: dict | None) -> bool:
+    build = (deck or {}).get("build")
     if not isinstance(build, dict) or build.get("done"):
+        return False
+    return sum(int(c.get("qty") or 1) for c in (deck.get("cards") or [])) < BUILD_MODE_MAX_CARDS
+
+
+def _build_lines(deck: dict) -> list[str]:
+    if not _building(deck):
         return []
+    build = deck["build"]
     own = {k: int(v) for k, v in (build.get("targets") or {}).items()
            if k in dict(BUILD_SECTIONS) and str(v).isdigit()}
     targets = {**_default_build_targets(deck), **own}
@@ -3262,7 +3274,8 @@ async def chat(request: Request, _: None = Depends(require_ai)):
     preview = user_message.replace("\n", " ")[:200]
     ctx = []
     if has_deck:
-        ctx.append(f"deck {sum(int(c.get('qty') or 1) for c in deck['cards'])}c")
+        ctx.append(f"deck {sum(int(c.get('qty') or 1) for c in deck['cards'])}c"
+                   + (" build" if _building(deck) else ""))
     if memory_text:
         ctx.append(f"mem@{mem_upto}")
     ctx.append(f"prompt {variant}")
@@ -3784,7 +3797,9 @@ async def deck_insight_cached(request: Request, _: None = Depends(require_auth))
     Body: {"deck": <same shape /chat gets>, "compute": bool}. Without "compute" it never calls a model:
     the analysis already in memory, else one counted from a cached plan and cached card facts, else
     the latest for a mostly-overlapping list ("stale": true), else {"ready": false}. "compute": true
-    (advisor accounts only) works a new plan out when there is none - about $0.05-0.10."""
+    (advisor accounts only) works a new plan out when there is none - about $0.05-0.10. "recompute": true
+    (advisor accounts only) throws away the plan for this list - even one reused from a similar list -
+    and works a new one out from the list as it is now."""
     body = await request.json()
     body = body if isinstance(body, dict) else {}
     deck = body.get("deck")
@@ -3792,6 +3807,18 @@ async def deck_insight_cached(request: Request, _: None = Depends(require_auth))
         return JSONResponse({"ready": False})
     can_compute = not _builder_only(request)
     key = f"{_deck_to_text(deck)}#b{deck.get('bracket')}#{_insight_theme(deck)}"  # same key as _insight_lines
+    recompute = bool(body.get("recompute")) and can_compute
+    if recompute:
+        _INSIGHT.pop(key, None)
+        old = _INSIGHT_TASKS.get(key)
+        if old is None or getattr(old, "_refresh", False) is False:
+            inputs = await _insight_inputs(deck)
+            if inputs:
+                combos = await _deck_combos(deck)
+                task = asyncio.create_task(asyncio.to_thread(deck_insight.analyze, *inputs, lambda m: None,
+                                                             True, combos))
+                task._refresh = True  # a later recompute click waits on this one instead of starting another
+                _INSIGHT_TASKS[key] = task
     a, stale = _INSIGHT.get(key), False
     if a is None and key not in _INSIGHT_TASKS:
         try:
@@ -3803,7 +3830,7 @@ async def deck_insight_cached(request: Request, _: None = Depends(require_auth))
         except Exception as e:  # noqa: BLE001 - a panel extra; report not ready
             log_activity(f"INSIGHT (cached-only) failed: {str(e)[:200]}")
             a = None
-    if a is None and body.get("compute") and can_compute:
+    if a is None and (body.get("compute") or recompute) and can_compute:
         task = _INSIGHT_TASKS.get(key)
         if task is None:
             inputs = await _insight_inputs(deck)
@@ -3815,9 +3842,10 @@ async def deck_insight_cached(request: Request, _: None = Depends(require_auth))
         if task is not None:
             try:
                 a = await asyncio.wait_for(asyncio.shield(task), timeout=180)
-                if key not in _INSIGHT:
+                if key not in _INSIGHT or recompute:  # a recalculated plan replaces whatever landed meanwhile
                     _INSIGHT[key] = a
-                    _log_insight(deck, a, f" (Plan button, user={_session_user(request)!r})")
+                    _log_insight(deck, a, f" ({'Recalculate' if recompute else 'Plan'} button, "
+                                          f"user={_session_user(request)!r})")
             except asyncio.TimeoutError:
                 return JSONResponse({"ready": False, "computing": True, "can_compute": can_compute})
             except Exception as e:  # noqa: BLE001

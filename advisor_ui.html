@@ -1517,6 +1517,11 @@ function undo() {
   if (editorName) { const c = deckFind(editorName); c ? renderEditor(c) : closeEditor(); }
 }
 function deckChanged() {
+  // a full deck is done building: from here the advisor proposes swaps on cards instead of pitching
+  if (building() && deckComposition().total >= 100) {
+    deck.build.done = true;
+    showToast('Deck is full - build finished. The advisor now proposes swaps below its replies.', true);
+  }
   saveState();
   renderDeck();
   regroupMentions();
@@ -2645,14 +2650,15 @@ function setCardJob(name, job, from) {
   setCardJobs(name, [job, ...now]);
 }
 // Work out a plan now (advisor accounts; one model call, ~$0.05-0.10) instead of waiting for a chat
-async function computePlan(btn) {
+// recompute = throw away the current plan (even one reused from a similar list) and work out a new one
+async function computePlan(btn, recompute) {
   if (!deck || planState.loading) return;
-  if (btn) { btn.disabled = true; btn.textContent = 'Working out the plan… (up to a minute)'; }
+  if (btn) { btn.disabled = true; btn.textContent = `${recompute ? 'Recalculating' : 'Working out'} the plan… (up to a minute)`; }
   planState.loading = true;
   const key = planKey();
   try {
     const r = await fetch('/deck/insight', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-                                             body: JSON.stringify({ deck: deckForChat(), compute: true }) });
+                                             body: JSON.stringify({ deck: deckForChat(), compute: true, recompute: !!recompute }) });
     planState = { key, data: r.ok ? await r.json() : { ready: false, error: true }, loading: false };
   } catch (e) { planState = { key, data: { ready: false, error: true }, loading: false }; }
   if (!planState.data.ready) showToast(planState.data.computing ? 'Still working on it - check back in a minute' : "Couldn't work out the plan");
@@ -2720,6 +2726,13 @@ function paintPlan() {
     + `<div class="adv-h">Jobs <span>count / target - click one to highlight its cards${cmd.size ? ' · ★ the commander does it too' : ''}</span></div>${jobs || '<div class="adv-note">No jobs.</div>'}`
     + (lines ? `<div class="adv-h" style="margin-top:var(--s3)">Winning lines <span>odds all pieces are drawn by ~turn ${escapeHtml(String(p.win_turn || '?'))}</span></div>${lines}` : '')
     + `<div class="adv-note">From the advisor's deck analysis: counted from each card's text, not judged. Odds are a simple draw model (it only counts tutors that can find a named piece) - how often a line comes together naturally, not exact.</div>`;
+  if (d.can_compute) {
+    const b = document.createElement('button'); b.className = 'tb-btn'; b.textContent = 'Recalculate plan';
+    b.title = 'Work the plan out again from the list as it is now - for when the deck has changed direction. '
+      + 'One advisor call (about 5-10 cents)';
+    b.onclick = () => computePlan(b, true);
+    body.appendChild(b);
+  }
   body.querySelectorAll('.plan-job').forEach(row => row.addEventListener('click', () => {
     planFilter = planFilter === row.dataset.job ? null : row.dataset.job;
     body.querySelectorAll('.plan-job').forEach(r => r.classList.toggle('on', r.dataset.job === planFilter));
