@@ -150,7 +150,10 @@ def situation_block(deck: dict | None, template: dict | None, note: str = "") ->
 
     if (note or "").strip():  # the note itself already rides on their message - point at it, don't repeat it
         out.append("- Since your last reply they edited the deck - the bracketed note on their message lists "
-                   "what they added, cut or saved. React to it.")
+                   "what they added, cut or saved. React to it, and vet every card they ADDED with the same "
+                   "test as your own picks (job here, winning line, usual and worst case; win-more? dead in "
+                   "hand?). Flag a weak add plainly with the reason, even if they're asking about something "
+                   "else - in a line, not a lecture.")
     elif cards:
         out.append("- No deck edits since your last reply.")
 

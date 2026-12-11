@@ -55,3 +55,12 @@ mbc_cheapest.csv
 
 # generated caches: card facts, deck plans, analyses (decklists - private, rebuilt by the app)
 lab_cache/
+
+# advisor eval run outputs (replies + decklists)
+eval/results/
+
+# eval decklists (players' own decks - private)
+eval/decks/
+
+# scratch analysis output
+dina_after.txt*

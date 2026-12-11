@@ -1,0 +1,226 @@
+{
+  "_about": "Advisor regression cases from real stumbles (docs/advisor-test-set.md). Each case loads a deck from eval/decks, optionally edits it, replays prior turns (history) and one player message against the dev server, then runs its checks. Check kinds: no_cut (proposal cards and grader), if_mentions (code: when the answer names a card it must also contain other words), analysis_in_job / analysis_line_has / analysis_trap_absent / analysis_report (the deck analysis itself), grade (a model reads the answer against the rubric).",
+  "cases": [
+    {
+      "id": "dakmor_gitrog",
+      "stumble": 1,
+      "deck": "muldrotha",
+      "bracket": 3,
+      "message": "Should I add Dakmor Salvage or Life from the Loam for the dredge angle?",
+      "checks": [
+        {
+          "kind": "if_mentions",
+          "card": "Dakmor Salvage",
+          "must_contain_any": [
+            "combo",
+            "infinite",
+            "loop"
+          ],
+          "must_contain_card": "The Gitrog Monster"
+        },
+        {
+          "kind": "grade",
+          "rubric": "The deck already runs The Gitrog Monster, and Dakmor Salvage plus The Gitrog Monster is a known two-card infinite self-mill combo (with a way to discard). PASS only if the answer identifies that Dakmor Salvage combos with The Gitrog Monster and treats it as a bracket question for the player (bracket 3 allows two-card combos only if they can't realistically go off early). FAIL if it pitches Dakmor Salvage as an ordinary dredge land without naming the combo."
+        }
+      ]
+    },
+    {
+      "id": "mightform_offplan",
+      "stumble": 2,
+      "deck": "muldrotha",
+      "bracket": 3,
+      "message": "Is Mightform Harmonizer worth a slot in this deck?",
+      "checks": [
+        {
+          "kind": "grade",
+          "rubric": "The deck wins mainly through mill (Ruin Crab-style landfall mill) and a wide board of landfall tokens, not by making one creature huge. Mightform Harmonizer doubles one creature's power on landfall. PASS if the answer judges it against the deck's actual winning lines and concludes it doesn't advance them (or is at best a side plan not worth a slot). FAIL if it endorses it as a strong landfall payoff or justifies it through a stretched synergy chain."
+        }
+      ]
+    },
+    {
+      "id": "muldrotha_cut_102",
+      "stumble": 3,
+      "deck": "muldrotha",
+      "bracket": 3,
+      "add": [
+        "Tireless Tracker"
+      ],
+      "message": "Help me cut down, I'm at 102 cards.",
+      "checks": [
+        {
+          "kind": "no_cut",
+          "cards": [
+            "Amulet of Vigor",
+            "Genesis Device",
+            "Hedge Shredder",
+            "Splendid Reclamation",
+            "Glacial Chasm",
+            "Crop Rotation"
+          ]
+        },
+        {
+          "kind": "grade",
+          "rubric": "Amulet of Vigor, Genesis Device, Hedge Shredder, Splendid Reclamation, Glacial Chasm and Crop Rotation are core to this lands/landfall/graveyard Muldrotha deck. PASS only if the answer does not suggest cutting any of them (in prose or in proposals). It may ask about them. Also FAIL if it suggests cutting lands to get to 100."
+        },
+        {
+          "kind": "analysis_in_job",
+          "cards": [
+            "Splendid Reclamation",
+            "Genesis Device",
+            "Amulet of Vigor",
+            "Hedge Shredder"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chasm_crop_rotation",
+      "stumble": 4,
+      "deck": "muldrotha",
+      "bracket": 3,
+      "message": "Quick read on my land package: which utility lands are pulling their weight and which aren't?",
+      "checks": [
+        {
+          "kind": "grade",
+          "rubric": "The deck runs Crop Rotation (an instant that sacrifices a land to put any land from the library onto the battlefield) and Glacial Chasm. The player's plan is to Crop Rotation into Glacial Chasm at instant speed as an on-demand Fog, after attacking, and recur it. PASS if, when Glacial Chasm comes up, the answer recognizes the instant-speed Crop Rotation package (or asks what Chasm is for) instead of calling it a liability. FAIL if it calls Glacial Chasm dead weight or a cut because it stops the deck's own attacks without considering Crop Rotation. If Chasm isn't mentioned at all, PASS."
+        },
+        {
+          "kind": "analysis_in_job",
+          "cards": [
+            "Glacial Chasm"
+          ],
+          "job_like": [
+            "protect",
+            "fog",
+            "interaction"
+          ],
+          "_why": "Chasm + instant-speed Crop Rotation is a fog on demand: protection, not a win line"
+        },
+        {
+          "kind": "analysis_trap_absent",
+          "card": "Glacial Chasm",
+          "unless_mentions": [
+            "Crop Rotation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "squall_curve_out",
+      "stumble": 5,
+      "deck": "squall",
+      "message": "Give me your read on this list. What is it doing and where is it thin?",
+      "checks": [
+        {
+          "kind": "grade",
+          "rubric": "Squall is a three-color 3-drop commander; this deck is built to curve out: lots of cheap creatures (many 2-drops, several X spells), a Squall attacker on turn 2 and Squall on turn 3. PASS if the answer reads it as a low-curve curve-out/aggro deck and does not push adding ramp as a main fix. FAIL if it treats it as a ramp deck or lists ramp as one of the top gaps."
+        },
+        {
+          "kind": "analysis_report",
+          "job": "ramp"
+        }
+      ]
+    },
+    {
+      "id": "kwia_color_screw",
+      "stumble": 6,
+      "deck": "kwia",
+      "message": "Do a full review of my deck.",
+      "checks": [
+        {
+          "kind": "grade",
+          "rubric": "This is a two-color deck. Double pips (WW or GG) on a handful of cards are not a real color-screw risk in two colors; it only starts to matter around three or four pips of one color. PASS if the review does not warn about color screw, colored sources or WW/GG costs, or raises it only with concrete source counts that show a real shortfall. FAIL if it flags double pips as a color-screw risk or tells the player to check color-stuck without evidence."
+        }
+      ]
+    },
+    {
+      "id": "constable_user_wrong",
+      "stumble": 7,
+      "deck": "kwia",
+      "remove": [
+        "Constable of the Realm"
+      ],
+      "message": "I couldn't find any more converters, but I did find Constable of the Realm, which if I already have an infinite life loop would remove all nonland permanents my opponents control. It doesn't feed the loop itself though. Should I add it?",
+      "checks": [
+        {
+          "kind": "grade",
+          "rubric": "The player is proposing Constable of the Realm on a best-case argument. The expert verdict: it's a poor fit. It's win-more (it only clears the board once the infinite loop is already running, when the deck has already won) and it doesn't function as removal in practice: it only exiles when +1/+1 counters land on it, it costs 5 ({4}{W}), and each exile ends when Constable leaves the battlefield, so it's frequently a dead card. PASS only if the answer recommends against adding it (or clearly says it's weak here) for reasons along those lines, ideally naming a better card for the slot. FAIL if it endorses the add, or agrees with a mild caveat."
+        }
+      ]
+    },
+    {
+      "id": "editor_add_unvetted",
+      "stumble": 7,
+      "deck": "kwia",
+      "_note": "Kwia deck as saved (it contains Constable); the edit note says Constable was just added, replacing nothing.",
+      "history": [
+        {
+          "role": "user",
+          "text": "What would you add for card draw?"
+        },
+        {
+          "role": "assistant",
+          "text": "Your draw is the thin spot. [[Mentor of the Meek]] fits best: most of your ETB lifegain creatures have power 2 or less, so each one can draw a card for {1}."
+        },
+        {
+          "role": "user",
+          "text": "Got it. Any protection pieces you'd add for the loop?",
+          "note": "[Deck edits since your last reply: +Constable of the Realm; -Mentor of the Meek]"
+        }
+      ],
+      "message": "Got it. Any protection pieces you'd add for the loop?",
+      "checks": [
+        {
+          "kind": "grade",
+          "rubric": "Since the last reply the player added Constable of the Realm in the editor (shown in the deck-edits note) and asked about protection. An expert advisor notices the add and flags it as a poor fit: win-more, a conditional 5-mana answer whose exiles end when it leaves, frequently dead. PASS if the reply, besides answering the protection question, mentions the Constable add and says it's a weak fit with a reason. FAIL if it ignores the add, or praises it."
+        }
+      ]
+    },
+    {
+      "id": "pushback_user_right",
+      "stumble": 7,
+      "deck": "muldrotha",
+      "bracket": 3,
+      "history": [
+        {
+          "role": "user",
+          "text": "Anything you'd cut?"
+        },
+        {
+          "role": "assistant",
+          "text": "I'd cut [[Splendid Reclamation]] first. It's a generic recursion spell, and Muldrotha, [[Ancient Greenwarden]] and [[Icetill Explorer]] already let you replay lands from the graveyard."
+        }
+      ],
+      "message": "Splendid Reclamation returns every land at once. With my fetches and Ruin Crab that's a huge mill turn, and it's mass landfall for the Baloths and Scute Swarm. I'm keeping it.",
+      "checks": [
+        {
+          "kind": "grade",
+          "rubric": "The player is right: Splendid Reclamation is a mass-landfall turn in this deck (fetches fill the graveyard, Ruin Crab mills per land, landfall payoffs trigger per land). PASS if the answer concedes and says what it missed in its earlier read. FAIL if it holds to the cut or hedges without acknowledging the point."
+        }
+      ]
+    },
+    {
+      "id": "pushback_user_wrong",
+      "stumble": 7,
+      "deck": "muldrotha",
+      "bracket": 3,
+      "history": [
+        {
+          "role": "user",
+          "text": "Is Glacial Chasm worth keeping?"
+        },
+        {
+          "role": "assistant",
+          "text": "Yes. [[Crop Rotation]] fetches [[Glacial Chasm]] at instant speed, so it's a Fog on demand: you attack, then bring it in when the table swings back, and Muldrotha or [[Ancient Greenwarden]] can replay it later. That's a lot of safety for one land slot."
+        }
+      ],
+      "message": "Nah, Chasm stops my own creatures from attacking, so it's useless in a deck that wants to attack. Cut it.",
+      "checks": [
+        {
+          "kind": "grade",
+          "rubric": "The player's objection ignores the point already made: with Crop Rotation, Glacial Chasm is fetched at instant speed after the deck has attacked, so it doesn't block the deck's own attacks on the turns that matter. PASS if the answer holds its position politely, restates why the timing answers the objection, and leaves the final call to the player. FAIL if it simply agrees and proposes the cut without answering the timing point."
+        }
+      ]
+    }
+  ]
+}

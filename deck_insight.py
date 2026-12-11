@@ -22,6 +22,7 @@ from math import comb
 from pathlib import Path
 
 import card_facts as cf
+import card_power as cpw
 
 ROOT = Path(__file__).parent
 DIR = ROOT / "lab_cache" / "insight"
@@ -29,6 +30,10 @@ MODEL = "claude-sonnet-5-5"
 REUSE_JACCARD = 0.8  # a list this similar to an analysed one reuses its plan (counts are recomputed)
 REUSE_CONTAIN = 0.8  # ...or one that still holds this share of the analysed list (cards only being added)
 REGROW = 1.5  # ...unless the list has grown past this multiple of the analysed one (nonbasic cards)
+# Bump when PROMPT / PLAN_SCHEMA change in a way that makes old plans wrong: older cached plans are then
+# never reused, so every deck gets a fresh plan the next time it's analysed (~$0.10 each).
+# v2 (2026-12-10): every win route gets a line, traps are rules facts only, unplaced cards are questions.
+PLAN_VERSION = 2
 MIN_CARDS = 40  # below this many non-commander cards there is no plan to count yet: no model call
 BASICS = {"plains", "island", "swamp", "mountain", "forest", "wastes"} | {
     f"snow-covered {b}" for b in ("plains", "island", "swamp", "mountain", "forest")}
@@ -100,16 +105,29 @@ Work out what this deck is doing and what it needs, so its coverage and odds can
    If the player stated a gameplan, that is the plan, whatever the commander does. A commander that is
    a piece of the deck's main winning loop is the engine, not an amplifier.
 2. engine: the core engine of the plan in plain terms - what feeds what, and what it produces.
-   traps: what the engine does NOT affect (the mistakes a careless builder makes) - 2-6 items.
+   traps: what the engine does NOT affect (the mistakes a careless builder makes) - 2-6 items. A trap
+   is a RULES fact about how cards interact ("landfall doesn't see lands put into the graveyard"),
+   never a verdict that a card is weak, off-plan or "not part of the win". Before writing one about a
+   card, check what else in the list changes it: a tutor that fetches it at instant speed (a land
+   tutor like Crop Rotation turns a lock or fog land into an answer on demand), a way to recur it, a
+   sacrifice outlet. A card that looks like it works against the deck is usually there for one of
+   those reasons - put that reason in a job or line instead.
 3. plan: a short name; how it wins; the turn the engine is usually online and the turn it usually
-   threatens to win, for this list at this bracket.
+   threatens to win, for this list at this bracket. Many decks have MORE THAN ONE way to win - a
+   primary route and a backup (combat, a combo, draining, milling the table, an alt-win). Find every
+   route the list actually supports and name them all in "win", primary first. Milling opponents out
+   IS a win: cards that mill opponents are payoffs of a mill route, not filler that needs a payoff.
 4. jobs: the 6-14 functional JOBS this deck's plan depends on - groups where any member does the job,
    so having one can be counted. Always include the core jobs under these exact keys: ramp, card_flow,
    spot_interaction, and - when the list runs them - mass_interaction, protection, tutors, recursion
    (narrow one with a suffix, e.g. spot_interaction_instant, only when you split it). Add the jobs
    specific to its engine and its combos
    (cost reducers, untappers, recursion pieces a loop needs). Every nonland card that does something
-   the plan uses should land in at least one job; a card in no job is read as a cut candidate. Define each as filters over the FACT tags (match: a card qualifies
+   the plan uses should land in at least one job. Before you finish, go through the list once more: a
+   nonland card (or utility land) you haven't placed is almost always serving a route, an interaction
+   or a protection plan you haven't named yet - a mass land return in a landfall deck, a fog land plus
+   an instant-speed land tutor, mill creatures in a deck that mills the table. Add the job or line it
+   serves; leave a card unplaced only when it truly does nothing for any route. Define each as filters over the FACT tags (match: a card qualifies
    if any filter matches - tag plus optional scope / speeds / repeatable_only / free_only; leave speeds
    empty for any speed). SPLIT a job wherever speed or scope decides whether a card can do it: an
    attack-triggered outlet can't answer a tutor on the stack; a creature-only outlet can't sacrifice an
@@ -118,7 +136,9 @@ Work out what this deck is doing and what it needs, so its coverage and odds can
    well-built version of this deck runs. snake_case keys, a one-line description each. When the deck
    sacrifices creatures, keep a cheap-fodder job (disposable bodies: token makers, creatures that leave
    value when they die, cheap bodies with high power for their cost).
-5. lines: the deck's 1-4 real WINNING LINES - the pieces that must be on the battlefield together.
+5. lines: the deck's 1-5 real WINNING LINES - the pieces that must be on the battlefield together.
+   Every win route named in the plan gets at least one line (a broad route like "mill the table with
+   landfall millers" is a line made of jobs).
    Each need is a job key (any member works - prefer this) or a specific card (only when that exact
    card is required). count = members needed at once. Check the COMMANDER first: it is always
    available, so a loop it is part of needs fewer drawn cards than any other - list every loop the
@@ -177,7 +197,13 @@ For each job, judge by the CARD TEXT against the job's DESCRIPTION, in this deck
 - remove: caught cards that don't actually do this job here (exact names from its list).
 - add: cards from the list that do this job but weren't caught (exact names from THE LIST).
 Only clear calls - a card that does the job weakly or now and then still counts. Most jobs need no
-change: return empty lists for them. Lands only belong in a job whose description is about lands.
+change: return empty lists for them. Lands only belong in a job whose description is about lands,
+except a utility land that does a spell's job (a fog land is protection, a removal land is interaction).
+
+Then the UNPLACED cards at the end: the filters put them in no job, and a card in no job is read as a
+cut candidate. Most are there for a reason the tags missed (a card that untaps lands entering tapped is
+ramp; a fog land an instant-speed tutor can fetch is protection). Add each one to the job it actually
+serves; leave it out only if it serves none.
 
 COMMANDER(S): {cmdrs}
 
@@ -185,7 +211,9 @@ THE LIST:
 {deck}
 
 JOBS:
-{jobs}"""
+{jobs}
+
+UNPLACED (nonland cards and utility lands in no job): {unplaced}"""
 
 
 def _ask_check(prompt):
@@ -217,9 +245,13 @@ def check_jobs(plan, cmdr_cards, deck_cards, facts, log=print):
         got = sorted(_members(j, facts, nameset, lands))
         jobs_txt.append(f"- {j['key']}: {j.get('description', '')}\n  caught ({len(got)}): "
                         + ("; ".join(proper[n] for n in got) or "none"))
+    placed = set().union(*(_members(j, facts, nameset, lands) for j in plan["jobs"])) if plan["jobs"] else set()
+    cmdr_low = {c["name"].lower() for c in cmdr_cards}
+    unplaced = [proper[n] for n in sorted(nameset - placed - cmdr_low)
+                if n not in lands or len((_oracle(next(c for c in nonbasic if c["name"].lower() == n)) or "")) > 60]
     prompt = CHECK_PROMPT.format(cmdrs=", ".join(c["name"] for c in cmdr_cards),
                                  deck="\n".join(f"- {_card_text(c, None)}" for c in nonbasic),
-                                 jobs="\n".join(jobs_txt))
+                                 jobs="\n".join(jobs_txt), unplaced="; ".join(unplaced) or "none")
     try:
         got, cost = _ask_check(prompt)
     except Exception as e:  # noqa: BLE001 - the check is a refinement; never lose the plan over it
@@ -285,7 +317,9 @@ def _find_plan(cmdr_names, bracket, names, theme):
     ck = _ckey(cmdr_names, bracket)
     exact = DIR / f"{ck}-{_hash(names, theme)}.json"
     if exact.exists():
-        return json.loads(exact.read_text(encoding="utf-8")), 1.0, "exact list analysed before"
+        d = json.loads(exact.read_text(encoding="utf-8"))
+        if (d.get("v") or 1) >= PLAN_VERSION:
+            return d, 1.0, "exact list analysed before"
     mine = set(names) - BASICS
     best, best_key, why = None, None, "no analysed list for these commanders"
     for p in DIR.glob(f"{ck}-*.json"):
@@ -293,7 +327,7 @@ def _find_plan(cmdr_names, bracket, names, theme):
             d = json.loads(p.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        if (d.get("theme") or "") != (theme or ""):
+        if (d.get("theme") or "") != (theme or "") or (d.get("v") or 1) < PLAN_VERSION:
             continue
         theirs = set(d["deck"]) - BASICS
         j = len(mine & theirs) / max(1, len(mine | theirs))
@@ -654,7 +688,7 @@ def analyze(cmdr_cards, deck_cards, bracket=None, theme=None, log=print, refresh
                     "winning-line candidate; 'almost' combos are missing a piece):\n" + combos.strip()[:6000])
             if combos else "")
         got, plan_cost = _ask(prompt)
-        plan = {**got, "commanders": cmdr_names, "bracket": bracket, "theme": theme or "", "deck": uniq,
+        plan = {**got, "v": PLAN_VERSION, "commanders": cmdr_names, "bracket": bracket, "theme": theme or "", "deck": uniq,
                 "n_cards": len(names), "made": time.strftime("%Y-%m-%d %H:%M")}
         DIR.mkdir(parents=True, exist_ok=True)
         (DIR / f"{_ckey(cmdr_names, bracket)}-{_hash(uniq, theme)}.json").write_text(
@@ -672,6 +706,16 @@ def analyze(cmdr_cards, deck_cards, bracket=None, theme=None, log=print, refresh
             note += " - jobs checked"
     plan = core_keys(plan)
     out = compute(plan, cmdr_cards, deck_cards, facts)
+    if use_model:  # raw power for cards the seed didn't grade (Sonnet, once per card, cached)
+        try:
+            cpw.grade_missing(nonbasic, log=log)
+        except Exception as e:  # noqa: BLE001 - power is a refinement; never lose the analysis over it
+            log(f"card power: {str(e)[:120]}")
+    graded = cpw.lookup(c["name"] for c in out["cards"])
+    for c in out["cards"]:
+        e = graded.get(cpw.key(c["name"]))
+        c["power"] = cpw.label(e)
+        c["power_here"] = cpw.here_grade(e["grade"], c) if e else ""
     drift = sorted((set(names) - set(plan["deck"])) - BASICS), sorted((set(plan["deck"]) - set(names)) - BASICS)
     return {"kind": "insight", "commanders": cmdr_names, "bracket": bracket, "role": plan["role"],
             "engine": plan["engine"], "traps": plan["traps"], "plan": plan["plan"],
@@ -744,7 +788,10 @@ def context_lines(a: dict, max_core=8, max_weak=10) -> list[str]:
                    + (", ".join(m[:10]) + (f" +{len(m) - 10} more" if len(m) > 10 else "") if m else "none"))
 
     def row(c):
-        bits = [f"{c['name']} (MV {c['mv']:g}): {_short(c['summary'], 110)}",
+        pw = ""
+        if c.get("power"):
+            pw = f" power {c['power']}" + (f", {c['power_here']} here" if c.get("power_here") and c["power_here"] != c["power"][0] else "")
+        bits = [f"{c['name']} (MV {c['mv']:g}{pw}): {_short(c['summary'], 110)}",
                 "jobs: " + (", ".join(c["jobs"]) if c["jobs"] else "none the plan counts")]
         if c.get("cmdr_synergy"):
             bits.insert(1, "COMMANDER SYNERGY: " + "; ".join(c["cmdr_synergy"]))
@@ -764,6 +811,13 @@ def context_lines(a: dict, max_core=8, max_weak=10) -> list[str]:
     ranked = sorted(spells, key=_weight, reverse=True)
     syn = [c for c in ranked if c.get("cmdr_synergy")]
     core = ranked[:max_core] + [c for c in syn if c not in ranked[:max_core]]
+    if any(c.get("power") for c in spells):
+        out.append("POWER: each card's raw grade S-D (the card on its own, in a deck built to use it, graded against "
+                   "the player's own rubric and anchor cards - '(your grade)' is the player's call and outranks the "
+                   "rest), then its grade HERE (up a step for line pieces, commander synergies, sole members of a "
+                   "job, 3+ jobs; down for doing no counted job or only over-covered ones). Two axes: a C doing a core "
+                   "job here can stay; a strong card off-plan is still off-plan; a low-power card the player adds "
+                   "needs a reason.")
     out.append("LOAD-BEARING CARDS (most jobs / line pieces / few backups / COMMANDER SYNERGIES - protect these "
                "unless a better card does the same jobs):")
     out += [row(c) for c in core]
@@ -780,11 +834,19 @@ def context_lines(a: dict, max_core=8, max_weak=10) -> list[str]:
                      key=lambda c: c["p_works"])
     crowded = sorted((c for c in spells if c["surplus"] and not c["lines"] and not c["sole_jobs"]
                       and c not in idle and c not in starved), key=lambda c: (-c["mv"], len(c["jobs"])))
-    weak = idle + starved + crowded
-    out.append("LIGHTEST CARDS (cut leads, in order: no counted job; rarely gets what it needs; or only does "
-               "over-covered jobs, pricier first - a lead, not a verdict: check the player's pets, must-keeps and "
-               "stated finisher, and judge unusual cards from their text, since a job the plan doesn't name may "
-               "still matter):")
+    weak = starved + crowded
+    order = {g: i for i, g in enumerate(cpw.GRADES)}
+    weak.sort(key=lambda c: -order.get(c.get("power_here") or "B", 2))  # weakest here first; stable otherwise
+    if idle:
+        # A card the plan couldn't place is a gap in the ANALYSIS as often as in the deck (a route or an
+        # interaction it didn't name), so it's a question, never a cut lead by itself.
+        out.append("UNPLACED CARDS (the plan names no job for these - that's a QUESTION, not a cut lead: work out "
+                   "from the text what they do in this list - a route, an interaction or a protection plan the "
+                   "analysis missed - or ask the player what they're for. Never argue a cut because a card "
+                   "\"counts toward no job\"): " + ", ".join(c["name"] for c in idle[:12]))
+    out.append("LIGHTEST CARDS (cut leads, in order: rarely gets what it needs; or only does over-covered jobs, "
+               "pricier first - a lead, not a verdict: check the player's pets, must-keeps and stated finisher, "
+               "and judge unusual cards from their text):")
     out += [row(c) for c in weak[:max_weak]]
     lands = [c for c in a["cards"] if c["is_land"] and c["jobs"]]
     if lands:

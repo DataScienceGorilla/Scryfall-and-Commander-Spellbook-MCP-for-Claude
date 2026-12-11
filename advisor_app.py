@@ -39,6 +39,9 @@ load_dotenv()
 
 import rules_hooks  # exact CR text for a deck's tricky interactions
 import deck_insight  # computed deck analysis (card facts + one plan call + counting)
+import deck_checks
+import answer_review
+import card_power  # combo-completion and color-source checks given to the model as facts
 import accounts  # self-service accounts (after load_dotenv: reads ADVISOR_ACCOUNTS_FILE)
 
 # Shared, framework-agnostic tool handlers + schemas (also used by the Discord bot).
@@ -49,6 +52,7 @@ from mtg_tools import (
     SCRYFALL_API,
     SCRYFALL_HEADERS,
     scryfall_client,
+    spellbook_completions,
     _parse_decklist_to_main,
     parse_decklist,
     DECK_LINE_RE,
@@ -379,7 +383,9 @@ THAT is their current deck - use it; do not ask them to paste it again.
   4. READ WHAT THEY DID ON THE CANVAS. Their message may carry "[Deck edits since your last reply:
      +X, +Y]" and "[Cards from your last reply: saved to Maybe: ...; not added: ...]". React to it
      like a person would - notice what they took and what it says about their taste ("you grabbed
-     both hydras and skipped the tokens - tall it is"), and steer the next pitch by it. "Not added"
+     both hydras and skipped the tokens - tall it is"), and steer the next pitch by it. Cards they
+     added that YOU didn't pitch get the same check as your own picks: if one is a poor fit (win-more,
+     dead in hand, off-plan), say so in a line and why. "Not added"
      means not yet, not rejected: don't re-pitch those unprompted, and don't treat them as dislikes.
   5. START WITH TASTE, THEN THE ENGINE. Right after the deck is created, before filling sections,
      pitch 5-6 gameplan cards that pull in DIFFERENT directions (e.g. go-wide fodder vs one huge
@@ -1160,6 +1166,8 @@ HEARTBEAT_SECS = 15
 # `replace` event + warning instead of a silent regenerate. ADVISOR_STREAM=0 in .env restores
 # the buffered validate-then-show behavior.
 STREAM_ANSWERS = os.getenv("ADVISOR_STREAM", "1") != "0"
+# second read of each finished reply against the deck evidence (answer_review.py); ~$0.03-0.10 a turn
+ANSWER_REVIEW = os.getenv("ADVISOR_ANSWER_REVIEW", "1") != "0"
 STREAM_FLUSH_CHARS = 80
 STREAM_FLUSH_SECS = 0.25
 HEARTBEAT = ": keepalive\n\n"
@@ -1349,6 +1357,22 @@ DECK_REF = "@deck"  # the model passes this as decklist_text; the server substit
 DECKLIST_TOOLS = {"scryfall_get_decklist_details", "spellbook_find_combos_in_decklist",
                   "spellbook_estimate_bracket", "recommander_suggest"}
 _DECK_DETAILS_CACHE: dict[str, str] = {}  # deck text -> scryfall_get_decklist_details output
+_COMPLETIONS_CACHE: dict[str, dict] = {}  # deck text -> spellbook_completions (cards one step from a combo)
+# card lookups whose results get the combo-completion note (deck_checks.tool_note)
+COMBO_NOTE_TOOLS = {"scryfall_get_card", "scryfall_get_decklist_details", "scryfall_search_cards",
+                    "recommander_suggest"}
+
+
+async def _completions(deck_text: str) -> dict:
+    """Cards that would complete a combo with this deck (cached per deck version; {} on failure, not cached)."""
+    if not deck_text:
+        return {}
+    if deck_text not in _COMPLETIONS_CACHE:
+        got = await spellbook_completions(deck_text)
+        if not got:
+            return {}
+        _COMPLETIONS_CACHE[deck_text] = got
+    return _COMPLETIONS_CACHE[deck_text]
 # session id -> lower(name) -> rank of every card recommander_suggest returned in that chat, so the
 # activity log can say which proposed adds Recommander had ranked (its hit rate).
 _RECOMMANDER_SEEN: dict[str, dict[str, int]] = {}
@@ -1936,10 +1960,11 @@ async def _deck_context(deck) -> tuple[str, str, str | None]:
     if deck_text not in _DECK_DETAILS_CACHE:
         # Card details + the combo check + Spellbook's bracket read are deterministic lookups:
         # run them together here (once per deck version) instead of spending model turns on them.
-        details, combos, bracket_read = await asyncio.gather(
+        details, combos, bracket_read, _ = await asyncio.gather(
             TOOL_FUNCTIONS["scryfall_get_decklist_details"](decklist_text=deck_text),
             TOOL_FUNCTIONS["spellbook_find_combos_in_decklist"](decklist_text=deck_text, limit=12),
-            TOOL_FUNCTIONS["spellbook_estimate_bracket"](decklist_text=deck_text))
+            TOOL_FUNCTIONS["spellbook_estimate_bracket"](decklist_text=deck_text),
+            _completions(deck_text))  # warms the combo-completion check for this deck version
         failed = any(str(x).startswith(("Error", "{'error'")) for x in (details, combos, bracket_read))
         if str(details).startswith("Error"):
             details = "(Card details unavailable right now - use scryfall_get_decklist_details with @deck.)"
@@ -1989,6 +2014,7 @@ async def _deck_context(deck) -> tuple[str, str, str | None]:
                                  else f"add {m['add']}" if m.get("add") else f"cut {m['cut']}" for m in maybe))
     lines += rulebreakers.context_lines(cmdrs, deck.get("cards"), set(_deck_identity(deck) or "") - {"C"})
     lines += await _companion_and_stats_lines(deck)
+    lines += deck_checks.color_lines(cards, _deck_identity(deck) or "")
     lines += _build_lines(deck)
     lines += await _insight_lines(deck, deck_text, details)  # computed deck analysis (coverage, lines, odds)
     lines += ["", "Decklist:", deck_text, "", details]
@@ -2113,7 +2139,9 @@ def _cache_last(messages: list) -> list:
 
 async def agent_stream(session_id: str, messages: list, model: str = REVIEW_MODEL, extra: dict = None,
                        system: list | None = None, deck_text: str = "", deck_identity: str | None = None,
-                       deck: dict | None = None, user: str = ""):
+                       deck: dict | None = None, user: str = "", deck_block: str = ""):
+    convo = list(messages)  # the conversation as it came in, before tool turns are appended (for the review)
+    proposals_shown: list = []
     if extra is None:
         extra = REVIEW_EXTRA
     if system is None:
@@ -2238,6 +2266,7 @@ async def agent_stream(session_id: str, messages: list, model: str = REVIEW_MODE
                             continue
                         shown, refused = await _validate_proposals((block.input or {}).get("changes"), deck, deck_identity)
                         if shown:
+                            proposals_shown.extend(shown)
                             yield _sse("proposals", {"items": shown})
                         desc = lambda it: " / ".join(x for x in (f"cut {it['cut']}" if it.get("cut") else "",
                                                                  f"add {it['add']}" if it.get("add") else "") if x)
@@ -2298,6 +2327,11 @@ async def agent_stream(session_id: str, messages: list, model: str = REVIEW_MODE
                         _note_recommander(session_id, result)
                     if block.name == "scryfall_get_card" and isinstance(result, str):
                         result += rules_hooks.tool_notes(result)  # rules notes for tricky card text
+                    if block.name in COMBO_NOTE_TOOLS and deck_text and isinstance(result, str):
+                        result += deck_checks.tool_note(result, await _completions(deck_text))
+                    if block.name in COMBO_NOTE_TOOLS and block.name != "scryfall_get_decklist_details" \
+                            and isinstance(result, str):
+                        result += card_power.tool_note(result)  # raw power grades for the cards shown
                     return result
 
                 if time.monotonic() - t_ui >= 1:
@@ -2338,6 +2372,36 @@ async def agent_stream(session_id: str, messages: list, model: str = REVIEW_MODE
                 off = None
             if time.monotonic() - t_check >= 1:
                 timeline.append(f"color check {time.monotonic() - t_check:.0f}s")
+            reviewed = False
+            if ANSWER_REVIEW and deck_block and answer_text and final.stop_reason != "max_tokens":
+                t_rev = time.monotonic()
+                yield _sse("status", {"tool": "answer check", "input": "checking the reply against your deck"})
+                named = [n for n in dict.fromkeys(re.findall(r"\[\[([^\]]+)\]\]", answer_text))
+                         if n.lower() not in in_deck and n.lower().split(" // ")[0] not in in_deck][:10]
+                named_txt = ""
+                if named:
+                    try:
+                        named_txt = "\n".join(
+                            f"- {c.get('name')} {c.get('mana_cost') or ''} - {c.get('type_line', '')}"
+                            + (f" [raw power {card_power.label(card_power.lookup([c.get('name', '')]).get(card_power.key(c.get('name', ''))))}]"
+                               if card_power.lookup([c.get('name', '')]) else "") + ": "
+                            + " // ".join(f.get("oracle_text", "") for f in (c.get("card_faces") or [c])).replace("\n", " ")
+                            for c, _ in await _full_cards([(n, 1) for n in named]))
+                    except Exception:
+                        named_txt = ""
+                rev_task = asyncio.ensure_future(
+                    answer_review.review(aclient, answer_text, deck_block, convo, proposals_shown, named_txt))
+                while not (await asyncio.wait({rev_task}, timeout=HEARTBEAT_SECS))[0]:
+                    yield HEARTBEAT
+                issues, rev_cost = rev_task.result()
+                new_text, applied = answer_review.apply(answer_text, issues) if issues else (answer_text, [])
+                timeline.append(f"review {time.monotonic() - t_rev:.0f}s/{len(applied)} edits")
+                if applied:
+                    answer_text, reviewed = new_text, True
+                    log_activity(f"REVIEW sid={session_id[:8]} ~${rev_cost:.3f} "
+                                 + " | ".join(f"{i['kind']}: {i['problem'][:120]}" for i in applied))
+            # a recommended card that completes a combo the answer didn't name gets a note underneath
+            combo_note = deck_checks.answer_note(answer_text, await _completions(deck_text), in_deck) if deck_text else ""
 
             if STREAM_ANSWERS:
                 # Already on screen: strike any off-identity picks after the fact.
@@ -2345,12 +2409,18 @@ async def agent_stream(session_id: str, messages: list, model: str = REVIEW_MODE
                     off_names = [c["name"] for c in off]
                     fixed = _strip_off_color_lines(answer_text, off_names) + (
                         f"\n\n_(Removed {len(off)} off-identity card{'s' if len(off) > 1 else ''} "
-                        f"from the recommendations: {', '.join(off_names)}.)_")
+                        f"from the recommendations: {', '.join(off_names)}.)_") + combo_note
                     yield _sse("replace", {"text": fixed})
                     yield _sse("warning", {"cards": off})
                     log_activity(f"OFFCOLOR sid={session_id[:8]} stripped after streaming: {', '.join(off_names)}")
                 elif not streamed and answer_text:
-                    yield _sse("text", {"text": answer_text})
+                    yield _sse("text", {"text": answer_text + combo_note})
+                elif reviewed:
+                    yield _sse("replace", {"text": answer_text + combo_note})
+                elif combo_note:
+                    yield _sse("text", {"text": combo_note})
+                if combo_note:
+                    log_activity(f"COMBONOTE sid={session_id[:8]} {combo_note.strip()[:200]}")
                 break
 
             if off and identity_retries < MAX_IDENTITY_RETRIES:
@@ -2380,7 +2450,7 @@ async def agent_stream(session_id: str, messages: list, model: str = REVIEW_MODE
                     f"{', '.join(off_names)}.)_"
                 )
             if answer_text:
-                yield _sse("text", {"text": answer_text})
+                yield _sse("text", {"text": answer_text + combo_note})
             if off:
                 yield _sse("warning", {"cards": off})
             break
@@ -3341,7 +3411,8 @@ async def chat(request: Request, _: None = Depends(require_ai)):
         async for chunk in agent_stream(session_id, turn, model, extra,
                                         system=_cached_system(memory_block, deck_block, profile_block, variant),
                                         deck_text=deck_text, deck_identity=deck_identity,
-                                        deck=deck if has_deck else None, user=account):
+                                        deck=deck if has_deck else None, user=account,
+                                        deck_block=deck_block if has_deck else ""):
             capture.feed(chunk)
             yield chunk
         if history is not None:  # keep a copy for the admin page (players are told)

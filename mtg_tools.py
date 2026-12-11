@@ -1290,6 +1290,42 @@ async def scryfall_get_decklist_details(decklist_text: str = None, decklist_url:
     return "\n".join(lines)
 
 
+async def spellbook_completions(decklist_text: str) -> dict[str, list[dict]]:
+    """Every card ONE step from completing a Commander Spellbook combo with this list:
+    {missing card name (lowercase): [{"card", "with" (pieces already in the deck), "produces",
+    "pieces" (total cards in the combo), "needs" (non-card requirements)}]}. Unlike the combo check
+    above it isn't capped, so an add can be checked against every near-miss. {} on any failure."""
+    if not decklist_text:
+        return {}
+    try:
+        async with scryfall_client() as client:
+            main = await _decklist_to_main(client, None, decklist_text)
+            if not main:
+                return {}
+            r = await client.post(f"{SPELLBOOK_API}/find-my-combos/", json={"main": main}, timeout=60.0)
+            r.raise_for_status()
+            almost = (r.json().get("results") or {}).get("almostIncluded") or []
+    except Exception:
+        return {}
+    have = set()
+    for e in main:
+        n = e["card"].lower()
+        have.update({n, n.split(" // ")[0]})
+    out: dict[str, list[dict]] = {}
+    for combo in almost:
+        names = [n for n in ((u.get("card") or {}).get("name") for u in combo.get("uses") or []
+                             if isinstance(u, dict)) if n]
+        missing = [n for n in names if n.lower() not in have and n.lower().split(" // ")[0] not in have]
+        if len(missing) != 1:
+            continue
+        prod = [(p.get("feature") or {}).get("name") for p in (combo.get("produces") or []) if isinstance(p, dict)]
+        needs = [(q.get("template") or {}).get("name") for q in combo.get("requires") or [] if isinstance(q, dict)]
+        out.setdefault(missing[0].lower(), []).append({
+            "card": missing[0], "with": [n for n in names if n != missing[0]],
+            "produces": [p for p in prod if p][:3], "pieces": len(names), "needs": [x for x in needs if x]})
+    return out
+
+
 async def spellbook_find_combos_in_decklist(
     decklist_url: str = None,
     decklist_text: str = None,
