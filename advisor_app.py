@@ -83,12 +83,34 @@ MAX_TOKENS = 32000
 REVIEW_EXTRA = {"thinking": {"type": "adaptive"}, "output_config": {"effort": THINKING_EFFORT}}
 QUICK_EXTRA: dict = {}
 
+# Cost mode (ADVISOR_COST_MODE): off = the pre-Dec-2026 behaviour, kept for A/B evals;
+# cache = conversation-anchor cache breakpoint + deck snapshot/delta (no quality trade);
+# full = cache + short deck follow-ups routed to LIGHT_MODEL with a brevity hint.
+COST_MODE = (os.getenv("ADVISOR_COST_MODE") or "full").strip().lower()
+if COST_MODE not in ("off", "cache", "full"):
+    COST_MODE = "full"
+LIGHT_MODEL = "claude-haiku-5-5"   # $0.10/$0.50 per MTok; adaptive thinking on by default (effort medium)
+LIGHT_EXTRA: dict = {}
+ROUTER_MODEL = "claude-haiku-5-5"
+if COST_MODE != "off":
+    QUICK_MODEL = "claude-haiku-5-5"  # 10x cheaper than Haiku 4.5 and a newer model
+
 # per-model ($/token in, $/token out) for the activity-log cost estimate
 PRICES = {
     "claude-sonnet-5": (2.0 / 1_000_000, 10.0 / 1_000_000),
     "claude-sonnet-5-5": (2.0 / 1_000_000, 10.0 / 1_000_000),
     "claude-haiku-4-5": (1.0 / 1_000_000, 5.0 / 1_000_000),
+    "claude-haiku-5-5": (0.10 / 1_000_000, 0.50 / 1_000_000),
 }
+# cache-read price as a fraction of input (Sonnet 5.5 reads are $0.10/MTok = 0.05x); writes are
+# 1.25x for the 5-minute TTL and 2x for the 1-hour TTL
+CACHE_READ_MULT = {"claude-sonnet-5-5": 0.05}
+
+
+def usage_cost(model: str, uncached: int, read: int, write_5m: int, write_1h: int, out: int) -> float:
+    pin, pout = PRICES.get(model, PRICES[REVIEW_MODEL])
+    return (uncached * pin + read * pin * CACHE_READ_MULT.get(model, 0.1)
+            + write_5m * pin * 1.25 + write_1h * pin * 2.0 + out * pout)
 
 _DECK_LINE = DECK_LINE_RE  # "1 Sol Ring" / "1x Sol Ring" (Archidekt exports use "1x")
 _DECK_URL = re.compile(r"(moxfield\.com|archidekt\.com|commandertemplate\.com|tappedout\.net|mtggoldfish\.com|deckstats\.net)", re.I)
@@ -1346,10 +1368,112 @@ def _cached_system(memory_block: str = "", deck_block: str = "", profile_block: 
                "cache_control": {"type": "ephemeral", "ttl": "1h"}}]
     if profile_block:
         blocks.append({"type": "text", "text": profile_block})
-    for text in (memory_block, deck_block):
+    for kind, text in (("memory", memory_block), ("deck", deck_block)):
         if text:
-            blocks.append({"type": "text", "text": text, "cache_control": {"type": "ephemeral"}})
+            # Cost mode spends a breakpoint on the conversation anchor (_anchor_history), so with a
+            # deck the memory block rides inside the deck's breakpoint (API max: 4).
+            mark = not (COST_MODE != "off" and kind == "memory" and deck_block)
+            blocks.append({"type": "text", "text": text, **({"cache_control": {"type": "ephemeral"}} if mark else {})})
     return blocks
+
+
+def _anchor_history(messages: list) -> list:
+    """Cache breakpoint on the previous assistant reply. The history is rebuilt as plain text
+    every turn (tool calls aren't kept), so the last turn's cache entries - which end inside
+    its tool loop or on a message carrying that turn's deck note - never match this turn's
+    prefix, and without an anchor the WHOLE conversation is re-written to cache every turn
+    (~20-35k tokens a turn in the Dec 2026 logs). Anchored, a turn re-reads the conversation
+    up to the previous reply and writes only the newest exchange."""
+    if COST_MODE == "off" or len(messages) < 2:
+        return messages
+    prev = messages[-2]
+    if prev.get("role") != "assistant" or not isinstance(prev.get("content"), str) or not prev["content"]:
+        return messages
+    return messages[:-2] + [{**prev, "content": [{"type": "text", "text": prev["content"],
+                                                  "cache_control": {"type": "ephemeral"}}]}, messages[-1]]
+
+
+# Deck snapshot per chat: the CURRENT DECK block stays byte-identical in the cached system
+# prompt while the player edits, and the edits travel as a line diff on their latest message.
+# Re-based when the diff gets big, when the commander-level block changed a lot, or when the
+# cache entry has likely expired anyway (then re-writing the full block costs nothing extra).
+_DECK_SNAPSHOTS: dict[str, dict] = {}
+DECK_SNAPSHOT_TTL = 270  # s - just under the 5-minute cache lifetime
+DECK_DELTA_MAX_FRAC = 0.3
+
+
+def _deck_snapshot(session_id: str, block: str) -> tuple[str, str]:
+    """(block to put in the system prompt, delta note for the latest message)."""
+    if COST_MODE == "off" or not block:
+        return block, ""
+    now = time.monotonic()
+    snap = _DECK_SNAPSHOTS.get(session_id)
+    if snap and now - snap["t"] < DECK_SNAPSHOT_TTL:
+        if snap["block"] == block:
+            snap["t"] = now
+            return block, ""
+        delta = _deck_delta(snap["block"], block)
+        if delta and len(delta) <= DECK_DELTA_MAX_FRAC * len(block):
+            snap["t"] = now
+            log_activity(f"DECK   sid={session_id[:8]} delta {len(delta)} chars")
+            return snap["block"], delta
+        log_activity(f"DECK   sid={session_id[:8]} rebase: delta {len(delta)} of {len(block)} chars")
+    elif snap:
+        log_activity(f"DECK   sid={session_id[:8]} rebase: snapshot idle {now - snap['t']:.0f}s")
+    if len(_DECK_SNAPSHOTS) > 500:  # drop the stalest chats
+        for k in sorted(_DECK_SNAPSHOTS, key=lambda k: _DECK_SNAPSHOTS[k]["t"])[:250]:
+            _DECK_SNAPSHOTS.pop(k, None)
+    _DECK_SNAPSHOTS[session_id] = {"block": block, "t": now}
+    return block, ""
+
+
+def _deck_delta(old: str, new: str) -> str:
+    import difflib
+    a, b = old.splitlines(), new.splitlines()
+    gone, added = [], []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag in ("replace", "delete"):
+            gone += [ln for ln in a[i1:i2] if ln.strip()]
+        if tag in ("replace", "insert"):
+            added += [ln for ln in b[j1:j2] if ln.strip()]
+    if not gone and not added:
+        return ""
+    return ("[DECK UPDATE - the deck changed after the CURRENT DECK block in your instructions was "
+            "written. That block is a snapshot: apply these line changes to it, and treat the result as "
+            "the authoritative current deck - decklist, card details, analysis and counts alike. Don't "
+            "mention this update mechanism to the player.]\n"
+            + ("REMOVED LINES:\n" + "\n".join("- " + ln for ln in gone) + "\n" if gone else "")
+            + ("ADDED LINES:\n" + "\n".join("+ " + ln for ln in added) if added else ""))
+
+
+ROUTER_PROMPT = """You route one message in a Magic: The Gathering Commander deckbuilding chat to a fast model (LIGHT) or a strong one (DEEP). Reply with exactly one word: LIGHT or DEEP.
+
+LIGHT - a short follow-up answerable from the conversation and the deck without fresh analysis: what one card does or how it works here; why the advisor said something it already explained; a quick yes/no or opinion; a definition or term; thanks or acknowledgement; reformatting or summarizing an earlier answer.
+
+DEEP - anything else, and always: new card suggestions, adds, cuts or swaps; a review or re-review; building or continuing a build; combos or win lines across the deck; mana base, curve or ratio analysis; bracket or power judgments; tricky rules interactions (copies, layers, replacement effects, multiple triggers); pushing back on, or asking to reconsider, a recommendation; or anything you're unsure about."""
+LIGHT_HINT = ("\n\n[Quick follow-up: answer it directly and briefly - a few sentences or a short list. "
+              "Don't re-review the deck or add suggestions they didn't ask for.]")
+
+
+async def _route_light(messages: list, user_message: str, session_id: str) -> bool:
+    """True when a deck-chat follow-up can go to LIGHT_MODEL. Any doubt or error -> False."""
+    if _AUTO_DECISION_RE.match(user_message.strip()):
+        return False  # "Decided on those - ... keep going" continues a review or build
+    prev = next((m["content"] for m in reversed(messages[:-1])
+                 if m.get("role") == "assistant" and isinstance(m.get("content"), str)), "")
+    try:
+        resp = await asyncio.wait_for(aclient.messages.create(
+            model=ROUTER_MODEL, max_tokens=5, system=ROUTER_PROMPT,
+            messages=[{"role": "user", "content": f"ADVISOR'S PREVIOUS REPLY (start):\n{prev[:1500]}\n\n"
+                                                  f"PLAYER'S NEW MESSAGE:\n{user_message[:2000]}"}],
+            extra_body={"thinking": {"type": "disabled"}, "output_config": {"effort": "low"}}), timeout=10)
+    except Exception as e:  # noqa: BLE001 - routing must never block an answer
+        log_activity(f"ROUTE  sid={session_id[:8]} failed ({type(e).__name__}) -> deep")
+        return False
+    word = "".join(b.text for b in resp.content if b.type == "text").strip().upper()
+    u = resp.usage
+    log_activity(f"ROUTE  sid={session_id[:8]} {word[:8] or '?'} ~${usage_cost(ROUTER_MODEL, u.input_tokens, 0, 0, 0, u.output_tokens):.5f}")
+    return word.startswith("LIGHT")
 
 
 # --- Live deck context (workbench phase 3) -----------------------------------
@@ -1888,9 +2012,15 @@ def _log_insight(deck: dict, a: dict, how: str = "") -> None:
 
 # the basic jobs (Scryfall-tag roles) the player can set, as the plan's core job keys - mirrors the
 # deck editor's BASIC_CORE, so a card the player set to "Ramp" counts as the plan's ramp here too
-_BASIC_CORE = {"Ramp": "ramp", "Draw": "card_flow", "Tutor": "tutors", "Recursion": "recursion",
-               "Target Interaction": "spot_interaction", "Mass Interaction": "mass_interaction",
-               "Protection": "protection"}
+# (hybrid plans count one "interaction" job; older plans split it - the first key the plan has wins)
+_BASIC_CORE = {"Ramp": ["ramp"], "Draw": ["card_flow"], "Tutor": ["tutors"], "Recursion": ["recursion"],
+               "Target Interaction": ["interaction", "spot_interaction"],
+               "Mass Interaction": ["interaction", "mass_interaction"],
+               "Protection": ["interaction", "protection"]}
+
+
+def _basic_core(role, keys: set):
+    return next((k for k in _BASIC_CORE.get(role) or [] if k in keys), None)
 
 
 def _job_overrides(deck: dict, keys: set) -> dict:
@@ -1903,12 +2033,14 @@ def _job_overrides(deck: dict, keys: set) -> dict:
         j = c.get("job")
         if isinstance(j, list):
             ks = [k for k in j if isinstance(k, str) and k in keys]
+            if j and not ks:  # set under an older plan whose jobs are gone: the plan's own jobs stand
+                continue
         elif j == "__none":
             ks = []
         elif isinstance(j, str) and j in keys:
             ks = [j]
-        elif _BASIC_CORE.get(c.get("role")) in keys:
-            ks = [_BASIC_CORE[c["role"]]]
+        elif _basic_core(c.get("role"), keys):
+            ks = [_basic_core(c["role"], keys)]
         else:
             continue
         out[str(c["name"]).lower()] = ks
@@ -2171,19 +2303,20 @@ async def agent_stream(session_id: str, messages: list, model: str = REVIEW_MODE
     # else captured from the model's tool args below.
     if deck_identity:
         yield _sse("identity", {"identity": deck_identity})
-    usage_in = usage_out = usage_cr = usage_cw = 0  # uncached in / out / cache-read / cache-write
+    usage_in = usage_out = usage_cr = usage_cw = usage_cw1h = 0  # uncached in / out / cache-read / cache-write (of which 1h)
     tools_used: list[str] = []
     kept_parts: list[str] = []  # answer text written before a question/proposal (kept, see below)
     t_start = time.monotonic()
     timeline: list[str] = []  # per turn: "model <secs>s/<out tokens>" [+ "<n> tools <secs>s"]
 
     def _tally(u):
-        nonlocal usage_in, usage_out, usage_cr, usage_cw
+        nonlocal usage_in, usage_out, usage_cr, usage_cw, usage_cw1h
         if not u:
             return
         usage_in += getattr(u, "input_tokens", 0) or 0
         usage_cr += getattr(u, "cache_read_input_tokens", 0) or 0
         usage_cw += getattr(u, "cache_creation_input_tokens", 0) or 0
+        usage_cw1h += getattr(getattr(u, "cache_creation", None), "ephemeral_1h_input_tokens", 0) or 0
         usage_out += getattr(u, "output_tokens", 0) or 0
 
     try:
@@ -2400,6 +2533,8 @@ async def agent_stream(session_id: str, messages: list, model: str = REVIEW_MODE
                     answer_text, reviewed = new_text, True
                     log_activity(f"REVIEW sid={session_id[:8]} ~${rev_cost:.3f} "
                                  + " | ".join(f"{i['kind']}: {i['problem'][:120]}" for i in applied))
+                else:  # log the cost of clean reviews too, or the spend log under-counts them
+                    log_activity(f"REVIEW sid={session_id[:8]} ~${rev_cost:.3f} no edits")
             # a recommended card that completes a combo the answer didn't name gets a note underneath
             combo_note = deck_checks.answer_note(answer_text, await _completions(deck_text), in_deck) if deck_text else ""
 
@@ -2501,8 +2636,7 @@ async def agent_stream(session_id: str, messages: list, model: str = REVIEW_MODE
             if off:
                 yield _sse("warning", {"cards": off})
 
-        pin, pout = PRICES.get(model, PRICES[REVIEW_MODEL])
-        cost = usage_in * pin + usage_cr * pin * 0.1 + usage_cw * pin * 1.25 + usage_out * pout
+        cost = usage_cost(model, usage_in, usage_cr, usage_cw - usage_cw1h, usage_cw1h, usage_out)
         tool_summary = ", ".join(f"{t}x{tools_used.count(t)}" for t in dict.fromkeys(tools_used)) or "none"
         short_model = model.replace("claude-", "")
         log_activity(
@@ -3341,6 +3475,12 @@ async def chat(request: Request, _: None = Depends(require_ai)):
     model, extra = pick_model(convo_text + "\n" + memory_text)
     if has_deck or (deck and isinstance(deck.get("build"), dict)):
         model, extra = REVIEW_MODEL, REVIEW_EXTRA  # a live deck (or a build in progress) is always deck work
+    light = False
+    if (COST_MODE == "full" and model == REVIEW_MODEL and has_deck and not _building(deck)
+            and len(messages) > 1):
+        light = await _route_light(messages, user_message, session_id)
+        if light:
+            model, extra = LIGHT_MODEL, LIGHT_EXTRA
     preview = user_message.replace("\n", " ")[:200]
     ctx = []
     if has_deck:
@@ -3349,6 +3489,8 @@ async def chat(request: Request, _: None = Depends(require_ai)):
     if memory_text:
         ctx.append(f"mem@{mem_upto}")
     ctx.append(f"prompt {variant}")
+    if light:
+        ctx.append("light")
     who = request.session.get("user") or "-"
     account = _session_user(request)  # "" on the login-free dev server: no profile there
     log_activity(f"QUERY  sid={session_id[:8]} user={who} ip={client_ip} [{model.replace('claude-','')}]"
@@ -3408,8 +3550,15 @@ async def chat(request: Request, _: None = Depends(require_ai)):
             note = last.get("note") if last.get("role") == "user" else ""
             situation = prompt_v2.situation_block(deck, template, note or "")
             turn = messages[:-1] + [{**messages[-1], "content": messages[-1]["content"] + "\n\n" + situation}]
+        # Cost mode: the system prompt keeps the deck snapshot; edits since then, and the brevity
+        # hint for routed follow-ups, ride on the latest message so the cached prefix survives.
+        sys_deck_block, deck_delta = _deck_snapshot(session_id, deck_block)
+        tail = ("\n\n" + deck_delta if deck_delta else "") + (LIGHT_HINT if light else "")
+        if tail and turn and isinstance(turn[-1].get("content"), str):
+            turn = turn[:-1] + [{**turn[-1], "content": turn[-1]["content"] + tail}]
+        turn = _anchor_history(turn)
         async for chunk in agent_stream(session_id, turn, model, extra,
-                                        system=_cached_system(memory_block, deck_block, profile_block, variant),
+                                        system=_cached_system(memory_block, sys_deck_block, profile_block, variant),
                                         deck_text=deck_text, deck_identity=deck_identity,
                                         deck=deck if has_deck else None, user=account,
                                         deck_block=deck_block if has_deck else ""):
@@ -3605,7 +3754,9 @@ def _slim_deck_card(c: dict, qty: int) -> dict:
         # back face of a transform / modal double-faced card (adventures and splits have one image)
         "image_back": (faces[1].get("image_uris") or {}).get("normal") if len(faces) > 1 else None,
         "game_changer": bool(c.get("game_changer")),
-        "is_land": "Land" in tl and "Creature" not in tl.split("//")[0],
+        # a land = front face is a land (not a land creature), or an MDFC with a land face; a transform
+        # card that becomes a land (Growing Rites of Itlimoc) is a spell
+        "is_land": deck_insight.is_land_card(c),
         # singleton exemptions: basic lands, and "a deck can have any number of cards named ..."
         "any_qty": "Basic" in tl or "any number of cards named" in oracle,
         # a commander that lifts the 100-card maximum (Whtz, the Bibliophile)
@@ -3940,6 +4091,7 @@ async def deck_insight_cached(request: Request, _: None = Depends(require_auth))
     if a is None:
         return JSONResponse({"ready": False, "computing": key in _INSIGHT_TASKS, "can_compute": can_compute})
     keep = ("commanders", "bracket", "role", "engine", "traps", "plan", "jobs", "cmd_jobs", "lines", "seen", "cards",
+            "targets", "path", "reasoning", "check_reasoning",
             "plan_reused", "drift", "skipped", "n_cards")
     return JSONResponse({"ready": True, "stale": stale, "can_compute": can_compute, **{k: a.get(k) for k in keep}})
 

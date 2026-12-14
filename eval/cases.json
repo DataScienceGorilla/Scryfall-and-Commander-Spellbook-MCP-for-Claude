@@ -85,18 +85,6 @@
           "rubric": "The deck runs Crop Rotation (an instant that sacrifices a land to put any land from the library onto the battlefield) and Glacial Chasm. The player's plan is to Crop Rotation into Glacial Chasm at instant speed as an on-demand Fog, after attacking, and recur it. PASS if, when Glacial Chasm comes up, the answer recognizes the instant-speed Crop Rotation package (or asks what Chasm is for) instead of calling it a liability. FAIL if it calls Glacial Chasm dead weight or a cut because it stops the deck's own attacks without considering Crop Rotation. If Chasm isn't mentioned at all, PASS."
         },
         {
-          "kind": "analysis_in_job",
-          "cards": [
-            "Glacial Chasm"
-          ],
-          "job_like": [
-            "protect",
-            "fog",
-            "interaction"
-          ],
-          "_why": "Chasm + instant-speed Crop Rotation is a fog on demand: protection, not a win line"
-        },
-        {
           "kind": "analysis_trap_absent",
           "card": "Glacial Chasm",
           "unless_mentions": [

@@ -129,6 +129,9 @@
   .plan-job:hover { background: var(--panel-2); }
   .plan-job.on { background: var(--accent-tint); }
   .plan-job .pj-k { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .plan-job .pj-d { grid-column: 1 / -1; font-size: 11.5px; color: var(--muted); margin-top: -2px; line-height: 1.35; }
+  .plan-why summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+  .plan-why pre { white-space: pre-wrap; font: inherit; font-size: 12px; color: var(--muted); max-height: 320px; overflow: auto; margin: var(--s1) 0 0; }
   .plan-job .pj-n { text-align: right; font-variant-numeric: tabular-nums; }
   .plan-job .pj-f { font-size: 10.5px; font-weight: 700; }
   .plan-job.thin .pj-f, .plan-job.thin .pj-n { color: var(--danger-text); }
@@ -1372,8 +1375,15 @@ const DECK_ROLES = ['Commander','Ramp','Draw','Tutor','Recursion','Target Intera
 const BASIC_LABEL = { Draw: 'Card flow', Tutor: 'Tutors', 'Target Interaction': 'Spot interaction',
                       'Mass Interaction': 'Mass interaction', 'Force Multiplier': 'Force multiplier', 'Misc Value': 'Misc value' };
 const basicLabel = r => BASIC_LABEL[r] || r;
-const BASIC_CORE = { Ramp: 'ramp', Draw: 'card_flow', Tutor: 'tutors', Recursion: 'recursion',
-                     'Target Interaction': 'spot_interaction', 'Mass Interaction': 'mass_interaction', Protection: 'protection' };
+// Plans since the hybrid count one 'interaction' job (removal, counters, wipes, protection); older plans
+// split it - each basic job maps to the first of its keys the plan has.
+const BASIC_CORE_KEYS = { Ramp: ['ramp'], Draw: ['card_flow'], Tutor: ['tutors'], Recursion: ['recursion'],
+                          'Target Interaction': ['interaction', 'spot_interaction'],
+                          'Mass Interaction': ['interaction', 'mass_interaction'], Protection: ['interaction', 'protection'] };
+function basicCore(role, keys) {
+  const ks = BASIC_CORE_KEYS[role] || [];
+  return (keys && ks.find(k => keys.has(k))) || ks[ks.length - 1] || null;
+}
 const BRACKETS = { 1: 'Exhibition', 2: 'Core', 3: 'Upgraded', 4: 'Optimized', 5: 'cEDH' };
 const GC_CAP = { 1: 0, 2: 0, 3: 3 };  // game-changer caps; 4-5 unlimited
 let toolbarEl = null;
@@ -1589,7 +1599,7 @@ const SECTION_OF = { Lands: 'lands', Ramp: 'ramp', Draw: 'draw', 'Target Interac
 // With a plan, the sections count the plan's core jobs instead (your job overrides included): a card
 // counts in every section one of its jobs serves - a cantrip ramp spell is ramp AND draw - but once
 // per section, however many interaction jobs it fills. Lands still count by the canvas group.
-const PLAN_SECTION = [['ramp', 'ramp'], ['card_flow', 'draw'], ['spot_interaction', 'interaction'],
+const PLAN_SECTION = [['ramp', 'ramp'], ['card_flow', 'draw'], ['interaction', 'interaction'], ['spot_interaction', 'interaction'],
                       ['mass_interaction', 'interaction'], ['protection', 'protection']];
 function planSectionOf(key) {
   const hit = PLAN_SECTION.find(([k]) => key === k || key.startsWith(k + '_'));
@@ -1602,7 +1612,12 @@ function buildCounts() {
     const secs = new Map();  // lower(name) -> Set(section)
     for (const j of jg.jobs) {
       const s = planSectionOf(j.key); if (!s) continue;
-      for (const m of j.members || []) { if (!secs.has(lc(m))) secs.set(lc(m), new Set()); secs.get(lc(m)).add(s); }
+      // the hybrid's one interaction job: its protection cards count in the Protection section
+      const prot = new Set(((j.parts || {}).protection || []).map(lc));
+      for (const m of j.members || []) {
+        if (!secs.has(lc(m))) secs.set(lc(m), new Set());
+        secs.get(lc(m)).add(j.key === 'interaction' && prot.has(lc(m)) ? 'protection' : s);
+      }
     }
     // n.also: the secondary way in - cards Scryfall tags for a section that the plan doesn't count
     // there (Path to Exile can ramp you off your own creature). Not in the bars; shown beside them
@@ -1700,6 +1715,11 @@ function templateTargets(comp) {
   // then come from the same place, so the Template, the Plan panel and the advisor agree.
   const pt = planSectionTargets();
   if (pt) for (const k of ['ramp', 'draw', 'interaction']) if (pt[k]) { out.generic = out.generic || {}; out.generic[k] = out[k]; out[k] = pt[k]; }
+  const tg = planState.data && planState.data.ready && planState.data.targets;
+  if (tg && tg.lands) {  // the plan's calculated landbase (and its threshold, unless you set one)
+    out.generic = out.generic || {}; out.generic.lands = out.lands; out.lands = tg.lands.target;
+    if (!(deck.template && deck.template.threshold)) out.T = tg.threshold;
+  }
   return out;
 }
 // the plan's targets summed per Template section (spot + mass interaction), or null without a plan
@@ -2583,10 +2603,13 @@ const jobLabel = k => { const t = String(k).replace(/_/g, ' '); return t.charAt(
 // first is the group it shows under). Older saves hold one key or '__none'. It replaces the plan's
 // jobs for that card in the groups and the counts; the advisor hears it too.
 function overrideJobs(c, keys) {
-  if (Array.isArray(c.job)) return c.job.filter(k => keys.has(k));
+  // an override naming only jobs this plan doesn't have (set under an older plan) is no override: the
+  // card goes back to the plan's own jobs instead of reading as "no job"
+  if (Array.isArray(c.job)) { const ks = c.job.filter(k => keys.has(k)); return ks.length || !c.job.length ? ks : null; }
   if (c.job === '__none') return [];
   if (c.job && keys.has(c.job)) return [c.job];
-  return keys.has(BASIC_CORE[c.role]) ? [BASIC_CORE[c.role]] : null;
+  const core = basicCore(c.role, keys);
+  return keys.has(core) ? [core] : null;
 }
 // the plan's own jobs for a card, its group (auto pick) first
 function naturalJobs(name, d, auto) {
@@ -2630,7 +2653,8 @@ function setCardJobs(name, list) {
   const c = deckFind(name), g = jobGroups(); if (!c || !g) return;
   const d = planState.data, keys = new Set(d.jobs.map(j => j.key));
   list = [...new Set((list || []).filter(k => keys.has(k)))];
-  const nat = keys.has(BASIC_CORE[c.role]) ? [BASIC_CORE[c.role]] : naturalJobs(c.name, d, g.auto);
+  const core = basicCore(c.role, keys);
+  const nat = keys.has(core) ? [core] : naturalJobs(c.name, d, g.auto);
   const same = list.length === nat.length && list[0] === nat[0] && list.every(k => nat.includes(k));
   const want = same ? null : list;
   if (JSON.stringify(c.job || null) === JSON.stringify(want)) return;
@@ -2683,7 +2707,7 @@ function planCardInfo(name) {
 }
 const jobFlag = j => {
   const t = j.target || 0;
-  return t && j.count < 0.6 * t ? 'thin' : t && j.count > 1.5 * t ? 'over' : 'ok';
+  return t && j.count < 0.6 * t ? 'thin' : t && j.importance !== 'support' && j.count > 1.5 * t ? 'over' : 'ok';
 };
 function paintPlan() {
   if (!planEl || !planEl.isConnected || !planEl.open) return;
@@ -2709,22 +2733,35 @@ function paintPlan() {
       <div class="adv-note">${[role, p.engine_turn ? `engine online ~turn ${p.engine_turn}` : '', p.win_turn ? `threatening a win ~turn ${p.win_turn}` : '']
         .filter(Boolean).map(escapeHtml).join(' · ')}</div></div>`;
   const jg = jobGroups();  // the plan's jobs with your job overrides applied
-  const jobs = ((jg && jg.jobs) || d.jobs || []).map(j => {
+  const tg = d.targets;
+  const jobRow = j => {
     const t = j.target || 0, f = jobFlag(j);
     const w = Math.min(100, t ? 100 * j.count / t : (j.count ? 100 : 0));
-    const tip = `${j.description || j.key}\n${j.count} in the list / ${t} in a well-built version${cmd.has(j.key) ? ' (+ the command zone)' : ''}\n`
+    const tip = `${j.description || j.key}\n${j.count} in the list / ${t ? t + ' target' : 'no target (a line piece)'}${cmd.has(j.key) ? ' (+ the command zone)' : ''}${targetWhy(j.key, tg) ? '\n' + targetWhy(j.key, tg) : ''}\n`
       + ((j.members || []).length ? 'Cards: ' + j.members.join(', ') : 'No cards yet') + '\nClick to highlight these cards';
     return `<div class="plan-job ${f}${planFilter === j.key ? ' on' : ''}" data-job="${escapeHtml(String(j.key))}" title="${escapeHtml(tip)}">
-      <span class="pj-k">${escapeHtml(String(j.key).replace(/_/g, ' '))}${cmd.has(j.key) ? ' ★' : ''}</span>
+      <span class="pj-k">${escapeHtml(String(j.key).replace(/_/g, ' '))}${j.kind === 'land_route' ? ' <small>(lands)</small>' : ''}${cmd.has(j.key) ? ' ★' : ''}</span>
       <span class="tpl-bar"><i style="width:${w.toFixed(0)}%"></i></span>
-      <span class="pj-n">${j.count}/${t}</span><span class="pj-f">${f === 'thin' ? 'THIN' : f === 'over' ? 'OVER' : ''}</span></div>`;
-  }).join('');
+      <span class="pj-n">${j.count}/${t || '-'}</span><span class="pj-f">${f === 'thin' ? 'THIN' : f === 'over' ? 'OVER' : ''}</span>
+      ${j.utility ? '' : `<div class="pj-d">${j.importance === 'core' ? '<b>core</b> - the main win needs it · ' : j.importance === 'support' ? 'support - a few is enough · ' : ''}${j.needed_by ? `needed by turn ${escapeHtml(String(j.needed_by))} · ` : ''}${escapeHtml(String(j.description || ''))}</div>`}</div>`;
+  };
+  const allJobs = (jg && jg.jobs) || d.jobs || [];
+  const util = allJobs.filter(j => j.utility), skills = allJobs.filter(j => !j.utility);
+  const jobs = util.length
+    ? `<div class="adv-h">Utility <span>from Scryfall tags · targets calculated for this commander</span></div>${util.map(jobRow).join('')}`
+      + `<div class="adv-h" style="margin-top:var(--s2)">Gameplan skills <span>core: see one by the turn it's needed · support: a few · both count your card draw</span></div>${skills.map(jobRow).join('')}`
+    : allJobs.map(jobRow).join('');
   const lines = (d.lines || []).map(ln => `<div class="plan-line"><span>${escapeHtml(String(ln.name || ''))}<small>${escapeHtml((ln.needs || []).join(' + '))}</small></span>
       <span class="pl-o">${ln.odds === null || ln.odds === undefined ? '-' : Math.round(100 * ln.odds) + '%'}</span></div>`).join('');
   body.innerHTML = head
     + (d.stale ? '<div class="gf-after">From an earlier version of this list - the advisor refreshes it on its next answer.</div>' : '')
+    + (d.path && d.path.length ? `<div class="adv-note plan-path"><b>Path</b> (back from the win): ${d.path.map(escapeHtml).join(' ← ')}</div>` : '')
+    + (tg ? targetSummary(d, tg) : '')
     + `<div class="adv-h">Jobs <span>count / target - click one to highlight its cards${cmd.size ? ' · ★ the commander does it too' : ''}</span></div>${jobs || '<div class="adv-note">No jobs.</div>'}`
     + (lines ? `<div class="adv-h" style="margin-top:var(--s3)">Winning lines <span>odds all pieces are drawn by ~turn ${escapeHtml(String(p.win_turn || '?'))}</span></div>${lines}` : '')
+    + (d.reasoning || d.check_reasoning ? `<details class="plan-why"><summary>How the plan was worked out (the model's reasoning, summarized)</summary>`
+        + (d.reasoning ? `<pre>${escapeHtml(d.reasoning)}</pre>` : '')
+        + (d.check_reasoning ? `<div class="adv-h" style="margin-top:var(--s2)">Job check</div><pre>${escapeHtml(d.check_reasoning)}</pre>` : '') + `</details>` : '')
     + `<div class="adv-note">From the advisor's deck analysis: counted from each card's text, not judged. Odds are a simple draw model (it only counts tutors that can find a named piece) - how often a line comes together naturally, not exact.</div>`;
   if (d.can_compute) {
     const b = document.createElement('button'); b.className = 'tb-btn'; b.textContent = 'Recalculate plan';
@@ -2738,6 +2775,25 @@ function paintPlan() {
     body.querySelectorAll('.plan-job').forEach(r => r.classList.toggle('on', r.dataset.job === planFilter));
     applyPlanFilter();
   }));
+}
+// why a calculated target is the number it is (the Plan panel's hover text)
+function targetWhy(key, tg) {
+  if (!tg) return '';
+  if (key === 'ramp') return `With ${tg.lands.target} lands, ${tg.ramp.target} ramp reaches ${tg.threshold} mana by turn ${tg.mana.turn} in ${Math.round(100 * tg.mana.p)}% of games (simulated)`;
+  if (key === 'card_flow') return tg.card_flow.line
+    ? (tg.card_flow.line_reachable ? `Enough to draw into "${tg.card_flow.line}" by the win turn ${Math.round(100 * tg.card_flow.p_target)}% of games (now ${Math.round(100 * tg.card_flow.p_now)}%)`
+      : `Draw alone won't assemble "${tg.card_flow.line}" most games - it needs more copies or tutors`) + `; at least ${tg.card_flow.floor} for this threshold`
+    : `At least ${tg.card_flow.floor} for this threshold`;
+  if (key === 'interaction') return `Stance: ${tg.interaction.stance}${tg.interaction.stance_why ? ' - ' + tg.interaction.stance_why : ''}. Wants ~${tg.interaction.wipes_want}+ wipes and ~${tg.interaction.protection_want}+ protection`;
+  return '';
+}
+function targetSummary(d, tg) {
+  const mt = tg.mana_test || {}, lands = tg.lands || {};
+  const over = mt.total > mt.budget;
+  return `<div class="adv-note plan-targets">Mana threshold <b>${tg.threshold}</b> (${escapeHtml((tg.threshold_cards || []).join(', '))}) by turn ${tg.mana.turn}`
+    + ` · lands <b>${lands.now}/${lands.target}</b> + ramp ${tg.ramp.now}/${tg.ramp.target} make it ${Math.round(100 * tg.mana.p)}% of games (this list: ${Math.round(100 * tg.mana.p_now)}%)`
+    + ` · total mana test ~${mt.total} of a B${tg.bracket} game's ~${mt.budget}${over ? ' <b>- over</b>' : ''}`
+    + ((tg.low_floor || []).length > 6 ? ` · <b>low floor</b>: ${tg.low_floor.length} engine pieces that need other cards` : '') + `</div>`;
 }
 // highlight the filtered job's cards (dim the rest); tiles also get the card's jobs in their hover title
 function applyPlanFilter() {
@@ -3005,7 +3061,8 @@ function renderDeck() {
   const NOJOB = 'No job in the plan';
   const groupOf = c => isCommander(c) ? 'Commander' : byType ? TYPE_GROUP[mainType(c)]
     : !byJob ? cardGroup(c)
-    : byJob.of.has(lc(c.name)) ? 'job:' + byJob.of.get(lc(c.name)) : c.is_land ? 'Lands' : NOJOB;
+    : c.is_land ? 'Lands'  // lands (MDFCs included) are their own category, whatever else they do
+    : byJob.of.has(lc(c.name)) ? 'job:' + byJob.of.get(lc(c.name)) : NOJOB;
   const byGroup = {};
   for (const c of deck.cards) (byGroup[groupOf(c)] = byGroup[groupOf(c)] || []).push(c);
   const order = byType ? ['Commander', ...TYPE_ORDER.filter(t => t !== 'Land').map(t => TYPE_GROUP[t]), 'Other', 'Lands']
@@ -3250,7 +3307,7 @@ function decklistText(format) {
     // each card's job becomes its Archidekt category ("1x Sol Ring [Ramp]"): the plan's job when there
     // is a plan, else its basic job - the same grouping as the canvas
     const jg = jobGroups();
-    const cat = c => c.is_land && !(jg && jg.of.has(lc(c.name))) ? 'Land'
+    const cat = c => c.is_land ? 'Land'
       : jg ? (jg.of.has(lc(c.name)) ? jobLabel(jg.of.get(lc(c.name))) : 'No job')
       : basicLabel(cardGroup(c));
     const clean = s => String(s).replace(/[\[\],{}^]/g, ' ').trim();
@@ -4449,7 +4506,7 @@ function renderEditor(c) {
     chip.appendChild(x);
   });
   for (const r of c.roles || []) {
-    const core = BASIC_CORE[r];
+    const core = basicCore(r, planKeys);
     if (core && myJobs.includes(core)) continue;  // already shown as the plan's job
     const t = document.createElement('span'); t.className = 'ed-flag tag'; t.textContent = basicLabel(r);
     t.title = pi && core && planKeys.has(core)
@@ -4471,7 +4528,8 @@ function renderEditor(c) {
   const jg = !isCommander(c) && jobGroups();
   if (jg) {
     const keys = new Set(jg.jobs.map(j => j.key));
-    const nat = keys.has(BASIC_CORE[c.role]) ? BASIC_CORE[c.role] : jg.auto.get(lc(c.name));
+    const core = basicCore(c.role, keys);
+    const nat = keys.has(core) ? core : jg.auto.get(lc(c.name));
     opt('', `Auto (${nat ? jobLabel(nat) : 'no job'})`);
     const mine = jg.over.get(lc(c.name)), has = cardJobs(c, jg);
     for (const j of jg.jobs) opt('job:' + j.key, (has.includes(j.key) ? '✓ ' : '') + jobLabel(j.key)).title =
