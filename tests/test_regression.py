@@ -255,29 +255,67 @@ class DeckInsight(unittest.TestCase):
 
 
 class JobCheckAndTopUp(unittest.TestCase):
-    """The check pass moves misfits to except / missed cards to also; the fact top-up judges cached cards
-    only for the tags added since, and keeps their other facts. Model calls stubbed."""
-    def test_check_jobs_edits_membership(self):
+    """The card sort places each nonland card in the jobs its text does (basics included) and only sorts
+    cards no sort has seen; the fact top-up judges cached cards only for the tags added since, and keeps
+    their other facts. Model calls stubbed."""
+    F = staticmethod(lambda tag: {"tag": tag, "scope": "any", "speed": "trigger", "cost": "free", "repeatable": True})
+
+    def setUp(self):
         import deck_insight as di
-        F = lambda tag: {"tag": tag, "scope": "any", "speed": "trigger", "cost": "free", "repeatable": True}  # noqa: E731
-        facts = {"puppet master": {"facts": [F("attack_payoff")]}, "ingris": {"facts": [F("attack_payoff")]},
-                 "master of barbs": {"facts": []}}
-        deck = [{"name": n, "type_line": "Creature", "oracle_text": "x"} for n in ("Puppet Master", "Ingris", "Master of Barbs")]
-        plan = {"jobs": [{"key": "attack_drain", "description": "damage on attack", "target": 3, "also": [],
-                          "except": [], "match": [{"tag": "attack_payoff", "scope": "any", "speeds": [],
-                                                   "repeatable_only": False, "free_only": False}]}]}
-        old = di._ask_check
-        di._ask_check = lambda p: ({"jobs": [{"key": "attack_drain", "remove": ["puppet master", "Not In List"],
-                                              "add": ["Master of Barbs"]}]}, 0.01)
-        try:
-            out, cost = di.check_jobs(plan, [], deck, facts, log=lambda m: None)
-        finally:
-            di._ask_check = old
-        j = out["jobs"][0]
-        self.assertEqual(j["except"], ["Puppet Master"])
-        self.assertEqual(j["also"], ["Master of Barbs"])
-        self.assertTrue(out["checked"])
-        self.assertEqual(di._members(j, facts, {"puppet master", "ingris", "master of barbs"}), {"ingris", "master of barbs"})
+        self.di, self._old = di, di._ask_sort
+        F = self.F
+        self.facts = {"puppet master": {"facts": [F("attack_payoff")]}, "ingris": {"facts": [F("attack_payoff")]},
+                      "master of barbs": {"facts": []}, "heroic intervention": {"facts": []},
+                      "animate dead": {"facts": []}, "reanimate": {"facts": []}}
+        self.deck = [{"name": n, "type_line": "Creature", "oracle_text": "x"} for n in
+                     ("Puppet Master", "Ingris", "Master of Barbs", "Heroic Intervention", "Animate Dead", "Reanimate")]
+        self.deck.append({"name": "Forest", "type_line": "Basic Land — Forest", "oracle_text": ""})
+        self.plan = {"plan": {"name": "P", "win": "w", "engine_turn": 4}, "engine": "e", "lines": [],
+                     "jobs": [{"key": "attack_drain", "description": "damage on attack", "kind": "skill", "needed_by": 4,
+                               "also": [], "except": [], "match": [{"tag": "attack_payoff", "scope": "any", "speeds": [],
+                                                                    "repeatable_only": False, "free_only": False}]}]}
+        self.prompts = []
+
+    def tearDown(self):
+        self.di._ask_sort = self._old
+
+    def answer(self, cards, new_jobs=()):
+        def ask(prompt):
+            self.prompts.append(prompt)
+            return {"cards": cards, "new_jobs": list(new_jobs)}, 0.01
+        self.di._ask_sort = ask
+
+    def test_sort_places_cards_and_adds_a_missed_job(self):
+        di = self.di
+        self.answer([{"name": "Puppet Master", "jobs": ["ramp"]}, {"name": "Ingris", "jobs": ["attack_drain", "bogus"]},
+                     {"name": "Master of Barbs", "jobs": ["attack_drain"]},
+                     {"name": "Heroic Intervention", "jobs": ["protection"]},
+                     {"name": "Animate Dead", "jobs": ["recursion"]}, {"name": "Reanimate", "jobs": ["recursion"]}],
+                    [{"key": "Recursion", "description": "brings cards back"}])
+        out, cost = di.sort_cards(self.plan, [], self.deck, self.facts, log=lambda m: None)
+        self.assertNotIn("Forest", self.prompts[0])  # lands are never sorted
+        self.assertEqual(out["placed"]["ingris"], ["attack_drain"])  # unknown keys dropped
+        self.assertIn("recursion", [j["key"] for j in out["jobs"]])
+        a = di.compute(di.core_keys(out), [], self.deck, self.facts)
+        m = a["members"]
+        self.assertEqual(set(m["attack_drain"]), {"ingris", "master of barbs"})  # the filter's misfit is out
+        self.assertEqual(m["ramp"], ["puppet master"])
+        self.assertEqual(set(m["recursion"]), {"animate dead", "reanimate"})
+        inter = next(j for j in a["jobs"] if j["key"] == "interaction")
+        self.assertEqual(inter["parts"]["protection"], ["Heroic Intervention"])
+        self.assertEqual(m["interaction"], ["heroic intervention"])
+
+    def test_only_added_cards_are_sorted_and_skipped_ones_keep_their_guess(self):
+        di = self.di
+        plan = {**self.plan, "placed": {n: [] for n in ("ingris", "master of barbs", "heroic intervention",
+                                                         "animate dead", "reanimate")}}
+        self.answer([])  # the answer skips the one card it was asked about
+        out, _ = di.sort_cards(plan, [], self.deck, self.facts, log=lambda m: None)
+        self.assertIn("Puppet Master", self.prompts[0])
+        self.assertNotIn("Ingris -", self.prompts[0])
+        self.assertIn("attack_drain", out["placed"]["puppet master"])  # its tag-based guess
+        again, cost = di.sort_cards(out, [], self.deck, self.facts, log=lambda m: None)
+        self.assertEqual((len(self.prompts), cost), (1, 0.0))  # nothing left to sort: no call
 
     def test_top_up_adds_only_new_tags(self):
         import card_facts as cf
@@ -339,10 +377,13 @@ class DeckInsightFixes(unittest.TestCase):
         def no_model(*a, **k):
             raise AssertionError("no model call expected")
         deck_insight._ask = no_model
+        self._sort = deck_insight._ask_sort
+        deck_insight._ask_sort = no_model  # a failed sort leaves the plan as is
         deck_insight.cf.get = lambda cards, log=None: {}
 
     def tearDown(self):
         self.di.DIR, self.di._ask, self.di.cf.get = self._dir, self._ask, self._get
+        self.di._ask_sort = self._sort
 
     @staticmethod
     def card(name, type_line="Creature — Elf", cmc=2, oracle="", power=None, ci=("G",)):

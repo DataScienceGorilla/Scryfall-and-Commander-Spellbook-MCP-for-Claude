@@ -42,6 +42,8 @@ PLAN_VERSION = 6  # 6: Dec 2026 bracket rules (B3 no two-card combos at all, B4/
 # The plan call's effort. Sonnet's adaptive thinking mostly skips thinking at "medium", so there's no
 # reasoning to log; "high" thinks (and its summary is kept with the plan).
 PLAN_EFFORT = os.getenv("ADVISOR_PLAN_EFFORT", "medium")
+# The card sort's effort: it reads every card against every job, so it gets room to think.
+SORT_EFFORT = os.getenv("ADVISOR_SORT_EFFORT", "high")
 MIN_CARDS = 40  # below this many non-commander cards there is no plan to count yet: no model call
 BASICS = {"plains", "island", "swamp", "mountain", "forest", "wastes"} | {
     f"snow-covered {b}" for b in ("plains", "island", "swamp", "mountain", "forest")}
@@ -222,45 +224,79 @@ def _ask(prompt):
     raise RuntimeError(f"deck plan failed: {last}")
 
 
-CHECK_SCHEMA = _obj({"jobs": _arr(_obj({"key": S, "remove": _arr(S), "add": _arr(S)}))})
+# --------------------------------------------------------------------------------------------------
+# sorting: every nonland card's jobs, judged from its text (one call per plan, then one per batch of
+# cards added to a list that reuses the plan)
+# --------------------------------------------------------------------------------------------------
+# The plan defines its jobs as filters over broad tags, and ramp / draw / interaction come from Scryfall's
+# tags; both catch cards that don't do the job and miss cards that do. The sort reads each card's text
+# against every job's description and gives the card's complete job list. Its answer is stored in the
+# plan ("placed") and is authoritative for those cards; cards added later are sorted the next time the
+# analysis may call a model, and until then are placed by the filters.
+# Basic-job keys the sort may use: wipe and protection are kinds of interaction (the panel shows them apart).
+SORT_BASIC = {
+    "ramp": "makes mana beyond your land drop or puts extra lands onto the battlefield: mana rocks and dorks, "
+            "land ramp spells, extra land drops, cost reducers, rituals, Treasure makers. A land fetched to your "
+            "HAND only is fixing, not ramp; removal that gives the OPPONENT a land (Path to Exile) is not ramp.",
+    "card_flow": "card advantage or access: draws cards, impulse-draws or plays cards from the top or from exile, "
+                 "a repeatable 'do X, draw a card' engine, or cheap dig (Ponder, Impulse). Not: scry/surveil alone, "
+                 "a tutor (finds one card, adds none), returning ONE card from the graveyard (that is recursion).",
+    "interaction": "answers an opponent's permanent or spell one at a time: removal, counterspells, bounce, "
+                   "edicts, and creatures/pingers that reliably kill something. Incidental damage a finisher "
+                   "could aim at a creature doesn't count.",
+    "wipe": "answers many opponents' permanents at once (board wipes, mass bounce, one-sided sweepers).",
+    "protection": "keeps YOUR other permanents or your combo turn safe: grants hexproof / indestructible / "
+                  "phasing / protection to your things, fogs, damage prevention, 'opponents can't cast spells "
+                  "during your turn'. A card that only protects itself is not protection; counterspells are "
+                  "interaction.",
+}
+_SORT_TO_UTILITY = {"ramp": "ramp", "card_flow": "card_flow", "interaction": "interaction",
+                    "wipe": "interaction", "protection": "interaction"}
 
-CHECK_PROMPT = """A deck plan defined its gameplan JOBS (skills) as filters over shared card tags. Tags are broad (an
-"attack trigger" tag catches a card that makes tokens on attack as well as one that deals damage), so
-the filters caught some cards that don't do the job as described, and missed some that do. Below are the
-list's card texts, then each job with the cards its filters caught.
+SORT_SCHEMA = _obj({"cards": _arr(_obj({"name": S, "jobs": _arr(S)})),
+                    "new_jobs": _arr(_obj({"key": S, "description": S}))})
 
-For each job, judge by the CARD TEXT against the job's DESCRIPTION, in this deck:
-- remove: caught cards that don't actually do this job here (exact names from its list).
-- add: cards from the list that do this job but weren't caught (exact names from THE LIST).
-Only clear calls - a card that does the job weakly or now and then still counts. Most jobs need no
-change: return empty lists for them. Never add a land: lands are their own category. A modal
-double-faced card with a land side is the exception - place it by what its SPELL side does (it counts
-as a land too). Ramp, card draw and interaction are counted separately from Scryfall's tags (a card's
-UTILITY line): don't add a card to a job just because it ramps, draws or removes - only when it does
-the job described. Tutors search for nonland cards (or a specific land a line names) - not basics.
-
-Then the UNPLACED cards at the end: in no job and no utility bucket, and a card in neither is read as a
-cut candidate. Most are there for a reason the tags missed. Add each one to the job it actually serves;
-leave it out only if it serves none.
+SORT_PROMPT = """Sort the cards of a Commander deck into the JOBS they do in it. A card's jobs decide how the deck
+is counted (is there enough ramp, enough of each gameplan skill?) and a nonland card in no job reads as a
+cut candidate - so every call matters.
 
 COMMANDER(S): {cmdrs}
+THE DECK'S PLAN: {plan}
 
-THE LIST:
-{deck}
-
-JOBS:
+THE JOBS (key: what every member must actually do):
+BASICS - counted for every deck:
+{basics}
+THE PLAN'S JOBS:
 {jobs}
 
-UNPLACED (nonland cards in no job and no utility bucket): {unplaced}"""
+Rules:
+- Judge each card by its TEXT, in THIS deck, against the job's description. A job's key and description
+  must be true of every member: a card that gains life is not a payoff for gaining life, a creature with
+  lifelink doesn't grant lifelink, a mana dork is not a landfall payoff. Read power / toughness from the
+  stats in brackets, never from memory.
+- Give a card EVERY job it really does (double duty is common: a Treasure maker that draws is ramp and
+  card_flow), and no job it only touches in passing. "now and then" still counts; "technically could" doesn't.
+- Lands are never sorted here. A modal double-faced card is placed by its SPELL side.
+- The GUESS beside each card comes from broad tags and is often wrong in both directions - correct it.
+- Exact job keys only. A card that serves the plan in a way no job names: {new_jobs_rule}
+- [] only for a card that truly does nothing for this deck's plan (it then reads as a cut candidate).
+
+CARDS TO SORT ({n}):
+{cards}"""
+
+NEW_JOBS_FULL = ("when two or more cards share that purpose (recursion in a graveyard deck, goad in a goad deck), "
+                 "add a job for it to new_jobs (at most 3: a snake_case key and a one-line description) and use "
+                 "it; a lone card goes in the closest job that is true of it, or [].")
+NEW_JOBS_INC = "put it in the closest job that is true of it, or []. Return new_jobs empty."
 
 
-def _ask_check(prompt):
-    """The check pass: one short call that edits the jobs' membership. (result, cost)."""
+def _ask_sort(prompt):
+    """The sorting call: (result, cost)."""
     import anthropic
     client = anthropic.Anthropic(timeout=240, max_retries=2)
     extra = {"thinking": {"type": "adaptive", "display": "summarized"}, "fallbacks": "default",
-             "output_config": {"effort": "low", "format": {"type": "json_schema", "schema": CHECK_SCHEMA}}}
-    with client.beta.messages.stream(model=MODEL, max_tokens=16000, system=SYSTEM,
+             "output_config": {"effort": SORT_EFFORT, "format": {"type": "json_schema", "schema": SORT_SCHEMA}}}
+    with client.beta.messages.stream(model=MODEL, max_tokens=24000, system=SYSTEM,
                                      messages=[{"role": "user", "content": prompt}],
                                      extra_body=extra, betas=["server-side-fallback-2026-07-01"]) as s:
         msg = s.get_final_message()
@@ -270,57 +306,108 @@ def _ask_check(prompt):
     return {**json.loads(text), "_reasoning": _thinking(msg)}, (u.input_tokens * pin + u.output_tokens * pout) / 1e6
 
 
-def check_jobs(plan, cmdr_cards, deck_cards, facts, log=print):
-    """The plan with each job's membership checked against the card text: misfits the filters caught go
-    to the job's except list, cards they missed to its also list. (plan, cost). On failure the plan is
-    returned unchanged - the filters alone are still a usable plan."""
-    nonbasic = list({c["name"].lower(): c for c in deck_cards if c["name"].lower() not in BASICS}.values())
-    nameset = {c["name"].lower() for c in nonbasic}
-    proper = {c["name"].lower(): c["name"] for c in nonbasic}
-    lands = {c["name"].lower() for c in nonbasic if is_pure_land(c)}  # MDFCs still get placed
-    jobs_txt = []
-    for j in plan["jobs"]:
-        got = sorted(_members(j, facts, nameset, lands))
-        jobs_txt.append(f"- {j['key']}: {j.get('description', '')}\n  caught ({len(got)}): "
-                        + ("; ".join(proper[n] for n in got) or "none"))
-    placed = set().union(*(_members(j, facts, nameset, lands) for j in plan["jobs"])) if plan["jobs"] else set()
+def _sortable(cmdr_cards, deck_cards):
+    """{lower name: card} for the nonland, non-commander cards the sort places (MDFCs by their spell side)."""
     cmdr_low = {c["name"].lower() for c in cmdr_cards}
-    util = {c["name"].lower() for c in nonbasic if _utility(c, facts)}
-    unplaced = [proper[n] for n in sorted(nameset - placed - cmdr_low - lands - util)]
-    prompt = CHECK_PROMPT.format(cmdrs=", ".join(c["name"] for c in cmdr_cards),
-                                 deck="\n".join(f"- {_card_text(c, None)}{_util_txt(c, facts)}" for c in nonbasic),
-                                 jobs="\n".join(jobs_txt), unplaced="; ".join(unplaced) or "none")
-    try:
-        got, cost = _ask_check(prompt)
-    except Exception as e:  # noqa: BLE001 - the check is a refinement; never lose the plan over it
-        log(f"deck plan: job check failed ({str(e)[:120]})")
+    return {c["name"].lower(): c for c in deck_cards
+            if c["name"].lower() not in BASICS | cmdr_low and not is_pure_land(c)}
+
+
+def _guesses(plan, cmdr_cards, deck_cards, facts):
+    """{lower name: [sort keys]} - where the tag filters and Scryfall's tags put each card now (ignoring any
+    earlier sort), plus the job list as compute sees it (the code's fodder job included)."""
+    bare = core_keys({**plan, "placed": {}})
+    out = compute(bare, cmdr_cards, deck_cards, facts)
+    parts = next((j.get("parts") or {} for j in out["jobs"] if j["key"] == "interaction"), {})
+    wipes = {n.lower() for n in parts.get("wipes") or []}
+    prot = {n.lower() for n in parts.get("protection") or []}
+    g = {}
+    for c in out["cards"]:
+        n = c["name"].lower()
+        ks = [k for k in c["jobs"] if k != "interaction"]
+        if "interaction" in c["jobs"]:
+            ks += [k for k, s in (("wipe", wipes), ("protection", prot)) if n in s] or ["interaction"]
+        g[n] = ks
+    return g, [j for j in out["jobs"] if not j.get("utility")], out["members"]
+
+
+def sort_cards(plan, cmdr_cards, deck_cards, facts, log=print):
+    """The plan with every unsorted nonland card's jobs judged from its text (plan["placed"]). The first
+    sort of a plan places the whole list and may add jobs the plan missed; later ones place only the cards
+    added since. (plan, cost). On failure the plan is returned unchanged - the filters still place cards."""
+    cards = _sortable(cmdr_cards, deck_cards)
+    placed = dict(plan.get("placed") or {})
+    todo = [n for n in cards if n not in placed]
+    if not todo:
         return plan, 0.0
-    edits = {e["key"]: e for e in got.get("jobs") or [] if isinstance(e, dict)}
-    jobs, changed = [], []
-    for j in plan["jobs"]:
-        e = edits.get(j["key"]) or {}
-        rm = [proper[n.lower()] for n in e.get("remove") or [] if n.lower() in proper]
-        add = [proper[n.lower()] for n in e.get("add") or [] if n.lower() in proper]
-        if rm or add:
-            low_rm = {n.lower() for n in rm}
-            also = [a for a in j.get("also") or [] if a.lower() not in low_rm] + add
-            exc = [x for x in j.get("except") or [] if x.lower() not in {n.lower() for n in add}] + rm
-            j = {**j, "also": list(dict.fromkeys(also)), "except": list(dict.fromkeys(exc))}
-            changed.append(f"{j['key']} -{len(rm)} +{len(add)}")
-        jobs.append(j)
-    log("deck plan: job check " + (", ".join(changed) if changed else "- no changes"))
-    return {**plan, "jobs": jobs, "checked": time.strftime("%Y-%m-%d %H:%M"),
-            "check_reasoning": got.get("_reasoning") or "",
-            "check_edits": {k: {"remove": (edits.get(k) or {}).get("remove") or [],
-                                "add": (edits.get(k) or {}).get("add") or []}
-                            for k in (j["key"] for j in jobs) if (edits.get(k) or {}).get("remove") or (edits.get(k) or {}).get("add")}}, cost
+    full = not placed
+    guess, plan_jobs, members = _guesses(plan, cmdr_cards, deck_cards, facts)
+    proper = {n: c["name"] for n, c in cards.items()}
+    jobs_txt = []
+    for j in plan_jobs:
+        line = f"- {j['key']}: {j.get('description', '')}"
+        if not full:  # what's already in it, so new cards are placed the same way
+            have = [proper.get(m, m) for m in members.get(j["key"], []) if m in placed]
+            line += f"\n  (already in it: {'; '.join(have) or 'none'})"
+        jobs_txt.append(line)
+    p = plan.get("plan") or {}
+    prompt = SORT_PROMPT.format(
+        cmdrs="\n".join(_card_text(c, None) for c in cmdr_cards),
+        plan=f"{p.get('name', '')} - {p.get('win', '')} Engine: {plan.get('engine', '')}",
+        basics="\n".join(f"- {k}: {v}" for k, v in SORT_BASIC.items()),
+        jobs="\n".join(jobs_txt) or "(none)", n=len(todo),
+        new_jobs_rule=NEW_JOBS_FULL if full else NEW_JOBS_INC,
+        cards="\n".join(f"- {_card_text(cards[n], None)}\n  GUESS: {', '.join(guess.get(n) or []) or 'no job'}"
+                        for n in todo))
+    try:
+        got, cost = _ask_sort(prompt)
+    except Exception as e:  # noqa: BLE001 - the sort is a refinement; never lose the plan over it
+        log(f"deck plan: card sort failed ({str(e)[:120]})")
+        return plan, 0.0
+    jobs = list(plan.get("jobs") or [])
+    known = {j["key"] for j in jobs}
+    eng = int(p.get("engine_turn") or 5)
+    if full:
+        for nj in (got.get("new_jobs") or [])[:3]:
+            k = re.sub(r"[^a-z0-9_]+", "_", str(nj.get("key") or "").lower()).strip("_")
+            if k and k not in known and k not in SORT_BASIC and not _util_key(k):
+                jobs.append({"key": k, "description": str(nj.get("description") or ""), "kind": "skill",
+                             "needed_by": eng, "match": [], "also": [], "except": [], "added": "sort"})
+                known.add(k)
+    valid = known | set(SORT_BASIC) | {j["key"] for j in plan_jobs}  # the code's fodder job too
+    moved, n_sorted = [], 0
+    todo_set = set(todo)
+    for e in got.get("cards") or []:
+        n = str(e.get("name") or "").lower()
+        if n not in todo_set:
+            continue
+        ks = list(dict.fromkeys(k for k in e.get("jobs") or [] if k in valid))
+        placed[n] = ks
+        n_sorted += 1
+        if set(ks) != set(guess.get(n) or []):
+            moved.append(f"{proper[n]}: {', '.join(guess.get(n) or []) or '-'} -> {', '.join(ks) or '-'}")
+    for n in todo_set - set(placed):  # a card the answer skipped keeps its guess (and isn't re-sent each time)
+        placed[n] = [k for k in guess.get(n) or [] if k in valid]
+    added = [j["key"] for j in jobs if j.get("added") == "sort" and j["key"] not in {x["key"] for x in plan.get("jobs") or []}]
+    log(f"deck plan: sorted {n_sorted}/{len(todo)} cards, {len(moved)} moved"
+        + (f", new jobs {', '.join(added)}" if added else ""))
+    note = (f"Sorted {n_sorted} card{'s' if n_sorted != 1 else ''} ({'whole list' if full else 'added since the plan'})"
+            + (f"; new jobs: {', '.join(added)}" if added else "") + ".\n"
+            + ("\n".join(moved) if moved else "No card moved from the tag-based guess."))
+    reasoning = (got.get("_reasoning") or "").strip()
+    prev = plan.get("check_reasoning") or ""
+    entry = note + (f"\n\n{reasoning}" if reasoning else "")
+    return {**plan, "jobs": jobs, "placed": placed, "checked": time.strftime("%Y-%m-%d %H:%M"),
+            "check_reasoning": (entry if full or not prev else f"{prev}\n\n---\n{entry}")[-20000:]}, cost
 
 
 def _card_text(c, facts):
     faces = c.get("card_faces") or [c]
     tl = c.get("type_line") or " // ".join(f.get("type_line", "") for f in faces)
     text = " // ".join(f.get("oracle_text", "") for f in faces).strip()
-    base = f"{c['name']} {c.get('mana_cost') or ''} - {tl}: {text}"
+    stats = " // ".join(f"{f['power']}/{f['toughness']}" if f.get("power") is not None else f"loyalty {f['loyalty']}"
+                        for f in faces if f.get("power") is not None or f.get("loyalty") is not None)
+    base = f"{c['name']} {c.get('mana_cost') or ''} - {tl}{f' ({stats})' if stats else ''}: {text}"
     return base if facts is None else f"{base}\n  FACTS: {cf.short(facts) or 'none'}"
 
 
@@ -526,9 +613,11 @@ def core_keys(plan):
     return {**plan, "jobs": jobs, "lines": lines}
 
 
-def _utility_jobs(nonbasic, facts):
+def _utility_jobs(nonbasic, facts, placed=None):
     """Ramp, card draw and interaction as jobs, membership from Scryfall's tags (dt.utility_of), with the
-    interaction job's wipes and protection named apart. Targets are filled in by compute()."""
+    interaction job's wipes and protection named apart - or, for a card the sort placed, from its sort.
+    Targets are filled in by compute()."""
+    placed = placed or {}
     mem = {k: [] for k in dt.UTILITY_KEYS}
     parts = {"wipes": [], "protection": []}
     try:
@@ -536,6 +625,14 @@ def _utility_jobs(nonbasic, facts):
     except Exception:  # noqa: BLE001
         role_index = None
     for c in nonbasic:
+        sorted_as = placed.get(c["name"].lower())
+        if sorted_as is not None and not is_pure_land(c):
+            u = {_SORT_TO_UTILITY[k] for k in sorted_as if k in _SORT_TO_UTILITY}
+            for k in u:
+                mem[k].append(c["name"])
+            parts["wipes"] += [c["name"]] if "wipe" in sorted_as else []
+            parts["protection"] += [c["name"]] if "protection" in sorted_as else []
+            continue
         u = _utility(c, facts)
         for k in u:
             mem[k].append(c["name"])
@@ -567,10 +664,16 @@ def compute(plan, cmdr_cards, deck_cards, facts):
     cmdr = {c["name"].lower() for c in cmdr_cards}
     nameset = set(names)
     nonbasic = list({c["name"].lower(): c for c in deck_cards if c["name"].lower() not in BASICS}.values())
-    job_list = _utility_jobs(nonbasic, facts) + _with_fodder_job(list(plan["jobs"]), facts, deck_cards)
+    placed = plan.get("placed") or {}
+    job_list = _utility_jobs(nonbasic, facts, placed) + _with_fodder_job(list(plan["jobs"]), facts, deck_cards)
     jobs = {j["key"]: j for j in job_list}
     lands = {n for n in nameset if is_pure_land(by_name[n])}  # MDFCs double-count: land + their spell's job
     members = {k: _members(j, facts, nameset, lands) for k, j in jobs.items()}
+    # a card the sort placed sits in exactly the plan jobs it named (utility jobs took theirs above)
+    sorted_here = {n for n in nameset if n in placed and n not in lands}
+    for k, j in jobs.items():
+        if not j.get("utility"):
+            members[k] = (members[k] - sorted_here) | {n for n in sorted_here if k in placed[n]}
     # A plan job that only lands fill (fetchlands to replay for landfall) breaks "lands are their own
     # category" - but a line may still need it. Keep it as a LAND ROUTE: its lands are counted for the
     # line's odds, it has no target (never THIN) and its lands stay lands (never cut leads).
@@ -922,13 +1025,15 @@ def analyze(cmdr_cards, deck_cards, bracket=None, theme=None, log=print, refresh
     else:
         reused, note = sim < 1.0, f"plan reused from {plan.get('made', '?')}: {why}"
         log(f"deck plan: {note}")
-    if use_model and not plan.get("checked"):  # once per plan: check its jobs' cards against their text
-        plan, check_cost = check_jobs(plan, cmdr_cards, deck_cards, facts, log)
-        plan_cost += check_cost
-        if plan.get("checked"):
+    if use_model and set(_sortable(cmdr_cards, deck_cards)) - set(plan.get("placed") or {}):
+        # sort the cards no sort has placed yet: the whole list for a new plan, the adds for a reused one
+        before = plan.get("placed")
+        plan, sort_cost = sort_cards(plan, cmdr_cards, deck_cards, facts, log)
+        plan_cost += sort_cost
+        if plan.get("placed") != before:
             (DIR / f"{_ckey(plan['commanders'], plan['bracket'])}-{_hash(plan['deck'], plan.get('theme'))}.json").write_text(
                 json.dumps(plan, indent=1), encoding="utf-8")
-            note += " - jobs checked"
+            note += " - cards sorted"
     plan = core_keys(plan)
     out = compute(plan, cmdr_cards, deck_cards, facts)
     if use_model:  # raw power for cards the seed didn't grade (Sonnet, once per card, cached)

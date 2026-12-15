@@ -2780,7 +2780,7 @@ function paintPlan() {
     + (lines ? `<div class="adv-h" style="margin-top:var(--s3)">Winning lines <span>odds all pieces are drawn by ~turn ${escapeHtml(String(p.win_turn || '?'))}</span></div>${lines}` : '')
     + (d.reasoning || d.check_reasoning ? `<details class="plan-why"><summary>How the plan was worked out (the model's reasoning, summarized)</summary>`
         + (d.reasoning ? `<pre>${escapeHtml(d.reasoning)}</pre>` : '')
-        + (d.check_reasoning ? `<div class="adv-h" style="margin-top:var(--s2)">Job check</div><pre>${escapeHtml(d.check_reasoning)}</pre>` : '') + `</details>` : '')
+        + (d.check_reasoning ? `<div class="adv-h" style="margin-top:var(--s2)">Card sort</div><pre>${escapeHtml(d.check_reasoning)}</pre>` : '') + `</details>` : '')
     + `<div class="adv-note">From the advisor's deck analysis: counted from each card's text, not judged. Odds are a simple draw model (it only counts tutors that can find a named piece) - how often a line comes together naturally, not exact.</div>`;
   if (d.can_compute) {
     const b = document.createElement('button'); b.className = 'tb-btn'; b.textContent = 'Recalculate plan';
