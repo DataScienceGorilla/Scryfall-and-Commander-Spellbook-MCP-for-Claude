@@ -414,9 +414,13 @@ Built up from real battle-testing. Major sections:
   precisely (you-control vs each-player; counterspells = Target Interaction); read the whole card.
 - **RECOMMENDATION QUALITY** — real+legal isn't enough: weigh redundancy vs the commander's own
   engine, on-theme ≠ upgrade, stay on the wincon, justify only with cards actually in the list.
-- **BRACKET DISCIPLINE** — per-bracket game-changer caps AND turn expectations AND rules (no MLD /
-  chained extra turns / 2-card combos, B3 "no 2-card combo before turn 6"); respect intentional
-  omissions of famous staples.
+- **BRACKET DISCIPLINE** — the rules come from `brackets.py` (Dec 14, 2026 update: Exhibition /
+  Battlecruiser / Clash / High-Power / Unlimited). Per-bracket Game Changer caps (B3: 3, no Permanent
+  Fast Mana; B4: 6, at most 3 fast mana), turn expectations, and rules (no MLD in B1-B4, no multiple
+  extra turns and NO two-card combos at any speed in B1-B3); respect intentional omissions of famous
+  staples. `brackets.py` also corrects Scryfall's lagging `game_changer` / ban flags on every response
+  (`mtg_tools._PacedTransport`) and feeds the UI its caps and GC list (`__BRACKET_DATA__`). Update it at
+  each panel check-in.
 - **DEEP CUTS** — surface 1–2 obscure gems (high EDHREC rank) that fit the engine map.
 - **FULL DECK REVIEW** — a diagnosis with no fixed sections, built on the DECK ANALYSIS (plan, jobs,
   coverage with the player's job overrides, winning lines, cut leads): how it wins → where it breaks

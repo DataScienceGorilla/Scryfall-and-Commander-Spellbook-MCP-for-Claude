@@ -37,7 +37,8 @@ _OTAG_TO_UTILITY = {"Ramp": "ramp", "Draw": "card_flow", "Target Interaction": "
                     "Mass Interaction": "interaction", "Protection": "interaction"}
 
 # The turn each bracket expects a deck to be executing its plan (its "pressure"): later tables give
-# more time to reach the threshold. From the brackets' own game lengths (B2 ends turn 9+, B3 7+, B4 5+).
+# more time to reach the threshold. From the brackets' own game lengths (Dec 2026: B1 ~9 turns of setup,
+# B2 ~8, B3 ~7, B4 ~5, B5 Unlimited can end very fast).
 PRESSURE_TURN = {1: 7, 2: 6, 3: 5, 4: 4, 5: 3}
 # BDD's total mana test: roughly the mana you'll have across a whole game at each bracket.
 MANA_BUDGET = {1: 50, 2: 45, 3: 35, 4: 15, 5: 10}

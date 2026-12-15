@@ -33,6 +33,8 @@ import httpx
 from pathlib import Path
 from dotenv import load_dotenv
 
+import brackets
+
 # Load environment variables from .env file
 # Looks for .env in the same directory as this script
 load_dotenv()
@@ -99,51 +101,16 @@ Example - "How does Panharmonicon work with Solemn Simulacrum?":
 - scryfall_get_rulings("Solemn Simulacrum")
 
 COMMANDER BRACKET SYSTEM (official WotC system):
-- Bracket 1: Exhibition
-    Players expect:
-    Decks to prioritize a goal, theme, or idea over power 
-    Rules around card legality or viable commanders to have some flexibility depending on the pod 
-    Win conditions to be highly thematic or substandard 
-    Gameplay to be an opportunity to show off creations 
-    At least nine turns before a win or loss.
-    No mass land denial
-    Only thematic game changers (if any)
+{{BRACKET_RULES}}
 
-- Bracket 2: Core
-    Players expect:
-    Decks to be unoptimized and straightforward, with some cards chosen to maximize creativity and/or entertainment 
-    Win conditions to be incremental, telegraphed on the board, and disruptable 
-    Gameplay to be low pressure with an emphasis on social interaction 
-    Gameplay to be proactive and considerate, letting each deck showcase its plan 
-    At least eight turns before a win or loss.
-    No mass land denial, chaining extra turns, or two card infinite combos
-    No game changers
-
-- Bracket 3: Upgraded
-    Players expect:
-    Decks to be powered up with strong synergy and high card quality; they can effectively disrupt opponents 
-    Game Changers that are likely to be value engines and game-ending spells 
-    Win conditions that can be deployed in one big turn from hand, usually because of steadily accrued resources 
-    Gameplay to feature many proactive and reactive plays 
-    At least six turns before a win or loss.
-    No mass land denial, chaining extra turns, or early two card infinite combos
-    Up to 3 game changers
-
-- Bracket 4: Optimized / cEDH
-    Players expect:
-    Decks to be lethal, consistent, and fast, designed to take people down as fast as possible 
-    Game Changers that are likely to be fast mana, snowballing resource engines, free disruption, and tutors 
-    Win conditions to vary but be efficient and instantaneous 
-    Gameplay to be explosive and powerful, featuring huge threats and efficient disruption to match 
-    Anything goes
-    No game changers restrictions
+Game Changers by category (current official list):
+{{GC_LIST}}
 
 Key bracket factors:
 - You can query scryfall with is:gamechanger to identify game changers
-- Two-card infinite combos push decks toward Bracket 3-4
-- Mass land destruction, extra turns, and stax effects raise bracket
+- Two-card combos are barred in Brackets 1-3 and allowed from Bracket 4 up
+- Mass land denial is barred in Brackets 1-4; multiple extra turns are barred in Brackets 1-3
 - Combo piece count and combo speed matter
-- Fast mana (Mana Crypt, Mox Diamond, etc.) raises bracket
 
 CRITICAL Layers rules for continuous effects:
 The order in which you apply the layers is as follows.
@@ -221,6 +188,8 @@ Keep responses concise since this is Discord - aim for under 2000 characters.
 Use markdown formatting sparingly. Don't use headers (##) in Discord.
 When showing card info, focus on the most relevant details.
 """
+SYSTEM_PROMPT = (SYSTEM_PROMPT.replace("{{BRACKET_RULES}}", brackets.rules_text())
+                 .replace("{{GC_LIST}}", brackets.gc_list_text()))
 
 
 

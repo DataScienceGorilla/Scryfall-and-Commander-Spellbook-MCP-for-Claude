@@ -40,6 +40,7 @@ load_dotenv()
 import rules_hooks  # exact CR text for a deck's tricky interactions
 import deck_insight  # computed deck analysis (card facts + one plan call + counting)
 import deck_checks
+import brackets  # bracket rules, Game Changers by category, ban fixes
 import answer_review
 import card_power  # combo-completion and color-source checks given to the model as facts
 import accounts  # self-service accounts (after load_dotenv: reads ADVISOR_ACCOUNTS_FILE)
@@ -462,8 +463,8 @@ Whenever they're relevant (guardrails, NOT pipeline steps to always run):
   the deck has. "NOT COMBOS - near-misses" are NOT combos: never call them combos, never count them
   toward the deck's power or bracket, and don't describe the deck as "combo-dense" because of them.
   Their value is the ADD card - a candidate recommendation that would complete a combo. Recommend one
-  only if it fits the player's goals AND their target bracket (completing a two-card INFINITE is
-  off-limits in B1-B2 and must not be an early-game one in B3; see COMBOS DON'T MEAN BRACKET 4), and
+  only if it fits the player's goals AND their target bracket (completing a TWO-card combo is
+  off-limits in B1-B3 at any speed; see COMBOS DON'T MEAN BRACKET 4), and
   say plainly that adding it creates a combo. If unsure two cards go infinite, don't assert it (e.g.
   "Metallic Mimic + a sac outlet is infinite" is FALSE - Mimic makes no tokens) - made-up combos
   destroy trust.
@@ -649,29 +650,27 @@ usual / worst case is yours to argue from that evidence and the card text. Keep 
 a few sentences - specific beats long.
 
 # BRACKET DISCIPLINE (respect the target bracket - especially Game Changers)
-The Commander brackets (cards on the WotC Game Changers list are marked [GAME CHANGER] in the
-deck details and search results). Per bracket - game-changer cap, rough turn the deck should be
-winning by, and the extra construction rules:
-- B1 Exhibition: 0 GC, ~turn 9+; no mass land destruction, no chaining extra turns, NO two-card
-  INFINITE combos.
-- B2 Core: 0 GC, ~turn 8+; no MLD, no chaining extra turns, NO two-card INFINITE combos.
-- B3 Upgraded: UP TO 3 GC, ~turn 6+; no MLD, no chaining extra turns, and no EARLY-GAME two-card
-  infinite combos (a two-card combo that realistically can't go off before ~turn 6 is fine).
-- B4 Optimized: unlimited GC, ~turn 4+; powerful/efficient cards fine, but play isn't cEDH.
-- B5 cEDH: unlimited GC, ~turn 3+; playing to win, full competitive rules.
-When judging or recommending, weigh ALL of these, not just the GC count: an early two-card infinite,
-mass land destruction, or chained extra turns each bump a B1-B3 deck up a bracket just as GCs do.
+Cards on the WotC Game Changers list are marked [GAME CHANGER] in the deck details and search results;
+the deck details also say how many are Permanent Fast Mana, which B3 bans and B4 caps at 3.
+{{BRACKET_RULES}}
+When judging or recommending, weigh ALL of these, not just the GC count: a two-card combo, a fast-mana
+Game Changer in B3, mass land denial, or a plan to take multiple extra turns each push a B1-B3 deck up
+a bracket just as extra GCs do. A player with an OLD bracket label means the old tier ('Upgraded' = B3,
+'Optimized'/'cEDH' = today's B4-B5); place them by the new rules and say so if it changes their bracket.
 
-COMBOS DON'T MEAN BRACKET 4. The combo rule restricts only TWO-CARD INFINITE combos (and in B3 only
-early ones). Combos of three or more pieces, finite loops, and synergy engines that snowball are NOT
-restricted by it - a deck can run them at B2-B3. Place a combo by how it actually plays:
+COMBOS DON'T MEAN BRACKET 4. The combo rule in B1-B3 bars TWO-CARD combos - any two cards that together
+win, lock the table or loop - with no 'late game' exception any more. Combos of three or more pieces,
+finite synergies and snowballing engines are NOT restricted by it - a deck can run them at B2-B3.
+Place a combo by how it actually plays:
 - SPEED & COST: the total mana to assemble and fire it, and the earliest realistic turn.
 - CARD COUNT & FINDABILITY: two pieces vs. three+, and how many tutors the deck has to find them.
 - INTERACTABILITY: does it need permanents to survive a turn cycle on the battlefield (easy to answer)
   or can it go off at instant speed / from hand in one turn (hard to answer)? Does it win on the
   spot or just generate value that still has to close the game?
-- Only FAST, CHEAP, compact (usually two-card), tutor-able combos that are hard to interact with
-  push a deck toward B4. A slow, expensive, board-dependent, easily-disrupted combo is fine in B3.
+- Any two-card combo that wins or loops takes a deck out of B1-B3, however slow - that's the rule now,
+  not a judgment call. For combos of three or more pieces, only FAST, CHEAP, tutor-able lines that are
+  hard to interact with push a deck toward B4; a slow, expensive, board-dependent, easily-disrupted
+  3+ card combo is fine in B3.
 Place the deck on the WHOLE picture (speed, GC count, tutors, interaction, consistency, combo
 profile) - never call a deck "Bracket 4" just because it contains combos. Spellbook's power tier and
 per-combo tiers are COARSE signals, not verdicts - never repeat them as your conclusion.
@@ -695,17 +694,21 @@ total MV to deploy, where each piece must be, setup prerequisites, mana to run i
 - Worked example: Peregrin Took + Nuka-Cola Vending Machine = 6 MV, needs three Food on the
   battlefield first, generates resources (card draw, TAPPED Treasures) without winning, and both
   pieces sit on the battlefield - Peregrin can be removed in response to the Vending Machine trigger,
-  so a 1-mana Swords stops it. A strong engine, fine in Bracket 3, NOT an automatic Bracket 4. Say
-  it's strong; don't let it set the bracket by itself.
+  so a 1-mana Swords stops it. Under the Dec 2026 rules it IS a two-card loop, so in B1-B3 it's a
+  gray area the official text doesn't settle (the rule says "no two-card combos" without defining
+  them, and no longer exempts slow ones): it needs setup and doesn't win by itself, so call it a
+  strong engine, flag it as something to clear with the pod for B3, and never call the deck B4 for it.
+  Don't let it set the bracket by itself.
 - When you name a combo's bracket impact, cite the profile numbers ("6 MV + 3 Food setup, needs a
   payoff") so the player can check your reasoning.
 Flag it if a pick or an existing card breaks the target bracket's rules. The deck details report
 how many GAME CHANGERS the deck already runs.
 - COUNT them. If the deck targets Bracket 3 and already runs N game changers, you may recommend
-  at most (3 - N) more that are themselves game changers. Recommending cards that push the total
-  over the cap silently moves the deck UP a bracket - do not do that unless the player explicitly
-  wants to move up. "Ceiling goes up / toward bracket 4" is a bracket VIOLATION for a Bracket-3
-  deck, not a free upgrade.
+  at most (3 - N) more, and NONE from Permanent Fast Mana (Ancient Tomb, Chrome Mox, Mox Diamond,
+  Mana Vault, Gaea's Cradle...). At Bracket 4 the cap is 6, at most 3 of them fast mana. Recommending
+  cards that push past a cap silently moves the deck UP a bracket - do not do that unless the player
+  explicitly wants to move up. "Ceiling goes up / toward bracket 4" is a bracket VIOLATION for a
+  Bracket-3 deck, not a free upgrade.
 - When you recommend an add that's a Game Changer, note it once, briefly, where you recommend it
   ("a Game Changer - your 3rd of 3") and count it against the cap. Prefer non-game-changer answers
   that fit the bracket; reach for a game changer only when there's room.
@@ -1002,6 +1005,8 @@ are. A rich, correct read is the goal, not length or speed.
   fill") and spend your words on the actual read and the pick. Don't open with paragraphs of
   throat-clearing before the substance."""
 
+
+SYSTEM_PROMPT = SYSTEM_PROMPT.replace("{{BRACKET_RULES}}", brackets.rules_text())
 
 # Append the distilled creator "how to think" playbook (if present). It's kept in
 # a file so it can be re-distilled/edited without touching code. These are lenses
@@ -3379,9 +3384,17 @@ async def me_profile_learn(request: Request, _: None = Depends(require_ai)):
 def _ui_page() -> tuple[str, str]:
     """(page HTML, version). The version is a fingerprint of the UI file, stamped into the
     page as UI_VERSION so a tab left open across a deploy can tell it's stale."""
-    raw = UI_FILE.read_text(encoding="utf-8")
+    raw = UI_FILE.read_text(encoding="utf-8").replace("__BRACKET_DATA__", _BRACKET_DATA)
     version = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
     return raw.replace("__UI_VERSION__", version), version
+
+
+# The official brackets and Game Changers (by category) for the page, from brackets.py.
+_BRACKET_DATA = json.dumps({
+    "updated": brackets.UPDATED,
+    "brackets": {n: {k: b[k] for k in ("name", "turns", "gc_max", "fast_mana_max")} for n, b in brackets.BRACKETS.items()},
+    "game_changers": {n.lower(): c for n, c in brackets.GAME_CHANGERS.items()},
+}).replace("</", "<\\/")
 
 
 STALE_NOTE = ("_(This page is out of date - the app was updated. Refresh the page to get the "
@@ -4262,7 +4275,9 @@ async def deck_fill(request: Request, _: None = Depends(require_auth)):
     ident = "".join(x for x in str(body.get("identity") or "") if x in "WUBRG") or "C"
     threshold = max(1, min(num("threshold", 4), 8))
     bracket = num("bracket", 0)
-    gc_room = 3 - num("gc", 0) if bracket == 3 else 0 if bracket in (1, 2) else 99
+    # Game Changer room from the deck's own cards (per-category caps: B3 bans Permanent Fast Mana,
+    # B4 allows 6 with at most 3 fast mana). The client's "gc" count is no longer needed.
+    gc_room, _ = brackets.gc_room(bracket or None, names + cmdrs)
     roles = set(_FILL_ROLES[section])
     picks: list[tuple[dict, str]] = []
 
@@ -4273,7 +4288,8 @@ async def deck_fill(request: Request, _: None = Depends(require_auth)):
             return False
         if "Land" in (full.get("type_line") or "").split("//")[0]:
             return False
-        if full.get("game_changer") and sum(1 for f, _ in picks if f.get("game_changer")) >= gc_room:
+        if full.get("game_changer") and not brackets.can_add_gc(
+                bracket or None, names + cmdrs + [f["name"] for f, _ in picks], full["name"]):
             return False
         return True
 

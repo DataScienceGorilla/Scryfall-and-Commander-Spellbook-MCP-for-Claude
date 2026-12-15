@@ -22,6 +22,7 @@ import time
 from math import comb
 from pathlib import Path
 
+import brackets
 import card_facts as cf
 import card_power as cpw
 import deck_targets as dt
@@ -37,7 +38,7 @@ REGROW = 1.5  # ...unless the list has grown past this multiple of the analysed 
 # v2 (2026-12-10): every win route gets a line, traps are rules facts only, unplaced cards are questions.
 # v5 (2026-12-11): the hybrid plan - ramp / draw / interaction filled by code from Scryfall tags, their
 # targets calculated; the model writes BDD's gameplan (one-sentence win, path, stance, sized skills).
-PLAN_VERSION = 5
+PLAN_VERSION = 6  # 6: Dec 2026 bracket rules (B3 no two-card combos at all, B4/B5 redefined)
 # The plan call's effort. Sonnet's adaptive thinking mostly skips thinking at "medium", so there's no
 # reasoning to log; "high" thinks (and its summary is kept with the plan).
 PLAN_EFFORT = os.getenv("ADVISOR_PLAN_EFFORT", "medium")
@@ -45,14 +46,7 @@ MIN_CARDS = 40  # below this many non-commander cards there is no plan to count 
 BASICS = {"plains", "island", "swamp", "mountain", "forest", "wastes"} | {
     f"snow-covered {b}" for b in ("plains", "island", "swamp", "mountain", "forest")}
 
-BRACKETS = {
-    1: "Bracket 1 (Exhibition): theme first, very low power.",
-    2: "Bracket 2 (Core): precon-level, games run to turn 9+, no Game Changers or two-card infinites.",
-    3: "Bracket 3 (Upgraded): tuned and synergistic, up to 3 Game Changers, no early two-card infinites; "
-       "games end turn 7-9, a strong deck threatens a win around turn 6-8.",
-    4: "Bracket 4 (Optimized): high power, anything legal; wins threatened turn 5-7.",
-    5: "Bracket 5 (cEDH): competitive, fastest possible wins.",
-}
+BRACKETS = {b: brackets.bracket_line(b) for b in brackets.BRACKETS}  # official rules, see brackets.py
 
 
 def _obj(props):

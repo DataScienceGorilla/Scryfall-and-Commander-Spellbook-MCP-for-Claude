@@ -14,6 +14,8 @@ import httpx
 from pathlib import Path
 from typing import Optional
 
+import brackets
+
 # Chroma 0.5.3 + posthog>=6 logs "Failed to send telemetry event ... capture() takes
 # 1 positional argument" on every client start, even with telemetry off. Harmless;
 # turn telemetry off and mute that logger.
@@ -63,7 +65,7 @@ class _PacedTransport(httpx.AsyncBaseTransport):
                 _scryfall_last = loop.time()
             response = await self._inner.handle_async_request(request)
             if response.status_code != 429 or attempt == 2:
-                return response
+                return await _with_bracket_data(request, response)
             await response.aread()
             await response.aclose()
             try:
@@ -77,6 +79,23 @@ class _PacedTransport(httpx.AsyncBaseTransport):
 
     async def aclose(self):
         await self._inner.aclose()
+
+
+async def _with_bracket_data(request, response):
+    """Scryfall's card records lag ban and Game Changer announcements, so every card in a
+    successful JSON answer gets its game_changer flag and Commander legality from brackets.py."""
+    if response.status_code != 200 or "json" not in response.headers.get("content-type", ""):
+        return response
+    body = await response.aread()
+    await response.aclose()
+    headers = [(k, v) for k, v in response.headers.items()
+               if k.lower() not in ("content-encoding", "content-length", "transfer-encoding")]
+    try:
+        body = json.dumps(brackets.normalize_payload(json.loads(body))).encode()
+    except ValueError:
+        pass
+    return httpx.Response(response.status_code, headers=headers, content=body, request=request,
+                          extensions=response.extensions)
 
 
 def scryfall_client(**kw) -> httpx.AsyncClient:
@@ -1270,17 +1289,20 @@ async def scryfall_get_decklist_details(decklist_text: str = None, decklist_url:
     except Exception:
         pass
 
-    # Game changers in the deck (official Commander bracket list, via Scryfall's flag).
-    # Bracket 2 allows 0, Bracket 3 allows up to 3, Bracket 4-5 unlimited - the advisor
-    # must respect this when recommending, since GC adds change the deck's bracket.
-    gc_cards = sorted(c.get("name", "?") for c in cards if c.get("game_changer"))
+    # Game changers in the deck (official list, by category - see brackets.py). The advisor
+    # must respect the target bracket's caps when recommending, since GC adds change the bracket.
+    gc_cards = sorted(brackets.front(c.get("name", "?")) for c in cards
+                      if brackets.is_game_changer(c.get("name", "")))
+    caps = ("Bracket limits: B1-B2 = 0; B3 Clash = up to 3, none Permanent Fast Mana; B4 High-Power = up to 6, "
+            "at most 3 Permanent Fast Mana; B5 Unlimited = no limit.")
     if gc_cards:
-        composition += (f"\nGAME CHANGERS in deck: {len(gc_cards)} ({', '.join(gc_cards)}). "
-                        "Bracket limits: B2=0, B3=up to 3, B4-5=unlimited. Count these against the "
-                        "target bracket before recommending any card also marked [GAME CHANGER].")
+        fast = [n for n in gc_cards if brackets.gc_category(n) == "fast_mana"]
+        listed = ", ".join(f"{n} [{brackets.GC_CATEGORIES[brackets.gc_category(n)][0]}]" for n in gc_cards)
+        composition += (f"\nGAME CHANGERS in deck: {len(gc_cards)}, {len(fast)} of them Permanent Fast Mana "
+                        f"({listed}). {caps} Count these against the target bracket before recommending any "
+                        "card also marked [GAME CHANGER].")
     else:
-        composition += ("\nGAME CHANGERS in deck: 0. (Bracket limits: B2=0, B3=up to 3, "
-                        "B4-5=unlimited - stay within the target bracket when recommending.)")
+        composition += f"\nGAME CHANGERS in deck: 0. ({caps} Stay within the target bracket when recommending.)"
 
     lines = [composition,
              f"\nActual card details for {len(cards)}/{len(names)} cards (color identity in [brackets]):\n"]
@@ -1383,8 +1405,8 @@ async def spellbook_find_combos_in_decklist(
                 lines.append(
                     f"\n**NOT COMBOS - near-misses ({len(almost)})**. The deck does NOT have these combos; each is "
                     "missing the card(s) marked ADD. Those missing cards are candidate recommendations (they'd "
-                    "complete a combo) - but check the target bracket first: completing a two-card INFINITE is off-limits "
-                    "in B1-B2 and must not be early-game in B3; 3+ card combos aren't restricted.")
+                    "complete a combo) - but check the target bracket first: completing a TWO-card combo is off-limits "
+                    "in B1-B3 (no early-game exception any more); 3+ card combos aren't restricted.")
                 for combo in shown_almost:
                     names = [u.get("card", {}).get("name") for u in combo.get("uses") or [] if isinstance(u, dict)]
                     names = [n for n in names if n]
@@ -1456,11 +1478,8 @@ async def spellbook_estimate_bracket(
     """
     Estimate the Commander bracket (power level) for a decklist.
     
-    Bracket levels:
-    - Bracket 1: Casual - No two-card infinite combos
-    - Bracket 2: Precon-appropriate / Oddball - Simple combos, fair play
-    - Bracket 3: Powerful / Spicy - Strong combos, optimized
-    - Bracket 4: Ruthless / cEDH - Competitive, fast combos
+    Official brackets (Dec 2026, see brackets.py): 1 Exhibition, 2 Battlecruiser, 3 Clash,
+    4 High-Power, 5 Unlimited. Spellbook reports its own tier; the GC count uses our list.
     """
     if not decklist_text and not decklist_url:
         return "Please paste a decklist to estimate its bracket."
@@ -1495,8 +1514,10 @@ async def spellbook_estimate_bracket(
                 return [n for n in (c.get("card", {}).get("name") for c in cards if c.get(key)) if n]
 
             # Per-card flags (they mirror the official bracket criteria) + combo flags.
-            gc_names = _flagged("gameChanger")
-            banned = _flagged("banned")
+            # Game Changers and bans from brackets.py: Spellbook's flags can lag an announcement.
+            names_in = [c.get("card", {}).get("name") or "" for c in cards] or [e.get("card", "") for e in main]
+            gc_names = sorted({brackets.front(n) for n in names_in if brackets.is_game_changer(n)})
+            banned = sorted({brackets.front(n) for n in names_in if brackets.is_banned(n)})
             mld_cards = _flagged("massLandDenial")
             extra_turn_cards = _flagged("extraTurn")
             two_card = [c for c in combos if c.get("definitelyTwoCard") or c.get("arguablyTwoCard")]
@@ -1508,10 +1529,14 @@ async def spellbook_estimate_bracket(
             lines = [f"**Commander Spellbook power tier: {tag} - {tag_names.get(tag, 'unknown')}** ({total} cards). "
                      "Spellbook's own scale (Exhibition < Core < Oddball < Powerful < Spicy < Ruthless) - "
                      "NOT an official bracket number."]
-            lines.append(f"Game changers (official list): {len(gc_names)}"
+            fast = [n for n in gc_names if brackets.gc_category(n) == "fast_mana"]
+            lines.append(f"Game changers (official list): {len(gc_names)}, {len(fast)} Permanent Fast Mana"
                          + (f" - {', '.join(gc_names)}" if gc_names else ""))
             if banned:
                 lines.append(f"BANNED in Commander: {', '.join(banned)}")
+            elif tag == "B":
+                lines.append("(Spellbook's 'Banned' tier is out of date: nothing in this list is on the current "
+                             "ban list - Griselbrand and Sylvan Primordial were unbanned Dec 14, 2026.)")
 
             lines.append(f"Combos detected: {len(combos)} (two-card: {len(two_card)})")
             flags = []
@@ -1524,7 +1549,8 @@ async def spellbook_estimate_bracket(
             if flags:
                 lines.append("Bracket-raising elements present: " + ", ".join(flags))
 
-            lines.append("\n(Weigh these signals against the official bracket criteria to place the deck.)")
+            lines.append("\n(Weigh these signals against the official bracket criteria to place the deck:)\n"
+                         + brackets.rules_text())
             return "\n".join(lines)
 
         except httpx.HTTPStatusError as e:

@@ -839,6 +839,7 @@
     box-shadow: 0 0 0 4px var(--panel), 0 0 0 5.5px var(--ink-line), 6px 6px 0 5.5px rgba(90, 65, 39, .3); }
   .card-tile { border-color: var(--ink-line); }
 </style>
+<script type="application/json" id="bracket-data">__BRACKET_DATA__</script>
 </head>
 <body data-builder="__BUILDER__">
   <header>
@@ -1384,8 +1385,26 @@ function basicCore(role, keys) {
   const ks = BASIC_CORE_KEYS[role] || [];
   return (keys && ks.find(k => keys.has(k))) || ks[ks.length - 1] || null;
 }
-const BRACKETS = { 1: 'Exhibition', 2: 'Core', 3: 'Upgraded', 4: 'Optimized', 5: 'cEDH' };
-const GC_CAP = { 1: 0, 2: 0, 3: 3 };  // game-changer caps; 4-5 unlimited
+// Official brackets and the Game Changers list by category, injected by the server from brackets.py
+// (saved decks carry Scryfall's game_changer flag from when they were saved, which goes stale).
+const BRACKET_DATA = (() => {
+  try { return JSON.parse(document.getElementById('bracket-data').textContent); }
+  catch (e) {
+    return { brackets: { 1: { name: 'Exhibition', gc_max: 0, fast_mana_max: 0 }, 2: { name: 'Battlecruiser', gc_max: 0, fast_mana_max: 0 },
+                         3: { name: 'Clash', gc_max: 3, fast_mana_max: 0 }, 4: { name: 'High-Power', gc_max: 6, fast_mana_max: 3 },
+                         5: { name: 'Unlimited', gc_max: null, fast_mana_max: null } }, game_changers: null };
+  }
+})();
+const BRACKETS = Object.fromEntries(Object.entries(BRACKET_DATA.brackets).map(([n, b]) => [n, b.name]));
+const GC_CAP = Object.fromEntries(Object.entries(BRACKET_DATA.brackets).filter(([, b]) => b.gc_max !== null).map(([n, b]) => [n, b.gc_max]));
+const FAST_CAP = Object.fromEntries(Object.entries(BRACKET_DATA.brackets).filter(([, b]) => b.gc_max !== null).map(([n, b]) => [n, b.fast_mana_max]));
+// 'disruption' | 'tutors' | 'resource' | 'fast_mana' | 'combo' | null
+function gcCat(c) {
+  if (!c) return null;
+  if (!BRACKET_DATA.game_changers) return c.game_changer ? 'unknown' : null;
+  return BRACKET_DATA.game_changers[String(c.name || '').split(' // ')[0].toLowerCase()] || null;
+}
+const isGC = c => !!gcCat(c);
 let toolbarEl = null;
 let deckTiles = new Map();  // lower(name) -> tile (for flashCard)
 let undoStack = [];
@@ -1541,7 +1560,7 @@ function deckChanged() {
 
 function deckComposition() {
   const cards = (deck && deck.cards) || [];
-  let total = 0, lands = 0, gc = 0, mvSum = 0, mvN = 0;
+  let total = 0, lands = 0, gc = 0, gcFast = 0, mvSum = 0, mvN = 0;
   const colors = new Set(); const roleCounts = {};
   const ident = commanderIdentity();
   const offColor = [], dupes = [];
@@ -1552,12 +1571,12 @@ function deckComposition() {
     if (g !== 'Commander' && g !== 'Lands') roleCounts[g] = (roleCounts[g] || 0) + q;
     if (c.is_land) lands += q;
     else if (typeof c.cmc === 'number') { mvSum += c.cmc * q; mvN += q; }
-    if (c.game_changer) gc += q;
+    if (isGC(c)) { gc += q; if (gcCat(c) === 'fast_mana') gcFast += q; }
     for (const ci of (c.color_identity || [])) colors.add(ci);
     if (offColorFor(c, ident)) offColor.push(c.name);
     if (q > 1 && !anyQty(c)) dupes.push(c.name);
   }
-  return { total, lands, gc, colors: ident ? [...ident] : [...colors], roleCounts, offColor, dupes,
+  return { total, lands, gc, gcFast, colors: ident ? [...ident] : [...colors], roleCounts, offColor, dupes,
            avgMv: mvN ? (mvSum / mvN) : 0 };
 }
 
@@ -1852,7 +1871,7 @@ function fillTrayEl(label) {
     const item = document.createElement('div'); item.className = 'fill-item';
     item.innerHTML = `${c.image ? `<img src="${escapeHtml(c.image)}" alt="" loading="lazy">` : '<span></span>'}
       <div><div class="fi-name"></div><div class="fi-why"></div></div><div class="fi-acts"></div>`;
-    item.querySelector('.fi-name').textContent = `${c.name}${typeof c.cmc === 'number' ? ' · MV ' + c.cmc : ''}${c.game_changer ? ' · game changer' : ''}`;
+    item.querySelector('.fi-name').textContent = `${c.name}${typeof c.cmc === 'number' ? ' · MV ' + c.cmc : ''}${isGC(c) ? ' · game changer' : ''}`;
     item.querySelector('.fi-why').textContent = p.reason || '';
     const img = item.querySelector('img');
     if (img) img.onclick = () => openLightbox({ img: c.image, imgBack: c.image_back || null, canonical: c.name, scryfall: c.scryfall_uri || null });
@@ -2169,7 +2188,7 @@ function oddsCategories(comp) {
     .forEach(g => add('role:' + g, 'Job: ' + basicLabel(g), groups[g] || 0));
   for (const x of MANA_COLORS.filter(x => !comp.colors.length || comp.colors.includes(x))) add('src:' + x, `${MANA_NAMES[x]} sources (lands)`, count(c => c.is_land && producedColors(c).colors.includes(x)));
   add('rocks', 'Mana rocks & dorks', count(c => !c.is_land && producedColors(c).colors.length));
-  add('gc', 'Game changers', count(c => c.game_changer));
+  add('gc', 'Game changers', count(c => isGC(c)));
   cats.push({ id: 'one', label: 'One specific card', n: 1 }, { id: 'custom', label: 'Custom count…', n: null });
   return cats;
 }
@@ -3042,6 +3061,10 @@ function renderDeck() {
     if ((comp.total < 100 || (comp.total > 100 && !noMax)) && !building())
       warn(comp.total < 100 ? `${100 - comp.total} short of 100` : `${comp.total - 100} over 100`);
     if (cap !== undefined && comp.gc > cap) warn(`${comp.gc - cap} game changer${comp.gc - cap > 1 ? 's' : ''} over the B${deck.bracket} cap`);
+    const fastCap = FAST_CAP[deck.bracket];
+    if (fastCap !== undefined && cap && comp.gcFast > fastCap)
+      warn(fastCap ? `${comp.gcFast - fastCap} fast-mana game changer${comp.gcFast - fastCap > 1 ? 's' : ''} over the B${deck.bracket} limit of ${fastCap}`
+                   : `Fast-mana game changers aren't allowed in B${deck.bracket} (${comp.gcFast} in the deck)`);
     if (comp.offColor.length) warn(`Off-color: ${comp.offColor.join(', ')}`);
     if (comp.dupes.length) warn(`Not singleton: ${comp.dupes.join(', ')}`);
     if (deck.not_found && deck.not_found.length) warn(`Unresolved from paste: ${deck.not_found.join(', ')}`);
@@ -3161,7 +3184,7 @@ new ResizeObserver(() => layoutStacks()).observe(cardsEl);
 
 function deckCardTile(c, ident) {
   const tile = document.createElement('div');
-  tile.className = 'card-tile' + (c.game_changer ? ' gc' : '') + (isCommander(c) ? ' commander' : '');
+  tile.className = 'card-tile' + (isGC(c) ? ' gc' : '') + (isCommander(c) ? ' commander' : '');
   if (offColorFor(c, ident)) tile.classList.add('offcolor');
   tile.title = c.name + (c.qty > 1 ? ` (x${c.qty})` : '') + ' - click to edit, drag to change role';
   if (c.image) {
@@ -3758,7 +3781,7 @@ function proposalCard(p, entry, bubble) {
   const verb = p.cut && p.add ? 'Swap' : p.add ? 'Add' : 'Cut';
   card.innerHTML = `<div class="prop-thumbs">${thumb(p.cutImage, 'out')}${p.cut && p.add ? '<span class="prop-arrow">→</span>' : ''}${thumb(p.addCard && p.addCard.image, 'in')}</div>
     <div class="prop-body"><div class="prop-title"><span class="prop-verb">${verb}</span> ${p.cut ? `<s>${escapeHtml(p.cut)}</s>` : ''}${p.cut && p.add ? ' → ' : ''}${p.add ? `<b>${p.qty > 1 ? p.qty + '× ' : ''}${escapeHtml(p.add)}</b>` : ''}
-      ${p.addCard && p.addCard.game_changer ? '<span class="prop-gc">game changer</span>' : ''}</div>
+      ${p.addCard && isGC(p.addCard) ? '<span class="prop-gc">game changer</span>' : ''}</div>
       <div class="prop-reason"></div><div class="prop-rc" hidden></div><div class="prop-actions"></div></div>`;
   card.querySelector('.prop-reason').textContent = p.reason || '';
   if (p.reconsider && p.reconsider.answer) {
@@ -4486,7 +4509,7 @@ function renderEditor(c) {
   $('.ed-type').textContent = [c.type_line, c.mana_cost].filter(Boolean).join(' · ');
   const flag = (t, bad) => { const s = document.createElement('span'); s.className = 'ed-flag' + (bad ? ' bad' : ''); s.textContent = t; $('.ed-flags').appendChild(s); };
   if (isCommander(c)) flag('Commander');
-  if (c.game_changer) flag('Game changer');
+  if (isGC(c)) flag('Game changer');
   if (off) flag('Outside commander identity', true);
   // One set of job chips: the plan's jobs for this card (the job you gave it wins), then the
   // Scryfall tags the plan doesn't already show - a tag naming the same job as a plan job

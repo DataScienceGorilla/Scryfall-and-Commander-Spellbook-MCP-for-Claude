@@ -30,6 +30,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import anthropic
+
+import brackets
 import httpx
 from dotenv import load_dotenv
 
@@ -41,17 +43,7 @@ MODEL = "claude-opus-5-5"
 SCRY = "https://api.scryfall.com"
 _HEADERS = {"User-Agent": "MTGAdvisor/1.0", "Accept": "application/json"}
 
-BRACKETS = {
-    2: "Bracket 2 (Core): precon-level. No Game Changers, no mass land destruction, no chained extra "
-       "turns, no two-card infinite combos. Games usually run to turn 9+; decks win through board "
-       "development and a few strong turns, and are fair to interact with.",
-    3: "Bracket 3 (Upgraded): tuned, synergistic decks. Up to 3 Game Changers, no mass land "
-       "destruction, no chained extra turns, no EARLY two-card infinite combos (a late-game, "
-       "multi-piece combo is fine). Typical games end turn 7-9; a strong deck threatens a win "
-       "around turn 6-8 and can recover from one board wipe.",
-    4: "Bracket 4 (Optimized): high power, anything legal. Unlimited Game Changers, fast mana, "
-       "efficient combos and tutors. Decks threaten wins turn 5-7 and must interact efficiently.",
-}
+BRACKETS = {b: brackets.bracket_line(b) for b in brackets.BRACKETS}  # official rules, see brackets.py
 
 _client = None
 
@@ -102,7 +94,7 @@ def _get(path, params=None, body=None):
         if r.status_code == 404:
             return None
         r.raise_for_status()
-        return r.json()
+        return brackets.normalize_payload(r.json())  # Scryfall's GC/ban flags lag announcements
     raise RuntimeError(f"Scryfall kept rate-limiting {path}")
 
 
@@ -538,8 +530,9 @@ def gather(plan, thesis, identity, bracket, deck, cmdr_names, per_query=12, cap=
         for c in got:
             if len(picks) >= cap:
                 break
-            if c["name"].lower() not in seen and "Land" not in type_line(c).split("//")[0]:
-                seen.add(c["name"].lower())
+            if (c["name"].lower() not in seen and "Land" not in type_line(c).split("//")[0]
+                    and not (bracket == 3 and brackets.gc_category(c["name"]) == "fast_mana")):
+                seen.add(c["name"].lower())  # B3 bars Permanent Fast Mana Game Changers outright
                 picks.append(c)
     return picks
 
@@ -1035,7 +1028,7 @@ def main():
     global MODEL
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("commander", nargs="+", help="commander name(s); partner / Background as a second name")
-    ap.add_argument("--bracket", type=int, choices=[2, 3, 4], default=3)
+    ap.add_argument("--bracket", type=int, choices=[1, 2, 3, 4, 5], default=3)
     ap.add_argument("--thesis", type=int, help="analyse this thesis (0-based) instead of the recommended one")
     ap.add_argument("--deck", help="a decklist file ('1 Card Name' lines) to infer the thesis and score")
     ap.add_argument("--theme", help="your gameplan in a sentence - outranks the commander and the list")

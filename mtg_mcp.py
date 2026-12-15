@@ -27,6 +27,7 @@ import json
 import asyncio
 
 # Shared, framework-agnostic helpers (single source of truth in mtg_tools.py).
+import brackets
 from mtg_tools import _identity_letters, _parse_decklist_to_main, import_deck_url, DeckImportError, resolve_card
 
 # =============================================================================
@@ -129,7 +130,8 @@ async def make_scryfall_request(endpoint: str, params: dict = None) -> dict:
             # Small delay to respect rate limits
             await asyncio.sleep(0.1)
             
-            return response.json()
+            # Scryfall's Game Changer / ban flags lag announcements: correct them from brackets.py
+            return brackets.normalize_payload(response.json())
             
         except httpx.HTTPStatusError as e:
             # Return structured error info
@@ -1306,13 +1308,14 @@ async def spellbook_find_combos_in_decklist(params: SpellbookDecklistInput) -> s
 )
 async def spellbook_estimate_bracket(params: SpellbookBracketInput) -> str:
     """
-    Estimate the Commander bracket (power level 1-4) for a decklist.
+    Estimate the Commander bracket (power level 1-5) for a decklist.
     
-    The bracket system is the official WotC Commander power level system:
-    - Bracket 1: Exhibition - Thematic/creative, 9+ turns, no MLD
-    - Bracket 2: Core - Unoptimized, social, no two-card infinites or game changers
-    - Bracket 3: Upgraded - Strong synergy, up to 3 game changers, 6+ turns
-    - Bracket 4: Optimized/cEDH - Anything goes, fast and lethal
+    The official WotC Commander brackets (beta, updated Dec 14, 2026):
+    - Bracket 1: Exhibition - flavor first, ~9 turns, no GCs, no two-card combos, no MLD
+    - Bracket 2: Battlecruiser - incremental wins, ~8 turns, no GCs, no two-card combos, no MLD
+    - Bracket 3: Clash - up to 3 GCs (no fast-mana GCs), ~7 turns, no two-card combos, no MLD
+    - Bracket 4: High-Power - up to 6 GCs (max 3 fast mana), ~5 turns, combos and extra turns OK, no MLD
+    - Bracket 5: Unlimited - no restrictions (includes cEDH)
     
     Args:
         params (SpellbookBracketInput): Parameters including:
@@ -1353,8 +1356,10 @@ async def spellbook_estimate_bracket(params: SpellbookBracketInput) -> str:
     extra_turns = any(c.get("extraTurn") or c.get("skipTurns") for c in cards + combos)
     locks = any(c.get("lock") or c.get("controlAllOpponents") for c in combos)
 
-    gc_names = [c.get("card", {}).get("name") for c in cards if c.get("gameChanger")]
-    gc_names = [n for n in gc_names if n]
+    # Game Changers from brackets.py (Spellbook's flags can lag an announcement).
+    names_in = [c.get("card", {}).get("name") or "" for c in cards]
+    gc_names = sorted({brackets.front(n) for n in names_in if brackets.is_game_changer(n)})
+    gc_fast = [n for n in gc_names if brackets.gc_category(n) == "fast_mana"]
 
     if params.response_format == ResponseFormat.JSON:
         return json.dumps({
@@ -1362,6 +1367,7 @@ async def spellbook_estimate_bracket(params: SpellbookBracketInput) -> str:
             "bracket": tag_names.get(tag, tag),
             "cards_analyzed": len(main),
             "game_changers": gc_names,
+            "game_changers_by_category": {n: brackets.gc_category(n) for n in gc_names},
             "combo_count": len(combos),
             "two_card_combos": len(two_card),
             "mass_land_denial": mld,
@@ -1373,11 +1379,11 @@ async def spellbook_estimate_bracket(params: SpellbookBracketInput) -> str:
              "*Spellbook's own scale (Exhibition < Core < Oddball < Powerful < Spicy < Ruthless), not an official bracket number.*"]
     lines.append(f"*Cards analyzed: {len(main)}*\n")
 
-    lines.append(f"**Game changers (official list):** {len(gc_names)}")
+    lines.append(f"**Game changers (official list):** {len(gc_names)} ({len(gc_fast)} Permanent Fast Mana)")
     if gc_names:
-        lines.append(", ".join(gc_names))
+        lines.append(", ".join(f"{n} ({brackets.GC_CATEGORIES[brackets.gc_category(n)][0]})" for n in gc_names))
 
-    lines.append(f"\n**Combos detected:** {len(combos)} (two-card infinite-style: {len(two_card)})")
+    lines.append(f"\n**Combos detected:** {len(combos)} (two-card: {len(two_card)} - barred in Brackets 1-3)")
     flags = []
     if mld:
         flags.append("mass land denial")
@@ -1388,7 +1394,8 @@ async def spellbook_estimate_bracket(params: SpellbookBracketInput) -> str:
     if flags:
         lines.append("**Bracket-raising elements:** " + ", ".join(flags))
 
-    lines.append("\n*Weigh these signals against the official bracket criteria to place the deck.*")
+    lines.append("\n*Weigh these signals against the official bracket criteria to place the deck:*\n\n"
+                 + brackets.rules_text())
     return "\n".join(lines)
 
 
