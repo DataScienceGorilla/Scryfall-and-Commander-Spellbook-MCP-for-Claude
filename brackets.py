@@ -214,7 +214,7 @@ def bracket_line(bracket: int) -> str:
 
 
 def gc_list_text() -> str:
-    return "\n".join(f"- {GC_CATEGORIES[c][0]} ({GC_CATEGORIES[c][1]}): " + ", ".join(ns)
+    return "\n".join(f"- {GC_CATEGORIES[c][0]} ({GC_CATEGORIES[c][1]}): " + "; ".join(ns)
                      for c, ns in _GC_BY_CATEGORY.items())
 
 

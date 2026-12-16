@@ -1349,18 +1349,26 @@ async def _load_format_lists() -> None:
             page += 1
         return out
 
-    banned, gcs = await names("banned:commander"), await names("is:gamechanger")
-    if not banned or not gcs:
+    # Scryfall's search index lags ban announcements (it still listed Griselbrand the day after
+    # the unban), so brackets.py corrects the ban list and supplies the Game Changers outright.
+    banned = await names("banned:commander")
+    if not banned:
         print("Format lists: Scryfall fetch failed - keeping the previous lists.", flush=True)
         return
+    unbanned = {n.lower() for n in brackets.UNBANNED}
+    banned = [n for n in banned if brackets.front(n).lower() not in unbanned]
+    have = {brackets.front(n).lower() for n in banned}
+    banned = sorted(banned + [n for n in brackets.BANNED if n.lower() not in have])
     FORMAT_LISTS_TEXT = (
-        "\n\n# FORMAT LISTS (current, from Scryfall)\n"
+        f"\n\n# FORMAT LISTS (current as of the {brackets.UPDATED} Commander update)\n"
         f"BANNED IN COMMANDER ({len(banned)}) - never recommend, propose or build with these: "
-        + "; ".join(banned) + ".\n"
-        f"GAME CHANGERS ({len(gcs)}, the official list that sets bracket caps): " + "; ".join(gcs) + ".\n"
+        + "; ".join(banned) + ". Lutri, the Spellchaser is banned only as a companion. "
+        "Recently UNBANNED (legal, and Game Changers): " + ", ".join(sorted(brackets.UNBANNED)) + ".\n"
+        f"GAME CHANGERS ({len(brackets.GAME_CHANGERS)}, the official list that sets bracket caps), by "
+        "category:\n" + brackets.gc_list_text() + "\n"
         "Use these lists silently: simply don't suggest banned cards, and count Game Changers against the "
         "bracket. Don't narrate checks (\"none of these are banned\", \"checking game-changer status\").")
-    print(f"Format lists loaded: {len(banned)} banned, {len(gcs)} game changers.", flush=True)
+    print(f"Format lists loaded: {len(banned)} banned, {len(brackets.GAME_CHANGERS)} game changers.", flush=True)
 
 
 def _cached_system(memory_block: str = "", deck_block: str = "", profile_block: str = "", variant: str = "v1"):
