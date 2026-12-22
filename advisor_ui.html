@@ -1454,7 +1454,7 @@ function deckForChat() {
   return { commander: deck.commander || [], bracket: deck.bracket || null, intake: deck.intake || null,
            build: deck.build || null, companion: deck.companion ? { name: deck.companion.name } : null,
            maybe: (deck.maybe || []).map(m => ({ add: m.add, cut: m.cut })),
-           cards: deck.cards.map(c => ({ name: c.name, qty: c.qty || 1, role: c.role || null, job: c.job || null,
+           cards: deck.cards.map(c => ({ name: c.name, qty: c.qty || 1, role: c.role || null, job: c.job || null, job_plan: c.job_plan || null,
                                          tags: c.tags || [], color_identity: c.color_identity || [],
                                          roles: c.roles || [], cmc: c.cmc || 0, is_land: !!c.is_land,
                                          type_line: c.type_line || '' })) };
@@ -2600,6 +2600,7 @@ async function loadPlan(force) {
     planState = { key, data: r.ok ? await r.json() : { ready: false, error: true }, loading: false };
   } catch (e) { planState = { key, data: { ready: false, error: true }, loading: false }; }
   if (planFilter && !(planState.data.jobs || []).some(j => j.key === planFilter)) planFilter = null;
+  dropStaleJobs();
   if (deck) renderDeck();  // regroup the canvas and recount the template (renderDeck repaints the plan)
 }
 let planTimer = null;
@@ -2621,6 +2622,15 @@ const jobLabel = k => { const t = String(k).replace(/_/g, ' '); return t.charAt(
 // c.job = the player's override: the list of plan jobs the card does in this deck ([] = none; the
 // first is the group it shows under). Older saves hold one key or '__none'. It replaces the plan's
 // jobs for that card in the groups and the counts; the advisor hears it too.
+// A job override belongs to the plan it was set under (c.job_plan = that plan's id). When the plan is
+// rebuilt its card sort wins: overrides from any other plan (or from before ids) are cleared.
+function dropStaleJobs() {
+  const pid = (planState.data || {}).plan_id;
+  if (!deck || !pid) return;
+  let n = 0;
+  for (const c of deck.cards) if (c.job != null && c.job_plan !== pid) { c.job = null; c.job_plan = null; n++; }
+  if (n) deckChanged();
+}
 function overrideJobs(c, keys) {
   // an override naming only jobs this plan doesn't have (set under an older plan) is no override: the
   // card goes back to the plan's own jobs instead of reading as "no job"
@@ -2679,6 +2689,7 @@ function setCardJobs(name, list) {
   if (JSON.stringify(c.job || null) === JSON.stringify(want)) return;
   pushUndo();
   c.job = want;
+  c.job_plan = want ? (d.plan_id || null) : null;
   deckChanged();
   paintPlan();  // the Plan panel's counts follow your jobs
   if (editorName) renderEditor(c);
@@ -2687,7 +2698,7 @@ function setCardJobs(name, list) {
 // from = the group it was dragged out of, which it leaves; '__none' = no job; null = Auto
 function setCardJob(name, job, from) {
   const c = deckFind(name), g = jobGroups(); if (!c || !g) return;
-  if (!job) { if (c.job != null) { pushUndo(); c.job = null; deckChanged(); paintPlan(); if (editorName) renderEditor(c); } return; }
+  if (!job) { if (c.job != null) { pushUndo(); c.job = null; c.job_plan = null; deckChanged(); paintPlan(); if (editorName) renderEditor(c); } return; }
   if (job === '__none') return setCardJobs(name, []);
   const now = cardJobs(c, g).filter(k => k !== job && k !== from);
   setCardJobs(name, [job, ...now]);
@@ -2705,6 +2716,7 @@ async function computePlan(btn, recompute) {
     planState = { key, data: r.ok ? await r.json() : { ready: false, error: true }, loading: false };
   } catch (e) { planState = { key, data: { ready: false, error: true }, loading: false }; }
   if (!planState.data.ready) showToast(planState.data.computing ? 'Still working on it - check back in a minute' : "Couldn't work out the plan");
+  dropStaleJobs();
   renderDeck();
 }
 function planPanel() {

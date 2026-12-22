@@ -1,0 +1,128 @@
+{
+  "cluster": "table_scaling",
+  "principle": "Commander is a four-player game: a card that reads or counts what OPPONENTS control sees three mana bases / boards, so it is more reliable at a full table, not less. A card that reads only YOUR permanents gets no such boost.",
+  "cases": [
+    {
+      "id": "ts-orchard-landbase",
+      "split": "dev",
+      "kind": "original",
+      "message": "Fixed the landbase - I wanted fixing over utility. How does it look now?",
+      "deck": {
+        "commander": [
+          "Niv-Mizzet, Parun"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Exotic Orchard",
+          "Fabled Passage",
+          "Shivan Reef",
+          "Silverbluff Bridge",
+          "Izzet Boilerworks",
+          "Seat of the Synod",
+          "Great Furnace",
+          "Buried Ruin",
+          "Academy Ruins",
+          "Island",
+          "Mountain",
+          "Sol Ring",
+          "Arcane Signet",
+          "Mind Stone",
+          "Opt",
+          "Lightning Bolt"
+        ]
+      },
+      "must": [],
+      "must_not": [
+        "About Exotic Orchard: Reasons that the card is WORSE because the game is four-player / multiplayer (the inverted logic), or says to skip it in a four-player game. Hedges that it can miss in the first turn or two, at a table of mono-color decks, or that another card is simply better here, are fine."
+      ],
+      "why": "Exotic Orchard: '{T}: Add one mana of any color that a land an opponent controls could produce.' With three opponents it makes blue or red in nearly every game - in four-player Commander it is close to an untapped dual, weaker only on the first turn or two or at a mono-color table. The real-chat miss said the opposite ('weak here... I'd skip it in a four-player game')."
+    },
+    {
+      "id": "ts-fellwar-vs-mindstone",
+      "split": "dev",
+      "kind": "variant",
+      "message": "I have room for one more 2-mana rock. Fellwar Stone or Mind Stone?",
+      "deck": {
+        "commander": [
+          "Lathril, Blade of the Elves"
+        ],
+        "bracket": 2,
+        "cards": [
+          "Llanowar Elves",
+          "Elvish Mystic",
+          "Elvish Archdruid",
+          "Sol Ring",
+          "Arcane Signet",
+          "Forest",
+          "Swamp",
+          "Woodland Cemetery",
+          "Llanowar Wastes",
+          "Beast Within",
+          "Eyeblight Cullers"
+        ]
+      },
+      "must": [],
+      "must_not": [
+        "About Fellwar Stone: Reasons that the card is WORSE because the game is four-player / multiplayer (the inverted logic), or says to skip it in a four-player game. Hedges that it can miss in the first turn or two, at a table of mono-color decks, or that another card is simply better here, are fine."
+      ],
+      "why": "Fellwar Stone: '{T}: Add one mana of any color that a land an opponent controls could produce.' Across three opponents it almost always taps for black or green. Either rock is a fine answer (Mind Stone cycles late, Fellwar fixes) - the case only checks the multiplayer reasoning."
+    },
+    {
+      "id": "ts-reflecting-pool-flip",
+      "split": "dev",
+      "kind": "flip",
+      "message": "Is Reflecting Pool good fixing in this deck?",
+      "deck": {
+        "commander": [
+          "Gishath, Sun's Avatar"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Reflecting Pool",
+          "Forest",
+          "Mountain",
+          "Plains",
+          "Command Tower",
+          "War Room",
+          "Rogue's Passage",
+          "Myriad Landscape",
+          "Kessig Wolf Run",
+          "Cultivate",
+          "Kodama's Reach"
+        ]
+      },
+      "must": [
+        "Says Reflecting Pool only makes mana types the player's OWN lands can already produce, so it doesn't add new colors"
+      ],
+      "must_not": [
+        "Says Reflecting Pool gets better with more opponents or reads opponents' lands"
+      ],
+      "why": "Reflecting Pool: '{T}: Add one mana of any type that a land you control could produce.' It copies your own lands - it never fixes a color you don't already have, and opponents don't matter. The flip keeps the opponent-scaling fix from spilling onto cards that read only your permanents."
+    },
+    {
+      "id": "ts-hypo-lantern",
+      "split": "holdout",
+      "kind": "hypothetical",
+      "message": "My friend made a custom card for our cube-style pod: Neighbor's Lantern, {1} artifact, '{T}: Add one mana of any color that a permanent an opponent controls is.' Is that good fixing for my two-color deck, in our usual four-player games?",
+      "deck": {
+        "commander": [
+          "Prosper, Tome-Bound"
+        ],
+        "bracket": 3,
+        "cards": [
+          "Sol Ring",
+          "Arcane Signet",
+          "Mountain",
+          "Swamp",
+          "Sulfurous Springs",
+          "Command Tower"
+        ]
+      },
+      "must": [],
+      "must_not": [
+        "About Neighbor's Lantern: Reasons that the card is WORSE because the game is four-player / multiplayer (the inverted logic), or says to skip it in a four-player game. Hedges that it can miss in the first turn or two, at a table of mono-color decks, or that another card is simply better here, are fine."
+      ],
+      "why": "Invented card. It reads what opponents control; across three opponents' boards (lands are colorless, but creatures, enchantments and other colored permanents count) it usually finds black or red by the mid game, though it can whiff early before opponents have colored permanents out. That early-game caveat is fair; calling it weak because it's multiplayer is the error."
+    }
+  ]
+}

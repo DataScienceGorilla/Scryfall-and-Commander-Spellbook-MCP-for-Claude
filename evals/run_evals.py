@@ -164,6 +164,7 @@ def new_client(a):
     from fastapi.testclient import TestClient
     c = TestClient(a.app, base_url="https://evals")
     c.portal = shared_portal()  # (no lifespan: the app's startup tasks don't run in evals)
+    a.AI_PASSWORD = ""  # builder-only mode (ADVISOR_AI_PASSWORD) would make /chat refuse the eval account
     r = c.post("/login", data={"username": "evals", "password": "evals-pass"}, follow_redirects=False)
     if r.status_code not in (200, 302, 303):
         raise SystemExit(f"eval login failed: {r.status_code}")

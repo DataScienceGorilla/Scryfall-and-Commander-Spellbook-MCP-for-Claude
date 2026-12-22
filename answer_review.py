@@ -71,6 +71,11 @@ Look for exactly these problems:
 
 Stay inside these six. Don't correct rules or card facts on your own knowledge: only when a card's
 text (in the deck block, or in the named-cards section) plainly contradicts the reply, and then file it under the kind it affects.
+The one exception: basic four-player turn structure (each player untaps only on their own turn, so
+opponents are mostly tapped on yours; "this turn" counts like storm include every player's spells; an
+instant is judged on the turns it's actually cast; anything that reads or counts what opponents
+control gets better with three opponents, not worse) - a verdict built on getting that wrong is a
+contradiction to fix.
 When you aren't sure, leave the reply alone.
 
 Rules for edits:

@@ -38,7 +38,7 @@ REGROW = 1.5  # ...unless the list has grown past this multiple of the analysed 
 # v2 (2026-12-10): every win route gets a line, traps are rules facts only, unplaced cards are questions.
 # v5 (2026-12-11): the hybrid plan - ramp / draw / interaction filled by code from Scryfall tags, their
 # targets calculated; the model writes BDD's gameplan (one-sentence win, path, stance, sized skills).
-PLAN_VERSION = 6  # 6: Dec 2026 bracket rules (B3 no two-card combos at all, B4/B5 redefined)
+PLAN_VERSION = 7  # 7: pace - how the deck plays to its bracket's win window
 # The plan call's effort. Sonnet's adaptive thinking mostly skips thinking at "medium", so there's no
 # reasoning to log; "high" thinks (and its summary is kept with the plan).
 PLAN_EFFORT = os.getenv("ADVISOR_PLAN_EFFORT", "medium")
@@ -70,7 +70,9 @@ PLAN_SCHEMA = _obj({
     "engine": S,
     "traps": _arr(S),
     "plan": _obj({"name": S, "win": S, "engine_turn": I, "win_turn": I, "threshold_cards": _arr(S),
-                  "stance": {"type": "string", "enum": ["threat", "balanced", "controller"]}, "stance_why": S}),
+                  "stance": {"type": "string", "enum": ["threat", "balanced", "controller"]}, "stance_why": S,
+                  "pace_mode": {"type": "string", "enum": ["wins", "pressure", "stop", "drag", "behind", "fast"]},
+                  "pace": S}),
     "path": _arr(S),
     "jobs": _arr(_obj({"key": S, "description": S, "kind": {"type": "string", "enum": ["skill", "piece"]},
                        "needed_by": I, "match": _arr(MATCH), "also": _arr(S), "except": _arr(S)})),
@@ -123,7 +125,19 @@ Work out what this deck is doing and what it needs, so its coverage and odds can
    sentence. Many decks have more than one route (combat, a combo, draining, milling the table, an
    alt-win): name every one the list supports, primary first. Milling opponents out IS a win.
    engine_turn / win_turn: the turn the plan is usually working and the turn it usually threatens to
-   win, for this list at this bracket.
+   win, for this list at this bracket - honestly, whether that's inside the bracket's window or not.
+   pace_mode: the Target line gives the bracket's PACE - the turns its games are usually won in. How does
+   THIS deck play to it? "wins" - it threatens to close inside the window; "pressure" - by the window's
+   last turn it has a strong board or engine the table must answer, and closes soon after; "stop" - it
+   holds up cheap interaction that stops the others' wins and wins later; "drag" - a control deck that
+   wants a long game and slows the table past the window (taxes, wipes, locks, counters); "behind" - as
+   built it does none of these by then; "fast" - it usually wins BEFORE the window, so it plays above
+   this bracket (a god hand doing it now and then is fine - this is for its typical game).
+   pace: 1-2 sentences - what this deck prioritizes, in order, to play to that pace (the commander out
+   on time, cheap or few-piece combo lines, fast mana, cheap instant-speed interaction, protection, a
+   steady clock, slowing the table) - whichever fit this commander and list (the player's stated
+   gameplan outranks your guess); and what the list is missing for it, if anything. Aim for the window,
+   not faster.
    threshold_cards: the 1-3 cards that must be on the battlefield before the plan STARTS working - the
    commander when the plan runs through it, else the engine pieces. Not finishers. (The code reads their
    mana value as the deck's mana threshold and sizes its lands and ramp from it.)
@@ -1052,6 +1066,7 @@ def analyze(cmdr_cards, deck_cards, bracket=None, theme=None, log=print, refresh
             "jobs": [{**j, "count": out["counts"][j["key"]], "members": out["members"][j["key"]]} for j in out["jobs"]],
             "cmd_jobs": out["cmd_jobs"], "lines": out["lines"], "seen": out["seen"], "cards": out["cards"],
             "targets": out["targets"], "path": plan.get("path") or [], "plan_reused": reused,
+            "plan_id": plan.get("made") or "",
             "reasoning": plan.get("reasoning") or "", "check_reasoning": plan.get("check_reasoning") or "",
             "plan_note": note, "n_cards": len(names), "drift": {"added": drift[0], "removed": drift[1]},
             "cost": round(cf.cost[0] - cost0 + plan_cost, 4), "secs": round(time.time() - t0, 1)}
@@ -1136,6 +1151,15 @@ def context_lines(a: dict, max_core=8, max_weak=10) -> list[str]:
     p = a["plan"]
     out.append(f"Plan: {p['name']} - {p['win']} Engine online ~turn {p['engine_turn']}, threatening a win ~turn "
                f"{p['win_turn']}.")
+    br = a.get("bracket") or brackets.DEFAULT_BRACKET
+    mode = {"wins": "threatens to win in the window", "pressure": "strong pressure by the window, closes soon after",
+            "stop": "stops the others' wins, wins later", "drag": "control - drags the game past the window",
+            "behind": "BEHIND - as built it can't win, stop a win or put real pressure on the table in the window; "
+                      "closing that gap comes before any other upgrade",
+            "fast": "FAST - it usually wins before the window, which plays above this bracket; don't make it faster"
+            }.get(p.get("pace_mode") or "")
+    out.append(f"PACE (bracket {br}: {brackets.pace_text(br)}{'. This deck: ' + mode if mode else ''})"
+               + (f": {p['pace']}" if p.get("pace") else ".") + " Weigh every add and cut by what it does for this.")
     if a.get("path"):
         out.append("Path (worked back from the win): " + " <- ".join(a["path"][:5]))
     tg = a.get("targets")

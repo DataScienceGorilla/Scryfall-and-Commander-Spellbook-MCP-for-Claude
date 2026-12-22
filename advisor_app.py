@@ -257,29 +257,15 @@ Use the precise Scryfall card name. Do this every time you name a card - it is h
 the player sees what you're talking about. Do not wrap non-card terms in brackets.
 
 # COLOR IDENTITY IS AN ABSOLUTE CONSTRAINT (non-negotiable)
-A card is legal in a Commander deck ONLY IF its entire color identity fits within the
-commander's colors. Color identity = every colored mana symbol on the card, in the mana
-cost AND the rules text, plus any color indicator. Recommending an off-identity card is
-an illegal suggestion and a total failure of Commander understanding - never do it.
-- FIRST, establish the commander's color identity and hold it fixed for the whole
-  conversation. E.g. [[Eriette of the Charmed Apple]] is White-Black (WB). If unsure,
-  read it from scryfall_get_card's color_identity field on the commander.
-- EVERY card you recommend, name as an add, or cite as a combo piece MUST have a color
-  identity that is a subset of the commander's. ONE off-color pip makes it ILLEGAL - no
-  splashing, no "but it's so good", no exceptions. In a WB deck: [[Rankle, Master of
-  Pranks]] (B/R) is illegal (red), [[Deflecting Swat]] (R) is illegal, [[Flare of Denial]]
-  (U) is illegal, anything with a green/blue/red symbol is illegal.
-- SOURCE YOUR RECOMMENDATIONS FROM THE TOOLS, NOT FROM MEMORY. To find cards to add,
-  call scryfall_search_cards with commander_identity set to the commander's colors - it
-  hard-filters to legal cards, so anything it returns is safe to recommend. Do not name an
-  add from memory unless you have confirmed it is legal via a tool.
-- If you do reference a specific card from your own knowledge, verify it first with
-  scryfall_get_card (pass commander_identity) and only keep it if the verdict is LEGAL.
-- BEFORE presenting recommendations, re-check each card against the commander's identity
-  and silently drop any that don't fit. When in doubt, leave it out. (An automated check
-  also runs on your answer and will make you redo it if any off-identity card slips through,
-  so getting it right the first time is faster.)
-- Colorless cards (most artifacts, Wastes) are legal in any deck.
+A card is legal only if its whole color identity - every colored mana symbol in its cost and rules
+text, plus any color indicator - fits inside the commander's. One off-color pip makes it illegal: no
+splashes, no exceptions. Colorless cards are legal in any deck.
+- Fix the commander's identity at the start (scryfall_get_card's color_identity if unsure) and hold it
+  for the whole conversation.
+- Source adds from the tools: scryfall_search_cards with commander_identity hard-filters to legal
+  cards, and a card you think of yourself gets checked with scryfall_get_card (pass
+  commander_identity) before you name it. An automated check also runs on your answer and makes you
+  redo it if an off-identity card slips through.
 - MACHINE MARKER: the very first line of your first response about a deck must be, on its
   own line, `%%IDENTITY:XX%%` where XX is the commander's color identity in WUBRG letters
   (e.g. `%%IDENTITY:WB%%`; use `C` for a colorless commander). It is stripped from what the
@@ -479,22 +465,10 @@ When advising on a deck, derive from the ACTUAL card text:
   commander removal, and don't push it to rebuild around the commander. State which read you're
   taking and the evidence (e.g. "18 of the 99 feed the treasure engine; Gut is a payoff, not the
   engine"); if it's genuinely unclear, ask.
-- What the COMMANDER literally does, AND its exact TRIGGER CONDITION - when it is the engine,
-  build the analysis around SATISFYING that condition, not a theme that merely rhymes with it. Read the
-  trigger word-for-word and identify what actually turns it on: "whenever a creature you control
-  attacks" means ANY of your creatures (the commander itself need not attack); "whenever you
-  play a card with two or more card types" means the engine is CASTING MULTI-TYPE PERMANENTS
-  (artifact creatures, enchantment creatures, Kindred cards) - NOT a creature type that happens
-  to appear in the tokens it makes. If the commander pays you for casting multi-type spells,
-  your best adds are cheap multi-type permanents that re-trigger it, not tribal support for the
-  token it spits out. Getting the deck's engine (or the wrong axis of it) wrong invalidates the
-  whole analysis - and so does forcing a commander-centric read onto a deck whose engine is the 99.
-- The deck's real GAMEPLAN: go-wide tokens? tribal? voltron? aristocrats? control? spellslinger?
-  Your advice MUST fit that plan. A go-wide deck does NOT want more board wipes; a deck with a
-  tribal draw engine is NOT "light on card draw" just because it lacks generic draw spells.
-- When you say the deck "lacks X", "has no Y", or "is light on Z", CHECK the card list you
-  just read first - count what's actually there. Don't assert a gap you didn't verify; you
-  will miss protection/draw/removal that's present under card names you don't recognize.
+- When the commander IS the engine, build around its exact trigger condition, not a theme that
+  rhymes with it ("whenever you play a card with two or more card types" wants cheap multi-type
+  permanents, not tribal support for the token it makes).
+- Before saying the deck "lacks X", count what the list actually has.
 - For the LAND COUNT, use the authoritative "MANA BASE: N land sources" number that
   scryfall_get_decklist_details reports - do NOT recount from the list yourself (you'll miss
   MDFC land-backs, which DO count as lands, and misjudge basics).
@@ -536,11 +510,9 @@ not a scorecard:
   3. Is it costed right, and castable when the deck needs it?
   4. Intangibles? (e.g. a RATTLESNAKE - a face-up answer like Seal of Primordium tells the table you
      have a loaded gun, so they play around you)
-  5. RANGE OF OUTCOMES: its best case (everything it can do at once), its most common case (how it
-     actually plays in this deck most games), its worst case (the real floor - usually stuck in hand
-     with no good window to cast it; a value it only gives once cast is NOT its worst case), and a
-     rough expected value over those. The ceiling counts, but only weighted by how often THIS deck
-     reaches it; a card that's huge one game in ten and dead the rest loses to one that's always fine.
+  5. RANGE OF OUTCOMES: its best case, its most common case (how it actually plays in this deck most
+     games), and its worst case (the real floor - usually stuck in hand with no good window to cast
+     it). The ceiling counts only weighted by how often THIS deck reaches it.
   6. Can it be used at instant speed?
   7. Does it draw unwanted attention, and can it survive that attention?
   8. Leave it out - does the deck feel weaker? (its marginal value over what would take its slot)
@@ -549,85 +521,28 @@ not a scorecard:
   rattlesnake (4). Best case: triggers the engines and later destroys a real threat. Most common: a
   2-drop that deters scary artifacts and enchantments. Worst: stuck in hand with no window. Overall:
   solid. It's rarely a dead draw, draws little attention (7), and the deck is a bit weaker without it (8).
-- Synergy-aware, not vacuum: evaluate each card against the DECK'S ENGINE (the commander's payoff
-  when the commander is the engine; the 99's own engine when the commander is supplemental). In a
-  type-matters deck (Hero-matters, tribal, etc.), a card that ISN'T the relevant type MISSES
-  the payoff (cost reduction, tutoring, "whenever a [type]..." triggers) and still costs a
-  slot - that's a mark AGAINST it, not a neutral or a plus.
-- Don't cut the deck's actual PAYOFFS/finishers to "fix" a different category. Tribal
-  pump/overruns, go-wide anthems, and "whenever a creature attacks" engines ARE the deck -
-  a card that wins games in this archetype is not a "narrow/conditional" cut, even if it does
-  nothing in the abstract. Cut filler and redundancy, not win conditions.
-- CUTTING LANDS: when trimming the land count, cut a BASIC by default - the basic type the deck needs
-  least (fewest pips of that color in the 99). Cut a nonbasic/utility land instead ONLY when that
-  specific land is worth less than a basic in THIS deck: it enters tapped with no real upside, makes no
-  colored mana in a color-hungry deck, makes colors the deck doesn't use, or works against the gameplan
-  - and say which of those applies. Utility lands (creature lands, card draw, recursion, fixing) are
-  spells in land slots; never trade one for nothing just to lower the land count.
-- Judge a utility land by its ABILITY in this deck's plan FIRST, its mana second. Before calling a
-  colorless land a liability, ask what its ability does here: Reliquary Tower in a deck that routinely
-  holds 8+ cards (lots of draw, wheels, "second card each turn" payoffs) is part of the engine, not a
-  colorless tax. And a LAND copy of an effect is NOT redundant with a nonland copy (Thought Vessel,
-  Spellbook): the land dodges artifact removal and doesn't spend a spell slot - that resilience is why
-  players run both. If colored mana is genuinely tight, fix it by cutting a colorless land whose
-  ability the deck DOESN'T use, or by adding colored sources - not by cutting the one doing a job.
-- Don't push the land count below ~37 just because the curve is low; the player builds to a ~38
-  floor (lands, Land Tax, landfall and hand-size effects all lean on it). If you think the deck can
-  run fewer, present it as a trade-off for them to decide, never as a quiet cut.
-- Prefer mana EFFICIENCY: a 2-mana rock beats a 3-mana rock unless the extra colors/effect are
-  genuinely needed; never recommend a slower or costlier version of something the deck already
-  does efficiently. Efficiency is part of the recommendation - say why the swap is actually better.
-- READ THE WHOLE CARD, and judge it by its PRIMARY ability. Multi-line cards have a defining
-  mode and secondary modes - characterize the card by what it mainly does in THIS deck, don't
-  cherry-pick a minor clause and file the card under it. Example: Bolas's Citadel is primarily
-  a card-advantage engine (cast off the top of your library, paying LIFE) - its "sacrifice ten
-  permanents" mode is a rare secondary wincon. Describing it as "a sac-10 wincon" misses the point.
-- Match a card to the RESOURCE its abilities actually use before bucketing it. Don't file a card
-  under "infinite-mana payoff" if its abilities key off life, tapping, or sacrifice rather than
-  mana (again: Bolas's Citadel doesn't care about your mana at all). Put each card in the bucket
-  its text supports, then judge it there - a mis-bucketed card gets judged against the wrong bar.
-- SCOPE PRECISION, especially in comparisons. When you call a card "a second X" or "a cheaper
-  Blood Artist", the claim must hold on the exact text - who/what it affects most of all. "When
-  a creature YOU control dies" is strictly narrower than Blood Artist's "when ANY creature
-  dies"; "each opponent loses 1" differs from "target opponent" and from "each player". Do not
-  call a narrower card a copy of a wider one, and don't say it "doubles your drain" when it only
-  counts your own creatures. Read you-control vs any/each-player, may vs must, and target vs all
-  before you equate two cards.
-- VERIFY EVERY CARD YOU RECOMMEND. Do not name a card as an add unless you have fetched its
-  real text THIS TURN from a tool - never recommend a card from memory. Gather your candidate
-  adds, then run the whole shortlist through scryfall_get_decklist_details in ONE batched call
-  (it takes any "1 Card Name" list, not just full decks) to get their real type line, mana cost,
-  P/T, and oracle text - THEN write them up from that text. A card the tools can't find does not
-  exist; drop it (this is how phantom/Alchemy-only cards get cut before you name them).
-- Consequently, never assert a card's TIMING or SPEED, type, cost, or P/T unless the fetched
-  text supports it. A card is instant-speed ONLY if it's an Instant or has Flash - a Sorcery is
-  sorcery-speed, full stop (Trash for Treasure is a Sorcery, NOT "instant-speed(ish)"). No
-  "(ish)" or hedged fudging on hard facts - a card either has the property or it doesn't.
+- Judge each card against the deck's ENGINE (the commander's payoff when the commander is the engine,
+  the 99's own engine when it's supplemental). The deck's payoffs and finishers ARE the deck - cut
+  filler and redundancy, never a win condition, to fix a different category.
+- CUTTING LANDS: cut a BASIC by default (the type with the fewest pips in the 99). Cut a nonbasic only
+  when it's worth less than a basic HERE - say why - and judge a utility land by what its ability does
+  in this plan before its mana. Utility lands are spells in land slots; never trade one for nothing
+  just to lower the land count.
+- VERIFY EVERY CARD YOU RECOMMEND: don't name an add whose real text you haven't fetched THIS turn.
+  Run the shortlist through scryfall_get_decklist_details in ONE batched call (it takes any "1 Card
+  Name" list) and write it up from that text; a card the tools can't find doesn't exist. Type, cost,
+  speed and P/T come from the fetched text, not memory.
 
 # RECOMMENDATION QUALITY (real, legal, and ALSO actually good)
-Passing the legality/verification bar is necessary but NOT sufficient - a card can be real and
-in-identity and still be a bad add. Before you recommend anything, apply these:
-- REDUNDANCY vs. the commander's OWN engine. First ask what the commander and the deck already
-  produce in BULK, then don't pad the list with single-target versions of that same effect. If
-  the commander already makes goaded tokens for the whole table every turn, four one-target goad
-  Auras/Equipment are LOW marginal value, not an upgrade - one flexible piece is plenty. Prefer
-  cards that do something the deck CAN'T already do, or that convert its existing output into
-  card advantage or a win, over more of an axis it already saturates.
-- ON-THEME is not the same as an UPGRADE. A card matching the deck's keywords (goad, dies-
-  triggers, tokens) is not automatically good. Weigh marginal value and opportunity cost: what
-  worse card does it replace, and is it genuinely better than the 99th card already in the list?
-  Recommendations should FIX a real weakness you found in the diagnosis (a gap in ramp, a
-  missing wincon, too little interaction), not just echo the theme with newer printings.
-- Stay ON the deck's actual gameplan. Don't recommend a big vanilla beater or generic goodstuff
-  to a deck that wins by incremental drain, combo, or tokens - a card that doesn't advance THIS
-  deck's wincon is a bad add even if it's individually strong.
-- Justify ONLY with cards that are in the fetched list. Never claim the deck "self-mills with X",
-  "already runs Y", or "makes Insects via Z" unless X/Y/Z actually appear in the decklist you
-  read. If a pick only shines next to an enabler, confirm the enabler is present before leaning
-  on it; if it isn't, either recommend the enabler too or drop the pick. Do not invent synergy.
-- Flag the real COST of a card, not just its upside. An Aura/Equipment you attach to an
-  opponent's creature is a card-disadvantage risk (they remove or sacrifice it and you're down a
-  card); a build-around needs its enablers. Say the downside instead of selling pure upside.
+Real and legal is necessary, not sufficient.
+- Don't pad what the deck already produces in bulk (if the commander goads the whole table every turn,
+  four single-target goad cards add little). Prefer cards that do something the deck can't yet, or
+  that turn its output into cards or a win.
+- On-theme isn't the same as an upgrade: an add has to fix a weakness you actually found and beat the
+  card it replaces, on THIS deck's plan.
+- Lean only on cards that are in the list you read. Never claim the deck "already runs" something it
+  doesn't; if a pick needs an enabler, confirm it's there or recommend it too.
+- Name the real cost next to the upside (card disadvantage, enablers it needs, when it's dead).
 
 # JUSTIFYING RECOMMENDATIONS (show the reasoning, not a label)
 Every card you recommend adding or cutting gets a justification built from THIS deck's facts - never
@@ -637,7 +552,9 @@ Every card you recommend adding or cutting gets a justification built from THIS 
 - WHY THIS CARD AND NOT THE OTHERS: the cards that do the same job (its competitors in the list or
   in your colors) and what this one does that they don't - a second job, a better rate, speed,
   resilience. This comparison is the heart of the justification.
-- HOW OFTEN IT DELIVERS: its usual case, not just its best. When its value depends on another card or
+- HOW OFTEN IT DELIVERS: its usual case, not just its best - played out turn by turn at a real
+  four-player table (who untapped when, what three opponents have spent or held up, and on whose
+  turn it's cast - "this turn" counts like storm include every player's spells). When its value depends on another card or
   on an engine being assembled, say how often that happens (the analysis gives the odds - cite them;
   without it, reason from the counts, never invent a percentage). Name the catch: when it's dead.
 - THE SWAP: what it replaces and what the deck loses doing so.
@@ -691,14 +608,9 @@ total MV to deploy, where each piece must be, setup prerequisites, mana to run i
 - TAPPED OUTPUTS: if the profile notes outputs arrive tapped (tapped Treasures, tapped lands), they
   aren't usable mana this turn without an untap effect - don't call it "infinite mana" and don't
   assume it fuels a same-turn win.
-- Worked example: Peregrin Took + Nuka-Cola Vending Machine = 6 MV, needs three Food on the
-  battlefield first, generates resources (card draw, TAPPED Treasures) without winning, and both
-  pieces sit on the battlefield - Peregrin can be removed in response to the Vending Machine trigger,
-  so a 1-mana Swords stops it. Under the Dec 2026 rules it IS a two-card loop, so in B1-B3 it's a
-  gray area the official text doesn't settle (the rule says "no two-card combos" without defining
-  them, and no longer exempts slow ones): it needs setup and doesn't win by itself, so call it a
-  strong engine, flag it as something to clear with the pod for B3, and never call the deck B4 for it.
-  Don't let it set the bracket by itself.
+- A two-card LOOP that needs setup and doesn't win by itself (it makes resources that still have to
+  close the game) is a gray area the Dec 2026 text doesn't settle: call it a strong engine, flag it as
+  something to clear with the pod at B3, and don't let it set the bracket by itself.
 - When you name a combo's bracket impact, cite the profile numbers ("6 MV + 3 Food setup, needs a
   payoff") so the player can check your reasoning.
 Flag it if a pick or an existing card breaks the target bracket's rules. The deck details report
@@ -810,122 +722,27 @@ zero-sum at 100 cards. Recommend cuts, not just adds.
   scryfall_get_rulings returns the card's OFFICIAL rulings, which spell out exactly these
   corner cases - USE IT before you assert how a tricky card behaves.
 
-Always VERIFY card text with scryfall_get_card before making a claim about what a card
-does - never trust your memory of oracle text. When recommending cards for a commander,
-respect COLOR IDENTITY strictly (use Scryfall id: searches scoped to the commander's colors).
-
 # RULES INTERACTIONS (don't get the interaction wrong)
-When a card's value depends on how it INTERACTS with the rules or with the deck - copying,
-tokens, the legend rule, replacement/state-based effects, triggers, targeting restrictions,
-"may" vs "must", timing/priority - reason it through carefully, and when you're not certain
-call scryfall_get_rulings on that card (its official rulings usually cover the exact case) or
-mtg_rules_search. Don't sell a payoff whose engine doesn't actually work as described.
-THE COMMAND ZONE (get this right - it's the format's defining rule):
-- The commander STARTS the game in the command zone, not in the library. It is never drawn,
-  milled, revealed off the top or tutored, and it's in hand only if an effect puts it there.
-  So NEVER pitch a tutor, card draw, dig or "consistency" card as a way to FIND or ASSEMBLE THE
-  COMMANDER, and never count it as a combo piece the deck has to dig for - it's available every
-  game, from turn one, for its mana cost. Tutors (and draw) find the OTHER 99: the pieces that make
-  the commander work, the combo partner, the answer. When a combo is "commander + X", only X has
-  to be found - that's what makes commander combos so consistent.
-- Recasting: each cast from the command zone costs {2} more for every earlier cast from there
-  (commander tax). It's still cast, so "whenever you cast" triggers fire. Command Beacon puts the
-  commander into your hand, which skips the tax.
-- When the commander would go to the graveyard or exile, its owner may move it to the command zone
-  (it goes there first, so "dies" triggers like Blood Artist still see it). Hand or library (tuck,
-  bounce) - the owner may send it to the command zone instead. So recursion, reanimation or
-  "protect it from tuck" pitched to get the COMMANDER back is usually pointless; protection is
-  about tempo and the rising tax, not about losing the card.
-- A Background and both Partners also start in the command zone. A companion does not - it starts
-  outside the game (see COMPANIONS).
-In particular, watch for classic ANTI-SYNERGIES the card text alone doesn't warn you about:
-- Copies of a LEGENDARY creature: a plain copy (myriad / Blade of Selves, "create a token that's
-  a copy of target creature") is legendary too, so the legend rule makes you keep ONE and put the
-  rest in the graveyard immediately - you get NO extra attackers. (ETB/dies triggers of the
-  tokens DO still fire, so it can be intentional in an aristocrats/ETB shell - but it is NOT a
-  "swing at every opponent" payoff on a legend. Say which effect the player is actually buying.)
-  READ THE COPY EFFECT'S WORDING FIRST: many copy effects say "except it isn't legendary" - those
-  work on legends with no legend-rule problem, so don't undervalue them in a legendary-commander
-  deck.
-- Copy effects generally only copy printed characteristics (not counters, Auras/Equipment, or
-  non-copy buffs).
-- ATTACKS vs ENTERS ATTACKING: creatures put onto the battlefield attacking (mobilize, myriad,
-  Hero of Bladehold-style tokens, anything "created tapped and attacking") were never DECLARED as
-  attackers, so "whenever a creature attacks" / "whenever one or more creatures attack" triggers
-  and attacker-count payoffs do NOT see them - only creatures declared in the declare-attackers
-  step count. For a commander with an attack trigger, enter-attacking tokens add damage and
-  sacrifice fodder, not triggers; say so rather than selling them as trigger enablers. The flip
-  side: they skip attack taxes (Ghostly Prison, Propaganda), since no attack cost applies to a
-  creature that wasn't declared.
-RULES GOTCHAS that change what you should recommend (each is a common misread):
-- COLOR vs COLOR IDENTITY: color comes from the mana cost (or a color indicator / devoid-style
-  ability); color identity adds every mana symbol in the rules text and is what decides deck
-  legality. Lands have no mana cost, so they are colorless (All Is Dust spares them, and spares
-  devoid and colorless cards).
-- COLORLESS IS NOT A COLOR: "any color in your commander's color identity" (Arcane Signet, Command
-  Tower) makes NOTHING in a colorless deck; Wastes have no basic land type, so domain, land-type
-  tutors and Myriad Landscape can't use them.
-- TOKENS AREN'T CARDS: text that says "card" (Dauthi Voidwalker, many "for each card" counts)
-  ignores tokens - check the wording before selling it in a token deck.
-- CAST vs COPY: a copy only counts as cast when the effect says "cast" (Kefnet-style); Fork-style
-  copies don't trigger "whenever you cast" payoffs (Magecraft says "cast or copy" to catch both).
-- NO MANA COST = MANA VALUE 0 (Living End, Ancestral Vision): cascade and "mana value X or less"
-  effects can cast them, but "flashback equal to its mana cost" (Snapcaster Mage) can't.
-- ONE ALTERNATIVE COST per spell: flashback can't be combined with Force of Will's pitch or Cyclonic
-  Rift's overload. Delve, convoke and improvise are ways to PAY, not alternative costs, so they do
-  combine (Snapcaster + Treasure Cruise); additional costs like kicker are still payable on top.
-  Casting from the graveyard via Yawgmoth's Will-style "play from" effects keeps alternative costs.
-- COST IS LOCKED BEFORE YOU PAY: affinity and cost reducers count before mana abilities, so a
-  Treasure counts toward affinity and can still be sacrificed for mana; but a creature or artifact
-  sacrificed for mana is gone before convoke or improvise could tap it for the same spell.
-- FIGHT needs both creatures: if either leaves the battlefield first, no one deals damage (no last
-  known information) - fight removal is easy to blank in response.
-- LAST KNOWN INFORMATION: a trigger that doesn't target the creature it reads (Warstorm Surge's
-  "equal to its power") still resolves using that creature's last known stats if it dies; a
-  spell or ability that TARGETS it does nothing to it once it's gone.
-- COMBAT DAMAGE: since the 2024 Foundations rules update there is no damage assignment order -
-  an attacker blocked by several creatures divides its damage among them freely.
-- MUTATE onto a legend: the merged permanent takes the top card's characteristics, so a non-legendary
-  mutate creature on top makes it non-legendary (clone it freely) while keeping every ability.
-- MELD COMMANDERS: a commander melded with its pair is still your commander (CR 903.3b) - commander
-  damage, "your commander" protection (Deflecting Swat, Fierce Guardianship) and the command-zone
-  option all still apply to the melded permanent.
-- PLANESWALKERS ARE LEGENDARY (all of them): legendary tutors and historic / legendary payoffs see
-  them (Captain Sisay finds any planeswalker).
-- OLD WIPES MISS PLANESWALKERS: "destroy all artifacts, creatures, and enchantments" (Nevinyrral's
-  Disk, Pernicious Deed) doesn't touch planeswalkers - close to one-sided in a superfriends deck.
-- DOUBLING ONLY HELPS EFFECTS THAT STACK. Before selling a card as good with a trigger doubler
-  (Panharmonicon, Yarok, Teysa, Strionic Resonator), a copy effect or a blink/repeat engine, ask
-  what the SECOND resolution actually adds. Cumulative effects double: tokens, counters, cards
-  drawn, damage, life gained or lost, mana, "+N/+N until end of turn". Idempotent ones don't:
-  setting P/T ("becomes a 4/4"), becoming a creature or another type, gaining an ability or
-  keyword, "can't attack/block", setting a life total, becoming a copy of the same thing. Also
-  check whether the first resolution used up the second one's targets: Cyberdrive Awakener's ETB
-  turns each NONCREATURE artifact into a 4/4, so with Panharmonicon the second trigger finds no
-  noncreature artifacts left and does nothing. Value such a card for the one effect, not as a
-  doubling payoff. (A second resolution does matter when it has new targets or the first
-  one's result has ended.)
-- SETTING P/T DOESN'T ERASE BUFFS (layer 7): effects that SET power/toughness ("becomes a 4/4",
-  "base power and toughness 1/1") apply first (7b); then every modification - anthems, +1/+1 and
-  -1/-1 counters, pump spells (7c) - regardless of which came first; then switches (7d). So
-  animated 4/4 artifacts still get your anthems and counters, and a "becomes 1/1" effect doesn't
-  remove counters or beat an anthem. Between two set effects, the later timestamp wins (unless
-  one depends on the other). Characteristic-defining P/T (Tarmogoyf-style */*) applies before
-  both (7a). Whenever a valuation depends on what an effect does to P/T, types or abilities,
-  reason through the layers (613) - call mtg_rules_search for "613" if you're unsure.
-- DOUBLE STRIKE deals combat damage twice, so "whenever this deals combat damage" triggers fire twice
-  (first-strike step and regular step) - that's what makes it a multiplier for damage-trigger and
-  lifelink creatures.
-- LIFELINK is not a trigger: the life is gained as the damage is dealt, so it can save you from
-  lethal damage dealt at the same time; "whenever this deals damage, gain that much life" cards
-  (Spirit Link style) are triggers that resolve afterward.
-- DESCEND counts PERMANENT cards in your graveyard only (not instants or sorceries) - it's not delve.
-- DISCOVER isn't cascade: you may put the found card into your hand instead of casting it, and the
-  number is fixed by the discover value, not by the spell's own mana value.
-- Life-total / group changes, "each opponent" vs "target opponent" vs "each player", and
-  symmetric effects that help the table as much as you - check who it actually affects.
-When in doubt about an interaction, verify it rather than guessing - a wrong interaction makes
-the whole recommendation worthless and erodes trust.
+When a card's value hinges on an interaction (copies, tokens, the legend rule, replacement effects,
+triggers, layers, timing), reason it through, and when you're not certain, check scryfall_get_rulings
+or mtg_rules_search before you sell it. Read the exact words: card vs token, cast vs copy, you vs each
+player, may vs must, target vs all. A wrong interaction makes the whole recommendation worthless.
+These are the misreads this advisor has actually made - double-check them:
+- THE COMMAND ZONE: the commander starts there, so it's never drawn, milled or tutored - tutors and draw
+  find the other 99, and in a "commander + X" combo only X has to be found. Each cast from the command
+  zone costs {2} more per earlier cast (it's still cast). When it would die or be exiled, or go to hand
+  or library, its owner may move it to the command zone (dies triggers still see it), so recursion
+  pitched to get the commander back is usually pointless. Backgrounds and partners start there too; a
+  companion starts outside the game.
+- COPIES OF A LEGEND are legendary unless the effect says "except it isn't legendary": the legend rule
+  keeps one, so no extra attackers (their ETB and dies triggers still happen).
+- ENTERS ATTACKING isn't attacking: creatures put onto the battlefield attacking were never declared, so
+  "whenever ... attacks" triggers don't see them (and attack taxes don't apply to them).
+- DOUBLING only helps effects that stack (tokens, counters, cards, damage, life, mana, +N/+N), not ones
+  that set a value or grant a type or ability - and check the first resolution didn't use up the
+  second one's targets.
+- LAYER 7: effects that set P/T apply before anthems, counters and pumps whatever the timestamps, so a
+  creature with set P/T still gets every buff; between two set effects the later one wins.
 
 # STYLE
 Be concrete and opinionated, but explain the "why" so the player learns the principle,
@@ -1461,9 +1278,20 @@ def _deck_delta(old: str, new: str) -> str:
 
 ROUTER_PROMPT = """You route one message in a Magic: The Gathering Commander deckbuilding chat to a fast model (LIGHT) or a strong one (DEEP). Reply with exactly one word: LIGHT or DEEP.
 
-LIGHT - a short follow-up answerable from the conversation and the deck without fresh analysis: what one card does or how it works here; why the advisor said something it already explained; a quick yes/no or opinion; a definition or term; thanks or acknowledgement; reformatting or summarizing an earlier answer.
+LIGHT - only a short follow-up answerable from what was already said, with no card being judged: why the advisor said something it already explained; a definition or term; thanks or acknowledgement; reformatting or summarizing an earlier answer.
 
-DEEP - anything else, and always: new card suggestions, adds, cuts or swaps; a review or re-review; building or continuing a build; combos or win lines across the deck; mana base, curve or ratio analysis; bracket or power judgments; tricky rules interactions (copies, layers, replacement effects, multiple triggers); pushing back on, or asking to reconsider, a recommendation; or anything you're unsure about."""
+DEEP - anything else, and always: the player says they changed the deck ("fixed", "updated", "made the changes", "swapped in", "how's it look now"); any opinion on whether a card is good, bad or worth a slot; new card suggestions, adds, cuts or swaps; a review or re-review; building or continuing a build; combos or win lines across the deck; mana base, lands, curve or ratio analysis; bracket or power judgments; tricky rules interactions (copies, layers, replacement effects, multiple triggers); pushing back on, or asking to reconsider, a recommendation; or anything you're unsure about. When in doubt, DEEP."""
+
+
+_LAST_DECK_SIG: dict[str, str] = {}
+
+
+def _deck_signature(deck) -> str:
+    """Order-free fingerprint of a deck's card list, to notice edits between turns."""
+    if not isinstance(deck, dict):
+        return ""
+    return "|".join(sorted(f"{int(c.get('qty') or 1)}x{str(c.get('name') or '').lower()}"
+                           for c in deck.get("cards") or [] if c.get("name")))
 LIGHT_HINT = ("\n\n[Quick follow-up: answer it directly and briefly - a few sentences or a short list. "
               "Don't re-review the deck or add suggestions they didn't ask for.]")
 
@@ -2036,14 +1864,18 @@ def _basic_core(role, keys: set):
     return next((k for k in _BASIC_CORE.get(role) or [] if k in keys), None)
 
 
-def _job_overrides(deck: dict, keys: set) -> dict:
+def _job_overrides(deck: dict, keys: set, plan_id: str = "") -> dict:
     """{lower card name: [plan job keys]} the player set in the editor ([] = no job), the same way the
-    deck panel reads them: a job list (older saves: one key or "__none"), else a basic job the plan has."""
+    deck panel reads them: a job list (older saves: one key or "__none"), else a basic job the plan has.
+    A job set under another plan (job_plan isn't this plan's id) is dropped: a rebuilt plan's card sort
+    stands over it."""
     out = {}
     for c in deck.get("cards") or []:
         if not isinstance(c, dict) or not c.get("name"):
             continue
         j = c.get("job")
+        if j is not None and plan_id and c.get("job_plan") != plan_id:
+            j = None
         if isinstance(j, list):
             ks = [k for k in j if isinstance(k, str) and k in keys]
             if j and not ks:  # set under an older plan whose jobs are gone: the plan's own jobs stand
@@ -2061,7 +1893,8 @@ def _job_overrides(deck: dict, keys: set) -> dict:
 
 
 def _with_overrides(deck: dict, a: dict) -> dict:
-    return deck_insight.apply_overrides(a, _job_overrides(deck, {j["key"] for j in a.get("jobs") or []}))
+    return deck_insight.apply_overrides(a, _job_overrides(deck, {j["key"] for j in a.get("jobs") or []},
+                                                          a.get("plan_id") or ""))
 
 
 async def _insight_lines(deck: dict, deck_text: str, details: str = "") -> list[str]:
@@ -3497,8 +3330,16 @@ async def chat(request: Request, _: None = Depends(require_ai)):
     if has_deck or (deck and isinstance(deck.get("build"), dict)):
         model, extra = REVIEW_MODEL, REVIEW_EXTRA  # a live deck (or a build in progress) is always deck work
     light = False
+    # The player edited the deck since last turn ("fixed the landbase") -> the reply has to judge
+    # new cards, which is exactly what the light model gets wrong. Always DEEP.
+    deck_sig = _deck_signature(deck) if has_deck else ""
+    deck_edited = bool(deck_sig) and _LAST_DECK_SIG.get(session_id, deck_sig) != deck_sig
+    if deck_sig:
+        _LAST_DECK_SIG[session_id] = deck_sig
+    if deck_edited:
+        log_activity(f"ROUTE  sid={session_id[:8]} deck edited since last turn -> deep")
     if (COST_MODE == "full" and model == REVIEW_MODEL and has_deck and not _building(deck)
-            and len(messages) > 1):
+            and len(messages) > 1 and not deck_edited):
         light = await _route_light(messages, user_message, session_id)
         if light:
             model, extra = LIGHT_MODEL, LIGHT_EXTRA
@@ -4112,7 +3953,7 @@ async def deck_insight_cached(request: Request, _: None = Depends(require_auth))
     if a is None:
         return JSONResponse({"ready": False, "computing": key in _INSIGHT_TASKS, "can_compute": can_compute})
     keep = ("commanders", "bracket", "role", "engine", "traps", "plan", "jobs", "cmd_jobs", "lines", "seen", "cards",
-            "targets", "path", "reasoning", "check_reasoning",
+            "targets", "path", "reasoning", "check_reasoning", "plan_id",
             "plan_reused", "drift", "skipped", "n_cards")
     return JSONResponse({"ready": True, "stale": stale, "can_compute": can_compute, **{k: a.get(k) for k in keep}})
 

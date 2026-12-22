@@ -88,6 +88,26 @@ BRACKETS = {
 DEFAULT_BRACKET = 3
 
 
+def window(bracket) -> tuple[int, int] | None:
+    """The turns games at this bracket are usually won in: "~N turns of setup before anyone loses" means N
+    full rotations finish first, so wins land on turn N+1, or N+2 for a deck that has put real pressure on
+    the table by then (B4: turns 6-7). Turn N itself is a god hand, never the aim. None for B5, which has no
+    setup expectation."""
+    t = BRACKETS.get(bracket if bracket in BRACKETS else DEFAULT_BRACKET)["turns"]
+    return (t + 1, t + 2) if t else None
+
+
+def pace_text(bracket) -> str:
+    """The bracket's pace, in words, for prompts and the deck analysis."""
+    w = window(bracket)
+    if not w:
+        return "no setup expectation - games can end very quickly"
+    a, b = w
+    return (f"wins usually land on turn {a}-{b} (turn {a - 1} only off a god hand - don't build toward it); by turn "
+            f"{b} a deck should be winning, stopping a win, or putting real pressure on the table (a control deck "
+            "instead drags the game past it)")
+
+
 def front(name: str) -> str:
     """A card's front-face name ("Tergrid, God of Fright // Tergrid's Lantern" -> "Tergrid, God of Fright")."""
     return (name or "").split(" // ")[0].strip()
@@ -201,7 +221,7 @@ def bracket_line(bracket: int) -> str:
     if b["gc_max"]:
         gc += (", none of them Permanent Fast Mana" if b["fast_mana_max"] == 0
                else f", up to {b['fast_mana_max']} of them Permanent Fast Mana")
-    rules = [f"~{b['turns']} turns of setup before anyone loses", gc]
+    rules = [f"~{b['turns']} turns of setup before anyone loses: {pace_text(bracket)}", gc]
     if not b["extra_turns"]:
         rules.append("no intent to take multiple extra turns")
     if not b["two_card_combos"]:
