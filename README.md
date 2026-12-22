@@ -1,9 +1,9 @@
-# Brew Bot
+# Brew Bot - Agentic Magic: The Gathering Tools and Web Advisor
 
 An AI deckbuilding advisor for Magic: The Gathering's Commander format. It reads your
 deck, looks up real card text, checks combos and rules, and proposes changes you accept or reject.
 
-![tests](https://github.com/DataScienceGorilla/Scryfall-and-Commander-Spellbook-MCP-for-Claude/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/DataScienceGorilla/agentic-mtg-tools-and-web-advisor/actions/workflows/tests.yml/badge.svg)
 
 ![The deck editor, with a goblin deck loaded and its land, ramp, draw and interaction counts against targets](docs/images/deck-editor.png)
 
