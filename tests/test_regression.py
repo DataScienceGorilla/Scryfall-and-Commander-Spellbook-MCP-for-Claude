@@ -99,23 +99,23 @@ class SystemPrompt(unittest.TestCase):
         "# BRACKET DISCIPLINE",
         "# RULES INTERACTIONS",
         "THE COMMAND ZONE",
-        "NEVER pitch a tutor",  # tutors don't find the commander
-        "DOUBLING ONLY HELPS EFFECTS THAT STACK",  # Cyberdrive Awakener + Panharmonicon
-        "SETTING P/T DOESN'T ERASE BUFFS",  # layer 7b before 7c
+        "never drawn, milled or tutored",  # tutors don't find the commander
+        "DOUBLING only helps effects that stack",  # Cyberdrive Awakener + Panharmonicon
+        "effects that set P/T apply before anthems, counters and pumps",  # layer 7b before 7c
         "# SYSTEMS & OVERLAP",  # coverage over slot quotas
         "COUNT COVERAGE, NOT SLOTS",
         "RANGE OF OUTCOMES",  # the player's card-inclusion questions (best / common / worst / EV)
         "RATTLESNAKE",
         "# JUSTIFYING RECOMMENDATIONS",  # cite the deck's own evidence, compare against competitors
         "WHY THIS CARD AND NOT THE OTHERS",
-        "commander tax",
+        "costs {2} more per earlier cast",  # commander tax
         "# COMPANIONS",
         "# RULEBREAKER COMMANDERS",
     ]
 
     def test_both_variants_carry_the_rules(self):
         for name in ("SYSTEM_PROMPT", "SYSTEM_PROMPT_V2"):
-            prompt = getattr(advisor_app, name)
+            prompt = " ".join(getattr(advisor_app, name).split())  # a phrase may wrap across lines
             for marker in self.MUST_HAVE:
                 with self.subTest(prompt=name, marker=marker):
                     self.assertIn(marker, prompt)
