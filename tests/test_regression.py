@@ -3,7 +3,7 @@ Weekly regression tests for the advisor - free (no Anthropic calls), stdlib unit
 
 Guards the things that have broken SILENTLY before: the advisor's searches returning an error
 string instead of results (a ChromaDB version that can't read the on-disk corpus), and rules
-knowledge dropping out of the system prompt. Run by run_weekly_tests.ps1, or by hand:
+knowledge dropping out of the system prompt. Run by ops/run_weekly_tests.ps1, or by hand:
 
     python -m unittest discover -s tests -v
 """
@@ -31,12 +31,23 @@ os.environ["ADVISOR_USER_PREFS_FILE"] = str(_tmp / "user_prefs.json")
 os.environ["ADVISOR_USER_CHATS_DIR"] = str(_tmp / "user_chats")
 os.environ["ADVISOR_USER_PROFILES_DIR"] = str(_tmp / "user_profiles")
 
-import advisor_app  # noqa: E402
-import mtg_tools  # noqa: E402
-import companions  # noqa: E402
-import rulebreakers  # noqa: E402
-import rules_hooks  # noqa: E402
-from theory_sources import SOURCES  # noqa: E402
+from brewbot import paths  # noqa: E402
+from brewbot.analysis import role_index  # noqa: E402
+from brewbot.web import app as advisor_app  # noqa: E402
+from brewbot import mtg_tools  # noqa: E402
+from brewbot.rules import companions  # noqa: E402
+from brewbot.rules import rulebreakers  # noqa: E402
+from brewbot.rules import rules_hooks  # noqa: E402
+from brewbot.ingest.theory_sources import SOURCES  # noqa: E402
+
+
+# A fresh clone (or CI) has no search indexes: skip those tests. An index that exists but can't be
+# read still fails, which is the silent breakage these tests are here to catch.
+needs_rules = unittest.skipUnless(paths.RULES_DB.exists(), "rules index not built")
+needs_theory = unittest.skipUnless(paths.THEORY_DB.exists(), "theory index not built")
+
+if not paths.ROLE_INDEX.exists():  # building it downloads ~18,000 cards; no test needs real roles
+    role_index._CACHE = {"_meta": {}, "cards": {}}
 
 
 def run(coro):
@@ -47,12 +58,13 @@ class ChromaVersion(unittest.TestCase):
     def test_installed_chromadb_matches_pin(self):
         """The server's chromadb must be the version the corpora were written with."""
         import chromadb
-        pin = re.search(r"chromadb==([\d.]+)", (REPO / "requirements-advisor.txt").read_text())
-        self.assertIsNotNone(pin, "requirements-advisor.txt should pin chromadb==<version>")
+        pin = re.search(r"chromadb==([\d.]+)", (REPO / "requirements.txt").read_text())
+        self.assertIsNotNone(pin, "requirements.txt should pin chromadb==<version>")
         self.assertEqual(chromadb.__version__, pin.group(1),
                          "installed chromadb differs from the pin - the corpora may be unreadable")
 
 
+@needs_rules
 class RulesSearch(unittest.TestCase):
     def test_rules_search_returns_rules(self):
         out = run(mtg_tools.mtg_rules_search("commander tax additional cost command zone", 3))
@@ -66,6 +78,7 @@ class RulesSearch(unittest.TestCase):
         self.assertGreater(col.count(), 2000)
 
 
+@needs_theory
 class TheorySearch(unittest.TestCase):
     def test_deckbuilding_search_returns_theory(self):
         out = run(advisor_app.deckbuilding_search("how many lands should a commander deck run", 3))
@@ -77,7 +90,7 @@ class TheorySearch(unittest.TestCase):
         for s in SOURCES:
             with self.subTest(source=s["name"]):
                 got = col.get(where={"source": s["name"]}, limit=1)
-                self.assertTrue(got["ids"], f"no chunks for {s['name']!r} - run theory_ingestion.py")
+                self.assertTrue(got["ids"], f"no chunks for {s['name']!r} - run python -m brewbot.ingest.theory_ingestion")
 
 
 class SystemPrompt(unittest.TestCase):
@@ -108,7 +121,7 @@ class SystemPrompt(unittest.TestCase):
                     self.assertIn(marker, prompt)
 
     def test_v2_reuses_every_knowledge_section(self):
-        import prompt_v2
+        from brewbot.advisor import prompt_v2
         for head in prompt_v2.KNOWLEDGE + prompt_v2.MECHANICS:
             with self.subTest(section=head):
                 self.assertIn(head, advisor_app.SYSTEM_PROMPT_V2)
@@ -160,6 +173,7 @@ class RulesHooks(unittest.TestCase):
         self.assertEqual(found.get("copy"), ["Twinflame"])
         self.assertEqual(found.get("enters_attacking"), ["Adeline, Resplendent Cathar"])
 
+    @needs_rules
     def test_deck_block_has_rule_text(self):
         col = asyncio.run(mtg_tools.get_rules_collection_async())
         block = rules_hooks.deck_block(self.DETAILS, col)
@@ -173,45 +187,10 @@ class RulesHooks(unittest.TestCase):
         self.assertEqual(rules_hooks.tool_notes("**Sol Ring** {1}\n{T}: Add {C}{C}."), "")
 
 
-class DeckAnalysisBlock(unittest.TestCase):
-    """The stored card-lab analysis reaches the advisor's deck context, and says when the list drifted."""
-    def setUp(self):
-        import deck_analysis
-        self.da = deck_analysis
-        self._dir = deck_analysis.DIR
-        deck_analysis.DIR = Path(tempfile.mkdtemp())
-        deck_analysis.save({
-            "commanders": ["Test Commander"], "bracket": 3, "deck": ["sol ring", "ashnod's altar"],
-            "role": {"role": "support", "evidence": "x", "covers": [], "swaps": []}, "engine": "loop",
-            "does_not_affect": [], "thesis": {"name": "T", "win": "w"},
-            "peak": {"summary": "s", "engine_turn": 4, "win_turn": 7}, "lines": [], "cards_seen": [11, 19],
-            "classes": [{"key": "outlets", "description": "d", "count": 1, "target": 3, "members": ["ashnod's altar"]}],
-            "plan_corrections": [],
-            "cards": [{"name": "Ashnod's Altar", "in_deck": True, "verdict": "strong", "is_land": False,
-                       "job_class": "outlets", "ev": 7.0, "p_floor": 1.0, "p_ceiling": 0.1, "jobs": ["outlet"],
-                       "needs": [], "best": "b", "usual": "u", "worst": "w", "why": "y", "competes_with": []}]})
-
-    def tearDown(self):
-        self.da.DIR = self._dir
-
-    def test_no_analysis_no_block(self):
-        self.assertEqual(self.da.context_lines({"commander": ["Someone Else"], "bracket": 3, "cards": []}), [])
-
-    def test_block_and_drift(self):
-        deck = {"commander": ["Test Commander"], "bracket": 3,
-                "cards": [{"name": "Sol Ring"}, {"name": "Ashnod's Altar"}, {"name": "Swamp"}]}
-        block = "\n".join(self.da.context_lines(deck))
-        self.assertIn("# DECK ANALYSIS", block)
-        self.assertIn("outlets 1/3 THIN", block)
-        self.assertNotIn("earlier version", block)  # basics never count as drift
-        deck["cards"][0] = {"name": "Mind Stone"}
-        self.assertIn("earlier version", "\n".join(self.da.context_lines(deck)))
-
-
 class DeckInsight(unittest.TestCase):
     """The computed analysis: jobs counted from card facts with speed / scope limits, odds, the block."""
     def test_counting(self):
-        import deck_insight as di
+        from brewbot.analysis import deck_insight as di
         F = lambda tag, scope="any", speed="instant", cost="free", rep=True: {  # noqa: E731
             "tag": tag, "scope": scope, "speed": speed, "cost": cost, "repeatable": rep}
         facts = {
@@ -251,7 +230,9 @@ class DeckInsight(unittest.TestCase):
              "jobs": [{**j, "count": out["counts"][j["key"]], "members": out["members"][j["key"]]} for j in plan["jobs"]]}
         block = "\n".join(di.context_lines(a))
         self.assertIn("instant_artifact_outlets 1/3 THIN", block)
-        self.assertIn("Giant Growth", block.split("LIGHTEST CARDS")[1])
+        unplaced, lightest = block.split("UNPLACED CARDS")[1].split("LIGHTEST CARDS")
+        self.assertIn("Giant Growth", unplaced)  # no job in the plan is a question, never a cut lead
+        self.assertNotIn("Giant Growth", lightest)
 
 
 class JobCheckAndTopUp(unittest.TestCase):
@@ -261,7 +242,7 @@ class JobCheckAndTopUp(unittest.TestCase):
     F = staticmethod(lambda tag: {"tag": tag, "scope": "any", "speed": "trigger", "cost": "free", "repeatable": True})
 
     def setUp(self):
-        import deck_insight as di
+        from brewbot.analysis import deck_insight as di
         self.di, self._old = di, di._ask_sort
         F = self.F
         self.facts = {"puppet master": {"facts": [F("attack_payoff")]}, "ingris": {"facts": [F("attack_payoff")]},
@@ -318,7 +299,7 @@ class JobCheckAndTopUp(unittest.TestCase):
         self.assertEqual((len(self.prompts), cost), (1, 0.0))  # nothing left to sort: no call
 
     def test_top_up_adds_only_new_tags(self):
-        import card_facts as cf
+        from brewbot.analysis import card_facts as cf
         F = lambda tag: {"tag": tag, "scope": "any", "speed": "trigger", "cost": "free", "repeatable": True}  # noqa: E731
         old_cache, old_ask, old_save = cf._cache, cf._ask, cf._save
         cf._cache = {"kardur": {"facts": [F("stax")], "needs": [], "summary": "s", "v": 2},
@@ -340,7 +321,7 @@ class JobCheckAndTopUp(unittest.TestCase):
 class AdvisorSeesJobOverrides(unittest.TestCase):
     """The advisor's DECK ANALYSIS counts the player's job overrides, the way the deck panel does."""
     def test_overrides_reach_the_block(self):
-        import deck_insight as di
+        from brewbot.analysis import deck_insight as di
         row = lambda n, jobs: {"name": n, "jobs": jobs, "lines": [], "thin_jobs": [], "sole_jobs": [],  # noqa: E731
                                "surplus": False, "competes_with": [], "p_works": 1.0, "needs": [], "summary": "",
                                "facts": "", "mv": 2, "is_land": False, "needs_unclear": [], "cmdr_synergy": []}
@@ -369,7 +350,7 @@ class DeckInsightFixes(unittest.TestCase):
         "tag": tag, "scope": scope, "speed": speed, "cost": cost, "repeatable": rep})
 
     def setUp(self):
-        import deck_insight
+        from brewbot.analysis import deck_insight
         self.di = deck_insight
         self._dir, self._ask, self._get = deck_insight.DIR, deck_insight._ask, deck_insight.cf.get
         deck_insight.DIR = Path(tempfile.mkdtemp())
@@ -435,7 +416,7 @@ class DeckInsightFixes(unittest.TestCase):
         deck = [self.card(f"Card {i}") for i in range(45)] + [self.card("Forest", "Basic Land — Forest")] * 10
         names = sorted({c["name"].lower() for c in deck[:30]})
         stored = {**self.plan(), "commanders": ["Dina, Essence Brewer"], "bracket": 3, "theme": "", "deck": names,
-                  "n_cards": 30, "made": "then"}
+                  "n_cards": 30, "made": "then", "v": self.di.PLAN_VERSION}
         (self.di.DIR / "dina-essence-brewer-b3-old.json").write_text(_json.dumps(stored), encoding="utf-8")
         notes = []
         a = self.di.analyze(cmdr, deck, bracket=3, log=notes.append)  # 30 analysed, all still in the 45
@@ -446,7 +427,7 @@ class DeckInsightFixes(unittest.TestCase):
 
         def fake_ask(prompt):
             seen["prompt"] = prompt
-            return self.plan(), 0.0
+            return self.plan(), 0.0, ""
         self.di._ask = fake_ask
         other = [self.card("Someone Else", "Legendary Creature — Elf", ci=("B", "G"))]
         a = self.di.analyze(other, deck, bracket=3, log=lambda m: None)
@@ -561,7 +542,7 @@ class BuilderMode(unittest.TestCase):
 
 
 class BackendFixesDina(unittest.TestCase):
-    """Fixes from the Dina test (lab_reports/FIXES-dina-test.md): the profile learner never slices
+    """Fixes from a long live session: the profile learner never slices
     the profile, the colour check is time-bounded, the advisor knows the Goldfish report."""
 
     def setUp(self):

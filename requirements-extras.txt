@@ -1,0 +1,6 @@
+# Optional: the Discord bot and the corpus-building jobs in brewbot/ingest.
+-r requirements.txt
+apify-client>=1.7.0  # only for theory_ingestion --backend apify (needs APIFY_TOKEN)
+discord.py>=2.3.0
+youtube-transcript-api>=1.0.0
+yt-dlp>=2025.1.1

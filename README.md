@@ -1,89 +1,115 @@
-# MTG MCP Server
+# Brew Bot
 
-An MCP (Model Context Protocol) server that integrates **Scryfall** (card database) and **Commander Spellbook** (combo database) for Magic: The Gathering.
+An AI deckbuilding advisor for Magic: The Gathering's Commander format. It reads your
+deck, looks up real card text, checks combos and rules, and proposes changes you accept or reject.
 
-> **Deckbuilding Advisor** — this repo also hosts a local web app (`advisor_app.py` + `advisor_ui.html`)
-> that gives tailored Commander deckbuilding advice with a card canvas, and is being built into an
-> agentic deck workbench. Architecture, how-to-run, and the build roadmap are in
-> **[docs/deckbuilding-advisor.md](docs/deckbuilding-advisor.md)** — start there to work on it.
+![tests](https://github.com/DataScienceGorilla/Scryfall-and-Commander-Spellbook-MCP-for-Claude/actions/workflows/tests.yml/badge.svg)
 
-## Features
+![The deck editor, with a goblin deck loaded and its land, ramp, draw and interaction counts against targets](docs/images/deck-editor.png)
 
-### Scryfall Tools
-- **scryfall_search_cards**: Search for cards using Scryfall's powerful syntax
-- **scryfall_get_card**: Look up a specific card by name (fuzzy or exact)
-- **scryfall_random_card**: Get a random card, optionally filtered
-- **scryfall_get_rulings**: Get official rulings/clarifications for a card
+Language models are confident about Magic cards and often wrong: they misremember text, suggest
+illegal cards and miss interactions. Brew Bot gives Claude tools for the facts, computes what can be
+computed in code, and checks each answer before trusting it.
 
-### Commander Spellbook Tools
-- **spellbook_search_combos**: Search for EDH/Commander combos
-- **spellbook_find_combos_for_cards**: Find combos containing specific cards
-- **spellbook_get_combo**: Get detailed info about a specific combo
+There are three ways to use it, all built on the same tool layer:
 
-## Installation
+- **Web app**: a chat advisor beside a full deck editor, with accounts and saved chats.
+- **MCP server**: card, combo and rules tools for Claude Desktop or any MCP client.
+- **Discord bot**: a rules judge and card lookup for a server.
 
-1. Install dependencies:
+## How it works
+
+```mermaid
+flowchart LR
+    Browser["Web app"] --> Agent["Advisor agent loop"]
+    Agent <--> Claude["Claude API"]
+    Agent --> Checks["Color, combo and<br/>reply checks"]
+    Agent --> Analysis["Computed<br/>deck analysis"]
+    Agent --> Tools["Shared tool layer"]
+    MCP["MCP server"] --> Tools
+    Discord["Discord bot"] --> Tools
+    Tools --> APIs["Scryfall, Commander Spellbook,<br/>Recommander"]
+    Tools --> Search["Rules and theory<br/>search (ChromaDB)"]
+```
+
+- **Tool-using agent.** Claude searches cards, combos, the Comprehensive Rules and a deckbuilding
+  theory corpus, and the answer streams to the browser.
+- **Facts in code.** Role counts, draw odds, bracket limits and combo completion are computed and
+  handed to the model, so it argues from them instead of guessing.
+- **Guardrails.** Recommendations are checked against the commander's color identity, and
+  a separate review pass checks replies for mistakes.
+- **The player decides.** The advisor can only propose. Nothing in the deck changes without a click.
+- **Cost control.** Prompt caching, sending deck edits as diffs, and routing small follow-ups to a
+  cheaper model.
+- **Evals.** Prompt changes are measured against rules-reasoning cases with a held-out split, and
+  against real mistakes the advisor made. See [evals/](evals/README.md).
+
+More detail is in [docs/architecture.md](docs/architecture.md).
+
+## Run the web app
+
+You need Python 3.12 and an [Anthropic API key](https://console.anthropic.com/).
+
 ```bash
 pip install -r requirements.txt
+cp .env.example .env                           # then add your ANTHROPIC_API_KEY
+python -m brewbot.ingest.rules_ingestion       # build the rules search index
+python -m uvicorn brewbot.web.app:app --port 8000
 ```
 
-2. Run the server:
-```bash
-python mtg_mcp.py
-```
+Open http://localhost:8000. Theory search is optional and needs its own index; hosting, accounts and
+deploys are covered in [docs/deployment.md](docs/deployment.md).
 
-## Claude Desktop Configuration
+## Use the MCP server
 
-Add this to your Claude Desktop config file:
-
-**macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-**Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+Add this to `claude_desktop_config.json`, with the full path to your checkout:
 
 ```json
 {
   "mcpServers": {
     "mtg": {
       "command": "python",
-      "args": ["/path/to/mtg_mcp.py"]
+      "args": ["/path/to/repo/mtg_mcp.py"]
     }
   }
 }
 ```
 
-Replace `/path/to/mtg_mcp.py` with the actual path to the server file.
+| Tools | What they do |
+|---|---|
+| `scryfall_search_cards`, `scryfall_get_card`, `scryfall_random_card`, `scryfall_get_rulings` | Card search, text and official rulings |
+| `spellbook_search_combos`, `spellbook_get_combo`, `spellbook_find_combos_for_cards` | Combo lookup |
+| `spellbook_find_combos_in_decklist`, `spellbook_estimate_bracket` | Combos in a deck and its power bracket |
+| `mtg_rules_search` | Comprehensive Rules search |
 
-## Example Usage
+## Layout
 
-### Scryfall Search Syntax
+```
+brewbot/
+  web/          FastAPI app, accounts, pages
+  advisor/      prompts, playbooks, reply review
+  analysis/     card facts, roles, power grades, deck analysis
+  rules/        brackets, companions, rules lookups
+  ingest/       jobs that build the search indexes and playbooks
+  mtg_tools.py  shared tool layer
+  mcp_server.py, discord_bot.py
+evals/          prompt and cost evaluations
+ops/            Windows scripts: supervisor, deploy with rollback, weekly tests
+tests/          unit tests and the pre-deploy smoke test
+```
 
-The search tool uses Scryfall's powerful syntax. Here are some examples:
+## Tests
 
-| Query | Description |
-|-------|-------------|
-| `c:blue t:creature` | Blue creatures |
-| `id:simic t:legendary` | Simic-identity legendary cards |
-| `o:"draw a card" cmc<=3` | Cards with "draw a card" text, CMC 3 or less |
-| `t:creature pow>=5` | Creatures with 5+ power |
-| `is:commander id:golgari` | Golgari-legal commanders |
-| `r:mythic set:mh2` | Mythic rares from Modern Horizons 2 |
+```bash
+python -m unittest discover -s tests   # no API calls
+python tests/smoke_test.py             # every main route, using live Scryfall
+```
 
-### Finding Combos
+## Credits and license
 
-Search for combos by:
-- Card names: `card:"Thassa's Oracle"`
-- Effects/results: `result:infinite`
-- Color identity: Use the `color_identity` parameter
+Card data comes from [Scryfall](https://scryfall.com/docs/api), combos from
+[Commander Spellbook](https://commanderspellbook.com/) and card-fit rankings from
+[Recommander](https://recommander.cards/). Unofficial fan project, not affiliated with Wizards of the
+Coast.
 
-## API References
-
-- [Scryfall API Documentation](https://scryfall.com/docs/api)
-- [Commander Spellbook](https://commanderspellbook.com/)
-
-## Rate Limits
-
-- **Scryfall**: 10 requests/second (the server adds automatic delays)
-- **Commander Spellbook**: No documented rate limits, but be reasonable
-
-## License
-
-MIT License - Use freely for your MTG projects!
+Copyright © 2025-2026 Brian J. Berkeley. All rights reserved; see [LICENSE](LICENSE).

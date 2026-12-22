@@ -1,4 +1,13 @@
-# Rules-reasoning evals
+# Evals
+
+Two harnesses, both of which call the API and cost money:
+
+- **Rules reasoning** (`run_evals.py`): does the advisor value cards the way the rules work? Described below.
+- **Replay** (`replay/`): real mistakes from past chats, re-run after each change (`run_eval.py`), and a
+  scripted session that compares cost and quality (`session_cost.py`). These need decklists in
+  `replay/decks/`, which are private and not in the repository.
+
+## Rules reasoning
 
 Measures whether the advisor values cards the way the rules actually work. It is a measuring
 stick, not training data: the model never sees these cases. You change the prompt; the eval
