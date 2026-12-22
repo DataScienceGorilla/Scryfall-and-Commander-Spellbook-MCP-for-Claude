@@ -100,7 +100,7 @@ def setup_app(run_dir: Path):
                      ("ADVISOR_USER_CHATS_DIR", "user_chats"), ("ADVISOR_USER_PROFILES_DIR", "user_profiles"),
                      ("ADVISOR_CHAT_STORE", "chat_store")]:
         os.environ[key] = str(tmp / sub)
-    import advisor_app as a
+    from brewbot.web import app as a
     a.ACTIVITY_LOG = run_dir / "activity.log"  # the advisor's per-turn log (cost lines) for this run
 
     def quiet_log(event: str) -> None:  # file only - keep the eval's console readable
@@ -189,7 +189,7 @@ def deck_payload(a, d):
     out = {"commander": d.get("commander", []), "bracket": d.get("bracket"),
            "cards": [{"name": n, "qty": 1, "color_identity": _IDENTITY[n.lower()]} for n in names]}
     if d.get("build"):  # guided build mode: the page also sends each card's concrete roles and land flag
-        import role_index
+        from brewbot.analysis import role_index
         out["build"] = {"done": False}
         for c in out["cards"]:
             slim = a.CARD_IMG_CACHE.get(c["name"].lower()) or {}

@@ -1,35 +1,10 @@
-# MTG MCP Server Dependencies
-# Python 3.12 compatible versions
-# Install with: pip install -r requirements.txt
-
-# MCP SDK - provides FastMCP framework
-mcp>=1.0.0
-
-# HTTP client for async API requests
-httpx>=0.24.0
-
-# Data validation (comes with MCP, but listed for clarity)
-pydantic>=2.0.0
-
-# ChromaDB with Python 3.12 support
-chromadb==1.5.9  # pinned: same as requirements-advisor.txt - a different version can't read the corpora
-
-# Embeddings: chromadb's built-in ONNX all-MiniLM-L6-v2 (no PyTorch / sentence-transformers needed)
-
-# Discord bot library
-discord.py>=2.3.0
-
-# Claude API client
-anthropic>=0.39.0
-
-python-dotenv>=1.0.0
-
-# Local deckbuilding advisor web app (advisor_app.py)
+# The web app and the MCP server.
+anthropic>=0.75.0
+chromadb==1.5.9  # pinned: matches the on-disk format of the search indexes (tests/ checks it)
 fastapi>=0.110.0
+httpx>=0.24.0
+itsdangerous>=2.1  # signed session cookie
+mcp>=1.0.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
 uvicorn[standard]>=0.27.0
-itsdangerous>=2.1  # signed session cookie for the advisor login
-
-# Deckbuilding theory corpus ingestion (theory_ingestion.py)
-yt-dlp>=2025.1.1
-youtube-transcript-api>=1.0.0
-apify-client>=1.7.0  # optional: --backend apify (needs APIFY_TOKEN in .env)

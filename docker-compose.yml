@@ -1,7 +1,7 @@
-# Server deployment (Hetzner / any Linux VPS with Docker):
+# Server deployment (any Linux host with Docker):
 #   1. copy the repo + mtg_rules_data/, mtg_theory_data/, role_index.json, .env to the server
 #   2. in .env set ADVISOR_SESSION_SECRET (so logins survive container rebuilds)
-#      and ADVISOR_TUNNEL_TOKEN (same Cloudflare tunnel as the PC — only run one at a time)
+#      and ADVISOR_TUNNEL_TOKEN (run a given tunnel token in one place only)
 #   3. touch advisor_activity.log   (must exist as a file before the bind mount)
 #   4. docker compose up -d --build
 # No ports are published: traffic arrives only through the Cloudflare tunnel.
@@ -10,7 +10,15 @@ services:
     build: .
     restart: unless-stopped
     env_file: .env
+    environment:  # player data goes in the mounted data/ folder so rebuilds keep it
+      - ADVISOR_ACCOUNTS_FILE=/app/data/accounts.json
+      - ADVISOR_USER_PREFS_FILE=/app/data/user_prefs.json
+      - ADVISOR_USER_CHATS_DIR=/app/data/user_chats
+      - ADVISOR_USER_PROFILES_DIR=/app/data/user_profiles
+      - ADVISOR_CHAT_STORE=/app/data/chat_store
     volumes:
+      - ./data:/app/data
+      - ./lab_cache:/app/lab_cache
       - ./mtg_rules_data:/app/mtg_rules_data
       - ./mtg_theory_data:/app/mtg_theory_data
       - ./role_index.json:/app/role_index.json
