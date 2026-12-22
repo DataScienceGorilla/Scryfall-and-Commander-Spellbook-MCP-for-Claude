@@ -5,6 +5,8 @@ deck, looks up real card text, checks combos and rules, and proposes changes you
 
 ![tests](https://github.com/DataScienceGorilla/Scryfall-and-Commander-Spellbook-MCP-for-Claude/actions/workflows/tests.yml/badge.svg)
 
+![The deck editor, with a goblin deck loaded and its land, ramp, draw and interaction counts against targets](docs/images/deck-editor.png)
+
 Language models are confident about Magic cards and often wrong: they misremember text, suggest
 illegal cards and miss interactions. Brew Bot gives Claude tools for the facts, computes what can be
 computed in code, and checks each answer before trusting it.
